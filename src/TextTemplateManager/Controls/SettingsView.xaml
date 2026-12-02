@@ -3,9 +3,11 @@
     x:Class="TextTemplateManager.Controls.SettingsView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Visibility="Collapsed">
+    Visibility="Collapsed"
+    TabFocusNavigation="Cycle">
 
-    <!-- Shown in place over the main content. The NavigationView back arrow (top-left) closes it. -->
+    <!-- Shown in place over the main content. The NavigationView back arrow (top-left) closes it. Tab cycles
+         inside, or it would carry on into the hidden main window behind it. -->
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <NavigationView x:Name="Nav"
                         PaneDisplayMode="Left"

@@ -138,9 +138,12 @@
         </Grid>
 
         <!-- Source list -->
-        <ListView Grid.Row="3" x:Name="SourceList" x:Uid="SyncPage_SourceList" SelectionMode="None">
+        <!-- Tab walks through every row's controls in order (a ListView's default tabs into one row only);
+             the rows themselves aren't stops, they hold nothing to select. -->
+        <ListView Grid.Row="3" x:Name="SourceList" x:Uid="SyncPage_SourceList" SelectionMode="None" TabNavigation="Local">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
+                    <Setter Property="IsTabStop" Value="False"/>
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="8,4"/>
                     <Setter Property="MinHeight" Value="0"/>
