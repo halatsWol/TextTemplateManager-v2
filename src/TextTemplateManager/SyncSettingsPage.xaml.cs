@@ -1,3 +1,4 @@
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using System;
@@ -23,6 +24,9 @@ namespace TextTemplateManager
         private IntPtr _hwnd;
         private bool _loading;
 
+        // The rows' prefix boxes come and go with the list's containers; the loaded ones get the new placeholder on a switch.
+        private readonly HashSet<TextBox> _prefixBoxes = new();
+
         public SyncSettingsPage()
         {
             this.InitializeComponent();
@@ -38,7 +42,10 @@ namespace TextTemplateManager
 
             _loading = true;
             SeparatorBox.SelectedIndex = _sync.Separator switch { "." => 1, "" => 2, _ => 0 };
+            SuffixSwitch.IsOn = _sync.PrefixAsSuffix;
             _loading = false;
+            ReserveSeparatorLabelWidth();
+            ApplyPositionTexts();
 
             SourceList.ItemsSource = _sync.Sources;
             foreach (var s in _sync.Sources) Subscribe(s);
@@ -105,6 +112,49 @@ namespace TextTemplateManager
             if (_loading) return;
             _sync.Separator = SeparatorBox.SelectedIndex switch { 1 => ".", 2 => "", _ => "-" };
             await SaveAsync();
+        }
+
+        private async void SuffixSwitch_Toggled(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            if (_loading) return;
+            _sync.PrefixAsSuffix = SuffixSwitch.IsOn;
+            ApplyPositionTexts();
+            await SaveAsync();
+        }
+
+        private void PrefixBox_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            var box = (TextBox)sender;
+            _prefixBoxes.Add(box);
+            box.PlaceholderText = PrefixPlaceholder;
+        }
+
+        private void PrefixBox_Unloaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => _prefixBoxes.Remove((TextBox)sender);
+
+        private string PrefixPlaceholder => _sync.PrefixAsSuffix ? Loc.Get("Sync_SuffixPlaceholder") : Loc.Get("Sync_PrefixPlaceholder");
+
+        // The label column is sized to its text, so without this the boxes on the right shift when the
+        // switch swaps the prefix and suffix wording.
+        private void ReserveSeparatorLabelWidth()
+        {
+            double width = 0;
+            foreach (string text in new[] { Loc.Get("Sync_PrefixSeparator"), Loc.Get("Sync_SuffixSeparator") })
+            {
+                var probe = new TextBlock { Text = text, FontFamily = SeparatorLabel.FontFamily, FontSize = SeparatorLabel.FontSize };
+                probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+                width = Math.Max(width, probe.DesiredSize.Width);
+            }
+            SeparatorLabel.MinWidth = Math.Ceiling(width);
+        }
+
+        private void ApplyPositionTexts()
+        {
+            bool suffix = _sync.PrefixAsSuffix;
+            string separator = suffix ? Loc.Get("Sync_SuffixSeparator") : Loc.Get("Sync_PrefixSeparator");
+            SeparatorLabel.Text = separator;
+            AutomationProperties.SetName(SeparatorBox, separator);
+            PrefixColumn.Text = suffix ? Loc.Get("Sync_SuffixColumn") : Loc.Get("Sync_PrefixColumn");
+            foreach (var box in _prefixBoxes) box.PlaceholderText = PrefixPlaceholder;
         }
 
         // Prefixes are always uppercase (matches how the multi-key buffer is shown). The x:Bind

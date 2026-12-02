@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Sync</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Shortcut prefix separator</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Shortcut prefix separator</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Shortcut suffix separator</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>none</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Suffix instead of prefix</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Suffix instead of prefix</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Quick Help</value>
@@ -357,7 +363,7 @@
     <value>Name &amp; Prefix:</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> Name is the folder's local title. Prefix namespaces its multi-key shortcuts, e.g. prefix 'and' + 'msg' is typed as and-msg.</value>
+    <value> Name is the folder's local title. Prefix namespaces its multi-key shortcuts, e.g. prefix 'and' + 'msg' is typed as and-msg. With 'Suffix instead of prefix' on, it goes at the end: msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Order:</value>
@@ -375,7 +381,7 @@
     <value>Separator:</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> the character joining a prefix to a shortcut (default '-'). Choose '-', '.', or none (the prefix joins the shortcut directly, e.g. ANDMSG).</value>
+    <value> the character between the prefix or suffix and the shortcut (default '-'). Choose '-', '.', or none (both join directly, e.g. ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Active</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Prefix</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Suffix</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>File</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Folder name</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>PREFIX</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>SUFFIX</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>File not found — recreate it or link another file</value>
@@ -1545,7 +1557,7 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Multi-key:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> hold ALT and type the shortcut (synced ones are prefixed, e.g. and-msg; separators - _ . allowed). Release ALT to paste the highlighted match — a partial entry is enough. ↑/↓ move the highlight, Enter pastes it; ←/→ switch the highlighted template's language.</value>
+    <value> hold ALT and type the shortcut (synced ones carry the folder's prefix or suffix, e.g. and-msg; separators - _ . allowed). Release ALT to paste the highlighted match — a partial entry is enough. ↑/↓ move the highlight, Enter pastes it; ←/→ switch the highlighted template's language.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Plaintext:</value>

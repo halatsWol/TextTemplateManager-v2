@@ -358,6 +358,19 @@ public class StorageServiceTests
         Assert.False(File.Exists(_storage.GetSyncSettingsPath() + ".tmp"));
     }
 
+    [Fact]
+    public async Task The_suffix_switch_is_written_after_the_separator_only_while_on()
+    {
+        await _storage.SaveSyncSettingsAsync(new SyncSettings { Separator = ".", PrefixAsSuffix = true });
+        string json = await File.ReadAllTextAsync(_storage.GetSyncSettingsPath());
+
+        Assert.Matches(@"""Separator"": ""\."",\s+""PrefixAsSuffix"": true\s*}\s*$", json);
+        Assert.True((await _storage.LoadSyncSettingsAsync()).PrefixAsSuffix);
+
+        await _storage.SaveSyncSettingsAsync(new SyncSettings());
+        Assert.DoesNotContain("PrefixAsSuffix", await File.ReadAllTextAsync(_storage.GetSyncSettingsPath()));
+    }
+
     // ---- concurrency ----
 
     [Fact]

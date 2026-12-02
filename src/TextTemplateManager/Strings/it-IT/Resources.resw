@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Sincronizzazione</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Separatore dopo il prefisso</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Separatore dopo il prefisso</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Separatore prima del suffisso</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>nessuno</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Suffisso invece del prefisso</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Suffisso invece del prefisso</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Guida rapida</value>
@@ -357,7 +363,7 @@
     <value>Nome e prefisso:</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> il nome è il titolo locale della cartella. Il prefisso si applica alle sue sequenze di tasti, ad esempio il prefisso 'and' + 'msg' si digita and-msg.</value>
+    <value> il nome è il titolo locale della cartella. Il prefisso si applica alle sue sequenze di tasti, ad esempio il prefisso 'and' + 'msg' si digita and-msg. Con 'Suffisso invece del prefisso' attivo, va alla fine: msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Ordine:</value>
@@ -375,7 +381,7 @@
     <value>Separatore:</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> il carattere che unisce il prefisso all'abbreviazione (predefinito '-'). Scegli '-', '.' o nessuno (il prefisso si unisce direttamente all'abbreviazione, ad esempio ANDMSG).</value>
+    <value> il carattere tra prefisso o suffisso e abbreviazione (predefinito '-'). Scegli '-', '.' o nessuno (si uniscono direttamente, ad esempio ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Attiva</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Nome</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Prefisso</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Suffisso</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>File</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Nome della cartella</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>PREFISSO</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>SUFFISSO</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>File non trovato — ricrealo o collega un altro file</value>
@@ -1545,7 +1557,7 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
     <value>Sequenza di tasti:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> tieni premuto ALT e digita l'abbreviazione (quelle sincronizzate hanno un prefisso, ad esempio and-msg; separatori - _ . consentiti). Rilascia ALT per incollare la corrispondenza evidenziata — basta una parte. ↑/↓ spostano l'evidenziazione, INVIO la incolla; ←/→ cambiano la lingua del modello evidenziato.</value>
+    <value> tieni premuto ALT e digita l'abbreviazione (quelle sincronizzate hanno un prefisso o suffisso, ad esempio and-msg; separatori - _ . consentiti). Rilascia ALT per incollare la corrispondenza evidenziata — basta una parte. ↑/↓ spostano l'evidenziazione, INVIO la incolla; ←/→ cambiano la lingua del modello evidenziato.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Solo testo:</value>

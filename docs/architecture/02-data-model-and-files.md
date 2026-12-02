@@ -31,7 +31,7 @@ The tree is made of `BaseItem`s: `Folder`s and `Template`s. A folder holds any i
 An **area** is either "local" (`Guid.Empty`) or one sync source (its `Id`). `DataNode.GetAreaKey` finds an item's area through its top-level ancestor.
 
 - A **single key** may repeat across areas; `DataNode.ResolveSingleKey` picks the local template first, then the sync sources in their configured order (`GetSourcePriority`).
-- A **multi key** is compared and typed in its **effective** form: in a synced folder with a prefix, `prefix + separator + key` (for example `TEAM.REL`); the template itself still stores just `REL` (`DataNode.GetEffectiveMultiKey`).
+- A **multi key** is compared and typed in its **effective** form: in a synced folder with a prefix, `prefix + separator + key` (for example `TEAM.REL`), or `key + separator + prefix` (`REL.TEAM`) with `SyncSettings.PrefixAsSuffix`; the template itself still stores just `REL` (`DataNode.GetEffectiveMultiKey`).
 - `ShortcutValidator.Apply` takes every template with its area and effective multi key (`DataNode.ShortcutEntries()`): the same key twice in one area is a **conflict** (shown in the conflict panel, must be resolved); the same key in different areas is a **cross-area warning** (allowed, dismissible).
 - Moving items into another area (`DataNode.MoveItemsAsync`) clears a clashing single key and suffixes a clashing multi key (`MSG` becomes `MSG1`), and drops the moved items' `SyncId`s so the next sync write assigns fresh file ids.
 
@@ -117,7 +117,7 @@ A tree file looks like this (polymorphism through the `$type` discriminator, `Ti
 
 `AppSettings` fields are listed in the class diagram. Besides user choices it holds this installation's state: `LegacyRemovalOffered`, `TutorialOfferDone` and `LastRunVersion` (see [9](09-lifecycle.md)); a restore keeps the latter two from the current settings. The update switches `IdleInstall` and `NoAutomaticUpdates` (automatic updates off, stored inverted) are written only when on (`JsonIgnoreCondition.WhenWritingDefault`), so settings files without them keep their format. A `KeepUpdatingDespiteStorePolicy` left by 2.2 is ignored. `TranslateFrom` and `TranslateTo`, the Translate menu's last languages, are null until chosen and then not written, and `TranslateFormal`, `TranslationAutoCheck` and `TranslationAutoInstall` are written only when on and `TranslationLastCheck` only after a first check, for the same reason.
 
-`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load).
+`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load), then `PrefixAsSuffix` (written only while `true`, so files without it stay byte-identical).
 
 ### Fields of newer versions
 

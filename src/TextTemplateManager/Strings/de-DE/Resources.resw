@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Sync</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Trennzeichen nach dem Präfix</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Trennzeichen nach dem Präfix</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Trennzeichen vor dem Suffix</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>keins</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Suffix statt Präfix</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Suffix statt Präfix</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Schnellhilfe</value>
@@ -357,7 +363,7 @@
     <value>Name &amp; Präfix:</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> Name ist der lokale Titel des Ordners. Das Präfix stellt seinen Tastenfolgen einen Namensraum voran, z. B. wird Präfix 'and' + 'msg' als and-msg eingegeben.</value>
+    <value> Name ist der lokale Titel des Ordners. Das Präfix stellt seinen Tastenfolgen einen Namensraum voran, z. B. wird Präfix 'and' + 'msg' als and-msg eingegeben. Mit 'Suffix statt Präfix' steht es am Ende: msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Reihenfolge:</value>
@@ -375,7 +381,7 @@
     <value>Trennzeichen:</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> das Zeichen zwischen Präfix und Kürzel (Standard '-'). Wähle '-', '.' oder keins (das Präfix geht dann direkt in das Kürzel über, z. B. ANDMSG).</value>
+    <value> das Zeichen zwischen Präfix bzw. Suffix und Kürzel (Standard '-'). Wähle '-', '.' oder keins (beides geht dann direkt ineinander über, z. B. ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Aktiv</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Präfix</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Suffix</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Datei</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Ordnername</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>PRÄFIX</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>SUFFIX</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Datei nicht gefunden — neu erstellen oder eine andere Datei verknüpfen</value>
@@ -1545,7 +1557,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>Tastenfolge:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> halte ALT gedrückt und tippe das Kürzel (synchronisierte haben ein Präfix, z. B. and-msg; Trennzeichen - _ . erlaubt). Lass ALT los, um den markierten Treffer einzufügen — ein Teil der Eingabe genügt. ↑/↓ verschieben die Markierung, Eingabe fügt ein; ←/→ wechseln die Sprache der markierten Vorlage.</value>
+    <value> halte ALT gedrückt und tippe das Kürzel (synchronisierte haben ein Präfix oder Suffix, z. B. and-msg; Trennzeichen - _ . erlaubt). Lass ALT los, um den markierten Treffer einzufügen — ein Teil der Eingabe genügt. ↑/↓ verschieben die Markierung, Eingabe fügt ein; ←/→ wechseln die Sprache der markierten Vorlage.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Nur Text:</value>

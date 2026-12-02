@@ -236,7 +236,8 @@ pasted.
   move the highlight (this doesn't change what you've typed), and press **Enter** to paste the 
   highlighted row even before typing anything. If you type and then delete everything, releasing 
   **Alt** pastes nothing. Shortcuts in synchronized folders carry the folder's prefix (for 
-  example, `AND-MSG`); the separator is `-`, `.` or *none* (set in **Settings ▸ Sync**). Press 
+  example, `AND-MSG`), or its suffix (`MSG-AND`) when **Suffix instead of prefix** is on; the 
+  separator is `-`, `.` or *none* (both set in **Settings ▸ Sync**). Press 
   **Backspace** while holding **Alt** to correct a mistyped entry.
 - **Paste as plain text** — while still holding **Alt**, end a multi-key entry with **Shift + -** (which produces `_`) to 
   insert the template as unformatted text, regardless of its default paste mode.
@@ -425,7 +426,10 @@ Each source offers the following options:
 - **Prefix** — the text that namespaces the folder's multi-key shortcuts (for example, a prefix of
   `AND` turns the shortcut `MSG` into `AND-MSG`). The character joining the prefix and the shortcut is
   chosen at the top of the page (**Shortcut prefix separator**): `-`, `.`, or *none* (the prefix joins
-  the shortcut directly, e.g. `ANDMSG`).
+  the shortcut directly, e.g. `ANDMSG`). Turn on **Suffix instead of prefix** next to it to put the
+  text after the shortcut instead (`MSG-AND`) for all synchronized folders; the column is then called
+  **Suffix**. A prefix lets you narrow Quick Paste to one folder by typing it first; a suffix lets you
+  type the shortcut first and pick the folder last.
 - **Order** — the up and down arrows set the folder's priority (the up arrow is disabled on the top
   row and the down arrow on the bottom row). This priority determines which template wins when a
   shortcut is shared across areas, and is applied immediately.

@@ -700,14 +700,19 @@ public class DataNode
             .FirstOrDefault();
     }
 
-    /// <summary>The multikey as it must be TYPED: prefix-namespaced in a sync folder (and-msg),
-    /// else the raw shortcut. The template still stores just "msg".</summary>
+    /// <summary>The multikey as it must be TYPED: namespaced in a sync folder (and-msg, or msg-and with
+    /// PrefixAsSuffix), else the raw shortcut. The template still stores just "msg".</summary>
     public string GetEffectiveMultiKey(Template t) => EffectiveMultiKey(t, GetSyncSourceForItem(t));
 
-    private string EffectiveMultiKey(Template t, SyncSource? source) =>
-        source != null && !string.IsNullOrEmpty(t.MultiKeyShortcut) && !string.IsNullOrWhiteSpace(source.ShortcutPrefix)
-            ? source.ShortcutPrefix + (CurrentSyncSettings.Separator ?? "-") + t.MultiKeyShortcut
-            : t.MultiKeyShortcut;
+    private string EffectiveMultiKey(Template t, SyncSource? source)
+    {
+        if (source == null || string.IsNullOrEmpty(t.MultiKeyShortcut) || string.IsNullOrWhiteSpace(source.ShortcutPrefix))
+            return t.MultiKeyShortcut;
+        string separator = CurrentSyncSettings.Separator ?? "-";
+        return CurrentSyncSettings.PrefixAsSuffix
+            ? t.MultiKeyShortcut + separator + source.ShortcutPrefix
+            : source.ShortcutPrefix + separator + t.MultiKeyShortcut;
+    }
 
     /// <summary>Every template with its area and its multi key as typed, for <see cref="ShortcutValidator"/>.
     /// Looks up each top-level folder's sync source once instead of once per template.</summary>

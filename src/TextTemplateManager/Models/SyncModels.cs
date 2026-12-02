@@ -67,6 +67,13 @@ namespace TextTemplateManager.Models
         [JsonPropertyOrder(1)]   // after Sources, as before; see FileFormatTests
         public partial string Separator { get; set; } = "-";
 
+        /// <summary>Puts each folder's <see cref="SyncSource.ShortcutPrefix"/> after the multikey instead
+        /// ("msg" + "-" + "and"). Left out of the file while off, so older files stay byte-identical.</summary>
+        [ObservableProperty]
+        [JsonPropertyOrder(2)]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public partial bool PrefixAsSuffix { get; set; }
+
         /// <summary>Sources in display/priority order (index 0 = topmost).</summary>
         public ObservableCollection<SyncSource> Sources { get; set; } = new();
     }

@@ -25,11 +25,19 @@
             </Grid.ColumnDefinitions>
             <StackPanel Spacing="10">
                 <TextBlock x:Uid="SyncPage_Title" Style="{StaticResource TitleTextBlockStyle}"/>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock x:Uid="SyncPage_SeparatorLabel" VerticalAlignment="Center"
+                <Grid ColumnSpacing="16" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="SeparatorLabel" VerticalAlignment="Center"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                     <!-- Value is mapped by index: 0='-', 1='.', 2=none (""). See the code-behind. -->
-                    <ComboBox x:Name="SeparatorBox" x:Uid="SyncPage_SeparatorBox" Width="96"
+                    <ComboBox x:Name="SeparatorBox" Grid.Column="1" Width="96"
                               SelectionChanged="Separator_SelectionChanged">
                         <ComboBoxItem Content="-"/>
                         <ComboBoxItem Content="."/>
@@ -38,7 +46,11 @@
                             <TextBlock x:Uid="SyncPage_SeparatorNone" FontStyle="Italic" Padding="0,0,4,0"/>
                         </ComboBoxItem>
                     </ComboBox>
-                </StackPanel>
+                    <TextBlock x:Uid="SyncPage_SuffixLabel" Grid.Row="1" VerticalAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <ToggleSwitch x:Name="SuffixSwitch" x:Uid="SyncPage_SuffixSwitch" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"
+                                  Toggled="SuffixSwitch_Toggled"/>
+                </Grid>
             </StackPanel>
             <Button x:Name="SyncHelpButton" x:Uid="SyncPage_HelpButton" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right"
                     Click="SyncHelpButton_Click" Style="{StaticResource SubtleButtonStyle}">
@@ -121,7 +133,7 @@
             <TextBlock x:Uid="SyncPage_ActiveColumn" Grid.Column="0" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_SaveColumn" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_NameColumn" Grid.Column="2" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-            <TextBlock x:Uid="SyncPage_PrefixColumn" Grid.Column="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="PrefixColumn" Grid.Column="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_FileColumn" Grid.Column="4" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         </Grid>
 
@@ -149,8 +161,8 @@
                         <CheckBox x:Uid="SyncPage_ActiveBox" Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsActive, Mode=TwoWay}"/>
                         <CheckBox x:Uid="SyncPage_SaveBox" Grid.Column="1" MinWidth="0" IsChecked="{x:Bind AllowSave, Mode=TwoWay}"/>
                         <TextBox x:Uid="SyncPage_NameBox" Grid.Column="2" Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBox x:Uid="SyncPage_PrefixBox" Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 TextChanged="Prefix_TextChanged"/>
+                        <TextBox Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 TextChanged="Prefix_TextChanged" Loaded="PrefixBox_Loaded" Unloaded="PrefixBox_Unloaded"/>
 
                         <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                             <Button x:Uid="SyncPage_MissingFileButton" Padding="4" Background="Transparent" BorderThickness="0"

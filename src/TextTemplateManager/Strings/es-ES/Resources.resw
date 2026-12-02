@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Sincronización</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Separador después del prefijo</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Separador después del prefijo</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Separador antes del sufijo</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>ninguno</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Sufijo en lugar de prefijo</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sufijo en lugar de prefijo</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Ayuda rápida</value>
@@ -357,7 +363,7 @@
     <value>Nombre y prefijo:</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> el nombre es el título local de la carpeta. El prefijo se aplica a sus secuencias de teclas, por ejemplo, el prefijo 'and' + 'msg' se escribe and-msg.</value>
+    <value> el nombre es el título local de la carpeta. El prefijo se aplica a sus secuencias de teclas, por ejemplo, el prefijo 'and' + 'msg' se escribe and-msg. Con 'Sufijo en lugar de prefijo' activado, va al final: msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Orden:</value>
@@ -375,7 +381,7 @@
     <value>Separador:</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> el carácter que une un prefijo con una abreviatura (predeterminado '-'). Elige '-', '.' o ninguno (el prefijo se une directamente a la abreviatura, por ejemplo, ANDMSG).</value>
+    <value> el carácter entre el prefijo o sufijo y la abreviatura (predeterminado '-'). Elige '-', '.' o ninguno (se unen directamente, por ejemplo, ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Activo</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Nombre</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Prefijo</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Sufijo</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Archivo</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Nombre de la carpeta</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>PREFIJO</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>SUFIJO</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>No se encontró el archivo — vuelve a crearlo o vincula otro archivo</value>
@@ -1545,7 +1557,7 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
     <value>Secuencia de teclas:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> mantén presionada ALT y escribe la abreviatura (las sincronizadas llevan un prefijo, por ejemplo, and-msg; separadores - _ . permitidos). Suelta ALT para pegar la coincidencia resaltada — basta con una parte. ↑/↓ mueven el resaltado y Entrar lo pega; ←/→ cambian el idioma de la plantilla resaltada.</value>
+    <value> mantén presionada ALT y escribe la abreviatura (las sincronizadas llevan un prefijo o sufijo, por ejemplo, and-msg; separadores - _ . permitidos). Suelta ALT para pegar la coincidencia resaltada — basta con una parte. ↑/↓ mueven el resaltado y Entrar lo pega; ←/→ cambian el idioma de la plantilla resaltada.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Texto sin formato:</value>

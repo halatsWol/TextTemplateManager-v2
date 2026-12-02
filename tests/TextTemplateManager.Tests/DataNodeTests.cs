@@ -619,6 +619,27 @@ public class DataNodeTests
         Assert.Equal("MSG", localEntry.EffectiveMultiKey);
     }
 
+    [Theory]
+    [InlineData(false, "-", "tm-MSG")]
+    [InlineData(true, "-", "MSG-tm")]
+    [InlineData(true, ".", "MSG.tm")]
+    [InlineData(true, "", "MSGtm")]
+    public async Task The_sync_prefix_goes_before_or_after_the_multi_key(bool asSuffix, string separator, string expected)
+    {
+        var (node, _) = await NewNodeAsync();
+        var syncRoot = AddSyncFolder(node, allowSave: true);
+        node.CurrentSyncSettings.Sources.Single().ShortcutPrefix = "tm";
+        node.CurrentSyncSettings.Separator = separator;
+        node.CurrentSyncSettings.PrefixAsSuffix = asSuffix;
+        var shared = new Template { Title = "Shared", MultiKeyShortcut = "MSG" };
+        syncRoot.Children.Add(shared);
+        var local = new Template { Title = "Local", MultiKeyShortcut = "MSG" };
+        await node.AddItemAsync(local);
+
+        Assert.Equal(expected, node.GetEffectiveMultiKey(shared));
+        Assert.Equal("MSG", node.GetEffectiveMultiKey(local));
+    }
+
     [Fact]
     public async Task A_shortcut_edit_on_a_template_added_later_is_announced()
     {

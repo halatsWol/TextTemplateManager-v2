@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Szinkronizálás</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Elválasztó az előtag után</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Elválasztó az előtag után</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Elválasztó az utótag előtt</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>nincs</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Utótag előtag helyett</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Utótag előtag helyett</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Gyors súgó</value>
@@ -357,7 +363,7 @@
     <value>Név és előtag:</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> a név a mappa helyi címe. Az előtag a mappa billentyűsoraihoz tartozik, például az „and” előtag + „msg” beírva: and-msg.</value>
+    <value> a név a mappa helyi címe. Az előtag a mappa billentyűsoraihoz tartozik, például az „and” előtag + „msg” beírva: and-msg. Az „Utótag előtag helyett” kapcsolóval a végére kerül: msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Sorrend:</value>
@@ -375,7 +381,7 @@
     <value>Elválasztó:</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> az előtagot és a rövidítést összekötő karakter (alapértelmezés: '-'). Választható: '-', '.' vagy nincs (az előtag ekkor közvetlenül a rövidítéshez kapcsolódik, például ANDMSG).</value>
+    <value> az elő- vagy utótag és a rövidítés közötti karakter (alapértelmezés: '-'). Választható: '-', '.' vagy nincs (ekkor közvetlenül egymáshoz kapcsolódnak, például ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Aktív</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Név</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Előtag</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Utótag</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Fájl</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Mappa neve</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>ELŐTAG</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>UTÓTAG</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>A fájl nem található — hozd létre újra, vagy csatolj másik fájlt</value>
@@ -1548,7 +1560,7 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
     <value>Billentyűsor:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> tartsd lenyomva az ALT billentyűt, és írd be a rövidítést (a szinkronizáltaknak előtagjuk van, például and-msg; elválasztó: - _ .). Az ALT felengedésekor a kiemelt találat beillesztődik — elég a rövidítés egy része. A ↑/↓ mozgatja a kiemelést, az Enter beilleszti; a ←/→ váltja a kiemelt sablon nyelvét.</value>
+    <value> tartsd lenyomva az ALT billentyűt, és írd be a rövidítést (a szinkronizáltaknak elő- vagy utótagjuk van, például and-msg; elválasztó: - _ .). Az ALT felengedésekor a kiemelt találat beillesztődik — elég a rövidítés egy része. A ↑/↓ mozgatja a kiemelést, az Enter beilleszti; a ←/→ váltja a kiemelt sablon nyelvét.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Csak szöveg:</value>

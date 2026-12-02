@@ -97,7 +97,7 @@
     <value>Paramètres ▸ Synchronisation</value>
   </data>
   <data name="StepSettingsSync_Text" xml:space="preserve">
-    <value>Partagez des modèles avec l'équipe grâce à un fichier .ttmdata sur un lecteur partagé ou OneDrive. Chaque fichier lié devient un dossier synchronisé ; choisissez un préfixe d'abréviation, si vous pouvez le modifier (ou seulement le lire), et liez un autre fichier si l'un d'eux disparaît.</value>
+    <value>Partagez des modèles avec l'équipe grâce à un fichier .ttmdata sur un lecteur partagé ou OneDrive. Chaque fichier lié devient un dossier synchronisé ; choisissez un préfixe (ou suffixe) d'abréviation, si vous pouvez le modifier (ou seulement le lire), et liez un autre fichier si l'un d'eux disparaît.</value>
   </data>
   <data name="StepSettingsBackups_Title" xml:space="preserve">
     <value>Paramètres ▸ Sauvegardes</value>

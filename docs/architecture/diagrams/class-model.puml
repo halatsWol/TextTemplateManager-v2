@@ -96,6 +96,7 @@ class AppSettings <<ObservableObject>> {
 class SyncSettings <<ObservableObject>> {
   +Sources : ObservableCollection<SyncSource>
   +Separator : string  ("-", "." or "")
+  +PrefixAsSuffix : bool
 }
 class SyncSource <<ObservableObject>> {
   +Id : Guid

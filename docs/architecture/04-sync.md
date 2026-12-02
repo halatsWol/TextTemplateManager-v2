@@ -9,7 +9,7 @@ A **sync source** (`SyncSource`) links a shared `.ttmdata` file (for example in 
 | `Path` | The file |
 | `IsActive` | Inactive sources aren't loaded; their cached folder is dropped |
 | `AllowSave` | Off: read-only, the file always wins and nothing is written back |
-| `ShortcutPrefix` | Namespaces the folder's multi keys (`TEAM` + separator + `REL`) |
+| `ShortcutPrefix` | Namespaces the folder's multi keys (`TEAM` + separator + `REL`, or `REL` + separator + `TEAM` with `SyncSettings.PrefixAsSuffix`) |
 
 The list order is the priority order for single keys repeated across areas (local first, then sources top to bottom).
 

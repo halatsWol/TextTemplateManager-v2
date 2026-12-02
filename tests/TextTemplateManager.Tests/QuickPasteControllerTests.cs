@@ -98,6 +98,24 @@ public class QuickPasteControllerTests
     }
 
     [Fact]
+    public void A_sync_suffix_is_typed_after_the_key_and_the_plain_text_marker_still_ends_it()
+    {
+        var entries = new[] { new Entry(_mail, Guid.Empty, "MSG"), new Entry(_teamMsg, _team.Id, "MSG-tm") };
+        var entry = new QuickPasteController(() => entries, () => new[] { _team }, _ => null);
+        entry.Open();
+        entry.AltDown();
+
+        foreach (char c in "msg") Assert.True(entry.TypeMulti(c));
+        Assert.Equal(new[] { "Mail", "Team note" }, entry.MultiRows.Select(r => r.Title));
+        foreach (char c in "-tm_") Assert.True(entry.TypeMulti(c));
+        Assert.Equal("MSG-tm", entry.BufferKey, ignoreCase: true);
+
+        var paste = entry.AltUp();
+        Assert.Same(_teamMsg, paste!.Template);
+        Assert.True(paste.PlainText);
+    }
+
+    [Fact]
     public void Enter_under_alt_commits_the_highlight_even_with_nothing_typed()
     {
         _entry.AltDown();

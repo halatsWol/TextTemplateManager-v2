@@ -305,14 +305,20 @@
   <data name="SyncPage_Title.Text" xml:space="preserve">
     <value>Synchronisation</value>
   </data>
-  <data name="SyncPage_SeparatorLabel.Text" xml:space="preserve">
+  <data name="Sync_PrefixSeparator" xml:space="preserve">
     <value>Séparateur après le préfixe</value>
   </data>
-  <data name="SyncPage_SeparatorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Séparateur après le préfixe</value>
+  <data name="Sync_SuffixSeparator" xml:space="preserve">
+    <value>Séparateur avant le suffixe</value>
   </data>
   <data name="SyncPage_SeparatorNone.Text" xml:space="preserve">
     <value>aucun</value>
+  </data>
+  <data name="SyncPage_SuffixLabel.Text" xml:space="preserve">
+    <value>Suffixe au lieu du préfixe</value>
+  </data>
+  <data name="SyncPage_SuffixSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Suffixe au lieu du préfixe</value>
   </data>
   <data name="SyncPage_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Aide rapide</value>
@@ -357,7 +363,7 @@
     <value>Nom et préfixe :</value>
   </data>
   <data name="SyncPage_GuideNameText.Text" xml:space="preserve">
-    <value> le nom est le titre local du dossier. Le préfixe s'applique à ses séquences de touches, par exemple le préfixe 'and' + 'msg' se tape and-msg.</value>
+    <value> le nom est le titre local du dossier. Le préfixe s'applique à ses séquences de touches, par exemple le préfixe 'and' + 'msg' se tape and-msg. Avec 'Suffixe au lieu du préfixe' activé, il se place à la fin : msg-and.</value>
   </data>
   <data name="SyncPage_GuideOrderLabel.Text" xml:space="preserve">
     <value>Ordre :</value>
@@ -375,7 +381,7 @@
     <value>Séparateur :</value>
   </data>
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
-    <value> le caractère qui relie un préfixe à une abréviation (par défaut '-'). Choisissez '-', '.' ou aucun (le préfixe est alors accolé à l'abréviation, par exemple ANDMSG).</value>
+    <value> le caractère entre le préfixe ou suffixe et l'abréviation (par défaut '-'). Choisissez '-', '.' ou aucun (ils sont alors accolés, par exemple ANDMSG).</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Active</value>
@@ -386,8 +392,11 @@
   <data name="SyncPage_NameColumn.Text" xml:space="preserve">
     <value>Nom</value>
   </data>
-  <data name="SyncPage_PrefixColumn.Text" xml:space="preserve">
+  <data name="Sync_PrefixColumn" xml:space="preserve">
     <value>Préfixe</value>
+  </data>
+  <data name="Sync_SuffixColumn" xml:space="preserve">
+    <value>Suffixe</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Fichier</value>
@@ -410,8 +419,11 @@
   <data name="SyncPage_NameBox.PlaceholderText" xml:space="preserve">
     <value>Nom du dossier</value>
   </data>
-  <data name="SyncPage_PrefixBox.PlaceholderText" xml:space="preserve">
+  <data name="Sync_PrefixPlaceholder" xml:space="preserve">
     <value>PRÉFIXE</value>
+  </data>
+  <data name="Sync_SuffixPlaceholder" xml:space="preserve">
+    <value>SUFFIXE</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Fichier introuvable — recréez-le ou liez un autre fichier</value>
@@ -1545,7 +1557,7 @@ Les modèles n'ont pas été touchés. La mise à jour reste prête ; vous pouv
     <value>Séquence de touches :</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> maintenez Alt et tapez l'abréviation (celles synchronisées ont un préfixe, par exemple and-msg ; séparateurs - _ . autorisés). Relâchez Alt pour coller la correspondance en surbrillance — une saisie partielle suffit. ↑/↓ déplacent la surbrillance, Entrée la colle ; ←/→ changent la langue du modèle en surbrillance.</value>
+    <value> maintenez Alt et tapez l'abréviation (celles synchronisées ont un préfixe ou suffixe, par exemple and-msg ; séparateurs - _ . autorisés). Relâchez Alt pour coller la correspondance en surbrillance — une saisie partielle suffit. ↑/↓ déplacent la surbrillance, Entrée la colle ; ←/→ changent la langue du modèle en surbrillance.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Texte brut :</value>
