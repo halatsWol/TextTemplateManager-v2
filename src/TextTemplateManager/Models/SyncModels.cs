@@ -3,6 +3,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json.Serialization;
+using TextTemplateManager.Common;
 
 namespace TextTemplateManager.Models
 {
@@ -23,6 +24,10 @@ namespace TextTemplateManager.Models
 
         /// <summary>Namespaces this folder's multikey shortcuts (e.g. "and" → "and-msg").</summary>
         [ObservableProperty] public partial string ShortcutPrefix { get; set; } = string.Empty;
+
+        /// <summary>Paste mode for templates newly created in this folder; null = the app's default
+        /// (<see cref="AppSettings.DefaultPasteMode"/>). Left out of the file while null.</summary>
+        [ObservableProperty] public partial PasteMode? DefaultPasteMode { get; set; }
 
         // Screen readers name the Sync settings rows by it.
         public override string ToString() => Name;

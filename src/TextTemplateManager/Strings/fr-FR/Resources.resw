@@ -135,7 +135,7 @@
     <value>Mode de collage par défaut</value>
   </data>
   <data name="GeneralPage_PasteModeText.Text" xml:space="preserve">
-    <value>S'applique aux nouveaux modèles.</value>
+    <value>S'applique aux nouveaux modèles. Un dossier synchronisé peut avoir le sien (Paramètres ▸ Synchronisation).</value>
   </data>
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Mode de collage par défaut</value>
@@ -383,6 +383,12 @@
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
     <value> le caractère entre le préfixe ou suffixe et l'abréviation (par défaut '-'). Choisissez '-', '.' ou aucun (ils sont alors accolés, par exemple ANDMSG).</value>
   </data>
+  <data name="SyncPage_GuidePasteModeLabel.Text" xml:space="preserve">
+    <value>Mode de collage :</value>
+  </data>
+  <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
+    <value> des modèles créés dans ce dossier. 'Utiliser celui de l'application' reprend celui de Paramètres ▸ Général.</value>
+  </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Active</value>
   </data>
@@ -397,6 +403,9 @@
   </data>
   <data name="Sync_SuffixColumn" xml:space="preserve">
     <value>Suffixe</value>
+  </data>
+  <data name="SyncPage_PasteModeColumn.Text" xml:space="preserve">
+    <value>Mode de collage</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Fichier</value>
@@ -424,6 +433,12 @@
   </data>
   <data name="Sync_SuffixPlaceholder" xml:space="preserve">
     <value>SUFFIXE</value>
+  </data>
+  <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mode de collage des nouveaux modèles</value>
+  </data>
+  <data name="Sync_PasteModeAppDefault" xml:space="preserve">
+    <value>Utiliser celui de l'application</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Fichier introuvable — recréez-le ou liez un autre fichier</value>

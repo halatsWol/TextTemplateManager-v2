@@ -1,3 +1,4 @@
+using TextTemplateManager.Common;
 using TextTemplateManager.Data;
 using TextTemplateManager.Models;
 using Xunit;
@@ -638,6 +639,28 @@ public class DataNodeTests
 
         Assert.Equal(expected, node.GetEffectiveMultiKey(shared));
         Assert.Equal("MSG", node.GetEffectiveMultiKey(local));
+    }
+
+    [Fact]
+    public async Task New_templates_take_the_sync_folders_paste_mode_or_the_app_default()
+    {
+        var (node, _) = await NewNodeAsync();
+        node.CurrentSettings.DefaultPasteMode = PasteMode.Markdown;
+        var syncRoot = AddSyncFolder(node, allowSave: true);
+        var sub = new Folder { Title = "Sub" };
+        syncRoot.Children.Add(sub);
+        var localFolder = new Folder { Title = "Local" };
+        await node.AddItemAsync(localFolder);
+
+        Assert.Equal(PasteMode.Markdown, node.NewTemplatePasteMode(null));
+        Assert.Equal(PasteMode.Markdown, node.NewTemplatePasteMode(localFolder));
+        Assert.Equal(PasteMode.Markdown, node.NewTemplatePasteMode(syncRoot));
+
+        node.CurrentSyncSettings.Sources.Single().DefaultPasteMode = PasteMode.Plaintext;
+
+        Assert.Equal(PasteMode.Plaintext, node.NewTemplatePasteMode(syncRoot));
+        Assert.Equal(PasteMode.Plaintext, node.NewTemplatePasteMode(sub));
+        Assert.Equal(PasteMode.Markdown, node.NewTemplatePasteMode(localFolder));
     }
 
     [Fact]

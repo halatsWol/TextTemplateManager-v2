@@ -135,7 +135,7 @@
     <value>Default paste mode</value>
   </data>
   <data name="GeneralPage_PasteModeText.Text" xml:space="preserve">
-    <value>Used for newly created templates.</value>
+    <value>Used for newly created templates. A synced folder can have its own (Settings ▸ Sync).</value>
   </data>
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Default paste mode</value>
@@ -383,6 +383,12 @@
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
     <value> the character between the prefix or suffix and the shortcut (default '-'). Choose '-', '.', or none (both join directly, e.g. ANDMSG).</value>
   </data>
+  <data name="SyncPage_GuidePasteModeLabel.Text" xml:space="preserve">
+    <value>Paste mode:</value>
+  </data>
+  <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
+    <value> for templates newly created in this folder. 'Use app default' takes the one from Settings ▸ General.</value>
+  </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Active</value>
   </data>
@@ -397,6 +403,9 @@
   </data>
   <data name="Sync_SuffixColumn" xml:space="preserve">
     <value>Suffix</value>
+  </data>
+  <data name="SyncPage_PasteModeColumn.Text" xml:space="preserve">
+    <value>Paste mode</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>File</value>
@@ -424,6 +433,12 @@
   </data>
   <data name="Sync_SuffixPlaceholder" xml:space="preserve">
     <value>SUFFIX</value>
+  </data>
+  <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Paste mode for new templates</value>
+  </data>
+  <data name="Sync_PasteModeAppDefault" xml:space="preserve">
+    <value>Use app default</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>File not found — recreate it or link another file</value>

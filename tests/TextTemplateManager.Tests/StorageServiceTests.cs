@@ -1,3 +1,4 @@
+using TextTemplateManager.Common;
 using TextTemplateManager.Data;
 using TextTemplateManager.Models;
 using Xunit;
@@ -369,6 +370,22 @@ public class StorageServiceTests
 
         await _storage.SaveSyncSettingsAsync(new SyncSettings());
         Assert.DoesNotContain("PrefixAsSuffix", await File.ReadAllTextAsync(_storage.GetSyncSettingsPath()));
+    }
+
+    [Fact]
+    public async Task A_folders_paste_mode_is_written_only_while_set()
+    {
+        var settings = new SyncSettings();
+        settings.Sources.Add(new SyncSource { Name = "Team", DefaultPasteMode = PasteMode.RTF });
+        await _storage.SaveSyncSettingsAsync(settings);
+
+        Assert.Equal(PasteMode.RTF, Assert.Single((await _storage.LoadSyncSettingsAsync()).Sources).DefaultPasteMode);
+
+        settings.Sources[0].DefaultPasteMode = null;
+        await _storage.SaveSyncSettingsAsync(settings);
+
+        Assert.DoesNotContain("DefaultPasteMode", await File.ReadAllTextAsync(_storage.GetSyncSettingsPath()));
+        Assert.Null(Assert.Single((await _storage.LoadSyncSettingsAsync()).Sources).DefaultPasteMode);
     }
 
     // ---- concurrency ----

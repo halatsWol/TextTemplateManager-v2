@@ -135,7 +135,7 @@
     <value>Alapértelmezett beillesztési mód</value>
   </data>
   <data name="GeneralPage_PasteModeText.Text" xml:space="preserve">
-    <value>Az újonnan létrehozott sablonokra vonatkozik.</value>
+    <value>Az újonnan létrehozott sablonokra vonatkozik. Egy szinkronizált mappának saját is lehet (Beállítások ▸ Szinkronizálás).</value>
   </data>
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Alapértelmezett beillesztési mód</value>
@@ -383,6 +383,12 @@
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
     <value> az elő- vagy utótag és a rövidítés közötti karakter (alapértelmezés: '-'). Választható: '-', '.' vagy nincs (ekkor közvetlenül egymáshoz kapcsolódnak, például ANDMSG).</value>
   </data>
+  <data name="SyncPage_GuidePasteModeLabel.Text" xml:space="preserve">
+    <value>Beillesztési mód:</value>
+  </data>
+  <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
+    <value> az ebben a mappában újonnan létrehozott sablonokhoz. „Az alkalmazás alapértelmezése” a Beállítások ▸ Általános értékét használja.</value>
+  </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Aktív</value>
   </data>
@@ -397,6 +403,9 @@
   </data>
   <data name="Sync_SuffixColumn" xml:space="preserve">
     <value>Utótag</value>
+  </data>
+  <data name="SyncPage_PasteModeColumn.Text" xml:space="preserve">
+    <value>Beillesztési mód</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>Fájl</value>
@@ -424,6 +433,12 @@
   </data>
   <data name="Sync_SuffixPlaceholder" xml:space="preserve">
     <value>UTÓTAG</value>
+  </data>
+  <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Beillesztési mód az új sablonokhoz</value>
+  </data>
+  <data name="Sync_PasteModeAppDefault" xml:space="preserve">
+    <value>Az alkalmazás alapértelmezése</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>A fájl nem található — hozd létre újra, vagy csatolj másik fájlt</value>

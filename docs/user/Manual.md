@@ -319,7 +319,7 @@ Open settings from **File ▸ Settings**. It has a **General**, an **Integration
 **Quick Paste**
 
 - **Global shortcut** — the hotkey that opens Quick Paste from any application; click the field and press the combination. If another application already uses that combination, a warning appears below the field (and once at startup); choose a different one.
-- **Default paste mode** — the mode applied to newly created templates (see *Paste modes*).
+- **Default paste mode** — the mode applied to newly created templates (see *Paste modes*). A synchronized folder can have its own (see *Sync*).
 
 **Startup**
 
@@ -434,6 +434,9 @@ Each source offers the following options:
   text after the shortcut instead (`MSG-AND`) for all synchronized folders; the column is then called
   **Suffix**. A prefix lets you narrow Quick Paste to one folder by typing it first; a suffix lets you
   type the shortcut first and pick the folder last.
+- **Paste mode** — the default paste mode for templates newly created in this folder (or any folder
+  inside it). **Use app default** (the default) takes the one from **Settings ▸ General**. Templates
+  already in the folder keep their own paste mode.
 - **Order** — the up and down arrows set the folder's priority (the up arrow is disabled on the top
   row and the down arrow on the bottom row). This priority determines which template wins when a
   shortcut is shared across areas, and is applied immediately.

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using TextTemplateManager.Common;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
 
@@ -675,6 +676,11 @@ public class DataNode
         var src = GetSyncSourceForItem(item);
         return src != null && !src.AllowSave;
     }
+
+    /// <summary>The paste mode a template newly created in <paramref name="parent"/> gets: its sync folder's own
+    /// default when that is set, else the app's default.</summary>
+    public PasteMode NewTemplatePasteMode(Folder? parent) =>
+        (parent != null ? GetSyncSourceForItem(parent)?.DefaultPasteMode : null) ?? CurrentSettings.DefaultPasteMode;
 
     /// <summary>Area identity: the sync source's Id, or Guid.Empty for a local item.</summary>
     public Guid GetAreaKey(BaseItem item) => GetSyncSourceForItem(item)?.Id ?? Guid.Empty;

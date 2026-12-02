@@ -87,7 +87,7 @@ namespace TextTemplateManager
                 case nameof(SyncSource.Name):       // just rename the folder live
                     if (sender is SyncSource s) UpdateFolderTitle(s);
                     break;
-                    // AllowSave (write-through checks it live) and ShortcutPrefix need no reconcile.
+                    // AllowSave (write-through checks it live), ShortcutPrefix and DefaultPasteMode need no reconcile.
             }
         }
 
@@ -155,6 +155,29 @@ namespace TextTemplateManager
             AutomationProperties.SetName(SeparatorBox, separator);
             PrefixColumn.Text = suffix ? Loc.Get("Sync_SuffixColumn") : Loc.Get("Sync_PrefixColumn");
             foreach (var box in _prefixBoxes) box.PlaceholderText = PrefixPlaceholder;
+        }
+
+        // A row's paste-mode box: index 0 is "Use app default" (null), then the modes in display order. Filled when the
+        // row gets its source (rows are recycled), without that write counting as a choice.
+        private bool _fillingPasteMode;
+
+        private void PasteModeBox_DataContextChanged(Microsoft.UI.Xaml.FrameworkElement sender, Microsoft.UI.Xaml.DataContextChangedEventArgs args)
+        {
+            if (sender is not ComboBox box || args.NewValue is not SyncSource source) return;
+            _fillingPasteMode = true;
+            if (box.Items.Count == 0)
+            {
+                box.Items.Add(Loc.Get("Sync_PasteModeAppDefault"));
+                foreach (var mode in PasteModeLabel.DisplayOrder) box.Items.Add(PasteModeLabel.For(mode));
+            }
+            box.SelectedIndex = source.DefaultPasteMode is { } chosen ? Array.IndexOf(PasteModeLabel.DisplayOrder, chosen) + 1 : 0;
+            _fillingPasteMode = false;
+        }
+
+        private void PasteModeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_fillingPasteMode || sender is not ComboBox { DataContext: SyncSource source } box || box.SelectedIndex < 0) return;
+            source.DefaultPasteMode = box.SelectedIndex == 0 ? null : PasteModeLabel.DisplayOrder[box.SelectedIndex - 1];
         }
 
         // Prefixes are always uppercase (matches how the multi-key buffer is shown). The x:Bind

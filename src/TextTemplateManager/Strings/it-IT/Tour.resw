@@ -97,7 +97,7 @@
     <value>Impostazioni ▸ Sincronizzazione</value>
   </data>
   <data name="StepSettingsSync_Text" xml:space="preserve">
-    <value>Condividi i modelli con il team tramite un file .ttmdata su un'unità condivisa o su OneDrive. Ogni file collegato diventa una cartella sincronizzata; scegli un prefisso (o suffisso) per le abbreviazioni, se puoi modificarlo (o solo leggerlo) e collega un altro file se uno manca.</value>
+    <value>Condividi i modelli con il team tramite un file .ttmdata su un'unità condivisa o su OneDrive. Ogni file collegato diventa una cartella sincronizzata; scegli un prefisso (o suffisso) per le abbreviazioni, se puoi modificarlo (o solo leggerlo), una modalità Incolla per i nuovi modelli e collega un altro file se uno manca.</value>
   </data>
   <data name="StepSettingsBackups_Title" xml:space="preserve">
     <value>Impostazioni ▸ Backup</value>

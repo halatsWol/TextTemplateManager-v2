@@ -97,7 +97,7 @@
     <value>Beállítások ▸ Szinkronizálás</value>
   </data>
   <data name="StepSettingsSync_Text" xml:space="preserve">
-    <value>Oszd meg a sablonokat a csapattal egy megosztott meghajtón vagy a OneDrive-on lévő .ttmdata fájlon keresztül. Minden csatolt fájlból szinkronizált mappa lesz; válassz rövidítés-előtagot (vagy utótagot), döntsd el, hogy módosíthatod-e (vagy csak olvashatod), és csatolj másik fájlt, ha egy eltűnik.</value>
+    <value>Oszd meg a sablonokat a csapattal egy megosztott meghajtón vagy a OneDrive-on lévő .ttmdata fájlon keresztül. Minden csatolt fájlból szinkronizált mappa lesz; válassz rövidítés-előtagot (vagy utótagot), döntsd el, hogy módosíthatod-e (vagy csak olvashatod), válassz beillesztési módot az új sablonokhoz, és csatolj másik fájlt, ha egy eltűnik.</value>
   </data>
   <data name="StepSettingsBackups_Title" xml:space="preserve">
     <value>Beállítások ▸ Biztonsági másolatok</value>

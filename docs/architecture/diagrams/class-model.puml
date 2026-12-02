@@ -105,6 +105,7 @@ class SyncSource <<ObservableObject>> {
   +IsActive : bool
   +AllowSave : bool
   +ShortcutPrefix : string
+  +DefaultPasteMode : PasteMode?
   ..transient..
   +IsFileMissing : bool
   +CanMoveUp : bool

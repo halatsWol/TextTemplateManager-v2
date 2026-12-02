@@ -80,6 +80,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="➕" VerticalAlignment="Top"/>
@@ -116,6 +117,11 @@
                     <TextBlock Grid.Row="6" Grid.Column="1" TextWrapping="Wrap" FontSize="13">
                         <Run x:Uid="SyncPage_GuideSeparatorLabel" FontWeight="SemiBold"/><Run x:Uid="SyncPage_GuideSeparatorText"/>
                     </TextBlock>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="📋" VerticalAlignment="Top"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" TextWrapping="Wrap" FontSize="13">
+                        <Run x:Uid="SyncPage_GuidePasteModeLabel" FontWeight="SemiBold"/><Run x:Uid="SyncPage_GuidePasteModeText"/>
+                    </TextBlock>
                 </Grid>
             </TeachingTip.Content>
         </TeachingTip>
@@ -127,6 +133,7 @@
                 <ColumnDefinition Width="56"/>
                 <ColumnDefinition Width="150"/>
                 <ColumnDefinition Width="90"/>
+                <ColumnDefinition Width="170"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
@@ -134,7 +141,8 @@
             <TextBlock x:Uid="SyncPage_SaveColumn" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_NameColumn" Grid.Column="2" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Name="PrefixColumn" Grid.Column="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-            <TextBlock x:Uid="SyncPage_FileColumn" Grid.Column="4" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Uid="SyncPage_PasteModeColumn" Grid.Column="4" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Uid="SyncPage_FileColumn" Grid.Column="5" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         </Grid>
 
         <!-- Source list -->
@@ -157,6 +165,7 @@
                             <ColumnDefinition Width="56"/>
                             <ColumnDefinition Width="150"/>
                             <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="170"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
@@ -166,8 +175,11 @@
                         <TextBox x:Uid="SyncPage_NameBox" Grid.Column="2" Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBox Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  TextChanged="Prefix_TextChanged" Loaded="PrefixBox_Loaded" Unloaded="PrefixBox_Unloaded"/>
+                        <!-- Filled in code: "Use app default", then the paste modes (DefaultPasteMode is nullable). -->
+                        <ComboBox x:Uid="SyncPage_PasteModeBox" Grid.Column="4" HorizontalAlignment="Stretch"
+                                  DataContextChanged="PasteModeBox_DataContextChanged" SelectionChanged="PasteModeBox_SelectionChanged"/>
 
-                        <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                             <Button x:Uid="SyncPage_MissingFileButton" Padding="4" Background="Transparent" BorderThickness="0"
                                     Visibility="{x:Bind IsFileMissing, Mode=OneWay, Converter={StaticResource BoolToVis}}">
                                 <FontIcon Glyph="&#xE7BA;" Foreground="#E6A700" FontSize="16"/>
@@ -187,7 +199,7 @@
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
                             <Button x:Uid="SyncPage_MoveUpButton" Click="MoveUp_Click" Padding="6"
                                     IsEnabled="{x:Bind CanMoveUp, Mode=OneWay}">
                                 <FontIcon Glyph="&#xE70E;" FontSize="14"/>

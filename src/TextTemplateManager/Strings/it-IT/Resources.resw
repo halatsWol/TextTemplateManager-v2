@@ -135,7 +135,7 @@
     <value>Modalità Incolla predefinita</value>
   </data>
   <data name="GeneralPage_PasteModeText.Text" xml:space="preserve">
-    <value>Si applica ai modelli appena creati.</value>
+    <value>Si applica ai modelli appena creati. Una cartella sincronizzata può averne una propria (Impostazioni ▸ Sincronizzazione).</value>
   </data>
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modalità Incolla predefinita</value>
@@ -383,6 +383,12 @@
   <data name="SyncPage_GuideSeparatorText.Text" xml:space="preserve">
     <value> il carattere tra prefisso o suffisso e abbreviazione (predefinito '-'). Scegli '-', '.' o nessuno (si uniscono direttamente, ad esempio ANDMSG).</value>
   </data>
+  <data name="SyncPage_GuidePasteModeLabel.Text" xml:space="preserve">
+    <value>Modalità Incolla:</value>
+  </data>
+  <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
+    <value> per i modelli creati in questa cartella. 'Usa quella dell'app' prende quella di Impostazioni ▸ Generale.</value>
+  </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Attiva</value>
   </data>
@@ -397,6 +403,9 @@
   </data>
   <data name="Sync_SuffixColumn" xml:space="preserve">
     <value>Suffisso</value>
+  </data>
+  <data name="SyncPage_PasteModeColumn.Text" xml:space="preserve">
+    <value>Modalità Incolla</value>
   </data>
   <data name="SyncPage_FileColumn.Text" xml:space="preserve">
     <value>File</value>
@@ -424,6 +433,12 @@
   </data>
   <data name="Sync_SuffixPlaceholder" xml:space="preserve">
     <value>SUFFISSO</value>
+  </data>
+  <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Modalità Incolla per i nuovi modelli</value>
+  </data>
+  <data name="Sync_PasteModeAppDefault" xml:space="preserve">
+    <value>Usa quella dell'app</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>File non trovato — ricrealo o collega un altro file</value>

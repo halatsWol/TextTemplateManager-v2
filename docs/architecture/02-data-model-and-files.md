@@ -117,7 +117,7 @@ A tree file looks like this (polymorphism through the `$type` discriminator, `Ti
 
 `AppSettings` fields are listed in the class diagram. Besides user choices it holds this installation's state: `LegacyRemovalOffered`, `TutorialOfferDone` and `LastRunVersion` (see [9](09-lifecycle.md)); a restore keeps the latter two from the current settings. The update switches `IdleInstall` and `NoAutomaticUpdates` (automatic updates off, stored inverted) are written only when on (`JsonIgnoreCondition.WhenWritingDefault`), so settings files without them keep their format. A `KeepUpdatingDespiteStorePolicy` left by 2.2 is ignored. `TranslateFrom` and `TranslateTo`, the Translate menu's last languages, are null until chosen and then not written, and `TranslateFormal`, `TranslationAutoCheck` and `TranslationAutoInstall` are written only when on and `TranslationLastCheck` only after a first check, for the same reason.
 
-`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load), then `PrefixAsSuffix` (written only while `true`, so files without it stay byte-identical).
+`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load), then `PrefixAsSuffix` (written only while `true`, so files without it stay byte-identical). A source's `DefaultPasteMode` is likewise written only while set; null takes the app's default.
 
 ### Fields of newer versions
 
