@@ -1557,13 +1557,13 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Multi-key:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> hold ALT and type the shortcut (synced ones carry the folder's prefix or suffix, e.g. and-msg; separators - _ . allowed). Release ALT to paste the highlighted match — a partial entry is enough. ↑/↓ move the highlight, Enter pastes it; ←/→ switch the highlighted template's language.</value>
+    <value> hold ALT and type the shortcut (synced ones carry the folder's prefix or suffix, e.g. and-msg; separators - . allowed). Release ALT to paste the highlighted match — a partial entry is enough. ↑/↓ move the highlight, Enter pastes it; ←/→ switch the highlighted template's language.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Plaintext:</value>
   </data>
   <data name="QuickPaste_GuidePlaintextText.Text" xml:space="preserve">
-    <value> end with Shift+'-' ('_') to paste as plain text.</value>
+    <value> press Shift+'-' ('_') to paste as plain text, with or without ALT; press it again to turn it off. Backspace only removes typed characters.</value>
   </data>
   <data name="QuickPaste_GuideBackspaceLabel.Text" xml:space="preserve">
     <value>Backspace:</value>

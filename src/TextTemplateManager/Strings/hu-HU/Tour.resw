@@ -148,7 +148,7 @@
     <value>Egyszerű szövegként</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Billentyűsor gépelése közben írj a végére _ jelet (Alt + Shift + -), ha a sablont egyszerű szövegként szeretnéd beilleszteni; ez a sáv mutatja és jelöli a beírtakat.</value>
+    <value>Nyomd meg a Shift + - (_) billentyűt, ha egyszerű szövegként szeretnél beilleszteni, Alt-tal vagy anélkül; újra megnyomva kikapcsol. Ez a sáv mutatja a beírtakat és jelöli az egyszerű szöveget.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Keresés</value>

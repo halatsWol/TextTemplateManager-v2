@@ -148,7 +148,7 @@
     <value>En texte brut</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Ajoutez _ (Alt + Maj + -) en tapant une séquence de touches pour coller le modèle en texte brut ; cette barre affiche la saisie et la signale.</value>
+    <value>Appuyez sur Maj + - (_) pour coller en texte brut, avec ou sans Alt ; appuyez de nouveau pour le désactiver. Cette barre affiche la saisie et signale le texte brut.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Rechercher</value>

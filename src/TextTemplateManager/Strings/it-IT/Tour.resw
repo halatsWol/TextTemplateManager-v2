@@ -148,7 +148,7 @@
     <value>Come testo semplice</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Aggiungi _ (ALT + MAIUSC + -) mentre digiti una sequenza di tasti per incollare il modello come testo semplice; questa barra mostra ciò che hai digitato e lo evidenzia.</value>
+    <value>Premi MAIUSC + - (_) per incollare come testo semplice, con o senza ALT; premilo di nuovo per disattivarlo. Questa barra mostra ciò che hai digitato e segnala il testo semplice.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Cerca</value>

@@ -148,7 +148,7 @@
     <value>Als reiner Text</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Häng beim Tippen einer Tastenfolge _ (Alt + Umschalt + -) an, um die Vorlage als reinen Text einzufügen; diese Leiste zeigt die Eingabe und markiert sie.</value>
+    <value>Drück Umschalt + - (_), um als reinen Text einzufügen, mit oder ohne Alt; nochmal drücken schaltet es aus. Diese Leiste zeigt die Eingabe und markiert reinen Text.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Suche</value>

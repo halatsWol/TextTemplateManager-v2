@@ -239,8 +239,12 @@ pasted.
   example, `AND-MSG`), or its suffix (`MSG-AND`) when **Suffix instead of prefix** is on; the 
   separator is `-`, `.` or *none* (both set in **Settings ▸ Sync**). Press 
   **Backspace** while holding **Alt** to correct a mistyped entry.
-- **Paste as plain text** — while still holding **Alt**, end a multi-key entry with **Shift + -** (which produces `_`) to 
-  insert the template as unformatted text, regardless of its default paste mode.
+- **Paste as plain text** — press **Shift + -** (`_`) to switch plain text on; the bar at the top 
+  shows the plain-text mark. It works in shortcut mode with or without **Alt**: a single key pressed 
+  next, or a multi-key entry typed before or after it, is inserted as unformatted text, regardless of 
+  the template's default paste mode. Press **Shift + -** again to switch it off. **Backspace** only 
+  removes typed characters and leaves plain text as it is. Pasting with **Enter**, a double-click or 
+  **Paste** in the right-click menu follows it too; **Paste As** always uses the format you pick.
 - **Search** — click the search box (or press **Tab** or **Ctrl + F**) to filter the tree and the shortcut lists, matched the same way as in the main window (including **Search template text** and **Strict search**, which the filter button here turns on and off too); matching templates display 
   their folder path. While the search box has focus, every letter filters and never triggers a 
   shortcut; press **Esc** to return to shortcut mode. In the search box the arrow keys move the text 
@@ -584,7 +588,7 @@ Installing with winget or Intune, how updates behave when the Store is restricte
 | Quick Paste (search box) | **↑ / ↓** | Move the text cursor to the start / end; **↓** again at the end steps into the tree. |
 | Quick Paste (tree) | **↓** (at end of search) or **Tab** | Move focus into the template tree. |
 | Quick Paste | **Alt** + *keys* | Paste by multi-key shortcut; release **Alt** to insert the highlighted match. |
-| Quick Paste | **Alt** + *keys* + **_**| Paste by multi-key shortcut as Plain Text; release **Alt** to insert. |
+| Quick Paste | **Shift + -** (**_**) | Switch plain text on or off (with or without **Alt**); the next paste is inserted as Plain Text. |
 | Quick Paste | **Alt** + **Backspace** | Correct the current multi-key entry. |
 | Quick Paste | **Esc** | Close the Quick Paste window. |
 

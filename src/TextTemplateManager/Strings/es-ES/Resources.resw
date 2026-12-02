@@ -1557,13 +1557,13 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
     <value>Secuencia de teclas:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> mantén presionada ALT y escribe la abreviatura (las sincronizadas llevan un prefijo o sufijo, por ejemplo, and-msg; separadores - _ . permitidos). Suelta ALT para pegar la coincidencia resaltada — basta con una parte. ↑/↓ mueven el resaltado y Entrar lo pega; ←/→ cambian el idioma de la plantilla resaltada.</value>
+    <value> mantén presionada ALT y escribe la abreviatura (las sincronizadas llevan un prefijo o sufijo, por ejemplo, and-msg; separadores - . permitidos). Suelta ALT para pegar la coincidencia resaltada — basta con una parte. ↑/↓ mueven el resaltado y Entrar lo pega; ←/→ cambian el idioma de la plantilla resaltada.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Texto sin formato:</value>
   </data>
   <data name="QuickPaste_GuidePlaintextText.Text" xml:space="preserve">
-    <value> termina con Mayús+'-' ('_') para pegar como texto sin formato.</value>
+    <value> presiona Mayús+'-' ('_') para pegar como texto sin formato, con o sin ALT; presiónalo de nuevo para desactivarlo. Retroceso solo borra caracteres escritos.</value>
   </data>
   <data name="QuickPaste_GuideBackspaceLabel.Text" xml:space="preserve">
     <value>Retroceso:</value>

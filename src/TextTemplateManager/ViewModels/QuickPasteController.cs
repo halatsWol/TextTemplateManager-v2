@@ -12,8 +12,8 @@ public enum ShortcutTab { Single, Multi }
 public sealed record PasteRequest(Template Template, bool PlainText, string? LanguageId = null);
 
 /// <summary>Quick Paste's shortcut entry, without the window: the two shortcut lists and their highlighted
-/// row, the active tab, and the multi-key entry typed while Alt is held ('-' and '.' separate a sync prefix,
-/// a trailing '_' pastes as plain text). The highlighted multi-key row's language can be switched; it goes back to
+/// row, the active tab, the multi-key entry typed while Alt is held ('-' and '.' separate a sync prefix), and the
+/// plain-text switch (Shift+'-', on either tab), which every paste from the window follows. The highlighted multi-key row's language can be switched; it goes back to
 /// the default when the highlight moves. The window feeds it keys and shows its state.</summary>
 public sealed class QuickPasteController(
     Func<IReadOnlyList<ShortcutValidator.Entry>> entries,
@@ -48,17 +48,18 @@ public sealed class QuickPasteController(
     /// <summary>The highlighted row of the visible list, if any.</summary>
     public ShortcutRow? HighlightedRow => Tab == ShortcutTab.Single ? RowAt(SingleRows, SingleIndex) : RowAt(MultiRows, MultiIndex);
 
-    /// <summary>The typed multi key without the plain-text marker.</summary>
-    public string BufferKey => Buffer.TrimEnd('_');
-    public bool IsPlainText => Buffer.EndsWith('_');
+    /// <summary>Paste as plain text, switched on and off with Shift+'-'. Not part of the typed key, so typing
+    /// and Backspace leave it alone.</summary>
+    public bool PlainText { get; private set; }
 
     /// <summary>Whether the typed multi key begins some shortcut (shown in red when it doesn't).</summary>
-    public bool BufferMatches => IsMultiKeyPrefix(BufferKey);
+    public bool BufferMatches => IsMultiKeyPrefix(Buffer);
 
-    /// <summary>Starts a fresh session: nothing typed, single-key tab, no search.</summary>
+    /// <summary>Starts a fresh session: nothing typed, plain text off, single-key tab, no search.</summary>
     public void Open()
     {
         Buffer = "";
+        PlainText = false;
         AltHeld = false;
         _tabBeforeAlt = null;
         Tab = ShortcutTab.Single;
@@ -112,8 +113,8 @@ public sealed class QuickPasteController(
     /// <summary>Enter in shortcut mode: the highlighted row of the visible list, a multi-key row in its chosen language.</summary>
     public PasteRequest? CommitHighlighted()
     {
-        if (Tab == ShortcutTab.Multi) return Request(RowAt(MultiRows, MultiIndex), false);
-        return RowAt(SingleRows, SingleIndex) is { } row ? new PasteRequest(row.Template, false) : null;
+        if (Tab == ShortcutTab.Multi) return Request(RowAt(MultiRows, MultiIndex), PlainText);
+        return RowAt(SingleRows, SingleIndex) is { } row ? new PasteRequest(row.Template, PlainText) : null;
     }
 
     /// <summary>Left/Right on the multi-key list (Alt held, or its tab shown in shortcut mode): the highlighted row's
@@ -124,7 +125,10 @@ public sealed class QuickPasteController(
     /// <summary>A letter or digit in shortcut mode: the template with that single key (local first), or
     /// null when none has it.</summary>
     public PasteRequest? SingleKey(char key) =>
-        resolveSingleKey(key.ToString()) is { } template ? new PasteRequest(template, false) : null;
+        resolveSingleKey(key.ToString()) is { } template ? new PasteRequest(template, PlainText) : null;
+
+    /// <summary>Shift+'-': plain text on, or off again.</summary>
+    public void TogglePlainText() => PlainText = !PlainText;
 
     /// <summary>Alt went down: show the multi-key list with its top row highlighted.</summary>
     public void AltDown()
@@ -139,13 +143,11 @@ public sealed class QuickPasteController(
     public void MoveMultiHighlight(int delta) => MoveHighlight(ShortcutTab.Multi, delta);
 
     /// <summary>A key typed while Alt is held. Returns false when the key is refused (it would no longer
-    /// begin any shortcut, or '_' with nothing typed yet); nothing is typed after the plain-text marker.</summary>
+    /// begin any shortcut).</summary>
     public bool TypeMulti(char c)
     {
-        if (IsPlainText) return true;
         string candidate = Buffer + c;
-        bool accepted = c == '_' ? Buffer.Length > 0 : IsMultiKeyPrefix(candidate);
-        if (!accepted) return false;
+        if (!IsMultiKeyPrefix(candidate)) return false;
         Buffer = candidate;
         FilterMultiByBuffer();
         return true;
@@ -163,7 +165,7 @@ public sealed class QuickPasteController(
     public PasteRequest? CommitMulti(bool requireBuffer)
     {
         if (requireBuffer && Buffer.Length == 0) return null;
-        return Request(RowAt(MultiRows, MultiIndex), IsPlainText);
+        return Request(RowAt(MultiRows, MultiIndex), PlainText);
     }
 
     private static ShortcutRow? RowAt(IReadOnlyList<ShortcutRow> rows, int index) => index >= 0 && index < rows.Count ? rows[index] : null;
@@ -253,9 +255,9 @@ public sealed class QuickPasteController(
     private void FilterMultiByBuffer()
     {
         var rows = Rows(multiKey: true);
-        MultiRows = BufferKey.Length == 0
+        MultiRows = Buffer.Length == 0
             ? rows
-            : rows.Where(r => r.Key.StartsWith(BufferKey, StringComparison.OrdinalIgnoreCase)).ToList();
+            : rows.Where(r => r.Key.StartsWith(Buffer, StringComparison.OrdinalIgnoreCase)).ToList();
         MultiIndex = MultiRows.Count > 0 ? 0 : -1;
     }
 

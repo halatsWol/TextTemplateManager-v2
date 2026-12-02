@@ -1557,13 +1557,13 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>Tastenfolge:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> halte ALT gedrückt und tippe das Kürzel (synchronisierte haben ein Präfix oder Suffix, z. B. and-msg; Trennzeichen - _ . erlaubt). Lass ALT los, um den markierten Treffer einzufügen — ein Teil der Eingabe genügt. ↑/↓ verschieben die Markierung, Eingabe fügt ein; ←/→ wechseln die Sprache der markierten Vorlage.</value>
+    <value> halte ALT gedrückt und tippe das Kürzel (synchronisierte haben ein Präfix oder Suffix, z. B. and-msg; Trennzeichen - . erlaubt). Lass ALT los, um den markierten Treffer einzufügen — ein Teil der Eingabe genügt. ↑/↓ verschieben die Markierung, Eingabe fügt ein; ←/→ wechseln die Sprache der markierten Vorlage.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Nur Text:</value>
   </data>
   <data name="QuickPaste_GuidePlaintextText.Text" xml:space="preserve">
-    <value> schließ mit Umschalt+'-' ('_') ab, um als reinen Text einzufügen.</value>
+    <value> drück Umschalt+'-' ('_'), um als reinen Text einzufügen, mit oder ohne ALT; nochmal drücken schaltet es aus. Rücktaste löscht nur getippte Zeichen.</value>
   </data>
   <data name="QuickPaste_GuideBackspaceLabel.Text" xml:space="preserve">
     <value>Rücktaste:</value>

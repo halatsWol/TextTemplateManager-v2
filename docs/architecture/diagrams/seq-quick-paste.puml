@@ -34,7 +34,7 @@ else multi key
   end
   User -> PasteWindow : Alt up
   PasteWindow -> Ctrl : AltUp()
-  Ctrl --> PasteWindow : PasteRequest(highlighted row, plain text if '_',\nchosen language)
+  Ctrl --> PasteWindow : PasteRequest(highlighted row, PlainText switch,\nchosen language)
 else tree or list
   User -> PasteWindow : Enter / double-click / Paste As / Paste Language
 end

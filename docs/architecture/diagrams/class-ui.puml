@@ -122,7 +122,8 @@ class PasteWindow <<Window>> {
   -Alt+Esc low-level hook
 }
 class QuickPasteController {
-  +Buffer / AltHeld / Tab
+  +Buffer / AltHeld / Tab / PlainText
+  +TogglePlainText()
   +SingleRows / MultiRows
   +SingleKey(c) : PasteRequest
   +AltDown() / TypeMulti(c) / AltUp() : PasteRequest

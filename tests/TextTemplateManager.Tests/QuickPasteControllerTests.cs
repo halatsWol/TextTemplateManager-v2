@@ -81,24 +81,60 @@ public class QuickPasteControllerTests
     }
 
     [Fact]
-    public void A_trailing_underscore_pastes_as_plain_text_and_ends_the_entry()
+    public void Plain_text_is_a_switch_beside_the_typed_key_and_typing_goes_on_after_it()
     {
         _entry.AltDown();
-        Assert.False(_entry.TypeMulti('_'));   // can't start an entry
-        foreach (char c in "msg") _entry.TypeMulti(c);
+        _entry.TogglePlainText();              // allowed before anything is typed
+        Assert.True(_entry.PlainText);
+        foreach (char c in "me") Assert.True(_entry.TypeMulti(c));
+        Assert.Equal("me", _entry.Buffer);
 
-        Assert.True(_entry.TypeMulti('_'));
-        Assert.True(_entry.TypeMulti('x'));    // ignored after the marker, no beep
-        Assert.Equal("msg_", _entry.Buffer);
-        Assert.True(_entry.BufferMatches);
+        _entry.Backspace();                    // takes the last character, not the switch
+        Assert.Equal("m", _entry.Buffer);
+        Assert.True(_entry.PlainText);
+        foreach (char c in "emo") Assert.True(_entry.TypeMulti(c));
 
         var paste = _entry.AltUp();
-        Assert.Same(_mail, paste!.Template);
+        Assert.Same(_memo, paste!.Template);
         Assert.True(paste.PlainText);
     }
 
     [Fact]
-    public void A_sync_suffix_is_typed_after_the_key_and_the_plain_text_marker_still_ends_it()
+    public void Plain_text_goes_off_again_on_a_second_press()
+    {
+        _entry.AltDown();
+        foreach (char c in "msg") _entry.TypeMulti(c);
+        _entry.TogglePlainText();
+        _entry.TogglePlainText();
+
+        var paste = _entry.AltUp();
+        Assert.Same(_mail, paste!.Template);
+        Assert.False(paste.PlainText);
+    }
+
+    [Fact]
+    public void Plain_text_applies_to_a_single_key_and_to_enter_on_the_highlighted_row()
+    {
+        Assert.False(_entry.SingleKey('m')!.PlainText);
+
+        _entry.TogglePlainText();
+
+        var single = _entry.SingleKey('m');
+        Assert.Same(_mail, single!.Template);
+        Assert.True(single.PlainText);
+        Assert.True(_entry.CommitHighlighted()!.PlainText);
+    }
+
+    [Fact]
+    public void Opening_again_turns_plain_text_off()
+    {
+        _entry.TogglePlainText();
+        _entry.Open();
+        Assert.False(_entry.PlainText);
+    }
+
+    [Fact]
+    public void A_sync_suffix_is_typed_after_the_key_and_plain_text_still_applies()
     {
         var entries = new[] { new Entry(_mail, Guid.Empty, "MSG"), new Entry(_teamMsg, _team.Id, "MSG-tm") };
         var entry = new QuickPasteController(() => entries, () => new[] { _team }, _ => null);
@@ -107,8 +143,9 @@ public class QuickPasteControllerTests
 
         foreach (char c in "msg") Assert.True(entry.TypeMulti(c));
         Assert.Equal(new[] { "Mail", "Team note" }, entry.MultiRows.Select(r => r.Title));
-        foreach (char c in "-tm_") Assert.True(entry.TypeMulti(c));
-        Assert.Equal("MSG-tm", entry.BufferKey, ignoreCase: true);
+        entry.TogglePlainText();
+        foreach (char c in "-tm") Assert.True(entry.TypeMulti(c));
+        Assert.Equal("MSG-tm", entry.Buffer, ignoreCase: true);
 
         var paste = entry.AltUp();
         Assert.Same(_teamMsg, paste!.Template);

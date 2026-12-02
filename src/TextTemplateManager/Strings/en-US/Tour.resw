@@ -148,7 +148,7 @@
     <value>As plain text</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Add _ (Alt + Shift + -) while typing a multi key to paste the template as plain text; this bar shows what you typed and marks it.</value>
+    <value>Press Shift + - (_) to paste as plain text, with or without Alt; press it again to turn it off. This bar shows what you typed and marks plain text.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Search</value>

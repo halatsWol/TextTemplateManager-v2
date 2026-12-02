@@ -9,6 +9,7 @@ state "Shortcut mode\n(root grid focused)" as ShortcutMode {
   ShortcutMode : Up/Down -> move highlight (wraps)
   ShortcutMode : Enter -> CommitHighlighted -> paste
   ShortcutMode : Left/Right (multi-key tab) -> StepLanguage
+  ShortcutMode : Shift+- ('_') -> TogglePlainText
 }
 state "Search box" as Search {
   Search : letters filter tree and both lists
@@ -20,7 +21,7 @@ state "Tree" as Tree {
 }
 state "Alt held: multi-key entry" as Multi {
   Multi : TypeMulti(c) narrows the multi-key list
-  Multi : '_' (Alt+Shift+-) marks plain text
+  Multi : Alt+Shift+- ('_') -> TogglePlainText (typing goes on)
   Multi : Alt+Backspace -> Backspace
   Multi : Up/Down -> MoveMultiHighlight
   Multi : Left/Right -> StepLanguage

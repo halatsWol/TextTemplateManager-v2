@@ -1557,13 +1557,13 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
     <value>Sequenza di tasti:</value>
   </data>
   <data name="QuickPaste_GuideMultiText.Text" xml:space="preserve">
-    <value> tieni premuto ALT e digita l'abbreviazione (quelle sincronizzate hanno un prefisso o suffisso, ad esempio and-msg; separatori - _ . consentiti). Rilascia ALT per incollare la corrispondenza evidenziata — basta una parte. ↑/↓ spostano l'evidenziazione, INVIO la incolla; ←/→ cambiano la lingua del modello evidenziato.</value>
+    <value> tieni premuto ALT e digita l'abbreviazione (quelle sincronizzate hanno un prefisso o suffisso, ad esempio and-msg; separatori - . consentiti). Rilascia ALT per incollare la corrispondenza evidenziata — basta una parte. ↑/↓ spostano l'evidenziazione, INVIO la incolla; ←/→ cambiano la lingua del modello evidenziato.</value>
   </data>
   <data name="QuickPaste_GuidePlaintextLabel.Text" xml:space="preserve">
     <value>Solo testo:</value>
   </data>
   <data name="QuickPaste_GuidePlaintextText.Text" xml:space="preserve">
-    <value> termina con MAIUSC+'-' ('_') per incollare come testo semplice.</value>
+    <value> premi MAIUSC+'-' ('_') per incollare come testo semplice, con o senza ALT; premilo di nuovo per disattivarlo. BACKSPACE cancella solo i caratteri digitati.</value>
   </data>
   <data name="QuickPaste_GuideBackspaceLabel.Text" xml:space="preserve">
     <value>BACKSPACE:</value>

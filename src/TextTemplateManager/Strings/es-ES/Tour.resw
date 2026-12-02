@@ -148,7 +148,7 @@
     <value>Como texto sin formato</value>
   </data>
   <data name="StepPlainText_Text" xml:space="preserve">
-    <value>Agrega _ (Alt + Mayús + -) al escribir una secuencia de teclas para pegar la plantilla como texto sin formato; esta barra muestra lo que escribiste y lo marca.</value>
+    <value>Presiona Mayús + - (_) para pegar como texto sin formato, con o sin Alt; presiónalo de nuevo para desactivarlo. Esta barra muestra lo que escribiste y marca el texto sin formato.</value>
   </data>
   <data name="StepSearch_Title" xml:space="preserve">
     <value>Buscar</value>

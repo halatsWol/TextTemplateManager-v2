@@ -407,7 +407,7 @@ namespace TextTemplateManager
                     e.Handled = true;
                     if (TemplateTree.SelectedItem is TreeViewNode node)
                     {
-                        if (node.Content is Template t) ExecutePaste(t, false);
+                        if (node.Content is Template t) ExecutePaste(t, _entry.PlainText);
                         else node.IsExpanded = !node.IsExpanded;
                     }
                     return;
@@ -485,6 +485,13 @@ namespace TextTemplateManager
                 Render();
                 return;
             }
+            if (IsPlainTextKey(e.Key))
+            {
+                e.Handled = true;
+                _entry.TogglePlainText();
+                Render();
+                return;
+            }
 
             // A single-key shortcut pastes immediately in shortcut mode. (A SearchBox.Text check isn't
             // enough to gate this — the text is still empty on the FIRST keystroke into search, so that
@@ -526,6 +533,8 @@ namespace TextTemplateManager
             }
             else if (key == VirtualKey.Back)
                 _entry.Backspace();
+            else if (IsPlainTextKey(key))
+                _entry.TogglePlainText();
             else if ((TryGetSpecialChar(key, out char c) || TryGetCharKey(key, out c)) && !_entry.TypeMulti(c))
                 PlayNoMatchBeep();   // would no longer begin any shortcut
             Render();
@@ -545,7 +554,7 @@ namespace TextTemplateManager
             if (_hasExecuted) return;   // already pasted (e.g. via Enter) — window is closing
             if (e.Key == VirtualKey.Menu)
             {
-                // Release pastes the highlighted row if something is typed (trailing '_' = plaintext);
+                // Release pastes the highlighted row if something is typed (as plain text while that is on);
                 // otherwise the entry is cleared and the tab from before ALT comes back.
                 if (_entry.AltUp() is { } paste) { ExecutePaste(paste); return; }
                 Render();
@@ -564,7 +573,10 @@ namespace TextTemplateManager
                == CoreVirtualKeyStates.Down;
 
 
-        // Maps the '-'/'_' and '.' keys to their character (Shift+'-' = '_').
+        // Shift+'-' ('_') switches plain text on or off, on either tab; it is never part of a shortcut.
+        private static bool IsPlainTextKey(VirtualKey key) => key is (VirtualKey)189 or VirtualKey.Subtract && IsShiftDown();
+
+        // Maps the '-' and '.' keys to their character (Shift+'-' is the plain-text switch, see IsPlainTextKey).
         private static bool TryGetSpecialChar(VirtualKey key, out char c)
         {
             c = '\0';
@@ -572,7 +584,7 @@ namespace TextTemplateManager
             {
                 case (VirtualKey)189:      // OEM_MINUS
                 case VirtualKey.Subtract:  // numpad '-'
-                    c = IsShiftDown() ? '_' : '-';
+                    c = '-';
                     return true;
                 case (VirtualKey)190:      // OEM_PERIOD
                 case VirtualKey.Decimal:   // numpad '.'
@@ -657,6 +669,9 @@ namespace TextTemplateManager
 
         private void ExecutePaste(Template item, bool forcePlain)
             => ExecutePaste(item, forcePlain ? PasteMode.Plaintext : item.DefaultPasteMode);
+
+        // A paste without an explicit mode follows the plain-text switch; Paste As always uses the mode it names.
+        private PasteMode DefaultOrPlain(Template item) => _entry.PlainText ? PasteMode.Plaintext : item.DefaultPasteMode;
 
         private void ExecutePaste(Template item, PasteMode mode, string? languageId = null)
         {
@@ -847,18 +862,17 @@ namespace TextTemplateManager
             Brush GetThemeBrush(string key, Windows.UI.Color fallback) =>
                 (Application.Current.Resources.TryGetValue(key, out object val) && val is Brush b) ? b : new SolidColorBrush(fallback);
 
+            PlaintextBadge.Visibility = _entry.PlainText ? Visibility.Visible : Visibility.Collapsed;
             if (_entry.Buffer.Length == 0)
             {
                 BufferDisplay.Text = "---";
                 BufferDisplay.Opacity = 0.5;
-                PlaintextBadge.Visibility = Visibility.Collapsed;
             }
             else
             {
-                BufferDisplay.Text = _entry.BufferKey.ToUpper();
+                BufferDisplay.Text = _entry.Buffer.ToUpper();
                 BufferDisplay.Opacity = 1.0;
                 BufferDisplay.Foreground = _entry.BufferMatches ? GetThemeBrush("AccentTextFillColorPrimaryBrush", Colors.DeepSkyBlue) : new SolidColorBrush(Colors.Crimson);
-                PlaintextBadge.Visibility = _entry.IsPlainText ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 
@@ -882,7 +896,7 @@ namespace TextTemplateManager
         private void Tree_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.DataContext is TreeViewNode node && node.Content is Template t)
-                ExecutePaste(t, false);   // default paste — same as pressing the shortcut
+                ExecutePaste(t, _entry.PlainText);   // default paste — same as pressing the shortcut
         }
 
         private void Tree_RightTapped(object sender, RightTappedRoutedEventArgs e)
@@ -909,14 +923,14 @@ namespace TextTemplateManager
                 string name = offered[i].Language is { } code ? Services.Translation.TranslationLanguage.NameOf(code) : Loc.Get("LanguageTabs_NoLanguage");
                 string? id = i == 0 ? null : offered[i].Id;
                 var item = new MenuFlyoutItem { Text = i == 0 ? Loc.Format("Main_CopyLanguageDefault", name) : name };
-                item.Click += (_, _) => { if (_contextTemplate is { } t) ExecutePaste(t, t.DefaultPasteMode, id); };
+                item.Click += (_, _) => { if (_contextTemplate is { } t) ExecutePaste(t, DefaultOrPlain(t), id); };
                 languages.Items.Add(item);
             }
         }
 
         private void CtxPaste_Click(object sender, RoutedEventArgs e)
         {
-            if (_contextTemplate != null) ExecutePaste(_contextTemplate, false);
+            if (_contextTemplate != null) ExecutePaste(_contextTemplate, _entry.PlainText);
         }
 
         private void CtxPasteAs_Click(object sender, RoutedEventArgs e)
@@ -951,7 +965,7 @@ namespace TextTemplateManager
         private void ShortcutItem_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.DataContext is ShortcutRow row)   // as pressing the shortcut, in the row's language
-                ExecutePaste(row.Template, row.Template.DefaultPasteMode, row.Languages.Index > 0 ? row.Languages.Chosen.Id : null);
+                ExecutePaste(row.Template, DefaultOrPlain(row.Template), row.Languages.Index > 0 ? row.Languages.Chosen.Id : null);
         }
         #endregion
     }
