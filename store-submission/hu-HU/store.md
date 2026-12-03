@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Javítva: ha egy elemet egy mappán belül áthelyezel, a lista most azonnal mutatja az új sorrendet. Szinkronizált mappák: ha egy sablont két gépen egyszerre módosítanak, a különböző nyelvek vagy mezők módosításai most mind megmaradnak, ahelyett hogy az újabb sablon lecserélné a másikat; frissíts minden gépet, amely menti a megosztott fájlt.
+Új: a szinkronizált mappák szövege a rövidítés után is állhat előtte helyett (Utótag előtag helyett), és mindegyiknek lehet saját beillesztési módja az új sablonokhoz. Quick Paste: a Shift + - be- és kikapcsolja a csak szöveges beillesztést, Alt-tal vagy anélkül. Beállítások, Szinkronizálás: a fájl helye kijelölhető, és gördül, amíg az egér fölötte van; a Tab minden sort elér.
 ```

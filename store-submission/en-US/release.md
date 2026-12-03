@@ -12,10 +12,19 @@ Coming from TextTemplateManager 1: your templates and settings are backed up at 
 
 ### What's new in this release
 
+#### New
+
+- **Shortcut suffix for synced folders:** turn on **Suffix instead of prefix** in **Settings ▸ Sync** to put a synced folder's text after the multi-key shortcut (`MSG-AND`) instead of before it (`AND-MSG`): you type the shortcut first and pick the folder last. It applies to all synced folders.
+- **Paste mode per synced folder:** in **Settings ▸ Sync** each synced folder can have its own paste mode for templates newly created in it; **App default** takes the one from **Settings ▸ General**. Templates already in the folder keep theirs.
+
+#### Improved
+
+- **Plain text in Quick Paste:** **Shift + -** (`_`) now switches plain text on and off, with or without **Alt**, before or after typing a shortcut; the bar at the top shows when it is on. Single keys, multi-key shortcuts, **Enter**, a double-click and **Paste** follow it; **Paste As** keeps the format you pick. Before, it only worked at the end of a multi-key entry with **Alt** held.
+- **Settings ▸ Sync:** the file location can be selected and copied, and when it is too long for its field it scrolls to the end while you hover over it. The columns take less room.
+
 #### Fixed
 
-- **Reordering:** dragging an item to another place in the same folder, a synced folder included, now shows the new order in the tree right away; before, it only showed after a restart or after opening Settings.
-- **Synced folders:** when the same template was changed on two PCs before one of them saw the other's change, the newer change replaced the whole template. Now changes to different languages or fields (such as the title, tags, shortcuts or paste mode) are both kept; only where both PCs changed the same one does the later change win. PCs that aren't updated yet still replace whole templates, so update every PC that saves the shared file.
+- **Settings ▸ Sync:** **Tab** now reaches every row and stays inside Settings.
 
 {{CHANGELOG}}
 

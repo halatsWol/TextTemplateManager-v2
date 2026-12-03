@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Corregido: mover un elemento dentro de una carpeta muestra ahora el nuevo orden al instante. Carpetas sincronizadas: cuando una plantilla se cambia en dos equipos a la vez, los cambios en idiomas o campos distintos se conservan ahora todos, en lugar de que la plantilla más reciente reemplace a la otra; actualiza cada equipo que guarda el archivo compartido.
+Nuevo: las carpetas sincronizadas pueden poner su texto después de la abreviatura en lugar de antes (Sufijo en lugar de prefijo), y cada una puede tener su propio modo de pegado para las plantillas nuevas. Quick Paste: Mayús + - activa y desactiva el texto sin formato, con o sin Alt. Configuración, Sincronización: la ubicación del archivo se puede seleccionar y se desplaza al pasar el ratón; Tab llega a todas las filas.
 ```

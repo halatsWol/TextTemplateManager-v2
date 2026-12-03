@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Corrigé : déplacer un élément dans un dossier affiche maintenant tout de suite le nouvel ordre. Dossiers synchronisés : lorsqu'un modèle est modifié sur deux PC en même temps, les modifications de langues ou de champs différents sont maintenant toutes conservées, au lieu que le modèle le plus récent remplace l'autre ; mettez à jour chaque PC qui enregistre le fichier partagé.
+Nouveau : les dossiers synchronisés peuvent placer leur texte après l'abréviation au lieu d'avant (Suffixe au lieu du préfixe), et chacun peut avoir son propre mode de collage pour les nouveaux modèles. Quick Paste : Maj + - active et désactive le texte brut, avec ou sans Alt. Paramètres, Synchronisation : l'emplacement du fichier peut être sélectionné et défile au survol de la souris ; Tab atteint chaque ligne.
 ```

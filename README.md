@@ -33,9 +33,9 @@ Version 1 shipped as a per-user installer from GitHub with its own updater. Vers
 ## Features
 
 - **Rich templates**: formatted text (bold, colors, lists, tables, headings, code blocks with syntax highlighting, callout panels), saved when you click **Save**, or as you type with **Autosave**.
-- **Quick Paste**: press a global hotkey anywhere; paste by **single key**, or hold **Alt** and type a **multi-key** shortcut.
+- **Quick Paste**: press a global hotkey anywhere; paste by **single key**, or hold **Alt** and type a **multi-key** shortcut; **Shift + -** switches plain text on and off.
 - **Folders, drag and drop, multi-select**: organize templates, move or export several items at once; collapse or expand the whole tree.
-- **Sync**: share a `.ttmdata` file through a cloud folder (e.g. OneDrive) or a network share; it shows as a pinned folder with per-source read-only and shortcut-prefix options. Opening a `.ttmdata` file adds it as a source. A synced folder whose file is gone keeps its last contents and can recreate the file.
+- **Sync**: share a `.ttmdata` file through a cloud folder (e.g. OneDrive) or a network share; it shows as a pinned folder with per-source read-only, shortcut-prefix (or suffix) and paste-mode options. Opening a `.ttmdata` file adds it as a source. A synced folder whose file is gone keeps its last contents and can recreate the file.
 - **Area-aware shortcuts**: the same shortcut can be reused in the local tree and in synced folders; local wins, then the synced folders in order, and Quick Paste lists every match.
 - **Paste modes**: Auto, HTML/Jira, HTML, RTF, Markdown, Plaintext. Callout panels adapt to each mode: native panels in Jira, colored boxes in HTML/RTF, a labeled quote in Markdown. Pastes are kept out of the clipboard history.
 - **Search**: fuzzy by default, or **strict** (exactly as typed, with `*` and `.` as wildcards); optionally also in the template text.

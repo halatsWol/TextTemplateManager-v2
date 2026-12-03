@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Behoben: Wird ein Element innerhalb eines Ordners verschoben, zeigt die Liste die neue Reihenfolge jetzt sofort. Synchronisierte Ordner: Wird eine Vorlage auf zwei PCs gleichzeitig geändert, bleiben Änderungen an verschiedenen Sprachen oder Feldern jetzt beide erhalten, statt dass die neuere Vorlage die andere ersetzt; aktualisiere jeden PC, der die gemeinsame Datei speichert.
+Neu: Synchronisierte Ordner können ihren Text hinter das Kürzel statt davor setzen (Suffix statt Präfix), und jeder kann einen eigenen Einfügemodus für neue Vorlagen haben. Quick Paste: Umschalt + - schaltet Nur Text ein und aus, mit oder ohne Alt. Einstellungen, Sync: Den Speicherort der Datei kannst du markieren, und er läuft durch, solange die Maus darüber steht; Tab erreicht jede Zeile.
 ```

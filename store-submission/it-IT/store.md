@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Correzioni: spostando un elemento all'interno di una cartella, il nuovo ordine compare subito. Cartelle sincronizzate: quando un modello viene modificato su due PC contemporaneamente, le modifiche a lingue o campi diversi vengono ora mantenute entrambe, invece che il modello più recente sostituisca l'altro; aggiorna ogni PC che salva il file condiviso.
+Novità: le cartelle sincronizzate possono mettere il loro testo dopo l'abbreviazione invece che prima (Suffisso invece del prefisso), e ognuna può avere la propria modalità Incolla per i nuovi modelli. Quick Paste: Maiusc + - attiva e disattiva il solo testo, con o senza Alt. Impostazioni, Sincronizzazione: il percorso del file si può selezionare e scorre al passaggio del mouse; Tab raggiunge ogni riga.
 ```
