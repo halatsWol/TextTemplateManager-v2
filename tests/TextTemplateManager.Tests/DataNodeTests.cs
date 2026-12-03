@@ -144,9 +144,9 @@ public class DataNodeTests
         await node.AddItemAsync(template);
 
         template.Content = "<p>a typed</p>";
-        await Task.Delay(1000);   // past the edit debounce
 
-        var saved = await StorageService.LoadRootAsync(path);
+        var saved = await TestEnvironment.PollAsync(() => StorageService.LoadRootAsync(path),
+            r => r?.Children.FirstOrDefault() is Template { Content: "<p>a typed</p>" });
         Assert.Equal("<p>a typed</p>", Assert.IsType<Template>(Assert.Single(saved!.Children)).Content);
     }
 
@@ -766,9 +766,9 @@ public class DataNodeTests
         var (node, _) = await NewNodeAsync();
 
         node.CurrentSettings.PasteWindowHotkey = "Ctrl+Alt+P";
-        await Task.Delay(1000);   // past the settings debounce
 
-        var saved = await node.Storage.LoadSettingsAsync();
+        var saved = await TestEnvironment.PollAsync(() => node.Storage.LoadSettingsAsync(),
+            s => s.PasteWindowHotkey == "Ctrl+Alt+P");
         Assert.Equal("Ctrl+Alt+P", saved.PasteWindowHotkey);
     }
 

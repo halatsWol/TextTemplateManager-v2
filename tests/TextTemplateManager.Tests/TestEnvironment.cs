@@ -36,4 +36,17 @@ internal static class TestEnvironment
         Directory.CreateDirectory(dir);
         return dir;
     }
+
+    /// <summary>Reads until <paramref name="done"/> holds or the timeout passes and returns the last read, so a
+    /// debounced save can land late on a slow CI runner without a fixed sleep failing the test.</summary>
+    internal static async Task<T> PollAsync<T>(Func<Task<T>> read, Func<T, bool> done, int timeoutMs = 10000)
+    {
+        var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
+        while (true)
+        {
+            T value = await read();
+            if (done(value) || DateTime.UtcNow >= deadline) return value;
+            await Task.Delay(100);
+        }
+    }
 }
