@@ -158,7 +158,7 @@ package "Services.Updates" {
   class PackageSwitcher
   IPackageSwitcher <|.. PackageSwitcher
   class AppxStageLog <<static>> {
-    +ParseStaged(message)
+    +ParseStaged(operation, fullName)
     +FindStaged(name, publisher, running)
   }
   PackageSwitcher ..> AppxStageLog : AppX deployment log

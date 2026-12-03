@@ -566,16 +566,18 @@ public class UpdateServiceTests
         Assert.Equal((UpdateStage.Ready, Newer), (service.Status.Stage, service.Status.Version));
     }
 
+    // Operation codes from the event properties: 4 Stage, 5 DeStage, 6 Register.
     [Theory]
-    [InlineData("Deployment Stage operation with target volume C: on Package MarflowSoftware.TextTemplateManager_2.3.2.0_x64__eb1r5ey0kd4ny from:  (370fa352ec3f09d456d2ce925e8de69925e90076)  finished successfully.", "2.3.2.0")]
-    [InlineData("Deployment Stage operation with target volume C: on Package MarflowSoftware.TextTemplateManager_2.3.2.0_neutral_~_eb1r5ey0kd4ny from:  (370fa352ec3f09d456d2ce925e8de69925e90076)  finished successfully.", null)]
-    [InlineData("Deployment Register operation with target volume C: on Package MarflowSoftware.TextTemplateManager_2.3.2.0_x64__eb1r5ey0kd4ny from:  (AppxBundleManifest.xml)  finished successfully.", null)]
-    [InlineData("Deployment DeStage operation with target volume C: on Package MarflowSoftware.TextTemplateManager_2.3.0.0_x64__eb1r5ey0kd4ny from:   finished successfully.", null)]
-    [InlineData("Deployment Stage operation with target volume C: on Package Other.App_9.0.0.0_x64__eb1r5ey0kd4ny from:  (abc)  finished successfully.", null)]
-    [InlineData("Deployment Stage operation on package MarflowSoftware.TextTemplateManager_2.3.2.0_x64__eb1r5ey0kd4ny has been de-queued and is running for user SID S-1-5-18.", null)]
-    public void Staged_versions_are_read_from_the_appx_log_text(string message, string? expected)
+    [InlineData(4u, "MarflowSoftware.TextTemplateManager_2.3.2.0_x64__eb1r5ey0kd4ny", "2.3.2.0")]
+    [InlineData(4u, "MarflowSoftware.TextTemplateManager_2.3.2.0_neutral_~_eb1r5ey0kd4ny", null)]
+    [InlineData(6u, "MarflowSoftware.TextTemplateManager_2.3.2.0_x64__eb1r5ey0kd4ny", null)]
+    [InlineData(5u, "MarflowSoftware.TextTemplateManager_2.3.0.0_x64__eb1r5ey0kd4ny", null)]
+    [InlineData(4u, "Other.App_9.0.0.0_x64__eb1r5ey0kd4ny", null)]
+    [InlineData(4u, "MarflowSoftware.TextTemplateManager_2.3.2.0_x64__otherpublisher", null)]
+    [InlineData(4u, null, null)]
+    public void Staged_versions_are_read_from_the_appx_log_properties(uint operation, string? fullName, string? expected)
     {
-        var version = AppxStageLog.ParseStaged(message, "MarflowSoftware.TextTemplateManager", "eb1r5ey0kd4ny");
+        var version = AppxStageLog.ParseStaged(operation, fullName, "MarflowSoftware.TextTemplateManager", "eb1r5ey0kd4ny");
 
         Assert.Equal(expected == null ? null : Version.Parse(expected), version);
     }
