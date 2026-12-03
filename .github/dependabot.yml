@@ -12,6 +12,10 @@ updates:
     groups:
       nuget:
         update-types: [minor, patch]
+    ignore:
+      # .NET LTS lines only (even majors): skip the odd STS majors of the runtime packages.
+      - dependency-name: "System.*"
+        versions: ["11.*", "13.*", "15.*", "17.*", "19.*", "21.*", "23.*", "25.*"]
     commit-message:
       prefix: deps
 
