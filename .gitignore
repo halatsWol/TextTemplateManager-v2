@@ -58,5 +58,8 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 
+# ---- Editor backups ----
+*.backup
+
 # ---- Website build (build/Build-Website.ps1) ----
 out/
