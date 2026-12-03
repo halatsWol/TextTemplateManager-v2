@@ -129,19 +129,19 @@
         <!-- Column headers -->
         <Grid Grid.Row="2" ColumnSpacing="8" Padding="8,0,8,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="56"/>
-                <ColumnDefinition Width="56"/>
-                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="125"/>
                 <ColumnDefinition Width="90"/>
-                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock x:Uid="SyncPage_ActiveColumn" Grid.Column="0" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-            <TextBlock x:Uid="SyncPage_SaveColumn" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="ActiveColumn" x:Uid="SyncPage_ActiveColumn" Grid.Column="0" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="SaveColumn" x:Uid="SyncPage_SaveColumn" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_NameColumn" Grid.Column="2" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Name="PrefixColumn" Grid.Column="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-            <TextBlock x:Uid="SyncPage_PasteModeColumn" Grid.Column="4" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="PasteModeColumn" x:Uid="SyncPage_PasteModeColumn" Grid.Column="4" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <TextBlock x:Uid="SyncPage_FileColumn" Grid.Column="5" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         </Grid>
 
@@ -161,25 +161,30 @@
                 <DataTemplate x:DataType="models:SyncSource">
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="56"/>
-                            <ColumnDefinition Width="56"/>
-                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="125"/>
                             <ColumnDefinition Width="90"/>
-                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <CheckBox x:Uid="SyncPage_ActiveBox" Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsActive, Mode=TwoWay}"/>
-                        <CheckBox x:Uid="SyncPage_SaveBox" Grid.Column="1" MinWidth="0" IsChecked="{x:Bind AllowSave, Mode=TwoWay}"/>
+                        <CheckBox x:Uid="SyncPage_ActiveBox" Grid.Column="0" MinWidth="0" Loaded="ActiveBox_Loaded" IsChecked="{x:Bind IsActive, Mode=TwoWay}"/>
+                        <CheckBox x:Uid="SyncPage_SaveBox" Grid.Column="1" MinWidth="0" Loaded="SaveBox_Loaded" IsChecked="{x:Bind AllowSave, Mode=TwoWay}"/>
                         <TextBox x:Uid="SyncPage_NameBox" Grid.Column="2" Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBox Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  TextChanged="Prefix_TextChanged" Loaded="PrefixBox_Loaded" Unloaded="PrefixBox_Unloaded"/>
-                        <!-- Filled in code: "Use app default", then the paste modes (DefaultPasteMode is nullable). -->
+                        <!-- Filled and sized in code: "App default", then the paste modes (DefaultPasteMode is nullable). -->
                         <ComboBox x:Uid="SyncPage_PasteModeBox" Grid.Column="4" HorizontalAlignment="Stretch"
                                   DataContextChanged="PasteModeBox_DataContextChanged" SelectionChanged="PasteModeBox_SelectionChanged"/>
 
-                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Grid Grid.Column="5" ColumnSpacing="6" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
                             <Button x:Uid="SyncPage_MissingFileButton" Padding="4" Background="Transparent" BorderThickness="0"
                                     Visibility="{x:Bind IsFileMissing, Mode=OneWay, Converter={StaticResource BoolToVis}}">
                                 <FontIcon Glyph="&#xE7BA;" Foreground="#E6A700" FontSize="16"/>
@@ -190,14 +195,27 @@
                                     </MenuFlyout>
                                 </Button.Flyout>
                             </Button>
-                            <FontIcon Glyph="&#xE7BA;" Foreground="#E6A700" FontSize="16"
+                            <FontIcon Grid.Column="1" Glyph="&#xE7BA;" Foreground="#E6A700" FontSize="16"
                                       Visibility="{x:Bind HasWriteProblem, Mode=OneWay, Converter={StaticResource BoolToVis}}"
                                       AutomationProperties.Name="{x:Bind WriteProblem, Mode=OneWay}"
                                       ToolTipService.ToolTip="{x:Bind WriteProblem, Mode=OneWay}"/>
-                            <TextBlock Text="{x:Bind Path, Mode=OneWay}" TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center"
-                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-                        </StackPanel>
+                            <!-- Read-only TextBox, not a TextBlock: dragging a selection scrolls it to the hidden part. -->
+                            <TextBox x:Uid="SyncPage_PathBox" Grid.Column="2" Text="{x:Bind Path, Mode=OneWay}" IsReadOnly="True"
+                                     helpers:HoverMarquee.IsEnabled="True"
+                                     MinWidth="0" Padding="0,5,0,6" VerticalAlignment="Center"
+                                     Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2"
+                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                <TextBox.Resources>
+                                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent"/>
+                                    <StaticResource x:Key="TextControlForeground" ResourceKey="TextFillColorSecondaryBrush"/>
+                                    <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextFillColorSecondaryBrush"/>
+                                    <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextFillColorPrimaryBrush"/>
+                                    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0,0,0,2</Thickness>
+                                </TextBox.Resources>
+                            </TextBox>
+                        </Grid>
 
                         <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
                             <Button x:Uid="SyncPage_MoveUpButton" Click="MoveUp_Click" Padding="6"

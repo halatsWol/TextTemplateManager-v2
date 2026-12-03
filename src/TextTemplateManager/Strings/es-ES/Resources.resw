@@ -387,7 +387,7 @@
     <value>Modo de pegado:</value>
   </data>
   <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
-    <value> para las plantillas nuevas de esta carpeta. 'Usar el de la aplicación' toma el de Configuración ▸ General.</value>
+    <value> para las plantillas nuevas de esta carpeta. 'Predeterminado' toma el de Configuración ▸ General.</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Activo</value>
@@ -437,8 +437,11 @@
   <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modo de pegado para plantillas nuevas</value>
   </data>
+  <data name="SyncPage_PathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ubicación del archivo de sincronización</value>
+  </data>
   <data name="Sync_PasteModeAppDefault" xml:space="preserve">
-    <value>Usar el de la aplicación</value>
+    <value>Predeterminado</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>No se encontró el archivo — vuelve a crearlo o vincula otro archivo</value>

@@ -387,7 +387,7 @@
     <value>Einfügemodus:</value>
   </data>
   <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
-    <value> für Vorlagen, die in diesem Ordner neu erstellt werden. 'App-Standard verwenden' nimmt den aus Einstellungen ▸ Allgemein.</value>
+    <value> für Vorlagen, die in diesem Ordner neu erstellt werden. 'App-Standard' nimmt den aus Einstellungen ▸ Allgemein.</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Aktiv</value>
@@ -437,8 +437,11 @@
   <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Einfügemodus für neue Vorlagen</value>
   </data>
+  <data name="SyncPage_PathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Speicherort der Sync-Datei</value>
+  </data>
   <data name="Sync_PasteModeAppDefault" xml:space="preserve">
-    <value>App-Standard verwenden</value>
+    <value>App-Standard</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Datei nicht gefunden — neu erstellen oder eine andere Datei verknüpfen</value>

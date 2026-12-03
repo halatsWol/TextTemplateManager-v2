@@ -387,7 +387,7 @@
     <value>Beillesztési mód:</value>
   </data>
   <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
-    <value> az ebben a mappában újonnan létrehozott sablonokhoz. „Az alkalmazás alapértelmezése” a Beállítások ▸ Általános értékét használja.</value>
+    <value> az ebben a mappában újonnan létrehozott sablonokhoz. „Alapértelmezett” a Beállítások ▸ Általános értékét használja.</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Aktív</value>
@@ -437,8 +437,11 @@
   <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Beillesztési mód az új sablonokhoz</value>
   </data>
+  <data name="SyncPage_PathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>A szinkronizálási fájl helye</value>
+  </data>
   <data name="Sync_PasteModeAppDefault" xml:space="preserve">
-    <value>Az alkalmazás alapértelmezése</value>
+    <value>Alapértelmezett</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>A fájl nem található — hozd létre újra, vagy csatolj másik fájlt</value>

@@ -387,7 +387,7 @@
     <value>Mode de collage :</value>
   </data>
   <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
-    <value> des modèles créés dans ce dossier. 'Utiliser celui de l'application' reprend celui de Paramètres ▸ Général.</value>
+    <value> des modèles créés dans ce dossier. 'Par défaut' reprend celui de Paramètres ▸ Général.</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Active</value>
@@ -437,8 +437,11 @@
   <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Mode de collage des nouveaux modèles</value>
   </data>
+  <data name="SyncPage_PathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Emplacement du fichier de synchronisation</value>
+  </data>
   <data name="Sync_PasteModeAppDefault" xml:space="preserve">
-    <value>Utiliser celui de l'application</value>
+    <value>Par défaut</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Fichier introuvable — recréez-le ou liez un autre fichier</value>

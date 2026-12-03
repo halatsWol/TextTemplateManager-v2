@@ -387,7 +387,7 @@
     <value>Modalità Incolla:</value>
   </data>
   <data name="SyncPage_GuidePasteModeText.Text" xml:space="preserve">
-    <value> per i modelli creati in questa cartella. 'Usa quella dell'app' prende quella di Impostazioni ▸ Generale.</value>
+    <value> per i modelli creati in questa cartella. 'Predefinito' prende quella di Impostazioni ▸ Generale.</value>
   </data>
   <data name="SyncPage_ActiveColumn.Text" xml:space="preserve">
     <value>Attiva</value>
@@ -437,8 +437,11 @@
   <data name="SyncPage_PasteModeBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modalità Incolla per i nuovi modelli</value>
   </data>
+  <data name="SyncPage_PathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Percorso del file di sincronizzazione</value>
+  </data>
   <data name="Sync_PasteModeAppDefault" xml:space="preserve">
-    <value>Usa quella dell'app</value>
+    <value>Predefinito</value>
   </data>
   <data name="SyncPage_MissingFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>File non trovato — ricrealo o collega un altro file</value>

@@ -45,6 +45,9 @@ namespace TextTemplateManager
             SuffixSwitch.IsOn = _sync.PrefixAsSuffix;
             _loading = false;
             ReserveSeparatorLabelWidth();
+            SizePasteModeColumn();
+            _activeWidth = SizeCheckColumn(ActiveColumn);
+            _saveWidth = SizeCheckColumn(SaveColumn);
             ApplyPositionTexts();
 
             SourceList.ItemsSource = _sync.Sources;
@@ -157,7 +160,48 @@ namespace TextTemplateManager
             foreach (var box in _prefixBoxes) box.PlaceholderText = PrefixPlaceholder;
         }
 
-        // A row's paste-mode box: index 0 is "Use app default" (null), then the modes in display order. Filled when the
+        // The longest option decides the box width (it varies by language); every row and the header use it,
+        // so the Auto columns line up and the File column gets the rest.
+        private const double ComboChromeWidth = 52;   // left padding, drop-down glyph area, border
+        private double _pasteModeBoxWidth;
+
+        private void SizePasteModeColumn()
+        {
+            double width = 0;
+            foreach (string text in PasteModeOptions())
+            {
+                var probe = new TextBlock { Text = text };
+                probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+                width = Math.Max(width, probe.DesiredSize.Width);
+            }
+            _pasteModeBoxWidth = Math.Ceiling(width + ComboChromeWidth);
+            PasteModeColumn.Width = _pasteModeBoxWidth;
+        }
+
+        // Active and Save are as wide as their header ("Speichern", "Enregistrer" are wider than the box).
+        private const double CheckGlyphWidth = 20;
+        private const double CheckColumnGap = 6;
+        private double _activeWidth, _saveWidth;
+
+        private static double SizeCheckColumn(TextBlock header)
+        {
+            var probe = new TextBlock { Text = header.Text, FontFamily = header.FontFamily, FontSize = header.FontSize };
+            probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+            double width = Math.Ceiling(Math.Max(probe.DesiredSize.Width, CheckGlyphWidth) + CheckColumnGap);
+            header.Width = width;
+            return width;
+        }
+
+        private void ActiveBox_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => ((CheckBox)sender).Width = _activeWidth;
+        private void SaveBox_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => ((CheckBox)sender).Width = _saveWidth;
+
+        private static System.Collections.Generic.IEnumerable<string> PasteModeOptions()
+        {
+            yield return Loc.Get("Sync_PasteModeAppDefault");
+            foreach (var mode in PasteModeLabel.DisplayOrder) yield return PasteModeLabel.For(mode);
+        }
+
+        // A row's paste-mode box: index 0 is "App default" (null), then the modes in display order. Filled when the
         // row gets its source (rows are recycled), without that write counting as a choice.
         private bool _fillingPasteMode;
 
@@ -165,11 +209,9 @@ namespace TextTemplateManager
         {
             if (sender is not ComboBox box || args.NewValue is not SyncSource source) return;
             _fillingPasteMode = true;
+            box.Width = _pasteModeBoxWidth;
             if (box.Items.Count == 0)
-            {
-                box.Items.Add(Loc.Get("Sync_PasteModeAppDefault"));
-                foreach (var mode in PasteModeLabel.DisplayOrder) box.Items.Add(PasteModeLabel.For(mode));
-            }
+                foreach (string option in PasteModeOptions()) box.Items.Add(option);
             box.SelectedIndex = source.DefaultPasteMode is { } chosen ? Array.IndexOf(PasteModeLabel.DisplayOrder, chosen) + 1 : 0;
             _fillingPasteMode = false;
         }

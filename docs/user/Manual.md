@@ -435,11 +435,13 @@ Each source offers the following options:
   **Suffix**. A prefix lets you narrow Quick Paste to one folder by typing it first; a suffix lets you
   type the shortcut first and pick the folder last.
 - **Paste mode** — the default paste mode for templates newly created in this folder (or any folder
-  inside it). **Use app default** (the default) takes the one from **Settings ▸ General**. Templates
+  inside it). **App default** (the default) takes the one from **Settings ▸ General**. Templates
   already in the folder keep their own paste mode.
 - **Order** — the up and down arrows set the folder's priority (the up arrow is disabled on the top
   row and the down arrow on the bottom row). This priority determines which template wins when a
   shortcut is shared across areas, and is applied immediately.
+
+The file's location is shown after the options. If it's too long for its field, hover over it and after a moment it scrolls to the end and starts over until you move away; you can also select it by dragging and copy it.
 
 If a source's file cannot be found (for example, it has been moved, deleted or is temporarily offline), a warning icon is shown next to it, and the folder keeps showing the contents last seen in that file (its cached copy). Click the icon to:
 
