@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Novità: le cartelle sincronizzate possono mettere il loro testo dopo l'abbreviazione invece che prima (Suffisso invece del prefisso), e ognuna può avere la propria modalità Incolla per i nuovi modelli. Quick Paste: Maiusc + - attiva e disattiva il solo testo, con o senza Alt. Impostazioni, Sincronizzazione: il percorso del file si può selezionare e scorre al passaggio del mouse; Tab raggiunge ogni riga.
+Correzioni: su Windows in una lingua diversa dall'inglese l'app ora riconosce un aggiornamento scaricato; Aggiorna ora lo installa, invece di proporre Scarica ancora e ancora. Guida, Informazioni ora rimanda alle note di rilascio su GitHub.
 ```

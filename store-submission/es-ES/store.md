@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Nuevo: las carpetas sincronizadas pueden poner su texto después de la abreviatura en lugar de antes (Sufijo en lugar de prefijo), y cada una puede tener su propio modo de pegado para las plantillas nuevas. Quick Paste: Mayús + - activa y desactiva el texto sin formato, con o sin Alt. Configuración, Sincronización: la ubicación del archivo se puede seleccionar y se desplaza al pasar el ratón; Tab llega a todas las filas.
+Corregido: en un Windows en un idioma distinto del inglés, la aplicación ahora reconoce una actualización descargada; Actualizar ahora la instala, en lugar de ofrecer Descargar una y otra vez. Ayuda, Acerca de ahora enlaza las notas de la versión en GitHub.
 ```

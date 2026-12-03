@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Új: a szinkronizált mappák szövege a rövidítés után is állhat előtte helyett (Utótag előtag helyett), és mindegyiknek lehet saját beillesztési módja az új sablonokhoz. Quick Paste: a Shift + - be- és kikapcsolja a csak szöveges beillesztést, Alt-tal vagy anélkül. Beállítások, Szinkronizálás: a fájl helye kijelölhető, és gördül, amíg az egér fölötte van; a Tab minden sort elér.
+Javítva: nem angol nyelvű Windowson az alkalmazás most felismeri a letöltött frissítést; a Frissítés most telepíti, és nem kínálja újra és újra a Letöltés gombot. A Súgó, Névjegy most a GitHubon lévő kiadási megjegyzésekre mutat.
 ```

@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Neu: Synchronisierte Ordner können ihren Text hinter das Kürzel statt davor setzen (Suffix statt Präfix), und jeder kann einen eigenen Einfügemodus für neue Vorlagen haben. Quick Paste: Umschalt + - schaltet Nur Text ein und aus, mit oder ohne Alt. Einstellungen, Sync: Den Speicherort der Datei kannst du markieren, und er läuft durch, solange die Maus darüber steht; Tab erreicht jede Zeile.
+Behoben: Auf einem Windows in einer anderen Sprache als Englisch erkennt die App ein heruntergeladenes Update jetzt; Jetzt aktualisieren installiert es, statt dass immer wieder Herunterladen angeboten wird. Hilfe, Über verlinkt jetzt die Versionshinweise auf GitHub.
 ```

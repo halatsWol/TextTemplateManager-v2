@@ -141,5 +141,5 @@ Copyright © 2026 Marflow Software
 This block is the Store's "What's new" (Microsoft asks for it on updates only). It lists only what changed since the previous release; keep it in step with `release.md` in this folder.
 
 ```text
-New: synced folders can put their text after the shortcut instead of before it (Suffix instead of prefix), and each can have its own paste mode for new templates. Quick Paste: Shift + - switches plain text on and off, with or without Alt. Settings, Sync: the file location can be selected and scrolls while you hover over it; Tab reaches every row.
+Fixed: on Windows in a language other than English, the app now recognizes a downloaded update; Restart to update installs it instead of the app offering Download again and again. Help, About now links to the release notes on GitHub.
 ```

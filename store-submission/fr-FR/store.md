@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Nouveau : les dossiers synchronisés peuvent placer leur texte après l'abréviation au lieu d'avant (Suffixe au lieu du préfixe), et chacun peut avoir son propre mode de collage pour les nouveaux modèles. Quick Paste : Maj + - active et désactive le texte brut, avec ou sans Alt. Paramètres, Synchronisation : l'emplacement du fichier peut être sélectionné et défile au survol de la souris ; Tab atteint chaque ligne.
+Corrigé : sur un Windows dans une autre langue que l'anglais, l'application reconnaît maintenant une mise à jour téléchargée ; Mettre à jour maintenant l'installe, au lieu de proposer sans cesse Télécharger. Aide, À propos renvoie maintenant aux notes de version sur GitHub.
 ```
