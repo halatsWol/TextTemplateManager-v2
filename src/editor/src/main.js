@@ -1381,9 +1381,9 @@ toolbar.appendChild(endGroup)
                     if (/\s$/.test(text) && !/\s$/.test(html)) html = html + ' '
                 }
                 // Parsed as an open slice and fitted in like a paste, so the first and last paragraph join the text
-                // around the selection instead of splitting it.
-                const box = document.createElement('div')
-                box.innerHTML = html
+                // around the selection instead of splitting it. Parsed in an inert document: in a div of this page an
+                // <img onerror> would run even while detached.
+                const box = new DOMParser().parseFromString(html, 'text/html').body
                 const slice = PMDOMParser.fromSchema(editor.schema).parseSlice(box)
                 editor.view.dispatch(editor.state.tr.replaceRange(range.from, range.to, slice).scrollIntoView())
                 editor.commands.focus()
