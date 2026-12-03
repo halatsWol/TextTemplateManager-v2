@@ -18,6 +18,12 @@ public static class SupportLinks
     public const string GitHubFeatureUrl = Repository + "/issues/new?template=feature_request.yml";
     public const string GitHubSecurityUrl = Repository + "/security/advisories/new";
 
+    /// <summary>The GitHub release of the running version; a dev build (no release date) has none and gets the list.</summary>
+    public static string ReleaseNotesUrl(string appVersion, string releaseDate) =>
+        string.IsNullOrEmpty(appVersion) || string.IsNullOrEmpty(releaseDate)
+            ? Repository + "/releases"
+            : $"{Repository}/releases/tag/v{appVersion}";
+
     public static string ProblemMail(string appVersion, string windowsVersion) => Mail("problem report",
         $"""
         App version: {appVersion}

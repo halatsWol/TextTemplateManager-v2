@@ -7,7 +7,8 @@ shortcuts, and can optionally be shared with a team through a synchronized file.
 
 This manual describes every feature of the application. Throughout, a menu path is written in
 the form **Menu ▸ Item** (for example, **Settings ▸ General**), and keyboard input is shown in
-bold (for example, **Alt**). The installed version is shown under **Help ▸ About**.
+bold (for example, **Alt**). The installed version is shown under **Help ▸ About**, with a link to
+its release notes on GitHub.
 
 ### Installing
 

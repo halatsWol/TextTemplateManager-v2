@@ -23,6 +23,7 @@ public sealed partial class AboutDialog : ContentDialog
         ProtocolText.Text = Loc.Format("About_Protocol", BrowserConnector.MaxProtocolVersion);
         CopyrightText.Text = $"© {DateTime.Now.Year} Marflow Software";
         WebsiteLink.NavigateUri = new Uri(websiteUrl);
+        ReleaseNotesLink.NavigateUri = new Uri(SupportLinks.ReleaseNotesUrl(AppInfo.Version, AppInfo.ReleaseDate));
         EmailLink.Content = email;
     }
 

@@ -1433,6 +1433,9 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
   <data name="AboutDialog_WebsiteLink.Content" xml:space="preserve">
     <value>Sitio web y ayuda en línea</value>
   </data>
+  <data name="AboutDialog_ReleaseNotesLink.Content" xml:space="preserve">
+    <value>Notas de la versión en GitHub</value>
+  </data>
   <data name="AboutDialog_CopiedHint.Text" xml:space="preserve">
     <value>Dirección copiada al Portapapeles</value>
   </data>

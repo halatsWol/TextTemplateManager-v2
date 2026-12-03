@@ -14,6 +14,7 @@
         <TextBlock x:Name="CopyrightText" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         <TextBlock x:Uid="AboutDialog_Tagline" TextWrapping="Wrap" Margin="0,8,0,0"/>
         <HyperlinkButton x:Name="WebsiteLink" x:Uid="AboutDialog_WebsiteLink" Padding="0"/>
+        <HyperlinkButton x:Name="ReleaseNotesLink" x:Uid="AboutDialog_ReleaseNotesLink" Padding="0"/>
         <!-- Email: tries the mail app and always copies the address (a mailto: link does nothing when
              no mail app is registered); the hint is inline since no second dialog can open over this one. -->
         <HyperlinkButton x:Name="EmailLink" Padding="0" Click="EmailLink_Click"/>

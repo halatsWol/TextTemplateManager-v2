@@ -1436,6 +1436,9 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
   <data name="AboutDialog_WebsiteLink.Content" xml:space="preserve">
     <value>Webhely és online súgó</value>
   </data>
+  <data name="AboutDialog_ReleaseNotesLink.Content" xml:space="preserve">
+    <value>Kiadási megjegyzések a GitHubon</value>
+  </data>
   <data name="AboutDialog_CopiedHint.Text" xml:space="preserve">
     <value>A cím a vágólapra került</value>
   </data>

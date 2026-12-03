@@ -1433,6 +1433,9 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
   <data name="AboutDialog_WebsiteLink.Content" xml:space="preserve">
     <value>Website und Online-Hilfe</value>
   </data>
+  <data name="AboutDialog_ReleaseNotesLink.Content" xml:space="preserve">
+    <value>Versionshinweise auf GitHub</value>
+  </data>
   <data name="AboutDialog_CopiedHint.Text" xml:space="preserve">
     <value>Adresse in die Zwischenablage kopiert</value>
   </data>

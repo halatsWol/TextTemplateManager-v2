@@ -1433,6 +1433,9 @@ Your templates weren't affected. The update stays ready; you can try again.</val
   <data name="AboutDialog_WebsiteLink.Content" xml:space="preserve">
     <value>Website and online help</value>
   </data>
+  <data name="AboutDialog_ReleaseNotesLink.Content" xml:space="preserve">
+    <value>Release notes on GitHub</value>
+  </data>
   <data name="AboutDialog_CopiedHint.Text" xml:space="preserve">
     <value>Address copied to clipboard</value>
   </data>

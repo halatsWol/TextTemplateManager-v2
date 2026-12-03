@@ -50,6 +50,13 @@ public class SupportLinksTests
     public void The_Windows_version_is_named_by_its_build(string build, string display, int ubr, string? expected) =>
         Assert.Equal(expected, SupportLinks.FormatWindowsVersion(build, display, ubr));
 
+    [Theory]
+    [InlineData("2.9.1", "2026-12-03", "https://github.com/halatsWol/TextTemplateManager-v2/releases/tag/v2.9.1")]
+    [InlineData("2.9.1", "", "https://github.com/halatsWol/TextTemplateManager-v2/releases")]
+    [InlineData("", "2026-12-03", "https://github.com/halatsWol/TextTemplateManager-v2/releases")]
+    public void Release_notes_link_to_the_running_version_and_a_dev_build_to_the_list(string version, string date, string expected) =>
+        Assert.Equal(expected, SupportLinks.ReleaseNotesUrl(version, date));
+
     [Fact]
     public void The_running_Windows_version_is_readable() =>
         Assert.Matches(@"^Windows 1[01]", SupportLinks.WindowsVersion());

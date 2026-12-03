@@ -1433,6 +1433,9 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
   <data name="AboutDialog_WebsiteLink.Content" xml:space="preserve">
     <value>Sito web e guida online</value>
   </data>
+  <data name="AboutDialog_ReleaseNotesLink.Content" xml:space="preserve">
+    <value>Note di rilascio su GitHub</value>
+  </data>
   <data name="AboutDialog_CopiedHint.Text" xml:space="preserve">
     <value>Indirizzo copiato negli Appunti</value>
   </data>
