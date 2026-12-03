@@ -26,7 +26,46 @@ With TextTemplateManager 1 still installed, winget takes it for the same app and
 
 ### Microsoft Intune
 
-Add it as **Apps ▸ Windows ▸ Add ▸ Microsoft Store app (new)**, search for *TextTemplateManager*, and choose the install behavior (User or System). Intune installs and updates it through winget's `msstore` source, so keep that source enabled (see *Updates*).
+Intune deploys the app as a *Microsoft Store app (new)* and installs and updates it through winget's `msstore` source, so keep that source enabled (see *Updates*).
+
+1. Open the Intune admin center at `https://intune.microsoft.com`. Opened through another address, such as `https://devicemanagement.portal.azure.com`, its Store search has been seen to fail with an error.
+2. Go to **Apps ▸ Windows ▸ Add** (newer admin centers: **Create**), choose **Microsoft Store app (new)** as the app type and click **Select**.
+3. Click **Search the Microsoft Store app (new)**, search for the Store ID `9NMBSZLLLN6V`, and select the result from *Marflow Software*. Searching by ID is advised: it returns exactly this app, while a search by name (*TextTemplateManager*) may not. Name, publisher and description are filled in from the Store.
+4. Set **Install behavior** to **User**: the app is installed and registered per user.
+5. On **Assignments**, add groups as **Required** (installed without asking) or **Available for enrolled devices** (offered in Company Portal), then **Create**.
+
+**If the search doesn't find the app.** The admin center searches the same Store catalog that the Store app and winget use (`https://storeedgefd.dsx.mp.microsoft.com/v9.0/manifestSearch`). To check from any PC that the catalog returns the app, run this in PowerShell (replace `AT` with your country code):
+
+    $api  = 'https://storeedgefd.dsx.mp.microsoft.com/v9.0'
+    $body = @{ Query = @{ KeyWord = '9NMBSZLLLN6V'; MatchType = 'Exact' }; MaximumResults = 50 } | ConvertTo-Json -Depth 5
+    (Invoke-RestMethod -Method Post -Uri "$api/manifestSearch?Market=AT" -Body $body -ContentType 'application/json').Data |
+        Select-Object PackageIdentifier, PackageName, Publisher
+
+When it lists `9NMBSZLLLN6V  TextTemplateManager  Marflow Software`, the Store side is fine and the result is filtered out inside Intune. Then:
+
+- Record the search in the browser: **F12 ▸ Network**, repeat the search, and check whether the `manifestSearch` response contains the app. Save it as a HAR file (**Export HAR**) for Microsoft support.
+- Create the app with Microsoft Graph instead of the portal search (below). If that works, only the portal search hides the app; if it fails, Intune blocks it in its backend.
+- Otherwise open a ticket in the admin center under **Troubleshooting + support ▸ Help and support**, with the HAR file and the Graph result.
+
+**Adding the app with Microsoft Graph.** This creates the same *Microsoft Store app (new)* directly from the Store ID. It needs the PowerShell module `Microsoft.Graph.Authentication` and an Intune role that may create apps; PowerShell doesn't have to run elevated. The first sign-in asks to grant `DeviceManagementApps.ReadWrite.All` to *Microsoft Graph Command Line Tools*; where user consent is turned off in the tenant, an administrator has to consent once.
+
+    Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
+    Connect-MgGraph -Scopes 'DeviceManagementApps.ReadWrite.All'
+
+    $body = @{
+        '@odata.type'     = '#microsoft.graph.winGetApp'
+        displayName       = 'TextTemplateManager'
+        publisher         = 'Marflow Software'
+        description       = 'TextTemplateManager 2'
+        packageIdentifier = '9NMBSZLLLN6V'
+        installExperience = @{ runAsAccount = 'user' }
+    } | ConvertTo-Json -Depth 5
+    $app = Invoke-MgGraphRequest -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $body -ContentType 'application/json'
+
+    # repeat after a few minutes
+    (Invoke-MgGraphRequest -Uri "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($app.id)").publishingState
+
+Once the state is `published`, the app is listed under **Apps ▸ All apps** and is assigned like any other. An error from the `POST`, or a state that stays `processing`, belongs in the Microsoft ticket. A test app is removed again with `Invoke-MgGraphRequest -Method DELETE` on the same app URL. Without the module, [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) sends the same `POST` with the same JSON body.
 
 ### Command-line options
 
