@@ -1,0 +1,2 @@
+<blockquote><p>Quoted first line.</p><p>Quoted second line.</p></blockquote><hr><pre><code>Get-Item C:\Temp | Where-Object { $_.Length -gt 0 }
+if (a &lt; b &amp;&amp; c &gt; d) { }</code></pre><pre data-line-numbers="true"><code class="language-powershell">Write-Host "hello"</code></pre><p>After the code.</p>

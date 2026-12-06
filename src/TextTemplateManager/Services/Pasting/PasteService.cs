@@ -112,7 +112,7 @@ namespace TextTemplateManager.Services.Pasting
 
         /// <summary>Prepares a template's stored HTML the way a paste does: template variables are
         /// substituted, colours normalized to hex.</summary>
-        private static (string html, string plainText) PrepareContent(string rawContent)
+        internal static (string html, string plainText) PrepareContent(string rawContent)
         {
             string html = new string((rawContent ?? string.Empty).Where(ch => ch != (char)0).ToArray()).Trim();
             html = VariableHelper.ProcessVariables(html);
@@ -123,7 +123,7 @@ namespace TextTemplateManager.Services.Pasting
         }
 
         /// <summary>Builds the (clipboard-format-id → bytes) payloads for a given paste mode.</summary>
-        private static Dictionary<uint, byte[]> BuildFormatsForMode(string html, string plainText, PasteMode mode)
+        internal static Dictionary<uint, byte[]> BuildFormatsForMode(string html, string plainText, PasteMode mode)
         {
             var formats = new Dictionary<uint, byte[]>();
             switch (mode)

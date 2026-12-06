@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000413
+StartFragment:0000000141
+EndFragment:0000000377
+<html>
+<body>
+<!--StartFragment--><p><strong>bold</strong>, <em>italic</em>, <u>underline</u>, <s>strike</s>, <code>inline code</code>, H<sub>2</sub>O, x<sup>2</sup>, <strong><em>bold italic</em></strong> and <strong>bold with <em>nested italic</em> inside</strong>.</p><!--EndFragment-->
+</body>
+</html>

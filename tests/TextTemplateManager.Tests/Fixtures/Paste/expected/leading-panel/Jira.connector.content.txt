@@ -1,0 +1,1 @@
+<div data-pm-slice="0 0 []"><div data-panel-type="info" class="ak-editor-panel"><p>A panel as the very first block.</p><p>Second line in the panel.</p></div><p>Text after the panel.</p></div>

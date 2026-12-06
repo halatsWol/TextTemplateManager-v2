@@ -1,0 +1,15 @@
+# not a heading
+
+1. not a list
+
+- not a bullet
+
++ plus at line start, a+b, C++
+
+> not a quote
+
+Stars *a* and _underscores_ and `ticks` and [brackets](x) and back\slash
+
+Angle <tag> and ampersand & and non-breaking space
+
+Pipe | and tilde ~~ and hash # mid-line

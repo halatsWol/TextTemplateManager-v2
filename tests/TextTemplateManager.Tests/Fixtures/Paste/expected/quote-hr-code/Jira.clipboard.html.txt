@@ -1,0 +1,11 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000487
+StartFragment:0000000141
+EndFragment:0000000451
+<html>
+<body>
+<!--StartFragment--><blockquote><p>Quoted first line.</p><p>Quoted second line.</p></blockquote><hr><pre><code>Get-Item C:\Temp | Where-Object { $_.Length -gt 0 }
+if (a &lt; b &amp;&amp; c &gt; d) { }</code></pre><pre data-line-numbers="true"><code class="language-powershell">Write-Host "hello"</code></pre><p>After the code.</p><!--EndFragment-->
+</body>
+</html>

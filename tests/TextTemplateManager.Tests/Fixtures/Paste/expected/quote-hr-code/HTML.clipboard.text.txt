@@ -1,0 +1,7 @@
+Quoted first line.
+Quoted second line.
+
+Get-Item C:\Temp | Where-Object { $_.Length -gt 0 }
+if (a < b && c > d) { }
+Write-Host "hello"
+After the code.
