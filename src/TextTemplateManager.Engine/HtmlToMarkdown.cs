@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace TextTemplateManager.Helpers
+namespace TextTemplateManager.Engine
 {
     /// <summary>
     /// Converts the editor's HTML into Markdown source text (for the Markdown paste mode).

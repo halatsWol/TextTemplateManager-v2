@@ -2,7 +2,7 @@
 
 ## The test project
 
-`tests/TextTemplateManager.Tests` (xUnit) references the app assembly. Run it with:
+`tests/TextTemplateManager.Tests` (xUnit) references the app assembly, and through it the engine library. Run it with:
 
 ```bash
 pwsh -File tests/run-tests.ps1
@@ -23,7 +23,7 @@ pwsh -File tests/run-tests.ps1
 | Backups and restore | `BackupServiceTests`, `BackupSchedulerTests` (with an injected clock), `RestoreServiceTests` (parts, 1.x settings, sync file placements, rollback, recovery) |
 | Editing | `ItemDraftTests`, `MultiSelectionTests`, `TemplateTabsTests` (language tabs: add, move, rename, delete, a translation added as a tab, the rules for the first tab, the draft's per-tab baselines, the language picker's lists, the detected language and the detection candidates), `FirstLanguageDetectionTests` (a new template's first language: detected once it has text, once, never for other templates, a language given meanwhile kept, the draft unedited) |
 | Quick Paste | `QuickPasteControllerTests` (including a row's language: Left/Right, the reset when the highlight moves, the paste request), `PasteWindowNavigationTests`, `PasteClipboardTests`, `SendInputTests`, `HotkeyListenerTests` |
-| Conversions | `HtmlToRtfTests`, `LegacyRtfTests` |
+| Conversions | `HtmlToRtfTests`, `LegacyRtfTests`, `PasteGoldenTests` (every paste mode for the templates in `Fixtures/Paste/input`: the clipboard payloads of a desktop paste and the browser connector's rendering, byte for byte against `Fixtures/Paste/expected`; `TTM_UPDATE_GOLDEN=1` records the current output instead, only for an intended change) |
 | Translation | `TranslationChoicesTests` (the Translate menu's sources, targets and remembered languages), `TranslatedCopyTests` (title and multi-key shortcut of a translated copy), `TranslationUpdaterTests` (when the daily check runs, offline while off, notice or install, retries), `ModelCatalogTests` (which records are offered: versions, sizes, Android and Nightly filters, complete pairs, languages and names), `ModelStoreTests` (install from a fake server with both hashes checked, failed and cancelled downloads, updates, remove, export and import, damaged or unsafe zips, whether a download runs, for the exit question) |
 | Connector | `BrowserConnectorTests` (routing, token, origins, busy, create, protocol 2 replies unchanged without the header, protocol 3 languages), `ConnectorLanguagesTests` (which languages are served, a new template's languages, writes never touching the default) |
 | Platform and 1.x | `AppEnvironmentTests`, `LegacyAppTests`, `LegacyAutostartTests`, `AppInfoTests`, `UnexpectedErrorHandlerTests` |

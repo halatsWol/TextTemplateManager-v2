@@ -1,6 +1,6 @@
 @startuml class-services
 !include _style.iuml
-title Services and platform (namespaces Services.*, Helpers)
+title Services and platform (namespaces Services.*, Helpers, Engine)
 
 package "Services.Platform" {
   interface IAppEnvironment {
@@ -257,11 +257,14 @@ package "Helpers" {
     +PumpMessagesUntil(done, timeout)
   }
   class VariableHelper <<static>>
+  class HtmlSanitizer <<static>>
+}
+
+package "Engine (TextTemplateManager.Engine.dll)" {
   class HtmlUtils <<static>>
   class PanelHtml <<static>>
   class HtmlToRtfHelper <<static>>
   class HtmlToMarkdown <<static>>
-  class HtmlSanitizer <<static>>
 }
 
 PasteService ..> WindowHelper

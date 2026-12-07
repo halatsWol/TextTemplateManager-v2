@@ -4,6 +4,7 @@ version: 2
 updates:
   - package-ecosystem: nuget
     directories:
+      - /src/TextTemplateManager.Engine
       - /src/TextTemplateManager
       - /tests/TextTemplateManager.Tests
       - /tools/ManualGen

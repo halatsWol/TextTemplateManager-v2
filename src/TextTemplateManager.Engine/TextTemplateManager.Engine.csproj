@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The paste engine: converters and paste profiles. Plain .NET without WinUI, so it builds anywhere
+         (the profiles branch's checks run it on Linux). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>TextTemplateManager.Engine</RootNamespace>
+    <Nullable>enable</Nullable>
+    <Company>Marflow Software</Company>
+    <Product>TextTemplateManager</Product>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TextTemplateManager.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+  </ItemGroup>
+
+</Project>

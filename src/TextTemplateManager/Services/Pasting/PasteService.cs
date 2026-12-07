@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using TextTemplateManager.Common;
+using TextTemplateManager.Engine;
 using TextTemplateManager.Helpers;
 
 namespace TextTemplateManager.Services.Pasting

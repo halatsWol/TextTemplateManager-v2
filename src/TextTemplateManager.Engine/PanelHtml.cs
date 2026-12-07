@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace TextTemplateManager.Helpers
+namespace TextTemplateManager.Engine
 {
     /// <summary>
     /// Turns the editor's callout panels (<c>div[data-panel-type]</c>) into the right form for

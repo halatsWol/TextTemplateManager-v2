@@ -2,7 +2,7 @@ using System;
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace TextTemplateManager.Helpers
+namespace TextTemplateManager.Engine
 {
     /// <summary>
     /// Small helpers for the HTML content produced by the WebView (TipTap) editor.

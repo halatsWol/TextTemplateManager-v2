@@ -1,7 +1,7 @@
 using HtmlAgilityPack;
 using System.Text;
 
-namespace TextTemplateManager.Helpers
+namespace TextTemplateManager.Engine
 {
     /// <summary>
     /// Converts the editor's HTML into RTF (for the RTF paste mode and as part of Auto).
