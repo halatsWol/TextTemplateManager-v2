@@ -265,6 +265,11 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class PanelHtml <<static>>
   class HtmlToRtfHelper <<static>>
   class HtmlToMarkdown <<static>>
+  class ProfileLoader <<static>> {
+    +Parse(json, appVersion) : ProfileLoadResult
+  }
+  class PasteProfile <<record>>
+  ProfileLoader ..> PasteProfile : validated file
 }
 
 PasteService ..> WindowHelper

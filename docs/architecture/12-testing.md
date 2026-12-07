@@ -1,14 +1,14 @@
 # 12. Testing
 
-## The test project
+## The test projects
 
-`tests/TextTemplateManager.Tests` (xUnit) references the app assembly, and through it the engine library. Run it with:
+`tests/TextTemplateManager.Engine.Tests` (xUnit) tests the engine library alone: plain .NET, no WinUI and no app assembly, so it also runs on Linux. `tests/TextTemplateManager.Tests` (xUnit) references the app assembly, and through it the engine library. Run both with:
 
 ```bash
 pwsh -File tests/run-tests.ps1
 ```
 
-`run-tests.ps1` builds the app **unpackaged and self-contained** (`-p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true`). This isn't optional: the app assembly's module initializer boots the Windows App Runtime as soon as one of its types loads, and built the default way it fails with `REGDB_E_CLASSNOTREG` inside a test host, so every test would fail.
+`run-tests.ps1` runs the engine's tests first, then the app's (`-Filter` applies to both). For the app's it builds the app **unpackaged and self-contained** (`-p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true`). This isn't optional: the app assembly's module initializer boots the Windows App Runtime as soon as one of its types loads, and built the default way it fails with `REGDB_E_CLASSNOTREG` inside a test host, so every test would fail.
 
 `TestEnvironment` sets `TTM_DATA_DIR` from a module initializer before any test runs, as a safety net, and gives each test its own scratch folder (`NewScratchDir()`); tests create their own `StorageService` / `DataNode` over it, so they run in parallel without sharing files, locks or write signals. It also points `Loc` at `ttm2.pri` next to the tests: the test host isn't `ttm2.exe`, so `ResourceLoader` finds no default file there.
 
@@ -31,6 +31,7 @@ pwsh -File tests/run-tests.ps1
 | Tour and startup | `TutorialTests` (sample store, card placement, tour offer and What's new, every release's `release.md`, the notes for the app version and language, notes in every UI language in the newest release) |
 | Release texts | `StoreTextTests` (every UI language has a Store listing in the newest release; every `store.md` within Partner Center's limits: name, short description, description, What's new, features, search terms, captions; as many features and captions as en-US) |
 | UI text | `LocalizationTests` (every `x:Uid`, every `Loc` / `Loc.Tour` / `Loc.Editor` key and every `t` / `tp` key in the editor's script has en-US text in its file, the editor page gets its text, title and language ahead of its scripts, en-US has no unused keys, every other language has the same keys and placeholders and leaves no English text empty, `Loc`, `Loc.Plural` and `Loc.Tour` read the text, no literal UI text in XAML) |
+| Paste profiles | `ProfileLoaderTests` (engine: the spec's examples load; required, unknown and repeated fields; id rules, kind vs id form vs fields, reserved id and names; plain semver; newer format or app refused with only that reason; fallbacks per kind; output slot, engine, templates and their placeholders, options; escape rules and codepoint ranges; composite slots, parts and part fallbacks; every error named with its field), `ProfileNamesTests` (the names reserved for Auto are the app's Auto label in every UI language) |
 | Smoke | `SmokeTests` |
 
 The editor's JavaScript has its own tests (`src/editor/test`, Node's test runner), run from `src/editor`:

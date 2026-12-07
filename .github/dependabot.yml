@@ -6,6 +6,7 @@ updates:
     directories:
       - /src/TextTemplateManager.Engine
       - /src/TextTemplateManager
+      - /tests/TextTemplateManager.Engine.Tests
       - /tests/TextTemplateManager.Tests
       - /tools/ManualGen
     schedule:

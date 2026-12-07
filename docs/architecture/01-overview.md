@@ -32,9 +32,10 @@ TextTemplateManager stores reusable text templates (rich text as HTML) in a tree
 | `  Strings/<language>/` | UI text (`Resources.resw`), the guided tour's texts and samples (`Tour.resw`) and the editor page's text (`Editor.resw`); en-US is the source (see [11](11-platform-build-release.md)) |
 | `  Controls/` | User controls: editor, settings view, conflict panel, search options, tutorial overlay, About |
 | `  Tutorial/` | Tour steps and sample data, startup greeting, What's new parser |
-| `src/TextTemplateManager.Engine/` | The paste engine (`TextTemplateManager.Engine.dll`, namespace `TextTemplateManager.Engine`): the HTML conversions (RTF, Markdown, panels, plain text). Plain .NET 10 without WinUI, so it builds on any OS; the app references it |
+| `src/TextTemplateManager.Engine/` | The paste engine (`TextTemplateManager.Engine.dll`, namespace `TextTemplateManager.Engine`): the HTML conversions (RTF, Markdown, panels, plain text) and, in `Profiles/`, the paste profile model and `ProfileLoader` (reads and validates a profile.json). Plain .NET 10 without WinUI, so it builds on any OS; the app references it |
 | `src/editor/` | TipTap editor and preview sources, the translator worker, their JavaScript tests |
-| `tests/TextTemplateManager.Tests/` | xUnit tests |
+| `tests/TextTemplateManager.Engine.Tests/` | xUnit tests of the engine alone (plain .NET, any OS) |
+| `tests/TextTemplateManager.Tests/` | xUnit tests of the app |
 | `tools/ManualGen/` | Renders the Markdown manuals to PDF (QuestPDF) |
 | `build/` | Release build, release-notes and website scripts, the pseudo-language generator |
 | `website/` | The documentation site's own pages and MkDocs settings (see [11](11-platform-build-release.md)) |

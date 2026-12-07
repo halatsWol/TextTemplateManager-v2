@@ -3,6 +3,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/tests/">
+    <Project Path="tests/TextTemplateManager.Engine.Tests/TextTemplateManager.Engine.Tests.csproj" />
     <Project Path="tests/TextTemplateManager.Tests/TextTemplateManager.Tests.csproj">
       <Platform Project="x64" />
     </Project>
