@@ -269,7 +269,16 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Parse(json, appVersion) : ProfileLoadResult
   }
   class PasteProfile <<record>>
+  class RulesEngine <<static>> {
+    +Render(html, output) : string
+  }
+  class Escaper {
+    +For(escapes, defaultBase) : Escaper
+    +Escape(text, context, atLineStart)
+  }
   ProfileLoader ..> PasteProfile : validated file
+  RulesEngine ..> PasteProfile : rules output
+  RulesEngine ..> Escaper : one pass at the end
 }
 
 PasteService ..> WindowHelper
