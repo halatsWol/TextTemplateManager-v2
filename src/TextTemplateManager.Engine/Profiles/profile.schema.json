@@ -106,6 +106,7 @@
             "li:ul": { "$ref": "#/$defs/template", "description": "{content}, {indent}, {n}" },
             "li:ol": { "$ref": "#/$defs/template", "description": "{content}, {indent}, {n}" },
             "blockquote": { "$ref": "#/$defs/template", "description": "{content}" },
+            "blockquote:line": { "$ref": "#/$defs/template", "description": "Prefix written at the start of every line of the quote's content, for example \"> \"; trailing spaces are dropped on empty lines, and text after it still counts as a line start for escapes. No placeholders." },
             "pre": { "$ref": "#/$defs/template", "description": "{content}" },
             "table": { "$ref": "#/$defs/template", "description": "{content}" },
             "tr": { "$ref": "#/$defs/template", "description": "{content}" },
@@ -113,7 +114,8 @@
             "th": { "$ref": "#/$defs/template", "description": "{content}" },
             "hr": { "$ref": "#/$defs/template", "description": "No placeholders." },
             "br": { "$ref": "#/$defs/template", "description": "No placeholders." },
-            "panel": { "$ref": "#/$defs/template", "description": "{content}, {type}, {emoji}" }
+            "panel": { "$ref": "#/$defs/template", "description": "{content}, {type}, {emoji}" },
+            "panel:line": { "$ref": "#/$defs/template", "description": "Prefix written at the start of every line of the panel's content, like blockquote:line. No placeholders." }
           }
         },
         "inline": {
@@ -154,7 +156,7 @@
       "additionalProperties": false,
       "properties": {
         "extends": { "enum": ["none", "markdown", "html", "xml", "rtf"] },
-        "remove": { "description": "Rules of the base set to drop, by their match.", "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "remove": { "description": "Rules of the base set to drop, by their match; a codepoint rule by its range (U+XXXX-U+YYYY), the markdown list-number rule by \"1.\" or \"1)\".", "type": "array", "items": { "type": "string", "minLength": 1 } },
         "text": { "$ref": "#/$defs/rules" },
         "url": { "$ref": "#/$defs/rules" },
         "attribute": { "$ref": "#/$defs/rules" },

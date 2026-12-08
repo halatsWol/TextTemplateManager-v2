@@ -316,6 +316,8 @@ public class ProfileLoaderTests
     [InlineData("blocks", "li:ol", "{indent}{n}. {content}")]
     [InlineData("blocks", "panel", "{emoji} {type}: {content}")]
     [InlineData("blocks", "hr", "---")]
+    [InlineData("blocks", "blockquote:line", "> ")]
+    [InlineData("blocks", "panel:line", "| ")]
     [InlineData("inline", "color", "<span style=\"color:{color}\">{content}</span>")]
     [InlineData("inline", "background", "{content} [{color}]")]
     public void Each_key_takes_its_own_placeholders(string group, string key, string template) =>
@@ -325,6 +327,8 @@ public class ProfileLoaderTests
     [InlineData("blocks", "p", "{level} {content}")]
     [InlineData("blocks", "hr", "{content}")]
     [InlineData("blocks", "p:empty", "{content}")]
+    [InlineData("blocks", "blockquote:line", "> {content}")]
+    [InlineData("blocks", "panel:line", "{type} ")]
     [InlineData("inline", "strong", "[{content}]({href})")]
     [InlineData("inline", "a", "{text}")]
     public void A_placeholder_the_key_does_not_have_is_refused(string group, string key, string template) =>

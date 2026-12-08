@@ -18,7 +18,11 @@ public sealed class Escaper
     // \uN wants it; only the rtf base set uses it.
     private sealed record Codepoints(int First, int Last, string Format, string Range, bool Utf16Signed = false);
 
-    private sealed record BaseSet(Dictionary<EscapeContext, Rule[]> Rules, Codepoints[] Codepoints);
+    // NumberMarkers: at a line start, 1-9 digits followed by '.' or ')' get the mark escaped (CommonMark's ordered
+    // list marker), which literal rules can't express. Removed like a rule, by "1." or "1)".
+    private sealed record BaseSet(Dictionary<EscapeContext, Rule[]> Rules, Codepoints[] Codepoints, bool NumberMarkers = false);
+
+    private static readonly string[] NumberMarkerNames = ["1.", "1)"];
 
     private static readonly EscapeContext[] Contexts = [EscapeContext.Text, EscapeContext.Url, EscapeContext.Attribute, EscapeContext.Code];
 
@@ -38,10 +42,9 @@ public sealed class Escaper
             text:
             [
                 R("\\", "\\\\"), R("*", "\\*"), R("_", "\\_"), R("`", "\\`"), R("[", "\\["), R("]", "\\]"), R("<", "\\<"), R("~", "\\~"), R("|", "\\|"),
-                R("#", "\\#", true), R("-", "\\-", true), R(">", "\\>", true),
-                .. Enumerable.Range(0, 10).Select(d => R($"{d}.", $"{d}\\.", true)),
+                R("#", "\\#", true), R("-", "\\-", true), R("+", "\\+", true), R(">", "\\>", true),
             ],
-            url: [R(" ", "%20"), R("(", "%28"), R(")", "%29"), R("<", "%3C"), R(">", "%3E")]),
+            url: [R(" ", "%20"), R("(", "%28"), R(")", "%29"), R("<", "%3C"), R(">", "%3E")]) with { NumberMarkers = true },
         ["html"] = Set(
             text: HtmlText,
             url: [.. HtmlText, R("\"", "&quot;"), R("'", "&#39;")],
@@ -61,6 +64,7 @@ public sealed class Escaper
 
     private readonly Dictionary<EscapeContext, Dictionary<char, Rule[]>> rules = [];
     private readonly Codepoints[] codepoints;
+    private readonly bool numberMarkers;
 
     /// <param name="defaultBase">The base set used when the output has no escapes of its own.</param>
     public static Escaper For(EscapeRules? escapes, string defaultBase = "none") =>
@@ -90,6 +94,7 @@ public sealed class Escaper
             .. (escapes?.Codepoints ?? []).Select(c => new Codepoints(c.First, c.Last, c.Format, "")),
             .. baseSet.Codepoints.Where(c => !removed.Contains(c.Range)),
         ];
+        numberMarkers = baseSet.NumberMarkers && !NumberMarkerNames.Any(removed.Contains);
     }
 
     private static IReadOnlyList<EscapeRule> Own(EscapeRules e, EscapeContext context) => context switch
@@ -123,6 +128,12 @@ public sealed class Escaper
                 i += rule.Match.Length;
                 continue;
             }
+            if (lineStart && numberMarkers && context == EscapeContext.Text && NumberMarker(text, i) is int digits)
+            {
+                output.Append(text, i, digits).Append('\\').Append(text[i + digits]);
+                i += digits + 1;
+                continue;
+            }
 
             // A lone surrogate decodes as U+FFFD with length 1 and is written through unchanged.
             bool valid = Rune.DecodeFromUtf16(text.AsSpan(i), out var rune, out int length) == System.Buffers.OperationStatus.Done;
@@ -132,6 +143,16 @@ public sealed class Escaper
                 output.Append(text, i, length);
             i += length;
         }
+    }
+
+    // The digit count of a list marker at i: 1-9 digits, then '.' or ')', then whitespace or the end of the text.
+    private static int? NumberMarker(string text, int i)
+    {
+        int digits = 0;
+        while (i + digits < text.Length && char.IsAsciiDigit(text[i + digits])) digits++;
+        if (digits is 0 or > 9 || i + digits >= text.Length || text[i + digits] is not ('.' or ')')) return null;
+        int after = i + digits + 1;
+        return after == text.Length || char.IsWhiteSpace(text[after]) ? digits : null;
     }
 
     private static Rule? Match(Dictionary<char, Rule[]> byFirst, string text, int i, bool lineStart)

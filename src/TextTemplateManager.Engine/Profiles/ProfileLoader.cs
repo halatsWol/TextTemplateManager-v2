@@ -44,7 +44,8 @@ public static class ProfileLoader
     private static readonly Dictionary<string, ProfileSlot> Slots = new() { ["text"] = ProfileSlot.Text, ["html"] = ProfileSlot.Html, ["rtf"] = ProfileSlot.Rtf };
     private static readonly Dictionary<string, BlankLines> BlankLineModes = new() { ["keep"] = Profiles.BlankLines.Keep, ["merge"] = Profiles.BlankLines.Merge };
 
-    // Placeholders each template key may use; {content} is the converted inner content.
+    // Placeholders each template key may use; {content} is the converted inner content. A ":line" key is the prefix the
+    // engine writes at the start of every line of that element's content.
     internal static readonly Dictionary<string, string[]> BlockPlaceholders = new()
     {
         ["p"] = ["content"],
@@ -53,6 +54,7 @@ public static class ProfileLoader
         ["li:ul"] = ["content", "indent", "n"],
         ["li:ol"] = ["content", "indent", "n"],
         ["blockquote"] = ["content"],
+        ["blockquote:line"] = [],
         ["pre"] = ["content"],
         ["table"] = ["content"],
         ["tr"] = ["content"],
@@ -61,6 +63,7 @@ public static class ProfileLoader
         ["hr"] = [],
         ["br"] = [],
         ["panel"] = ["content", "type", "emoji"],
+        ["panel:line"] = [],
     };
     internal static readonly Dictionary<string, string[]> InlinePlaceholders = new()
     {

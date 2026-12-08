@@ -151,6 +151,55 @@ public class RulesEngineTests
             Render("<div data-panel-type=\"Warning\" class=\"ttm-panel\"><p>careful</p></div><div data-panel-type=\"bogus\"><p>odd</p></div>", output));
     }
 
+    private const string QuoteOutput = """
+        { "slot": "text", "engine": "rules", "escapes": { "extends": "markdown" },
+          "blocks": { "p": "{content}\n\n", "p:empty": "\n", "blockquote": "{content}", "blockquote:line": "> ",
+                      "pre": "```\n{content}\n```\n\n", "li:ul": "{indent}- {content}\n",
+                      "panel": "> {emoji} **{type}**\n>\n{content}", "panel:line": "> " } }
+        """;
+
+    [Fact]
+    public void Every_line_of_a_quote_gets_the_line_prefix()
+    {
+        Assert.Equal("> Quoted first line.\n>\n> Quoted second line.\n\nAfter.",
+            Render("<blockquote><p>Quoted first line.</p><p>Quoted second line.</p></blockquote><p>After.</p>", QuoteOutput));
+    }
+
+    [Fact]
+    public void Nested_quotes_stack_their_prefixes()
+    {
+        Assert.Equal("> outer\n>\n> > inner\n> >\n> > more",
+            Render("<blockquote><p>outer</p><blockquote><p>inner</p><p>more</p></blockquote></blockquote>", QuoteOutput));
+    }
+
+    [Fact]
+    public void Text_after_a_line_prefix_still_counts_as_a_line_start()
+    {
+        Assert.Equal("> \\# not a heading\n>\n> 24\\. Dezember\n>\n> - item # one",
+            Render("<blockquote><p># not a heading</p><p>24. Dezember</p><ul><li><p>item # one</p></li></ul></blockquote>", QuoteOutput));
+    }
+
+    [Fact]
+    public void Code_and_lists_inside_a_quote_are_prefixed_line_by_line()
+    {
+        Assert.Equal("> ```\n> a\n> b\n> ```\n>\n> - one\n>   - two",
+            Render("<blockquote><pre><code>a\nb</code></pre><ul><li><p>one</p><ul><li><p>two</p></li></ul></li></ul></blockquote>", QuoteOutput));
+    }
+
+    [Fact]
+    public void Panel_content_gets_the_panel_line_prefix()
+    {
+        Assert.Equal("> ⚠️ **warning**\n>\n> careful\n>\n> really",
+            Render("<div data-panel-type=\"warning\"><p>careful</p><p>really</p></div>", QuoteOutput));
+    }
+
+    [Fact]
+    public void Without_a_line_prefix_the_content_is_only_wrapped()
+    {
+        const string output = """{ "slot": "text", "engine": "rules", "blocks": { "p": "{content}\n", "blockquote": "> {content}" } }""";
+        Assert.Equal("> a\nb", Render("<blockquote><p>a</p><p>b</p></blockquote>", output));
+    }
+
     [Fact]
     public void Background_wraps_the_text_colour_on_the_same_element()
     {

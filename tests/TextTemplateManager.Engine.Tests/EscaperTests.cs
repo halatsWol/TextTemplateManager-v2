@@ -65,6 +65,43 @@ public class EscaperTests
         Assert.Equal("*a* _b_", e.Escape("*a* _b_", EscapeContext.Code));
     }
 
+    [Theory]
+    [InlineData("1. not a list", "1\\. not a list")]
+    [InlineData("24. Dezember", "24\\. Dezember")]
+    [InlineData("1) step", "1\\) step")]
+    [InlineData("123456789. nine digits", "123456789\\. nine digits")]
+    [InlineData("1234567890. ten digits", "1234567890. ten digits")]
+    [InlineData("12.", "12\\.")]
+    [InlineData("1.5 kg", "1.5 kg")]
+    [InlineData("2024)", "2024\\)")]
+    [InlineData("a 1. b\n3. c", "a 1. b\n3\\. c")]
+    [InlineData("+ plus, a+b", "\\+ plus, a+b")]
+    public void The_markdown_base_escapes_list_markers_at_a_line_start(string text, string expected)
+    {
+        Assert.Equal(expected, With("markdown").Escape(text, EscapeContext.Text));
+    }
+
+    [Fact]
+    public void List_numbers_are_escaped_only_in_text()
+    {
+        Assert.Equal("1. a", With("markdown").Escape("1. a", EscapeContext.Code));
+    }
+
+    [Theory]
+    [InlineData("1.")]
+    [InlineData("1)")]
+    public void The_list_number_rule_is_removed_by_its_name(string name)
+    {
+        var e = With("markdown", remove: [name]);
+        Assert.Equal("24. a\n1) b\n\\# c", e.Escape("24. a\n1) b\n# c", EscapeContext.Text));
+    }
+
+    [Fact]
+    public void An_own_rule_wins_over_the_list_number_rule()
+    {
+        Assert.Equal("1&#46; a", With("markdown", [Rule("1.", "1&#46;", atLineStart: true)]).Escape("1. a", EscapeContext.Text));
+    }
+
     [Fact]
     public void Html_and_xml_differ_only_in_the_apostrophe()
     {

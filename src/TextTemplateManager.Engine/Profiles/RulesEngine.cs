@@ -15,8 +15,8 @@ namespace TextTemplateManager.Engine.Profiles;
 /// so atLineStart rules see where the text really lands and nothing is escaped twice.</remarks>
 public static class RulesEngine
 {
-    // Context null: literal template text.
-    private readonly record struct Piece(string Text, EscapeContext? Context);
+    // Context null: literal template text. LinePrefix: a ":line" prefix, after which a line still counts as starting.
+    private readonly record struct Piece(string Text, EscapeContext? Context, bool LinePrefix = false);
 
     private static readonly Regex Placeholder = new(@"\{([A-Za-z0-9_]+)\}", RegexOptions.Compiled);
     private static readonly Regex ColorProperty = new(@"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8})\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
@@ -46,10 +46,13 @@ public static class RulesEngine
 
         var escaper = Escaper.For(output.Escapes, DefaultEscapeBase(output.Slot));
         var sb = new StringBuilder();
+        int prefixEnd = -1;
         foreach (var piece in pieces)
         {
-            if (piece.Context is { } context) escaper.Escape(piece.Text, context, sb.Length == 0 || sb[^1] == '\n', sb);
+            bool lineStart = sb.Length == 0 || sb[^1] == '\n' || sb.Length == prefixEnd;
+            if (piece.Context is { } context) escaper.Escape(piece.Text, context, lineStart, sb);
             else sb.Append(piece.Text);
+            if (piece.LinePrefix && lineStart) prefixEnd = sb.Length;
         }
 
         string content = sb.ToString().Trim('\r', '\n');
@@ -101,7 +104,11 @@ public static class RulesEngine
                     Block(into, "pre", [new Piece(code, EscapeContext.Code)]);
                     break;
 
-                case "blockquote" or "table" or "tr" or "td" or "th":
+                case "blockquote":
+                    Block(into, "blockquote", PrefixLines(Inner(node, depth, text), "blockquote:line"));
+                    break;
+
+                case "table" or "tr" or "td" or "th":
                     Block(into, node.Name.ToLowerInvariant(), Inner(node, depth, text));
                     break;
 
@@ -111,7 +118,7 @@ public static class RulesEngine
 
                 case "div" when node.GetAttributeValue("data-panel-type", "") is { Length: > 0 } panelType:
                     string type = PanelTypes.Contains(panelType.ToLowerInvariant()) ? panelType.ToLowerInvariant() : "info";
-                    Block(into, "panel", Inner(node, depth, text), ("type", Literal(type)), ("emoji", Literal(PanelHtml.StyleFor(type).Emoji)));
+                    Block(into, "panel", PrefixLines(Inner(node, depth, text), "panel:line"),("type", Literal(type)), ("emoji", Literal(PanelHtml.StyleFor(type).Emoji)));
                     break;
 
                 case "strong" or "b": Mark(into, "strong", Inner(node, depth, text)); break;
@@ -143,6 +150,38 @@ public static class RulesEngine
         }
 
         private static List<Piece> Literal(string text) => [new Piece(text, null)];
+
+        // Writes the key's prefix at the start of every line of the content; an empty line gets it without trailing
+        // spaces ("> > " nests to ">" on blank lines). Line breaks before and after the content stay unprefixed, so the
+        // block template decides the spacing around it.
+        private List<Piece> PrefixLines(List<Piece> content, string key)
+        {
+            if (!output.Blocks.TryGetValue(key, out var prefix) || prefix.Length == 0) return content;
+
+            string all = string.Concat(content.Select(p => p.Text));
+            int lead = all.Length - all.TrimStart('\r', '\n').Length, trail = all.Length - all.TrimEnd('\r', '\n').Length;
+            if (lead == all.Length) return content;
+
+            var result = Slice(content, 0, lead);
+            bool atLineStart = true;
+            foreach (var piece in Slice(content, lead, all.Length - trail))
+            {
+                int pos = 0;
+                while (pos < piece.Text.Length)
+                {
+                    int newline = piece.Text.IndexOf('\n', pos);
+                    int end = newline < 0 ? piece.Text.Length : newline + 1;
+                    string segment = piece.Text[pos..end];
+                    if (atLineStart)
+                        result.Add(new Piece(segment.TrimStart('\r') == "\n" ? prefix.TrimEnd() : prefix, null, LinePrefix: true));
+                    result.Add(piece with { Text = segment });
+                    atLineStart = newline >= 0;
+                    pos = end;
+                }
+            }
+            result.AddRange(Slice(content, all.Length - trail, all.Length));
+            return result;
+        }
 
         // Background outside, text colour inside, when one element carries both.
         private void Colored(HtmlNode node, List<Piece> into, int depth, EscapeContext text)
