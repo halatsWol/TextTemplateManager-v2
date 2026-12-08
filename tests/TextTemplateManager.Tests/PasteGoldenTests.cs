@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using TextTemplateManager.Common;
+using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Services.Pasting;
 using Xunit;
@@ -10,7 +11,8 @@ namespace TextTemplateManager.Tests;
 
 /// <summary>Recorded output of every paste mode for the templates in Fixtures/Paste/input: the clipboard
 /// payloads of a desktop paste and what the browser connector receives. Any difference fails. Set
-/// TTM_UPDATE_GOLDEN=1 to record the current output instead; only do that when a change is intended.</summary>
+/// TTM_UPDATE_GOLDEN=1 to record the current output instead; only do that when a change is intended. The core profiles
+/// and Auto are held to the same recordings and never record.</summary>
 public class PasteGoldenTests
 {
     static PasteGoldenTests() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -37,6 +39,29 @@ public class PasteGoldenTests
         return data;
     }
 
+    // The mode each core profile replaces; HTML/Jira becomes marflow.html-atlassian, which isn't a core profile.
+    private static readonly Dictionary<PasteMode, string> CoreFor = new()
+    {
+        [PasteMode.Plaintext] = ProfileIds.Plaintext,
+        [PasteMode.Markdown] = ProfileIds.Markdown,
+        [PasteMode.RTF] = ProfileIds.Rtf,
+        [PasteMode.HTML] = ProfileIds.Html,
+    };
+
+    public static TheoryData<string, PasteMode> ProfileCases()
+    {
+        var data = new TheoryData<string, PasteMode>();
+        foreach (var file in Directory.GetFiles(Path.Combine(Root(), "input"), "*.html").Order(StringComparer.Ordinal))
+            foreach (var mode in CoreFor.Keys.Append(PasteMode.Auto))
+                data.Add(Path.GetFileNameWithoutExtension(file), mode);
+        return data;
+    }
+
+    // Auto with its default text format, plain text, as every mode was recorded before profiles.
+    private static PasteOutput RenderProfile(string html, PasteMode mode) => mode == PasteMode.Auto
+        ? ProfileRenderer.Default.RenderAuto(html, AutoTextFormat.Plaintext)
+        : ProfileRenderer.Default.Render(CoreProfiles.Bundled[CoreFor[mode]], html);
+
     private static string Input(string fixture) =>
         File.ReadAllText(Path.Combine(Root(), "input", fixture + ".html"), Encoding.UTF8);
 
@@ -45,15 +70,7 @@ public class PasteGoldenTests
     public void Clipboard_payloads_match_the_recorded_output(string fixture, PasteMode mode)
     {
         var (html, plainText) = PasteService.PrepareContent(Input(fixture));
-        var parts = new Dictionary<string, string>();
-        foreach (var (format, bytes) in PasteService.BuildFormatsForMode(html, plainText, mode))
-        {
-            if (format == CfUnicodeText) parts["text"] = Decode(bytes, Encoding.Unicode, 2);
-            else if (format == CfHtml) parts["html"] = Decode(bytes, Encoding.UTF8, 1);
-            else if (format == CfRtf) parts["rtf"] = Decode(bytes, Encoding.GetEncoding(1252), 1);
-            else Assert.Fail($"unexpected clipboard format {format}");
-        }
-        Verify(fixture, $"{mode}.clipboard", parts);
+        Verify(fixture, $"{mode}.clipboard", Decode(PasteService.BuildFormatsForMode(html, plainText, mode)));
     }
 
     [Theory]
@@ -65,13 +82,43 @@ public class PasteGoldenTests
         Verify(fixture, $"{mode}.connector", new Dictionary<string, string> { ["type"] = contentType, ["content"] = content });
     }
 
+    [Theory]
+    [MemberData(nameof(ProfileCases))]
+    public void Core_profiles_give_the_recorded_clipboard_payloads(string fixture, PasteMode mode)
+    {
+        var (html, _) = PasteService.PrepareContent(Input(fixture));
+        Verify(fixture, $"{mode}.clipboard", Decode(PasteService.BuildFormats(RenderProfile(html, mode))), record: false);
+    }
+
+    [Theory]
+    [MemberData(nameof(ProfileCases))]
+    public void Core_profiles_give_the_recorded_connector_rendering(string fixture, PasteMode mode)
+    {
+        var (html, _) = PasteService.PrepareContent(HtmlSanitizer.Sanitize(Input(fixture)));
+        var output = RenderProfile(html, mode);
+        Verify(fixture, $"{mode}.connector", new Dictionary<string, string> { ["type"] = output.ContentType, ["content"] = output.PrimaryContent }, record: false);
+    }
+
+    private static Dictionary<string, string> Decode(Dictionary<uint, byte[]> formats)
+    {
+        var parts = new Dictionary<string, string>();
+        foreach (var (format, bytes) in formats)
+        {
+            if (format == CfUnicodeText) parts["text"] = Decode(bytes, Encoding.Unicode, 2);
+            else if (format == CfHtml) parts["html"] = Decode(bytes, Encoding.UTF8, 1);
+            else if (format == CfRtf) parts["rtf"] = Decode(bytes, Encoding.GetEncoding(1252), 1);
+            else Assert.Fail($"unexpected clipboard format {format}");
+        }
+        return parts;
+    }
+
     private static string Decode(byte[] bytes, Encoding encoding, int terminatorBytes)
     {
         Assert.True(bytes.Length >= terminatorBytes && bytes[^terminatorBytes..].All(b => b == 0), "payload lacks its null terminator");
         return encoding.GetString(bytes, 0, bytes.Length - terminatorBytes);
     }
 
-    private static void Verify(string fixture, string prefix, Dictionary<string, string> parts)
+    private static void Verify(string fixture, string prefix, Dictionary<string, string> parts, bool record = true)
     {
         string dir = Path.Combine(Root(), "expected", fixture);
         var recorded = Directory.Exists(dir)
@@ -80,6 +127,7 @@ public class PasteGoldenTests
 
         if (Update)
         {
+            if (!record) return;
             Directory.CreateDirectory(dir);
             foreach (var stale in recorded.Except(parts.Keys))
                 File.Delete(Path.Combine(dir, $"{prefix}.{stale}.txt"));

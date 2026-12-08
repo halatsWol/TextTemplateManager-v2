@@ -74,6 +74,7 @@ BaseItem "1" o-- "*" BaseItem : Children
 class AppSettings <<ObservableObject>> {
   +DefaultPasteMode : PasteMode
   +PasteWindowHotkey : string
+  +AutoTextFormat : AutoTextFormat
   +HideCrossAreaShortcutWarnings : bool
   +BrowserConnectorEnabled : bool
   +BrowserConnectorPort : int

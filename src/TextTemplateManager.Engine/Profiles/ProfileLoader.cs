@@ -37,6 +37,7 @@ public static class ProfileLoader
     internal static readonly string[] CodepointFields = ["range", "format"];
     internal static readonly string[] PartFields = ["slot", "from", "fallback"];
     internal static readonly string[] BasisFields = ["id", "version"];
+    internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes", "blankLines", "header", "footer"];
     internal static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
     internal static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
 
@@ -206,9 +207,16 @@ public static class ProfileLoader
 
         var escapes = o.Object("escapes", EscapeFields) is { } e ? ReadEscapes(e) : null;
 
+        BuiltinConverters.Builtin? converter = null;
         if (engine == OutputEngine.Builtin)
         {
-            foreach (var field in new[] { "blocks", "inline" })
+            if (!BuiltinConverters.All.TryGetValue(builtin!, out converter))
+                o.Error(ProfileErrorCode.InvalidValue, "engine", engineText);
+            else if (slot is not null && slot != converter.Slot)
+                o.Error(ProfileErrorCode.SlotMismatch, "engine", $"{engineText} fills the {converter.Slot.ToString().ToLowerInvariant()} slot");
+
+            // A converter takes its options only; the rules engine's fields would be silently ignored.
+            foreach (var field in BuiltinExcluded)
                 if (o.Has(field)) o.Error(ProfileErrorCode.NotAllowedHere, field, "not with a builtin engine");
         }
         else if (engine is not null && o.Has("options"))
@@ -225,8 +233,15 @@ public static class ProfileLoader
         JsonElement? options = null;
         if (o.Get("options") is { } opt)
         {
-            if (opt.ValueKind == JsonValueKind.Object) options = opt.Clone();
-            else o.Error(ProfileErrorCode.WrongType, "options", "object");
+            if (opt.ValueKind != JsonValueKind.Object) o.Error(ProfileErrorCode.WrongType, "options", "object");
+            else
+            {
+                options = opt.Clone();
+                if (converter is not null && o.Object("options", converter.Options.Keys.ToArray(), unknown: ProfileErrorCode.UnknownKey) is { } set)
+                    foreach (var (name, allowed) in converter.Options)
+                        if (set.String(name) is { } value && !allowed.Contains(value))
+                            set.Error(ProfileErrorCode.InvalidValue, name, value);
+            }
         }
 
         if (slot is null || engine is null) return null;

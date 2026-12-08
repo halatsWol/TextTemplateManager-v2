@@ -48,9 +48,12 @@ namespace TextTemplateManager.Engine
 
         /// <summary>
         /// Converts editor HTML to reasonable plain text: block elements and &lt;br&gt; become
-        /// line breaks, remaining tags are stripped, and entities are decoded.
+        /// line breaks, remaining tags are stripped, and entities are decoded. Runs of blank lines are merged into one.
         /// </summary>
-        public static string ToPlainText(string? html)
+        public static string ToPlainText(string? html) => ToPlainText(html, mergeBlankLines: true);
+
+        /// <param name="mergeBlankLines">False keeps blank lines as they are (marflow.plaintext's blankLines option).</param>
+        public static string ToPlainText(string? html, bool mergeBlankLines)
         {
             if (string.IsNullOrWhiteSpace(html)) return string.Empty;
 
@@ -60,7 +63,7 @@ namespace TextTemplateManager.Engine
             text = AnyTag.Replace(text, string.Empty);
             text = WebUtility.HtmlDecode(text);
             text = text.Replace("\r\n", "\n").Replace('\r', '\n');
-            text = ManyNewlines.Replace(text, "\n\n");
+            if (mergeBlankLines) text = ManyNewlines.Replace(text, "\n\n");
             return text.Trim();
         }
 

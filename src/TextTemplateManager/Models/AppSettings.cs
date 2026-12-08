@@ -8,6 +8,12 @@ public partial class AppSettings : ObservableObject
     [ObservableProperty] public partial PasteMode DefaultPasteMode { get; set; } = PasteMode.Auto;
     [ObservableProperty] public partial string PasteWindowHotkey { get; set; } = "Shift+Alt+Y";
 
+    // Which text Auto puts next to HTML and RTF: plain text (as before profiles) or Markdown. For this PC only; written
+    // only when Markdown, so settings files without it keep their format.
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial Engine.Profiles.AutoTextFormat AutoTextFormat { get; set; } = Engine.Profiles.AutoTextFormat.Plaintext;
+
     // When on, hides the dismissible cross-area shortcut warnings (the same shortcut used in local +
     // sync, or across sync folders). Same-area duplicate conflicts still block. Off by default.
     [ObservableProperty] public partial bool HideCrossAreaShortcutWarnings { get; set; } = false;

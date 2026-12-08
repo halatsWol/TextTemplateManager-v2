@@ -65,6 +65,25 @@ public class ProfileSchemaTests
     }
 
     [Fact]
+    public void The_schema_knows_the_same_builtin_converters_and_options_as_the_engine()
+    {
+        var engines = Resolve("$defs/output/properties/engine/enum")!.AsArray().Select(n => (string)n!).Where(e => e.StartsWith("builtin:"));
+        Assert.Equal(Sorted(BuiltinConverters.All.Keys.Select(k => "builtin:" + k)), Sorted(engines));
+
+        var rules = Resolve("$defs/output/allOf")!.AsArray()
+            .Where(r => ((string?)r!["if"]?["properties"]?["engine"]?["const"])?.StartsWith("builtin:") == true)
+            .ToDictionary(r => ((string)r!["if"]!["properties"]!["engine"]!["const"]!)["builtin:".Length..], r => r!["then"]!["properties"]!);
+        foreach (var (name, builtin) in BuiltinConverters.All)
+        {
+            Assert.Equal(builtin.Slot.ToString().ToLowerInvariant(), (string)rules[name]["slot"]!["const"]!);
+            var options = rules[name]["options"]!["properties"]?.AsObject() ?? new JsonObject();
+            Assert.Equal(Sorted(builtin.Options.Keys), Sorted(options.Select(o => o.Key)));
+            foreach (var (option, values) in builtin.Options)
+                Assert.Equal(values, options[option]!["enum"]!.AsArray().Select(n => (string)n!));
+        }
+    }
+
+    [Fact]
     public void The_block_and_inline_descriptions_list_their_placeholders()
     {
         foreach (var (group, keys) in new[] { ("blocks", ProfileLoader.BlockPlaceholders), ("inline", ProfileLoader.InlinePlaceholders) })
@@ -80,7 +99,12 @@ public class ProfileSchemaTests
         Xurrent,
         Composite,
         Core,
-        Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; }),
+        CoreProfiles.BundledJson(ProfileIds.Plaintext),
+        CoreProfiles.BundledJson(ProfileIds.Markdown),
+        CoreProfiles.BundledJson(ProfileIds.Rtf),
+        CoreProfiles.BundledJson(ProfileIds.Html),
+        Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("options"); }),
+        Edit(Core, j => Output(j)["options"]!["blankLines"] = "keep"),
         Edit(Xurrent, j =>
         {
             j["$schema"] = "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json";
@@ -158,6 +182,14 @@ public class ProfileSchemaTests
         { "auto part", Edit(Composite, j => j["compose"]![2]!["from"] = "marflow.auto") },
         { "text part falls back to html", Edit(Composite, j => j["compose"]![2]!["fallback"] = "marflow.html") },
         { "html part falls back to auto", Edit(Composite, j => j["compose"]![0]!["fallback"] = "marflow.auto") },
+        { "unknown builtin", Edit(Core, j => Output(j)["engine"] = "builtin:pdf") },
+        { "builtin in another slot", Edit(Core, j => Output(j)["slot"] = "html") },
+        { "unknown builtin option", Edit(Core, j => Output(j)["options"]!["wrap"] = "80") },
+        { "builtin option outside its set", Edit(Core, j => Output(j)["options"]!["blankLines"] = "collapse") },
+        { "option of another builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:markdown"; }) },
+        { "escapes on a builtin", Edit(Core, j => Output(j)["escapes"] = new JsonObject()) },
+        { "blank lines on a builtin", Edit(Core, j => Output(j)["blankLines"] = "keep") },
+        { "header on a builtin", Edit(Core, j => Output(j)["header"] = "") },
         { "basedOn without version", Edit(Xurrent, j => j["basedOn"] = new JsonObject { ["id"] = "marflow.markdown" }) },
     };
 

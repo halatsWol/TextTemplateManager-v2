@@ -276,9 +276,29 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +For(escapes, defaultBase) : Escaper
     +Escape(text, context, atLineStart)
   }
+  class CoreProfiles {
+    +Bundled : CoreProfiles
+  }
+  class BuiltinConverters <<static>> {
+    +Run(output, html) : string
+  }
+  class ProfileRenderer {
+    +Render(profile, html) : PasteOutput
+    +RenderAuto(html, textFormat) : PasteOutput
+  }
+  class PasteOutput <<record>>
   ProfileLoader ..> PasteProfile : validated file
   RulesEngine ..> PasteProfile : rules output
   RulesEngine ..> Escaper : one pass at the end
+  CoreProfiles ..> ProfileLoader : bundled files
+  ProfileRenderer ..> CoreProfiles : Auto, text next to HTML/RTF
+  ProfileRenderer ..> RulesEngine
+  ProfileRenderer ..> BuiltinConverters
+  ProfileRenderer ..> PasteOutput
+  BuiltinConverters ..> HtmlToMarkdown
+  BuiltinConverters ..> HtmlToRtfHelper
+  BuiltinConverters ..> PanelHtml
+  BuiltinConverters ..> HtmlUtils
 }
 
 PasteService ..> WindowHelper

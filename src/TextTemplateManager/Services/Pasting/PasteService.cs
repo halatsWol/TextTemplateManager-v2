@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TextTemplateManager.Common;
 using TextTemplateManager.Engine;
+using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
 
 namespace TextTemplateManager.Services.Pasting
@@ -171,6 +172,16 @@ namespace TextTemplateManager.Services.Pasting
                     formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
                     break;
             }
+            return formats;
+        }
+
+        /// <summary>The clipboard payloads of a profile's output: text always, HTML and RTF when the profile filled them.</summary>
+        internal static Dictionary<uint, byte[]> BuildFormats(PasteOutput output)
+        {
+            var formats = new Dictionary<uint, byte[]>();
+            if (!string.IsNullOrEmpty(output.Html)) formats[CfHtml] = Utf8Bytes(BuildCfHtml(output.Html));
+            if (!string.IsNullOrEmpty(output.Rtf)) formats[CfRtf] = RtfBytes(output.Rtf);
+            formats[CF_UNICODETEXT] = UnicodeBytes(output.Text);
             return formats;
         }
 

@@ -90,9 +90,8 @@
       "properties": {
         "slot": { "enum": ["text", "html", "rtf"] },
         "engine": {
-          "description": "rules, html (the built-in HTML writer with changes) or builtin:<name> (a core converter with options).",
-          "type": "string",
-          "pattern": "^(rules|html|builtin:[a-z0-9-]+)$"
+          "description": "rules, html (the built-in HTML writer with changes) or builtin:<name> (a core converter with options): builtin:plaintext and builtin:markdown fill the text slot, builtin:rtf the rtf slot, builtin:html the html slot.",
+          "enum": ["rules", "html", "builtin:plaintext", "builtin:markdown", "builtin:rtf", "builtin:html"]
         },
         "escapes": { "$ref": "#/$defs/escapes" },
         "blocks": {
@@ -145,8 +144,32 @@
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "pattern": "^builtin:" } } },
-          "then": { "properties": { "blocks": false, "inline": false } },
+          "then": { "properties": { "blocks": false, "inline": false, "escapes": false, "blankLines": false, "header": false, "footer": false } },
           "else": { "properties": { "options": false } }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:plaintext" } } },
+          "then": {
+            "properties": {
+              "slot": { "const": "text" },
+              "options": {
+                "additionalProperties": false,
+                "properties": { "blankLines": { "description": "merge (default): runs of blank lines become one; keep: as they are.", "enum": ["merge", "keep"] } }
+              }
+            }
+          }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:markdown" } } },
+          "then": { "properties": { "slot": { "const": "text" }, "options": { "additionalProperties": false } } }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:rtf" } } },
+          "then": { "properties": { "slot": { "const": "rtf" }, "options": { "additionalProperties": false } } }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:html" } } },
+          "then": { "properties": { "slot": { "const": "html" }, "options": { "additionalProperties": false } } }
         }
       ]
     },

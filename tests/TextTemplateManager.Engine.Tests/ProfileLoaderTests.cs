@@ -276,7 +276,7 @@ public class ProfileLoaderTests
     {
         string json = Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; });
         AssertRefused(json, ProfileErrorCode.MissingField, "fallback");
-        AssertLoads(Edit(json, j => { j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; }));
+        AssertLoads(Edit(json, j => { j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("options"); }));
     }
 
     [Theory]
@@ -333,6 +333,32 @@ public class ProfileLoaderTests
     [InlineData("inline", "a", "{text}")]
     public void A_placeholder_the_key_does_not_have_is_refused(string group, string key, string template) =>
         AssertRefused(Edit(Xurrent, j => Output(j)[group]![key] = template), ProfileErrorCode.UnknownPlaceholder, $"output.{group}.{key}");
+
+    [Fact]
+    public void A_builtin_must_exist_and_fill_its_own_slot()
+    {
+        AssertRefused(Edit(Core, j => Output(j)["engine"] = "builtin:pdf"), ProfileErrorCode.InvalidValue, "output.engine");
+        AssertRefused(Edit(Core, j => Output(j)["slot"] = "rtf"), ProfileErrorCode.SlotMismatch, "output.engine");
+        AssertLoads(Edit(Core, j => { Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; Output(j).Remove("options"); }));
+    }
+
+    [Theory]
+    [InlineData("escapes", "{}")]
+    [InlineData("blankLines", "\"keep\"")]
+    [InlineData("header", "\"\"")]
+    [InlineData("footer", "\"x\"")]
+    public void A_builtin_takes_no_rules_engine_fields(string field, string value) =>
+        AssertRefused(Edit(Core, j => Output(j)[field] = JsonNode.Parse(value)), ProfileErrorCode.NotAllowedHere, $"output.{field}");
+
+    [Fact]
+    public void A_builtin_takes_only_its_own_options_and_values()
+    {
+        Assert.Equal("keep", AssertLoads(Edit(Core, j => Output(j)["options"]!["blankLines"] = "keep")).Output!.Options!.Value.GetProperty("blankLines").GetString());
+        AssertLoads(Edit(Core, j => Output(j).Remove("options")));
+        AssertRefused(Edit(Core, j => Output(j)["options"]!["wrap"] = "80"), ProfileErrorCode.UnknownKey, "output.options.wrap");
+        AssertRefused(Edit(Core, j => Output(j)["options"]!["blankLines"] = "collapse"), ProfileErrorCode.InvalidValue, "output.options.blankLines");
+        AssertRefused(Edit(Core, j => Output(j)["engine"] = "builtin:markdown"), ProfileErrorCode.UnknownKey, "output.options.blankLines");
+    }
 
     [Fact]
     public void Header_and_footer_are_plain_text()
