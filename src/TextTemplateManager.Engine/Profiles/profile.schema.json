@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+  "title": "TextTemplateManager paste profile",
+  "description": "One profile.json: a single profile with one output, or a composite that fills slots from other profiles. The app checks more than this schema (placeholders per key, names reserved for Auto, signatures).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "name", "version", "formatVersion", "minAppVersion"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "Lowercase segments of a-z, 0-9 and -, separated by dots: <prefix>.<name>, composites <prefix>.composite.<name>. The prefix marflow is reserved for official profiles.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+      "not": { "const": "marflow.auto" }
+    },
+    "kind": { "enum": ["single", "composite"] },
+    "name": {
+      "description": "Display name. Never \"Auto\", in any case and any UI language.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "description": { "description": "One line for the catalog and Settings.", "type": "string", "pattern": "\\S" },
+    "targets": {
+      "description": "Systems whose editors use this style, for example \"Atlassian Jira Cloud\". Official product names, never translated.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "\\S" }
+    },
+    "version": { "description": "Version of the profile itself.", "$ref": "#/$defs/version" },
+    "formatVersion": { "description": "Profile file format the app must understand.", "enum": [1] },
+    "minAppVersion": { "description": "Oldest TextTemplateManager version that may use this profile.", "$ref": "#/$defs/version" },
+    "fallback": {
+      "description": "What is pasted while this profile is missing. Core profiles have none.",
+      "enum": ["marflow.plaintext", "marflow.markdown", "marflow.rtf", "marflow.html", "marflow.auto"]
+    },
+    "output": { "$ref": "#/$defs/output" },
+    "compose": {
+      "description": "The slots of a composite, each from another profile.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "basedOn": {
+      "description": "The official profile this custom one was duplicated from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$" },
+        "version": { "$ref": "#/$defs/version" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["kind"], "properties": { "kind": { "const": "single" } } },
+      "then": {
+        "required": ["output"],
+        "properties": {
+          "id": { "pattern": "^[a-z0-9-]+\\.(?!composite$)[a-z0-9-]+$" },
+          "fallback": { "enum": ["marflow.plaintext", "marflow.markdown", "marflow.rtf", "marflow.html"] },
+          "compose": false
+        }
+      }
+    },
+    {
+      "if": { "required": ["kind"], "properties": { "kind": { "const": "composite" } } },
+      "then": {
+        "required": ["compose"],
+        "properties": {
+          "id": { "pattern": "^[a-z0-9-]+\\.composite\\.[a-z0-9-]+$" },
+          "output": false
+        }
+      }
+    },
+    {
+      "if": { "required": ["id"], "properties": { "id": { "enum": ["marflow.plaintext", "marflow.markdown", "marflow.rtf", "marflow.html"] } } },
+      "then": { "properties": { "fallback": false } },
+      "else": { "required": ["fallback"] }
+    }
+  ],
+  "$defs": {
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "template": { "type": "string" },
+    "output": {
+      "description": "The one clipboard output of a single profile.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "engine"],
+      "properties": {
+        "slot": { "enum": ["text", "html", "rtf"] },
+        "engine": {
+          "description": "rules, html (the built-in HTML writer with changes) or builtin:<name> (a core converter with options).",
+          "type": "string",
+          "pattern": "^(rules|html|builtin:[a-z0-9-]+)$"
+        },
+        "escapes": { "$ref": "#/$defs/escapes" },
+        "blocks": {
+          "description": "Template per block element. {content} is the converted inner content; an element without a template keeps its {content}.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "p": { "$ref": "#/$defs/template", "description": "{content}" },
+            "p:empty": { "$ref": "#/$defs/template", "description": "An empty paragraph; no placeholders." },
+            "h": { "$ref": "#/$defs/template", "description": "{content}, {level}, {hashes}" },
+            "li:ul": { "$ref": "#/$defs/template", "description": "{content}, {indent}, {n}" },
+            "li:ol": { "$ref": "#/$defs/template", "description": "{content}, {indent}, {n}" },
+            "blockquote": { "$ref": "#/$defs/template", "description": "{content}" },
+            "pre": { "$ref": "#/$defs/template", "description": "{content}" },
+            "table": { "$ref": "#/$defs/template", "description": "{content}" },
+            "tr": { "$ref": "#/$defs/template", "description": "{content}" },
+            "td": { "$ref": "#/$defs/template", "description": "{content}" },
+            "th": { "$ref": "#/$defs/template", "description": "{content}" },
+            "hr": { "$ref": "#/$defs/template", "description": "No placeholders." },
+            "br": { "$ref": "#/$defs/template", "description": "No placeholders." },
+            "panel": { "$ref": "#/$defs/template", "description": "{content}, {type}, {emoji}" }
+          }
+        },
+        "inline": {
+          "description": "Template per inline mark. {content} is the converted inner content.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strong": { "$ref": "#/$defs/template", "description": "{content}" },
+            "em": { "$ref": "#/$defs/template", "description": "{content}" },
+            "u": { "$ref": "#/$defs/template", "description": "{content}" },
+            "s": { "$ref": "#/$defs/template", "description": "{content}" },
+            "code": { "$ref": "#/$defs/template", "description": "{content}" },
+            "a": { "$ref": "#/$defs/template", "description": "{content}, {href}" },
+            "color": { "$ref": "#/$defs/template", "description": "{content}, {color}" },
+            "background": { "$ref": "#/$defs/template", "description": "{content}, {color}" }
+          }
+        },
+        "blankLines": { "description": "Keep blank lines as they are, or merge runs of them.", "enum": ["keep", "merge"] },
+        "header": { "description": "Text written before the content; no placeholders.", "type": "string" },
+        "footer": { "description": "Text written after the content; no placeholders.", "type": "string" },
+        "options": { "description": "Settings of a builtin: converter.", "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "html" } } },
+          "then": { "properties": { "slot": { "const": "html" } } }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "pattern": "^builtin:" } } },
+          "then": { "properties": { "blocks": false, "inline": false } },
+          "else": { "properties": { "options": false } }
+        }
+      ]
+    },
+    "escapes": {
+      "description": "Escape rules: a built-in base set plus own rules, applied in one pass, longest match first.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "extends": { "enum": ["none", "markdown", "html", "xml", "rtf"] },
+        "remove": { "description": "Rules of the base set to drop, by their match.", "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "text": { "$ref": "#/$defs/rules" },
+        "url": { "$ref": "#/$defs/rules" },
+        "attribute": { "$ref": "#/$defs/rules" },
+        "code": { "$ref": "#/$defs/rules" },
+        "codepoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["range", "format"],
+            "properties": {
+              "range": { "description": "U+XXXX-U+YYYY", "type": "string", "pattern": "^U\\+[0-9A-Fa-f]{1,6}-U\\+[0-9A-Fa-f]{1,6}$" },
+              "format": { "description": "{dec}, {hex}, {char}", "type": "string", "pattern": "\\S" }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["match", "replace"],
+        "properties": {
+          "match": { "description": "Literal text to find.", "type": "string", "minLength": 1 },
+          "replace": { "type": "string" },
+          "atLineStart": { "description": "Only at the start of a line.", "type": "boolean" }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "from"],
+      "properties": {
+        "slot": { "enum": ["text", "html", "rtf"] },
+        "from": {
+          "description": "Any single profile that produces this slot's format; never a composite.",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.(?!composite$)[a-z0-9-]+$",
+          "not": { "const": "marflow.auto" }
+        },
+        "fallback": { "description": "Used while the part is missing; must produce the slot's format." }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["slot"], "properties": { "slot": { "const": "text" } } },
+          "then": { "properties": { "fallback": { "enum": ["marflow.plaintext", "marflow.markdown"] } } }
+        },
+        {
+          "if": { "required": ["slot"], "properties": { "slot": { "const": "html" } } },
+          "then": { "properties": { "fallback": { "const": "marflow.html" } } }
+        },
+        {
+          "if": { "required": ["slot"], "properties": { "slot": { "const": "rtf" } } },
+          "then": { "properties": { "fallback": { "const": "marflow.rtf" } } }
+        }
+      ]
+    }
+  }
+}

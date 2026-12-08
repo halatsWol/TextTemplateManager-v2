@@ -28,20 +28,24 @@ public static class ProfileLoader
         AllowTrailingCommas = true,
     };
 
-    private static readonly string[] TopFields =
+    internal static readonly string[] TopFields =
         ["$schema", "id", "kind", "name", "description", "targets", "version", "formatVersion", "minAppVersion", "fallback", "output", "compose", "basedOn"];
-    private static readonly string[] OutputFields =
+    internal static readonly string[] OutputFields =
         ["slot", "engine", "escapes", "blocks", "inline", "blankLines", "header", "footer", "options"];
-    private static readonly string[] EscapeFields = ["extends", "remove", "text", "url", "attribute", "code", "codepoints"];
-    private static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
-    private static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
+    internal static readonly string[] EscapeFields = ["extends", "remove", "text", "url", "attribute", "code", "codepoints"];
+    internal static readonly string[] RuleFields = ["match", "replace", "atLineStart"];
+    internal static readonly string[] CodepointFields = ["range", "format"];
+    internal static readonly string[] PartFields = ["slot", "from", "fallback"];
+    internal static readonly string[] BasisFields = ["id", "version"];
+    internal static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
+    internal static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
 
     private static readonly Dictionary<string, ProfileKind> Kinds = new() { ["single"] = ProfileKind.Single, ["composite"] = ProfileKind.Composite };
     private static readonly Dictionary<string, ProfileSlot> Slots = new() { ["text"] = ProfileSlot.Text, ["html"] = ProfileSlot.Html, ["rtf"] = ProfileSlot.Rtf };
     private static readonly Dictionary<string, BlankLines> BlankLineModes = new() { ["keep"] = Profiles.BlankLines.Keep, ["merge"] = Profiles.BlankLines.Merge };
 
     // Placeholders each template key may use; {content} is the converted inner content.
-    private static readonly Dictionary<string, string[]> BlockPlaceholders = new()
+    internal static readonly Dictionary<string, string[]> BlockPlaceholders = new()
     {
         ["p"] = ["content"],
         ["p:empty"] = [],
@@ -58,7 +62,7 @@ public static class ProfileLoader
         ["br"] = [],
         ["panel"] = ["content", "type", "emoji"],
     };
-    private static readonly Dictionary<string, string[]> InlinePlaceholders = new()
+    internal static readonly Dictionary<string, string[]> InlinePlaceholders = new()
     {
         ["strong"] = ["content"],
         ["em"] = ["content"],
@@ -147,7 +151,7 @@ public static class ProfileLoader
         }
 
         ProfileBasis? basedOn = null;
-        if (top.Object("basedOn", ["id", "version"]) is { } b)
+        if (top.Object("basedOn", BasisFields) is { } b)
         {
             string? baseId = b.String("id", required: true);
             if (baseId is not null && !ProfileIds.IsWellFormed(baseId)) b.Error(ProfileErrorCode.InvalidId, "id", baseId);
@@ -259,7 +263,7 @@ public static class ProfileLoader
             var rules = new List<EscapeRule>();
             foreach (var item in e.Array(context) ?? [])
             {
-                if (item.Object(["match", "replace", "atLineStart"]) is not { } r) continue;
+                if (item.Object(RuleFields) is not { } r) continue;
                 string? match = r.String("match", required: true, blankOk: true);
                 string? replace = r.String("replace", required: true, emptyOk: true);
                 bool atLineStart = r.Bool("atLineStart") ?? false;
@@ -271,7 +275,7 @@ public static class ProfileLoader
         var codepoints = new List<CodepointRule>();
         foreach (var item in e.Array("codepoints") ?? [])
         {
-            if (item.Object(["range", "format"]) is not { } c) continue;
+            if (item.Object(CodepointFields) is not { } c) continue;
             string? range = c.String("range", required: true);
             string? format = c.String("format", required: true);
             if (format is not null) CheckPlaceholders(c, "format", format, CodepointPlaceholders);
@@ -301,7 +305,7 @@ public static class ProfileLoader
         var seen = new HashSet<ProfileSlot>();
         foreach (var item in items)
         {
-            if (item.Object(["slot", "from", "fallback"]) is not { } p) continue;
+            if (item.Object(PartFields) is not { } p) continue;
             var slot = p.Enum("slot", Slots, required: true);
             if (slot is not null && !seen.Add(slot.Value)) p.Error(ProfileErrorCode.DuplicateSlot, "slot", slot.Value.ToString().ToLowerInvariant());
 
