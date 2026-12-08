@@ -103,8 +103,10 @@ public class ProfileSchemaTests
         CoreProfiles.BundledJson(ProfileIds.Markdown),
         CoreProfiles.BundledJson(ProfileIds.Rtf),
         CoreProfiles.BundledJson(ProfileIds.Html),
-        Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("options"); }),
-        Edit(Core, j => Output(j)["options"]!["blankLines"] = "keep"),
+        Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("blankLines"); }),
+        Edit(Core, j => Output(j)["blankLines"] = "keep"),
+        Edit(Core, j => { Output(j)["header"] = "Hi\n"; Output(j)["footer"] = "\n--"; }),
+        Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:html"; Output(j)["slot"] = "html"; Output(j)["header"] = "<p>Hi</p>"; }),
         Edit(Xurrent, j =>
         {
             j["$schema"] = "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json";
@@ -184,12 +186,13 @@ public class ProfileSchemaTests
         { "html part falls back to auto", Edit(Composite, j => j["compose"]![0]!["fallback"] = "marflow.auto") },
         { "unknown builtin", Edit(Core, j => Output(j)["engine"] = "builtin:pdf") },
         { "builtin in another slot", Edit(Core, j => Output(j)["slot"] = "html") },
-        { "unknown builtin option", Edit(Core, j => Output(j)["options"]!["wrap"] = "80") },
-        { "builtin option outside its set", Edit(Core, j => Output(j)["options"]!["blankLines"] = "collapse") },
-        { "option of another builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:markdown"; }) },
+        { "unknown builtin option", Edit(Core, j => Output(j)["options"] = new JsonObject { ["wrap"] = "80" }) },
+        { "blank lines as a builtin option", Edit(Core, j => Output(j)["options"] = new JsonObject { ["blankLines"] = "merge" }) },
         { "escapes on a builtin", Edit(Core, j => Output(j)["escapes"] = new JsonObject()) },
-        { "blank lines on a builtin", Edit(Core, j => Output(j)["blankLines"] = "keep") },
-        { "header on a builtin", Edit(Core, j => Output(j)["header"] = "") },
+        { "blank lines on the html builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:html"; Output(j)["slot"] = "html"; }) },
+        { "blank lines on the rtf builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; }) },
+        { "header on the rtf builtin", Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; Output(j)["header"] = ""; }) },
+        { "footer on the rtf builtin", Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; Output(j)["footer"] = "x"; }) },
         { "basedOn without version", Edit(Xurrent, j => j["basedOn"] = new JsonObject { ["id"] = "marflow.markdown" }) },
     };
 

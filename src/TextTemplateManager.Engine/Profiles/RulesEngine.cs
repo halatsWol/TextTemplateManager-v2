@@ -55,7 +55,12 @@ public static class RulesEngine
             if (piece.LinePrefix && lineStart) prefixEnd = sb.Length;
         }
 
-        string content = sb.ToString().Trim('\r', '\n');
+        return Frame(sb.ToString().Trim('\r', '\n'), output);
+    }
+
+    /// <summary>The output's blankLines, header and footer, applied to finished content; builtin converters get them too.</summary>
+    internal static string Frame(string content, ProfileOutput output)
+    {
         if (output.BlankLines == BlankLines.Merge) content = ManyLineBreaks.Replace(content, "\n\n");
         return (output.Header ?? "") + content + (output.Footer ?? "");
     }

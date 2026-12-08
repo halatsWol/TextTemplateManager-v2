@@ -30,7 +30,7 @@ internal static class Samples
 
     public const string Core = """
         { "id": "marflow.plaintext", "kind": "single", "name": "Plaintext", "version": "1.0.0", "formatVersion": 1,
-          "minAppVersion": "2.9.0", "output": { "slot": "text", "engine": "builtin:plaintext", "options": { "blankLines": "merge" } } }
+          "minAppVersion": "2.9.0", "output": { "slot": "text", "engine": "builtin:plaintext", "blankLines": "merge" } }
         """;
 
     // Parses `json`, applies `change` to it and serialises it again, so each test states only what differs.

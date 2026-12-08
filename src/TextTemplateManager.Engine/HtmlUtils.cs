@@ -52,7 +52,7 @@ namespace TextTemplateManager.Engine
         /// </summary>
         public static string ToPlainText(string? html) => ToPlainText(html, mergeBlankLines: true);
 
-        /// <param name="mergeBlankLines">False keeps blank lines as they are (marflow.plaintext's blankLines option).</param>
+        /// <param name="mergeBlankLines">False keeps blank lines as they are; builtin:plaintext leaves them to the profile's blankLines.</param>
         public static string ToPlainText(string? html, bool mergeBlankLines)
         {
             if (string.IsNullOrWhiteSpace(html)) return string.Empty;

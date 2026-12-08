@@ -37,7 +37,7 @@ public static class ProfileLoader
     internal static readonly string[] CodepointFields = ["range", "format"];
     internal static readonly string[] PartFields = ["slot", "from", "fallback"];
     internal static readonly string[] BasisFields = ["id", "version"];
-    internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes", "blankLines", "header", "footer"];
+    internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes"];
     internal static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
     internal static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
 
@@ -215,9 +215,15 @@ public static class ProfileLoader
             else if (slot is not null && slot != converter.Slot)
                 o.Error(ProfileErrorCode.SlotMismatch, "engine", $"{engineText} fills the {converter.Slot.ToString().ToLowerInvariant()} slot");
 
-            // A converter takes its options only; the rules engine's fields would be silently ignored.
+            // Templates and escapes would be silently ignored by a converter. Blank lines only change text, and text
+            // around the rtf converter's output would break the RTF document it writes.
             foreach (var field in BuiltinExcluded)
                 if (o.Has(field)) o.Error(ProfileErrorCode.NotAllowedHere, field, "not with a builtin engine");
+            if (converter is not null && converter.Slot != ProfileSlot.Text && o.Has("blankLines"))
+                o.Error(ProfileErrorCode.NotAllowedHere, "blankLines", "only with a text builtin");
+            if (converter is not null && converter.Slot == ProfileSlot.Rtf)
+                foreach (var field in new[] { "header", "footer" })
+                    if (o.Has(field)) o.Error(ProfileErrorCode.NotAllowedHere, field, "not with the rtf builtin");
         }
         else if (engine is not null && o.Has("options"))
             o.Error(ProfileErrorCode.NotAllowedHere, "options", "only with a builtin engine");

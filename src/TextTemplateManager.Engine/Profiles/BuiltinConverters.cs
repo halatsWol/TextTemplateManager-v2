@@ -5,7 +5,7 @@ using System.Text.Json;
 namespace TextTemplateManager.Engine.Profiles;
 
 /// <summary>The C# converters a profile can run as engine "builtin:&lt;name&gt;": the core profiles wrap them. A profile
-/// can set their options, not change their code.</summary>
+/// can set their options and the output's blankLines, header and footer, not change their code.</summary>
 public static class BuiltinConverters
 {
     /// <param name="Slot">The one slot the converter's output fits.</param>
@@ -14,9 +14,7 @@ public static class BuiltinConverters
 
     public static readonly IReadOnlyDictionary<string, Builtin> All = new Dictionary<string, Builtin>(StringComparer.Ordinal)
     {
-        ["plaintext"] = new(ProfileSlot.Text,
-            new Dictionary<string, string[]> { ["blankLines"] = ["merge", "keep"] },
-            (html, option) => HtmlUtils.ToPlainText(html, mergeBlankLines: option("blankLines") == "merge")),
+        ["plaintext"] = new(ProfileSlot.Text, new Dictionary<string, string[]>(), (html, _) => HtmlUtils.ToPlainText(html, mergeBlankLines: false)),
         ["markdown"] = new(ProfileSlot.Text, new Dictionary<string, string[]>(), (html, _) => HtmlToMarkdown.Convert(html)),
         ["rtf"] = new(ProfileSlot.Rtf, new Dictionary<string, string[]>(), (html, _) => HtmlConverter.ConvertHtmlToRtf(html)),
         ["html"] = new(ProfileSlot.Html, new Dictionary<string, string[]>(), (html, _) => PanelHtml.ToStyledHtml(html)),
@@ -26,7 +24,7 @@ public static class BuiltinConverters
     {
         if (output.Engine != OutputEngine.Builtin || output.BuiltinName is null || !All.TryGetValue(output.BuiltinName, out var builtin))
             throw new ArgumentException($"not a known builtin output: {output.BuiltinName}", nameof(output));
-        return builtin.Convert(html, name => Option(output.Options, name) ?? builtin.Options[name][0]);
+        return RulesEngine.Frame(builtin.Convert(html, name => Option(output.Options, name) ?? builtin.Options[name][0]), output);
     }
 
     private static string? Option(JsonElement? options, string name) =>

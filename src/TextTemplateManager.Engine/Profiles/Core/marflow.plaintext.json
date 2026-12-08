@@ -10,8 +10,6 @@
   "output": {
     "slot": "text",
     "engine": "builtin:plaintext",
-    "options": {
-      "blankLines": "merge"
-    }
+    "blankLines": "merge"
   }
 }

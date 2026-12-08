@@ -144,20 +144,12 @@
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "pattern": "^builtin:" } } },
-          "then": { "properties": { "blocks": false, "inline": false, "escapes": false, "blankLines": false, "header": false, "footer": false } },
+          "then": { "properties": { "blocks": false, "inline": false, "escapes": false } },
           "else": { "properties": { "options": false } }
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:plaintext" } } },
-          "then": {
-            "properties": {
-              "slot": { "const": "text" },
-              "options": {
-                "additionalProperties": false,
-                "properties": { "blankLines": { "description": "merge (default): runs of blank lines become one; keep: as they are.", "enum": ["merge", "keep"] } }
-              }
-            }
-          }
+          "then": { "properties": { "slot": { "const": "text" }, "options": { "additionalProperties": false } } }
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:markdown" } } },
@@ -165,11 +157,11 @@
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:rtf" } } },
-          "then": { "properties": { "slot": { "const": "rtf" }, "options": { "additionalProperties": false } } }
+          "then": { "properties": { "slot": { "const": "rtf" }, "options": { "additionalProperties": false }, "blankLines": false, "header": false, "footer": false } }
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "const": "builtin:html" } } },
-          "then": { "properties": { "slot": { "const": "html" }, "options": { "additionalProperties": false } } }
+          "then": { "properties": { "slot": { "const": "html" }, "options": { "additionalProperties": false }, "blankLines": false } }
         }
       ]
     },

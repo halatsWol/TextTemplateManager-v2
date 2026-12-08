@@ -48,11 +48,25 @@ public class ProfileRendererTests
     }
 
     [Fact]
-    public void Plaintext_merges_blank_lines_unless_its_option_says_keep()
+    public void Plaintext_merges_blank_lines_only_when_the_profile_says_merge()
     {
         Assert.Equal("Intro & bold\n\nPanel", Renderer.Render(Load(Core), Html).Text);
-        Assert.Equal("Intro & bold\n\n\n\nPanel", Renderer.Render(Load(Edit(Core, j => Output(j)["options"]!["blankLines"] = "keep")), Html).Text);
-        Assert.Equal("Intro & bold\n\nPanel", Renderer.Render(Load(Edit(Core, j => Output(j).Remove("options"))), Html).Text);
+        Assert.Equal("Intro & bold\n\n\n\nPanel", Renderer.Render(Load(Edit(Core, j => Output(j)["blankLines"] = "keep")), Html).Text);
+        Assert.Equal("Intro & bold\n\n\n\nPanel", Renderer.Render(Load(Edit(Core, j => Output(j).Remove("blankLines"))), Html).Text);
+    }
+
+    [Fact]
+    public void Header_footer_and_blank_lines_are_applied_after_a_converter_as_written()
+    {
+        string markdown = HtmlToMarkdown.Convert(Html);
+        var framed = Load(Edit(Core, j => { Output(j)["engine"] = "builtin:markdown"; Output(j)["header"] = "*Hi* & "; Output(j)["footer"] = "\n--"; Output(j).Remove("blankLines"); }));
+        Assert.Equal("*Hi* & " + markdown + "\n--", Renderer.Render(framed, Html).Text);
+
+        var merged = Load(Edit(Core, j => Output(j)["engine"] = "builtin:markdown"));
+        Assert.Equal(System.Text.RegularExpressions.Regex.Replace(markdown, "\n{3,}", "\n\n"), Renderer.Render(merged, Html).Text);
+
+        var html = Load(Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:html"; Output(j)["slot"] = "html"; Output(j)["header"] = "<p>Hi</p>"; }));
+        Assert.Equal("<p>Hi</p>" + PanelHtml.ToStyledHtml(Html), Renderer.Render(html, Html).Html);
     }
 
     [Theory]

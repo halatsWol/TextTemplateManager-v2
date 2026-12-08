@@ -299,6 +299,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   BuiltinConverters ..> HtmlToRtfHelper
   BuiltinConverters ..> PanelHtml
   BuiltinConverters ..> HtmlUtils
+  BuiltinConverters ..> RulesEngine : blankLines, header, footer
 }
 
 PasteService ..> WindowHelper
