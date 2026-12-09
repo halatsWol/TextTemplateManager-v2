@@ -80,6 +80,7 @@
     }
   ],
   "$defs": {
+    "hexColor": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
     "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
     "template": { "type": "string" },
     "output": {
@@ -95,7 +96,7 @@
         },
         "escapes": { "$ref": "#/$defs/escapes" },
         "blocks": {
-          "description": "Template per block element. {content} is the converted inner content; an element without a template keeps its {content}.",
+          "description": "Template per block element. {content} is the converted inner content; an element without a template keeps its {content} (the html engine keeps the element itself).",
           "type": "object",
           "additionalProperties": false,
           "properties": {
@@ -135,16 +136,41 @@
         "blankLines": { "description": "Keep blank lines as they are, or merge runs of them.", "enum": ["keep", "merge"] },
         "header": { "description": "Text written before the content; no placeholders.", "type": "string" },
         "footer": { "description": "Text written after the content; no placeholders.", "type": "string" },
-        "options": { "description": "Settings of a builtin: converter.", "type": "object" }
+        "options": { "description": "Settings of a builtin: converter.", "type": "object" },
+        "textColors": {
+          "description": "The only text colours the target editor accepts: a colour from the HTML becomes the nearest palette colour (CIELAB distance); nearer to a neutral one, it gets no colour template.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["palette"],
+          "properties": {
+            "palette": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/hexColor" } },
+            "neutral": { "type": "array", "items": { "$ref": "#/$defs/hexColor" } }
+          }
+        },
+        "closedSlice": {
+          "description": "html engine: wrap the output in <div data-pm-slice=\"0 0 []\"> so ProseMirror editors keep every top-level block closed (a leading panel is otherwise unwrapped). Default never.",
+          "enum": ["never", "withPanels", "always"]
+        }
       },
       "allOf": [
         {
           "if": { "required": ["engine"], "properties": { "engine": { "const": "html" } } },
-          "then": { "properties": { "slot": { "const": "html" } } }
+          "then": {
+            "properties": {
+              "slot": { "const": "html" },
+              "escapes": false,
+              "blankLines": false,
+              "blocks": { "properties": { "blockquote:line": false, "panel:line": false } }
+            }
+          }
+        },
+        {
+          "if": { "required": ["engine"], "properties": { "engine": { "const": "rules" } } },
+          "then": { "properties": { "closedSlice": false } }
         },
         {
           "if": { "required": ["engine"], "properties": { "engine": { "pattern": "^builtin:" } } },
-          "then": { "properties": { "blocks": false, "inline": false, "escapes": false } },
+          "then": { "properties": { "blocks": false, "inline": false, "escapes": false, "textColors": false, "closedSlice": false } },
           "else": { "properties": { "options": false } }
         },
         {

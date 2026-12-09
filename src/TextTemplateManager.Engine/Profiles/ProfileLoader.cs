@@ -31,19 +31,25 @@ public static class ProfileLoader
     internal static readonly string[] TopFields =
         ["$schema", "id", "kind", "name", "description", "targets", "version", "formatVersion", "minAppVersion", "fallback", "output", "compose", "basedOn"];
     internal static readonly string[] OutputFields =
-        ["slot", "engine", "escapes", "blocks", "inline", "blankLines", "header", "footer", "options"];
+        ["slot", "engine", "escapes", "blocks", "inline", "blankLines", "header", "footer", "options", "textColors", "closedSlice"];
+    internal static readonly string[] TextColorFields = ["palette", "neutral"];
     internal static readonly string[] EscapeFields = ["extends", "remove", "text", "url", "attribute", "code", "codepoints"];
     internal static readonly string[] RuleFields = ["match", "replace", "atLineStart"];
     internal static readonly string[] CodepointFields = ["range", "format"];
     internal static readonly string[] PartFields = ["slot", "from", "fallback"];
     internal static readonly string[] BasisFields = ["id", "version"];
-    internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes"];
+    internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes", "textColors", "closedSlice"];
+    internal static readonly string[] HtmlEngineExcluded = ["escapes", "blankLines"];
+    internal static readonly string[] LinePrefixKeys = ["blockquote:line", "panel:line"];
     internal static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
     internal static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
 
     private static readonly Dictionary<string, ProfileKind> Kinds = new() { ["single"] = ProfileKind.Single, ["composite"] = ProfileKind.Composite };
     private static readonly Dictionary<string, ProfileSlot> Slots = new() { ["text"] = ProfileSlot.Text, ["html"] = ProfileSlot.Html, ["rtf"] = ProfileSlot.Rtf };
     private static readonly Dictionary<string, BlankLines> BlankLineModes = new() { ["keep"] = Profiles.BlankLines.Keep, ["merge"] = Profiles.BlankLines.Merge };
+    internal static readonly Dictionary<string, ClosedSlice> ClosedSlices = new()
+        { ["never"] = Profiles.ClosedSlice.Never, ["withPanels"] = Profiles.ClosedSlice.WithPanels, ["always"] = Profiles.ClosedSlice.Always };
+    private static readonly Regex HexColor = new(@"\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\z", RegexOptions.Compiled);
 
     // Placeholders each template key may use; {content} is the converted inner content. A ":line" key is the prefix the
     // engine writes at the start of every line of that element's content.
@@ -228,8 +234,18 @@ public static class ProfileLoader
         else if (engine is not null && o.Has("options"))
             o.Error(ProfileErrorCode.NotAllowedHere, "options", "only with a builtin engine");
 
+        // The html engine writes HTML as it is: nothing to escape, blank lines and line prefixes mean nothing there.
+        if (engine == OutputEngine.Html)
+            foreach (var field in HtmlEngineExcluded)
+                if (o.Has(field)) o.Error(ProfileErrorCode.NotAllowedHere, field, "not with the html engine");
+        if (engine == OutputEngine.Rules && o.Has("closedSlice"))
+            o.Error(ProfileErrorCode.NotAllowedHere, "closedSlice", "only with the html engine");
+
         var blocks = ReadTemplates(o, "blocks", BlockPlaceholders);
         var inline = ReadTemplates(o, "inline", InlinePlaceholders);
+        if (engine == OutputEngine.Html)
+            foreach (var key in LinePrefixKeys.Where(blocks.ContainsKey))
+                o.Error(ProfileErrorCode.NotAllowedHere, "blocks." + key, "not with the html engine");
         var blankLines = o.Enum("blankLines", BlankLineModes);
         string? header = o.String("header", emptyOk: true);
         string? footer = o.String("footer", emptyOk: true);
@@ -250,8 +266,30 @@ public static class ProfileLoader
             }
         }
 
+        var textColors = o.Object("textColors", TextColorFields) is { } tc ? ReadTextColors(tc) : null;
+        var closedSlice = o.Enum("closedSlice", ClosedSlices) ?? Profiles.ClosedSlice.Never;
+
         if (slot is null || engine is null) return null;
-        return new ProfileOutput(slot.Value, engine.Value, builtin, escapes, blocks, inline, blankLines, header, footer, options);
+        return new ProfileOutput(slot.Value, engine.Value, builtin, escapes, blocks, inline, blankLines, header, footer, options, textColors, closedSlice);
+    }
+
+    private static TextColors ReadTextColors(Obj tc)
+    {
+        List<string> Colors(string field, bool required)
+        {
+            var colors = new List<string>();
+            foreach (var item in tc.Array(field, required) ?? [])
+                if (item.String() is { } color)
+                {
+                    if (HexColor.IsMatch(color)) colors.Add(color);
+                    else item.Errors.Add(new(ProfileErrorCode.InvalidValue, item.Path, color));
+                }
+            return colors;
+        }
+
+        var palette = Colors("palette", required: true);
+        if (palette.Count == 0 && tc.Has("palette") && !tc.Failed) tc.Error(ProfileErrorCode.InvalidValue, "palette", "empty");
+        return new TextColors(palette, Colors("neutral", required: false));
     }
 
     private static Dictionary<string, string> ReadTemplates(Obj o, string field, Dictionary<string, string[]> keys)

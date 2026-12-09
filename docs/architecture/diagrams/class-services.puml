@@ -276,8 +276,17 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +For(escapes, defaultBase) : Escaper
     +Escape(text, context, atLineStart)
   }
+  class HtmlEngine <<static>> {
+    +Render(html, output) : string
+  }
+  class ColorPalette <<static>> {
+    +Snap(color, textColors) : string?
+  }
   class CoreProfiles {
     +Bundled : CoreProfiles
+  }
+  class OfficialProfiles <<static>> {
+    +BundledJson(id) : string
   }
   class BuiltinConverters <<static>> {
     +Run(output, html) : string
@@ -293,6 +302,10 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   CoreProfiles ..> ProfileLoader : bundled files
   ProfileRenderer ..> CoreProfiles : Auto, text next to HTML/RTF
   ProfileRenderer ..> RulesEngine
+  ProfileRenderer ..> HtmlEngine
+  HtmlEngine ..> ColorPalette
+  RulesEngine ..> ColorPalette
+  OfficialProfiles ..> CoreProfiles : bundled files
   ProfileRenderer ..> BuiltinConverters
   ProfileRenderer ..> PasteOutput
   BuiltinConverters ..> HtmlToMarkdown

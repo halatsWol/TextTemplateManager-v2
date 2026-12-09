@@ -294,7 +294,58 @@ public class ProfileLoaderTests
     public void The_html_engine_fills_the_html_slot()
     {
         AssertRefused(Edit(Xurrent, j => Output(j)["engine"] = "html"), ProfileErrorCode.SlotMismatch, "output.engine");
-        AssertLoads(Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; }));
+        AssertLoads(Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); }));
+    }
+
+    private static string HtmlOutput(Action<JsonObject> change) =>
+        Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); change(Output(j)); });
+
+    [Fact]
+    public void The_html_engine_takes_no_escapes_blank_lines_or_line_prefixes()
+    {
+        AssertRefused(HtmlOutput(o => o["escapes"] = new JsonObject()), ProfileErrorCode.NotAllowedHere, "output.escapes");
+        AssertRefused(HtmlOutput(o => o["blankLines"] = "keep"), ProfileErrorCode.NotAllowedHere, "output.blankLines");
+        AssertRefused(HtmlOutput(o => o["blocks"]!["blockquote:line"] = "> "), ProfileErrorCode.NotAllowedHere, "output.blocks.blockquote:line");
+        AssertRefused(HtmlOutput(o => o["blocks"]!["panel:line"] = "| "), ProfileErrorCode.NotAllowedHere, "output.blocks.panel:line");
+        AssertLoads(HtmlOutput(o => { o["header"] = "<div>"; o["footer"] = "</div>"; }));
+    }
+
+    [Fact]
+    public void The_closed_slice_is_only_for_the_html_engine()
+    {
+        Assert.Equal(ClosedSlice.WithPanels, AssertLoads(HtmlOutput(o => o["closedSlice"] = "withPanels")).Output!.ClosedSlice);
+        Assert.Equal(ClosedSlice.Never, AssertLoads(HtmlOutput(_ => { })).Output!.ClosedSlice);
+        AssertRefused(HtmlOutput(o => o["closedSlice"] = "sometimes"), ProfileErrorCode.InvalidValue, "output.closedSlice");
+        AssertRefused(Edit(Xurrent, j => Output(j)["closedSlice"] = "always"), ProfileErrorCode.NotAllowedHere, "output.closedSlice");
+        AssertRefused(Edit(Core, j => Output(j)["closedSlice"] = "always"), ProfileErrorCode.NotAllowedHere, "output.closedSlice");
+    }
+
+    [Fact]
+    public void Text_colours_need_a_palette_of_hex_colours()
+    {
+        var colors = AssertLoads(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#abc", "#A0B1C2"], "neutral": ["#000000"] }"""))).Output!.TextColors!;
+        Assert.Equal(["#abc", "#A0B1C2"], colors.Palette);
+        Assert.Equal(["#000000"], colors.Neutral);
+        Assert.Empty(AssertLoads(HtmlOutput(o => o["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"] }"""))).Output!.TextColors!.Neutral);
+
+        AssertRefused(Edit(Xurrent, j => Output(j)["textColors"] = new JsonObject()), ProfileErrorCode.MissingField, "output.textColors.palette");
+        AssertRefused(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": [] }""")), ProfileErrorCode.InvalidValue, "output.textColors.palette");
+        AssertRefused(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["red"] }""")), ProfileErrorCode.InvalidValue, "output.textColors.palette[0]");
+        AssertRefused(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"], "neutral": ["#12345"] }""")), ProfileErrorCode.InvalidValue, "output.textColors.neutral[0]");
+        AssertRefused(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"], "grey": [] }""")), ProfileErrorCode.UnknownField, "output.textColors.grey");
+        AssertRefused(Edit(Core, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"] }""")), ProfileErrorCode.NotAllowedHere, "output.textColors");
+    }
+
+    [Fact]
+    public void The_bundled_html_atlassian_is_an_official_html_engine_profile()
+    {
+        var p = AssertLoads(OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian));
+        Assert.Equal(ProfileIds.HtmlAtlassian, p.Id);
+        Assert.Equal(ProfileIds.Html, p.Fallback);
+        Assert.Equal(["Atlassian Jira Cloud"], p.Targets);
+        Assert.Equal(OutputEngine.Html, p.Output!.Engine);
+        Assert.Equal(ClosedSlice.WithPanels, p.Output.ClosedSlice);
+        Assert.Equal(20, p.Output.TextColors!.Palette.Count);
     }
 
     [Fact]

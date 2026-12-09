@@ -57,8 +57,8 @@ public sealed class ProfileRenderer(CoreProfiles core)
     public static string RenderOutput(ProfileOutput output, string html) => output.Engine switch
     {
         OutputEngine.Rules => RulesEngine.Render(html, output),
-        OutputEngine.Builtin => SafeBuiltin(output, html),
-        _ => throw new NotSupportedException("the html engine comes with marflow.html-atlassian"),
+        OutputEngine.Html => HtmlEngine.Render(html, output),
+        _ => SafeBuiltin(output, html),
     };
 
     // A paste never fails because of a core converter: a throwing one leaves its slot empty, as the RTF converter

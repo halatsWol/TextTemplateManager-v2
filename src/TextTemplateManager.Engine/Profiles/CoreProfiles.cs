@@ -19,10 +19,12 @@ public sealed class CoreProfiles
     public IEnumerable<PasteProfile> All => ProfileIds.Core.Select(id => profiles[id]);
 
     /// <summary>The profile.json of a bundled core profile as shipped.</summary>
-    public static string BundledJson(string id)
+    public static string BundledJson(string id) => Resource($"Profiles.Core.{id}.json") ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
+
+    internal static string? Resource(string name)
     {
-        using var stream = typeof(CoreProfiles).Assembly.GetManifestResourceStream($"Profiles.Core.{id}.json")
-            ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
+        using var stream = typeof(CoreProfiles).Assembly.GetManifestResourceStream(name);
+        if (stream is null) return null;
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }

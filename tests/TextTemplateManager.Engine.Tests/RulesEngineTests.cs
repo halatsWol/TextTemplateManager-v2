@@ -213,6 +213,16 @@ public class RulesEngineTests
     }
 
     [Fact]
+    public void Text_colours_snap_to_the_palette_and_a_neutral_one_gets_no_colour()
+    {
+        const string output = """
+            { "slot": "text", "engine": "rules", "inline": { "color": "<{color}>{content}" },
+              "textColors": { "palette": ["#ff0000", "#0000ff"], "neutral": ["#000000"] } }
+            """;
+        Assert.Equal("<#ff0000>a <#0000ff>b c", Render("<p><span style=\"color: #e81123;\">a</span> <span style=\"color: #3355ff;\">b</span> <span style=\"color: #222;\">c</span></p>", output));
+    }
+
+    [Fact]
     public void Header_and_footer_are_written_as_they_are_around_trimmed_content()
     {
         const string output = """

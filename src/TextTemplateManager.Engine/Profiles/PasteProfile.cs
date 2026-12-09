@@ -12,6 +12,10 @@ public enum OutputEngine { Rules, Html, Builtin }
 
 public enum BlankLines { Keep, Merge }
 
+/// <summary>When the html engine wraps its output so ProseMirror editors keep every top-level block closed (a leading
+/// panel is otherwise unwrapped on paste).</summary>
+public enum ClosedSlice { Never, WithPanels, Always }
+
 /// <summary>A paste profile as read from its profile.json: one output (single) or several slots filled from other
 /// profiles (composite). Only validated files become one, see <see cref="ProfileLoader"/>.</summary>
 public sealed record PasteProfile(
@@ -29,7 +33,7 @@ public sealed record PasteProfile(
     ProfileBasis? BasedOn);
 
 /// <summary>The one output of a single profile. <see cref="BuiltinName"/> is set for <see cref="OutputEngine.Builtin"/>,
-/// <see cref="Options"/> only there.</summary>
+/// <see cref="Options"/> only there; <see cref="ClosedSlice"/> is for the html engine.</summary>
 public sealed record ProfileOutput(
     ProfileSlot Slot,
     OutputEngine Engine,
@@ -40,7 +44,13 @@ public sealed record ProfileOutput(
     BlankLines? BlankLines,
     string? Header,
     string? Footer,
-    JsonElement? Options);
+    JsonElement? Options,
+    TextColors? TextColors,
+    ClosedSlice ClosedSlice);
+
+/// <summary>The only text colours an editor accepts. A colour from the HTML becomes the nearest of them; nearer to a
+/// neutral one, it gets no colour mark.</summary>
+public sealed record TextColors(IReadOnlyList<string> Palette, IReadOnlyList<string> Neutral);
 
 public sealed record EscapeRules(
     string Extends,

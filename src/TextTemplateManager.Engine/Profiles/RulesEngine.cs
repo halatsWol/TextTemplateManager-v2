@@ -18,11 +18,11 @@ public static class RulesEngine
     // Context null: literal template text. LinePrefix: a ":line" prefix, after which a line still counts as starting.
     private readonly record struct Piece(string Text, EscapeContext? Context, bool LinePrefix = false);
 
-    private static readonly Regex Placeholder = new(@"\{([A-Za-z0-9_]+)\}", RegexOptions.Compiled);
-    private static readonly Regex ColorProperty = new(@"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8})\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex BackgroundProperty = new(@"background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,8})\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    internal static readonly Regex Placeholder = new(@"\{([A-Za-z0-9_]+)\}", RegexOptions.Compiled);
+    internal static readonly Regex ColorProperty = new(@"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8})\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    internal static readonly Regex BackgroundProperty = new(@"background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,8})\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex ManyLineBreaks = new(@"\n{3,}", RegexOptions.Compiled);
-    private static readonly HashSet<string> PanelTypes = new(StringComparer.Ordinal) { "info", "note", "success", "warning", "error" };
+    internal static readonly HashSet<string> PanelTypes = new(StringComparer.Ordinal) { "info", "note", "success", "warning", "error" };
 
     /// <summary>The base escape set an output without escapes of its own gets.</summary>
     public static string DefaultEscapeBase(ProfileSlot slot) => slot switch
@@ -195,6 +195,7 @@ public static class RulesEngine
             string? background = BackgroundProperty.Match(style) is { Success: true } b ? b.Groups[1].Value
                 : node.Name == "mark" && node.GetAttributeValue("data-color", "") is { Length: > 0 } d && d.StartsWith('#') ? d : null;
             string? color = ColorProperty.Match(style) is { Success: true } c ? c.Groups[1].Value : null;
+            if (color is not null && output.TextColors is { } palette) color = ColorPalette.Snap(color, palette);
 
             var content = Inner(node, depth, text);
             if (color is not null) content = MarkInto("color", content, ("color", [new Piece(color, EscapeContext.Attribute)]));

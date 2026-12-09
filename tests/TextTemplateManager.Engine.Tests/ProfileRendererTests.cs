@@ -93,6 +93,9 @@ public class ProfileRendererTests
     [Fact]
     public void Next_to_html_or_rtf_the_text_comes_from_plaintext()
     {
+        var atlassian = Renderer.Render(Load(OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian)), Html);
+        Assert.Equal(new PasteOutput(HtmlUtils.ToPlainText(Html), PanelHtml.Prepare(Html), null, ProfileSlot.Html, "text/html"), atlassian);
+
         var html = Renderer.Render(Load(Edit(Xurrent, j => { Output(j)["slot"] = "html"; Output(j).Remove("escapes"); })), Html);
         Assert.Equal(HtmlUtils.ToPlainText(Html), html.Text);
         Assert.Equal(html.Html, html.PrimaryContent);

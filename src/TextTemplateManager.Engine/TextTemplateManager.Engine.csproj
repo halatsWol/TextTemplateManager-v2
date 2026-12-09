@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Profiles\Core\*.json" LogicalName="Profiles.Core.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Profiles\Official\*.json" LogicalName="Profiles.Official.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

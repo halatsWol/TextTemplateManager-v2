@@ -53,6 +53,8 @@ public class ProfileSchemaTests
     {
         Assert.Equal(Sorted(ProfileLoader.TopFields), Fields(""));
         Assert.Equal(Sorted(ProfileLoader.OutputFields), Fields("$defs/output"));
+        Assert.Equal(Sorted(ProfileLoader.TextColorFields), Fields("$defs/output/properties/textColors"));
+        Assert.Equal(ProfileLoader.ClosedSlices.Keys, Resolve("$defs/output/properties/closedSlice/enum")!.AsArray().Select(n => (string)n!));
         Assert.Equal(Sorted(ProfileLoader.EscapeFields), Fields("$defs/escapes"));
         Assert.Equal(Sorted(ProfileLoader.RuleFields), Fields("$defs/rules/items"));
         Assert.Equal(Sorted(ProfileLoader.CodepointFields), Fields("$defs/escapes/properties/codepoints/items"));
@@ -103,6 +105,8 @@ public class ProfileSchemaTests
         CoreProfiles.BundledJson(ProfileIds.Markdown),
         CoreProfiles.BundledJson(ProfileIds.Rtf),
         CoreProfiles.BundledJson(ProfileIds.Html),
+        OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian),
+        Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#abc", "#A0B1C2"], "neutral": ["#000000"] }""")),
         Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("blankLines"); }),
         Edit(Core, j => Output(j)["blankLines"] = "keep"),
         Edit(Core, j => { Output(j)["header"] = "Hi\n"; Output(j)["footer"] = "\n--"; }),
@@ -120,7 +124,7 @@ public class ProfileSchemaTests
                   "codepoints": [ { "range": "U+0080-U+FFFF", "format": "\\u{dec}?" } ] }
                 """);
         }),
-        Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; }),
+        Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); Output(j)["closedSlice"] = "withPanels"; }),
         Edit(Composite, j => j["compose"] = JsonNode.Parse("""
             [ { "slot": "text", "from": "my.part", "fallback": "marflow.plaintext" },
               { "slot": "html", "from": "my.html", "fallback": "marflow.html" },
@@ -191,6 +195,17 @@ public class ProfileSchemaTests
         { "escapes on a builtin", Edit(Core, j => Output(j)["escapes"] = new JsonObject()) },
         { "blank lines on the html builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:html"; Output(j)["slot"] = "html"; }) },
         { "blank lines on the rtf builtin", Edit(Core, j => { Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; }) },
+        { "escapes on the html engine", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("blankLines"); }) },
+        { "blank lines on the html engine", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); }) },
+        { "line prefix on the html engine", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); Output(j)["blocks"]!["panel:line"] = "| "; }) },
+        { "closed slice on rules", Edit(Xurrent, j => Output(j)["closedSlice"] = "always") },
+        { "closed slice on a builtin", Edit(Core, j => Output(j)["closedSlice"] = "always") },
+        { "unknown closed slice mode", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); Output(j)["closedSlice"] = "sometimes"; }) },
+        { "text colours without palette", Edit(Xurrent, j => Output(j)["textColors"] = new JsonObject()) },
+        { "empty palette", Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": [] }""")) },
+        { "colour name in the palette", Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["red"] }""")) },
+        { "five-digit neutral", Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"], "neutral": ["#12345"] }""")) },
+        { "text colours on a builtin", Edit(Core, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#fff"] }""")) },
         { "header on the rtf builtin", Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; Output(j)["header"] = ""; }) },
         { "footer on the rtf builtin", Edit(Core, j => { Output(j).Remove("blankLines"); Output(j)["engine"] = "builtin:rtf"; Output(j)["slot"] = "rtf"; Output(j)["footer"] = "x"; }) },
         { "basedOn without version", Edit(Xurrent, j => j["basedOn"] = new JsonObject { ["id"] = "marflow.markdown" }) },
