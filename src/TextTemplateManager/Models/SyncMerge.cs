@@ -31,18 +31,18 @@ namespace TextTemplateManager.Models
                 string single = Pick(st.SingleKeyShortcut, ct.SingleKeyShortcut, ft.SingleKeyShortcut, cacheNewer);
                 string multi = Pick(st.MultiKeyShortcut, ct.MultiKeyShortcut, ft.MultiKeyShortcut, cacheNewer);
                 string tags = Pick(st.TagsCsv, ct.TagsCsv, ft.TagsCsv, cacheNewer);
-                var paste = Pick(st.DefaultPasteMode, ct.DefaultPasteMode, ft.DefaultPasteMode, cacheNewer);
+                var paste = Pick(st.Paste, ct.Paste, ft.Paste, cacheNewer);
                 var tabs = MergeTabs(st, ct, ft, cacheNewer);
 
                 sameAsFile &= single == ft.SingleKeyShortcut && multi == ft.MultiKeyShortcut && tags == ft.TagsCsv
-                    && paste == ft.DefaultPasteMode && SameTabs(tabs, TabsOf(ft));
+                    && paste == ft.Paste && SameTabs(tabs, TabsOf(ft));
                 sameAsCache &= single == ct.SingleKeyShortcut && multi == ct.MultiKeyShortcut && tags == ct.TagsCsv
-                    && paste == ct.DefaultPasteMode && SameTabs(tabs, TabsOf(ct));
+                    && paste == ct.Paste && SameTabs(tabs, TabsOf(ct));
 
                 ct.SingleKeyShortcut = single;
                 ct.MultiKeyShortcut = multi;
                 ct.TagsCsv = tags;
-                ct.DefaultPasteMode = paste;
+                ct.Paste = paste;
                 SetTabs(ct, tabs);
                 ct.LanguagesKeptLocally = false;
                 ct.DefaultChangedSinceLanguages = false;

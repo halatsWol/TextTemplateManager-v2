@@ -11,6 +11,7 @@ The tree is made of `BaseItem`s: `Folder`s and `Template`s. A folder holds any i
 - `Content`: HTML as the TipTap editor writes it (callout panels are `div[data-panel-type]`, code blocks `pre > code.language-*`). Early 1.x versions stored RTF; `LegacyRtf.ConvertTree` converts such templates to HTML once, when a file is read, so everything after loading only sees HTML.
 - `SingleKeyShortcut`, `MultiKeyShortcut`: cleaned on every set by `Template.CleanShortcut` (trimmed, uppercase, `A-Z` and `0-9` only). `-` and `.` are reserved as the separator between a sync folder's prefix and a shortcut.
 - `TagsCsv`, `DefaultPasteMode`.
+- `PasteProfile`, `PasteFallback`: the paste profile and what is pasted while it's missing (see [Paste fields](#paste-fields)).
 - `Language`, `LanguageId`, `AltLanguages`: the template's languages (see [Languages](#languages)).
 - `HasSingleKeyConflict` / `HasMultiKeyConflict` (written to the file, part of the format) and the transient cross-area warnings, all computed by `ShortcutValidator`. Changing them doesn't count as an edit (no `LastChange`, no save).
 
@@ -115,9 +116,13 @@ A tree file looks like this (polymorphism through the `$type` discriminator, `Ti
 
 `DefaultPasteMode` is stored as a number: `Plaintext` 0, `Markdown` 1, `RTF` 2, `HTML` 3, `Auto` 4, `Jira` 5 (shown as "HTML/Jira").
 
+### Paste fields
+
+A template pastes with a paste profile (see the engine's `Profiles`). Three fields store it, handled as one `PasteChoice` (`Template.Paste`): `DefaultPasteMode`, which older versions use, and `PasteProfile` and `PasteFallback` (orders 5 and 6), written only when the mode doesn't already say them (`PasteFields`). The mode numbers are frozen and map permanently: 0 to 3 to the core profiles (`marflow.plaintext`, `.markdown`, `.rtf`, `.html`), 4 and any unknown number to `marflow.auto`, 5 to `marflow.html-atlassian` with fallback `marflow.html`. So data from before profiles, and every template using one of these, keeps its exact format. Another profile is stored beside the mode older versions handle best: a composite with `Auto`, any other with its fallback's mode. A stored profile counts only while the mode is still the one it gives: a different mode was chosen by a version that doesn't know profiles, so the mode wins, and the stale fields are written back unchanged (no rewrite loop with that version). Choosing another mode here drops them (`Template.OnDefaultPasteModeChanged`). Every copy, import, restore and sync path, and the sync merge, takes the three fields together. Pastes still use the mode until the paste service switches to profiles.
+
 `AppSettings` fields are listed in the class diagram. Besides user choices it holds this installation's state: `LegacyRemovalOffered`, `TutorialOfferDone` and `LastRunVersion` (see [9](09-lifecycle.md)); a restore keeps the latter two from the current settings. The update switches `IdleInstall` and `NoAutomaticUpdates` (automatic updates off, stored inverted) are written only when on (`JsonIgnoreCondition.WhenWritingDefault`), so settings files without them keep their format. A `KeepUpdatingDespiteStorePolicy` left by 2.2 is ignored. `TranslateFrom` and `TranslateTo`, the Translate menu's last languages, are null until chosen and then not written, and `TranslateFormal`, `TranslationAutoCheck` and `TranslationAutoInstall` are written only when on and `TranslationLastCheck` only after a first check, for the same reason. `AutoTextFormat`, the text Auto puts next to HTML and RTF (`Plaintext` 0, `Markdown` 1), is written only when Markdown.
 
-`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load), then `PrefixAsSuffix` (written only while `true`, so files without it stay byte-identical). A source's `DefaultPasteMode` is likewise written only while set; null takes the app's default.
+`SyncSettings` holds the sources in priority order (index 0 first) and the `Separator` (`-`, `.` or empty; anything else is migrated to `-` on load), then `PrefixAsSuffix` (written only while `true`, so files without it stay byte-identical). A source's `DefaultPasteMode` is likewise written only while set; null takes the app's default. `AppSettings` and each source carry `DefaultPasteProfile` and `DefaultPasteFallback` beside their default mode, by the same rule as a template's paste fields (`DefaultPaste`).
 
 ### Fields of newer versions
 

@@ -47,7 +47,7 @@ public sealed class ItemDraft
                 TagsCsv = t.TagsCsv,
                 SingleKeyShortcut = t.SingleKeyShortcut,
                 MultiKeyShortcut = t.MultiKeyShortcut,
-                DefaultPasteMode = t.DefaultPasteMode,
+                Paste = t.Paste,
             }
             : new Folder();
         copy.Id = item.Id;
@@ -73,7 +73,7 @@ public sealed class ItemDraft
             to.TagsCsv = from.TagsCsv;
             to.SingleKeyShortcut = from.SingleKeyShortcut;
             to.MultiKeyShortcut = from.MultiKeyShortcut;
-            to.DefaultPasteMode = from.DefaultPasteMode;
+            to.Paste = from.Paste;
             draft._baselines = new(_baselines);
         }
         draft.Update();
@@ -112,7 +112,7 @@ public sealed class ItemDraft
             if (o.TagsCsv != e.TagsCsv) o.TagsCsv = e.TagsCsv;
             if (o.SingleKeyShortcut != e.SingleKeyShortcut) o.SingleKeyShortcut = e.SingleKeyShortcut;
             if (o.MultiKeyShortcut != e.MultiKeyShortcut) o.MultiKeyShortcut = e.MultiKeyShortcut;
-            if (o.DefaultPasteMode != e.DefaultPasteMode) o.DefaultPasteMode = e.DefaultPasteMode;
+            if (o.Paste != e.Paste) o.Paste = e.Paste;
             _baselines = tabs.Select((tab, i) => (Key(tabs, i), tab.Content)).ToDictionary(x => x.Item1, x => x.Content);
         }
         Update();
@@ -138,7 +138,7 @@ public sealed class ItemDraft
         bool dirty = Original.Title != Edited.Title
             || (Original is Template o && Edited is Template e
                 && (TabsChanged(o, e) || o.TagsCsv != e.TagsCsv || o.SingleKeyShortcut != e.SingleKeyShortcut
-                    || o.MultiKeyShortcut != e.MultiKeyShortcut || o.DefaultPasteMode != e.DefaultPasteMode));
+                    || o.MultiKeyShortcut != e.MultiKeyShortcut || o.Paste != e.Paste));
         if (dirty == IsDirty) return;
         IsDirty = dirty;
         DirtyChanged?.Invoke();

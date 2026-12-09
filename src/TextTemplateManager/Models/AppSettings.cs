@@ -6,6 +6,28 @@ namespace TextTemplateManager.Models;
 public partial class AppSettings : ObservableObject
 {
     [ObservableProperty] public partial PasteMode DefaultPasteMode { get; set; } = PasteMode.Auto;
+
+    // The profile for new templates, stored only when DefaultPasteMode doesn't already say it (see PasteChoice).
+    [ObservableProperty] public partial string? DefaultPasteProfile { get; set; }
+    [ObservableProperty] public partial string? DefaultPasteFallback { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public PasteChoice DefaultPaste
+    {
+        get => new(DefaultPasteMode, DefaultPasteProfile, DefaultPasteFallback);
+        set
+        {
+            DefaultPasteMode = value.Mode;
+            DefaultPasteProfile = value.Profile;
+            DefaultPasteFallback = value.Fallback;
+        }
+    }
+
+    partial void OnDefaultPasteModeChanged(PasteMode value)
+    {
+        if (DefaultPasteProfile != null && PasteFields.LegacyMode(DefaultPasteProfile, DefaultPasteFallback) != value)
+            (DefaultPasteProfile, DefaultPasteFallback) = (null, null);
+    }
     [ObservableProperty] public partial string PasteWindowHotkey { get; set; } = "Shift+Alt+Y";
 
     // Which text Auto puts next to HTML and RTF: plain text (as before profiles) or Markdown. For this PC only; written

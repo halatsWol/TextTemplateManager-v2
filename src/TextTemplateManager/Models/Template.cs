@@ -76,6 +76,29 @@ namespace TextTemplateManager.Models
         }
         private IReadOnlyList<TemplateLanguage>? _altLanguages;
 
+        /// <summary>The paste profile's id, only when <see cref="DefaultPasteMode"/> doesn't already say it.</summary>
+        [ObservableProperty]
+        [JsonPropertyOrder(5)]
+        public partial string? PasteProfile { get; set; }
+
+        /// <summary>The profile pasted when <see cref="PasteProfile"/> is missing; stored with it.</summary>
+        [ObservableProperty]
+        [JsonPropertyOrder(6)]
+        public partial string? PasteFallback { get; set; }
+
+        /// <summary>The three paste fields together; copy and merge them only as one.</summary>
+        [JsonIgnore]
+        public PasteChoice Paste
+        {
+            get => new(DefaultPasteMode, PasteProfile, PasteFallback);
+            set
+            {
+                DefaultPasteMode = value.Mode;
+                PasteProfile = value.Profile;
+                PasteFallback = value.Fallback;
+            }
+        }
+
         /// <summary>A language set on two tabs; only the first of them is offered. Transient.</summary>
         [JsonIgnore]
         public bool HasLanguageConflict => TemplateLanguages.HasDuplicate(this);
@@ -113,6 +136,13 @@ namespace TextTemplateManager.Models
         #region Observable Property Handlers
 
         partial void OnLanguageChanged(string? value) => OnPropertyChanged(nameof(HasLanguageConflict));
+
+        // A new mode chosen here makes a stored profile that no longer matches it stale.
+        partial void OnDefaultPasteModeChanged(PasteMode value)
+        {
+            if (PasteProfile != null && PasteFields.LegacyMode(PasteProfile, PasteFallback) != value)
+                (PasteProfile, PasteFallback) = (null, null);
+        }
 
         // Stores the cleaned value, so only that is ever announced. Raw input that cleans to the stored value
         // ("a" over "A") is still announced, so an editing TextBox shows the cleaned text again.

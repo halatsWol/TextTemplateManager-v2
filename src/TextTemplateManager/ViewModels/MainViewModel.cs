@@ -462,7 +462,7 @@ public partial class MainViewModel : ObservableObject
         {
             Title = ItemTitles.Unique(Loc.Get("Main_NewTemplateTitle"), siblings),
             Id = Guid.NewGuid(),
-            DefaultPasteMode = _dataNode.NewTemplatePasteMode(parent)
+            Paste = _dataNode.NewTemplatePaste(parent)
         };
         FirstLanguage.Added(item);
 

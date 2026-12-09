@@ -249,7 +249,7 @@ public class DataNode
                 current.Title = imported.Title;
                 current.Content = imported.Content;
                 current.TagsCsv = imported.TagsCsv;
-                current.DefaultPasteMode = imported.DefaultPasteMode;
+                current.Paste = imported.Paste;
                 current.SingleKeyShortcut = imported.SingleKeyShortcut;
                 current.MultiKeyShortcut = imported.MultiKeyShortcut;
                 current.Language = imported.Language;
@@ -679,8 +679,10 @@ public class DataNode
 
     /// <summary>The paste mode a template newly created in <paramref name="parent"/> gets: its sync folder's own
     /// default when that is set, else the app's default.</summary>
-    public PasteMode NewTemplatePasteMode(Folder? parent) =>
-        (parent != null ? GetSyncSourceForItem(parent)?.DefaultPasteMode : null) ?? CurrentSettings.DefaultPasteMode;
+    public PasteChoice NewTemplatePaste(Folder? parent) =>
+        (parent != null ? GetSyncSourceForItem(parent)?.DefaultPaste : null) ?? CurrentSettings.DefaultPaste;
+
+    public PasteMode NewTemplatePasteMode(Folder? parent) => NewTemplatePaste(parent).Mode;
 
     /// <summary>Area identity: the sync source's Id, or Guid.Empty for a local item.</summary>
     public Guid GetAreaKey(BaseItem item) => GetSyncSourceForItem(item)?.Id ?? Guid.Empty;
@@ -879,7 +881,7 @@ public class DataNode
                 SingleKeyShortcut = t.SingleKeyShortcut,
                 MultiKeyShortcut = t.MultiKeyShortcut,
                 TagsCsv = t.TagsCsv,
-                DefaultPasteMode = t.DefaultPasteMode,
+                Paste = t.Paste,
                 // Kept only here: the file stays as the older version wrote it until this template is edited here.
                 Language = t.LanguagesKeptLocally ? null : t.Language,
                 LanguageId = t.LanguagesKeptLocally ? null : t.LanguageId,
