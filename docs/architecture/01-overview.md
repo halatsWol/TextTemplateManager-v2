@@ -44,6 +44,7 @@ TextTemplateManager stores reusable text templates (rich text as HTML) in a tree
 | `design/store/` | Store listing images: Photoshop scripts and templates, the screenshot builder (`Make-StoreScreenshots.ps1`), window captures and sample data per language (`captures/<language>/`, `samples/<language>.json`), the rendered PNGs |
 | `store-submission/<language>/` | Per UI language, for the release being made (older ones at their git tags): `release.md` (release notes, in-app What's new), `store.md` (Store listing and What's new), `screenshots/` (see [11](11-platform-build-release.md)) |
 | `.github/workflows/release.yml`, `publish-when-live.yml`, `pages.yml` | Release workflow, publishing the GitHub release once the Store has the version live, and the documentation website (see [11](11-platform-build-release.md)) |
+| `.github/workflows/sign-profiles.yml` | The button for signing all official paste profiles again; the work is done on the `profiles` branch (see [11](11-platform-build-release.md)) |
 | `.github/workflows/tests.yml`, `codeql.yml`, `.github/dependabot.yml` | Tests on pushes and pull requests, code scanning, dependency updates (see [11](11-platform-build-release.md)) |
 
 ## Layers

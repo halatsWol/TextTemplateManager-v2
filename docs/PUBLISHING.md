@@ -85,7 +85,7 @@ The manuals, a help page and the privacy policy are published at <https://softwa
 
 ## Official paste profiles
 
-The official paste profiles are on the branch `profiles`, one folder per id, and are signed there by its workflow **Sign profiles** after an approval. How to change a profile is in that branch's `README.md`.
+The official paste profiles are on the branch `profiles`, one folder per id, and are signed there by its workflow **Sign profiles** after an approval. Commands in the commit message decide what is built and its version, for example `minor-update: marflow.html-atlassian`; without commands nothing is built. How to change a profile is in that branch's `README.md`.
 
 ### One-time setup
 
@@ -94,6 +94,10 @@ The official paste profiles are on the branch `profiles`, one folder per id, and
 3. In the branch's folder, make the keys with `New-ProfileKeys.ps1`. Put the main `.pfx` into the password manager and the backup `.pfx` in a separate place offline, each with its password, then delete the folder.
 4. Write the secret `PROFILE_SIGNING_KEY` with `Set-SigningSecret.ps1` (it needs the GitHub CLI, signed in). It refuses the backup key, and an environment without the reviewer or the branch limit.
 5. Push the branch with the new `keys.json`, approve the run, and put the two public keys into `ProfileTrust.App`.
+
+### Signing everything again
+
+After a new main key, **Actions ▸ Sign profiles ▸ Run workflow** signs every profile again with the next minor version, test profiles too. An app version that trusts the new key has to be out first. The steps are in the `README.md` of the branch `profiles`.
 
 ### Lost or stolen keys
 
