@@ -40,26 +40,28 @@ Rules worth knowing:
 
 ## PasteService: clipboard and Ctrl+V
 
-`PasteService.HandlePaste(content, mode)`:
+`PasteService.HandlePaste(content, paste)`, where `paste` is the template's `PasteChoice` ([2](02-data-model-and-files.md)), or the profile of the mode picked in Paste As or the plain-text switch:
 
 1. Snapshots the user's clipboard (all global-memory formats; GDI-backed formats are skipped).
-2. Prepares the content: template variables (`VariableHelper`: `$[DATE]`, `$[TIME]`, `$[YEAR]`, `$[DATE(YYYY-MM-DD)]`, `$[TIME(HH:mm)]`, `$[DATETIME(...)]`), colours normalised to hex, leading empty lines removed, a plain-text version.
-3. Builds the formats for the paste mode (below) and writes them with Win32 (eager, a correctly built `CF_HTML` header), marked **transient** so they stay out of Win+V history, the cloud clipboard and clipboard managers.
+2. Prepares the content: template variables (`VariableHelper`: `$[DATE]`, `$[TIME]`, `$[YEAR]`, `$[DATE(YYYY-MM-DD)]`, `$[TIME(HH:mm)]`, `$[DATETIME(...)]`), colours normalised to hex, leading empty lines removed.
+3. Renders it with the choice's profile from `PasteService.Profiles` (`Render`; a profile that isn't installed pastes its fallback, else Auto), builds the clipboard formats from the `PasteOutput` (`BuildFormats`, below) and writes them with Win32 (eager, a correctly built `CF_HTML` header), marked **transient** so they stay out of Win+V history, the cloud clipboard and clipboard managers.
 4. Brings the target window back (`ForceWindowToFront`), waits until Alt/Ctrl/Shift/Win are physically released (a multi key fires on the Alt release), waits until the target really is in front, and sends `Ctrl+V` with `SendInput` in one call.
 5. Restores the snapshot in the background after a delay, so the target has read the pasted content first; an empty snapshot leaves the paste on the clipboard.
 
-| Paste mode | Clipboard formats |
-| --- | --- |
-| Auto | `HTML Format` (panels as styled boxes) + `Rich Text Format` + Unicode text |
-| HTML | `HTML Format` (panels as styled boxes) + Unicode text |
-| HTML/Jira | `HTML Format` with `data-panel-type` panels Jira turns back into native panels, no RTF + Unicode text |
-| RTF | `Rich Text Format` + Unicode text |
-| Markdown | Unicode text with Markdown source |
-| Plaintext | Unicode text |
+| Paste mode | Profile | Clipboard formats |
+| --- | --- | --- |
+| Auto | `marflow.auto` | `HTML Format` (panels as styled boxes) + `Rich Text Format` + Unicode text |
+| HTML | `marflow.html` | `HTML Format` (panels as styled boxes) + Unicode text |
+| HTML/Jira | `marflow.html-atlassian` | `HTML Format` with `data-panel-type` panels Jira turns back into native panels, no RTF + Unicode text |
+| RTF | `marflow.rtf` | `Rich Text Format` + Unicode text |
+| Markdown | `marflow.markdown` | Unicode text with Markdown source |
+| Plaintext | `marflow.plaintext` | Unicode text |
 
-Conversions, in the engine library (`src/TextTemplateManager.Engine`, no WinUI): `PanelHtml` (callout panels per target), `HtmlToRtfHelper` (paragraphs, headings, lists, emphasis, code blocks; non-cp1252 characters as `\uN?`), `HtmlToMarkdown` (headings, emphasis, code, links, nested lists, GitHub tables, panels as labelled blockquotes), `HtmlUtils` (plain text, colours).
+Any other profile fills its own slot, with Unicode text from `marflow.plaintext` next to HTML or RTF. `PasteService.Profiles` is the bundled set until `App.LoadProfiles` has loaded the installed ones at start; the browser connector uses the same set.
 
-`PasteService.CopyToClipboardAsync` (tree "Copy" / "Copy As", Ctrl+C) puts the same formats on the clipboard without pasting; these copy the first tab (the default language). A template with more than one language that is pasted (`TemplateLanguages.Offered`) also gets "Copy Language" in its menu: one entry per such language, the first marked "(default)", each copying that tab's text in the default paste mode. `RenderForMode` returns the content as a string with a MIME type for the browser connector.
+Conversions, in the engine library (`src/TextTemplateManager.Engine`, no WinUI): `PanelHtml` (callout panels per target), `HtmlToRtfHelper` (paragraphs, headings, lists, emphasis, code blocks; non-cp1252 characters as `\uN?`), `HtmlToMarkdown` (headings, emphasis, code, links, nested lists, GitHub tables, panels as labelled blockquotes), `HtmlUtils` (plain text, colours). The core profiles run them through `BuiltinConverters`; `marflow.html-atlassian` runs on the html engine instead of `PanelHtml`.
+
+`PasteService.CopyToClipboardAsync` (tree "Copy" / "Copy As", Ctrl+C) puts the same formats on the clipboard without pasting; these copy the first tab (the default language). A template with more than one language that is pasted (`TemplateLanguages.Offered`) also gets "Copy Language" in its menu: one entry per such language, the first marked "(default)", each copying that tab's text in the default paste mode. The browser connector renders through `ConnectorProfiles` ([8](08-browser-connector.md)).
 
 ---
 

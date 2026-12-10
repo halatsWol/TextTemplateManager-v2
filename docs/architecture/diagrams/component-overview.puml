@@ -37,6 +37,7 @@ package "ttm2.exe (WinUI 3, .NET 10)" {
 }
 
 package "TextTemplateManager.Engine.dll (.NET 10, no WinUI)" {
+  [Paste profiles\n(ProfileSet, ProfileRenderer)] as Profiles
   [HtmlToRtf / HtmlToMarkdown\nPanelHtml / HtmlUtils] as Engine
 }
 
@@ -76,11 +77,13 @@ Backup --> Backups
 Restore --> Files
 Restore --> SyncFiles
 Paste --> Convert
-Paste --> Engine
+Paste --> Profiles : render
+Profiles --> Engine
 Paste --> Win32
 Paste --> Target : clipboard + Ctrl+V
 Connector --> Store
-Connector --> Paste : render content
+Connector --> Paste : prepare content
+Connector --> Profiles : render
 Browser --> Connector : HTTP 127.0.0.1
 Hotkey --> App : WM_HOTKEY
 @enduml

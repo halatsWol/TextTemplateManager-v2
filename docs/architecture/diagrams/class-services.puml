@@ -105,11 +105,13 @@ package "Services.Platform" {
 
 package "Services.Pasting" {
   class PasteService <<static>> {
-    +HandlePaste(content, mode)
-    +CopyToClipboardAsync(content, mode)
-    +RenderForMode(content, mode)
+    +Profiles : ProfileSet
+    +HandlePaste(content, paste)
+    +CopyToClipboardAsync(content, paste)
+    ~PrepareContent(content) : string
+    ~Render(profiles, content, paste) : PasteOutput
     -SnapshotClipboardAsync()
-    -BuildFormatsForMode(html, text, mode)
+    ~BuildFormats(output)
     -RestoreClipboardAsync(snapshot)
   }
 }
@@ -355,10 +357,9 @@ package "Engine (TextTemplateManager.Engine.dll)" {
 
 PasteService ..> WindowHelper
 PasteService ..> VariableHelper
-PasteService ..> HtmlUtils
-PasteService ..> PanelHtml
-PasteService ..> HtmlToRtfHelper
-PasteService ..> HtmlToMarkdown
+PasteService ..> HtmlUtils : colours, leading empty lines
+PasteService ..> ProfileSet : Resolve, Render
+PasteService ..> PasteOutput : clipboard formats
 ConnectorProfiles ..> ProfileSet
 ConnectorProfiles ..> PasteService : PrepareContent
 AppConnectorData ..> HtmlSanitizer : created and served content

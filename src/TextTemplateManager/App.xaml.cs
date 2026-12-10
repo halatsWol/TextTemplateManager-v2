@@ -12,6 +12,7 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Data;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
+using TextTemplateManager.Services.Pasting;
 using TextTemplateManager.Services.Platform;
 using TextTemplateManager.Services.Updates;
 using WinRT.Interop;
@@ -118,7 +119,7 @@ namespace TextTemplateManager
             _backupScheduler = new BackupScheduler(Backups, _store.Storage);
             _backupScheduler.Start();
 
-            try { _profiles = await Task.Run(LoadProfiles); }
+            try { PasteService.Profiles = await Task.Run(LoadProfiles); }
             catch (Exception ex) { LogCrash("PasteProfiles", ex); }
 
             _translationUpdater = new Services.Translation.TranslationUpdater(_store.CurrentSettings,
@@ -361,7 +362,7 @@ namespace TextTemplateManager
 
             if (_connectorData == null)
             {
-                _connectorData = new AppConnectorData(_store, _profiles)
+                _connectorData = new AppConnectorData(_store, PasteService.Profiles)
                 {
                     ChangeTemplate = async (t, change) =>
                     {
@@ -410,8 +411,6 @@ namespace TextTemplateManager
             ShowMainWindow();
             return await page.AskQuitAfterErrorAsync(saved, _store.Storage.GetCrashLogPath());
         }
-
-        private ProfileSet _profiles = ProfileSet.Bundled;
 
         private ProfileSet LoadProfiles()
         {

@@ -55,8 +55,7 @@ public static class ConnectorProfiles
     {
         var (asked, fallback) = Requested(own, mode, profile);
         var (used, missing) = profiles.Resolve(asked, fallback);
-        var (html, _) = PasteService.PrepareContent(sanitizedHtml);
-        var (content, contentType) = profiles.Render(used, html, AutoTextFormat.Plaintext).ForConnector;
+        var (content, contentType) = profiles.Render(used, PasteService.PrepareContent(sanitizedHtml), AutoTextFormat.Plaintext).ForConnector;
         return (PasteFields.LegacyMode(asked, fallback).ToString(), asked, missing ? true : null, content, contentType);
     }
 

@@ -302,13 +302,13 @@ namespace TextTemplateManager
                 flyout.Items.Add(dup);
 
                 var copy = new MenuFlyoutItem { Text = Loc.Format("Main_CopyItem", PasteModeLabel.For(t.DefaultPasteMode)) };
-                copy.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, t.DefaultPasteMode);
+                copy.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, t.Paste);
                 flyout.Items.Add(copy);
 
                 var copyAs = new MenuFlyoutSubItem { Text = Loc.Get("Main_CopyAsItem") };
                 foreach (PasteMode mode in ViewModel.PasteModes)
                 {
-                    var captured = mode;
+                    var captured = new PasteChoice(mode);
                     var mi = new MenuFlyoutItem { Text = PasteModeLabel.For(mode) };
                     mi.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, captured);
                     copyAs.Items.Add(mi);
@@ -325,7 +325,7 @@ namespace TextTemplateManager
                         string name = languages[i].Language is { } code ? TranslationLanguage.NameOf(code) : Loc.Get("LanguageTabs_NoLanguage");
                         string content = languages[i].Content;
                         var mi = new MenuFlyoutItem { Text = i == 0 ? Loc.Format("Main_CopyLanguageDefault", name) : name };
-                        mi.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(content, t.DefaultPasteMode);
+                        mi.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(content, t.Paste);
                         copyLanguage.Items.Add(mi);
                     }
                     flyout.Items.Add(copyLanguage);
@@ -996,7 +996,7 @@ namespace TextTemplateManager
             if (e.Key == VirtualKey.C && IsCtrlDown() && ViewModel.SelectedItem is Template t)
             {
                 e.Handled = true;
-                await PasteService.CopyToClipboardAsync(t.Content, t.DefaultPasteMode);
+                await PasteService.CopyToClipboardAsync(t.Content, t.Paste);
             }
 
             // Enter/Space on a folder: expand/collapse it.

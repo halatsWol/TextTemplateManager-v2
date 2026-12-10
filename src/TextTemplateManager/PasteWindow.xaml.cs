@@ -665,15 +665,17 @@ namespace TextTemplateManager
         private bool _hasExecuted = false;
 
         private void ExecutePaste(PasteRequest paste) =>
-            ExecutePaste(paste.Template, paste.PlainText ? PasteMode.Plaintext : paste.Template.DefaultPasteMode, paste.LanguageId);
+            ExecutePaste(paste.Template, DefaultOrPlain(paste.Template, paste.PlainText), paste.LanguageId);
 
         private void ExecutePaste(Template item, bool forcePlain)
-            => ExecutePaste(item, forcePlain ? PasteMode.Plaintext : item.DefaultPasteMode);
+            => ExecutePaste(item, DefaultOrPlain(item, forcePlain));
 
         // A paste without an explicit mode follows the plain-text switch; Paste As always uses the mode it names.
-        private PasteMode DefaultOrPlain(Template item) => _entry.PlainText ? PasteMode.Plaintext : item.DefaultPasteMode;
+        private PasteChoice DefaultOrPlain(Template item) => DefaultOrPlain(item, _entry.PlainText);
 
-        private void ExecutePaste(Template item, PasteMode mode, string? languageId = null)
+        private static PasteChoice DefaultOrPlain(Template item, bool plain) => plain ? new(PasteMode.Plaintext) : item.Paste;
+
+        private void ExecutePaste(Template item, PasteChoice paste, string? languageId = null)
         {
             if (_hasExecuted || _tour) return;   // guard double-trigger; the tour never pastes
             _hasExecuted = true;
@@ -689,7 +691,7 @@ namespace TextTemplateManager
                 RemoveAltEscHook();
                 _closingForPaste = true;
                 this.Close();
-                _ = PasteService.HandlePaste(content, mode);
+                _ = PasteService.HandlePaste(content, paste);
             });
         }
 
@@ -937,7 +939,7 @@ namespace TextTemplateManager
         {
             if (_contextTemplate != null && sender is MenuFlyoutItem mi && mi.Tag is string tag
                 && Enum.TryParse<PasteMode>(tag, out var mode))
-                ExecutePaste(_contextTemplate, mode);
+                ExecutePaste(_contextTemplate, new PasteChoice(mode));
         }
 
         // ---- Single Key / Multi Key tabs ----

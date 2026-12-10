@@ -6,28 +6,21 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using TextTemplateManager.Common;
 using TextTemplateManager.Engine;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
+using TextTemplateManager.Models;
 
 namespace TextTemplateManager.Services.Pasting
 {
     /// <summary>
     /// Orchestrates the clipboard swap, paste simulation, and original data restoration.
-    /// Templates are stored as HTML; paste modes are Plaintext, Markdown, RTF, HTML, Jira and Auto.
+    /// Templates are stored as HTML; a paste profile turns them into the clipboard formats.
     /// </summary>
     public static class PasteService
     {
-        private static string SafeHtmlToRtf(string html)
-        {
-            try { return HtmlConverter.ConvertHtmlToRtf(html); }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[PASTE SERVICE] HTML->RTF failed: {ex.Message}");
-                return string.Empty;
-            }
-        }
+        /// <summary>The profiles pastes use: the bundled ones until the app has loaded the installed ones.</summary>
+        public static ProfileSet Profiles { get; set; } = ProfileSet.Bundled;
 
         // ---- Win32 clipboard helpers ----
 
@@ -114,66 +107,19 @@ namespace TextTemplateManager.Services.Pasting
 
         /// <summary>Prepares a template's stored HTML the way a paste does: template variables are
         /// substituted, colours normalized to hex.</summary>
-        internal static (string html, string plainText) PrepareContent(string rawContent)
+        internal static string PrepareContent(string rawContent)
         {
             string html = new string((rawContent ?? string.Empty).Where(ch => ch != (char)0).ToArray()).Trim();
             html = VariableHelper.ProcessVariables(html);
             // Hex is the most portable colour form; some editors' paste sanitizers only recognize hex.
             html = HtmlUtils.NormalizeColorsToHex(html);
-            html = HtmlUtils.StripLeadingEmptyLines(html);
-            return (html, HtmlUtils.ToPlainText(html));
+            return HtmlUtils.StripLeadingEmptyLines(html);
         }
 
-        /// <summary>Builds the (clipboard-format-id → bytes) payloads for a given paste mode.</summary>
-        internal static Dictionary<uint, byte[]> BuildFormatsForMode(string html, string plainText, PasteMode mode)
-        {
-            var formats = new Dictionary<uint, byte[]>();
-            switch (mode)
-            {
-                case PasteMode.Plaintext:
-                    formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
-                    break;
-
-                case PasteMode.Markdown:
-                    formats[CF_UNICODETEXT] = UnicodeBytes(HtmlToMarkdown.Convert(html));
-                    break;
-
-                case PasteMode.RTF:
-                    string rtf = SafeHtmlToRtf(html);
-                    if (!string.IsNullOrEmpty(rtf)) formats[CfRtf] = RtfBytes(rtf);
-                    formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
-                    break;
-
-                case PasteMode.HTML:
-                    // Styled tables (not data-panel-type) — broadest rendering in email/web clients.
-                    string htmlOut = PanelHtml.ToStyledHtml(html);
-                    if (!string.IsNullOrEmpty(htmlOut)) formats[CfHtml] = Utf8Bytes(BuildCfHtml(htmlOut));
-                    formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
-                    break;
-
-                case PasteMode.Jira:
-                    // HTML only (no RTF) so Jira's editor takes the HTML clipboard path and parses
-                    // our data-panel-type divs back into native panels. Plain text is the fallback
-                    // for targets that ignore HTML.
-                    string jira = PanelHtml.Prepare(html);
-                    if (!string.IsNullOrEmpty(jira)) formats[CfHtml] = Utf8Bytes(BuildCfHtml(jira));
-                    formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
-                    break;
-
-                case PasteMode.Auto:
-                default:
-                    // Most-compatible payload: panels as styled boxes (render in every target,
-                    // including Jira as a table) plus RTF and plain text. For native Jira panels
-                    // use the HTML/Jira mode.
-                    string autoHtml = PanelHtml.ToStyledHtml(html);
-                    if (!string.IsNullOrEmpty(autoHtml)) formats[CfHtml] = Utf8Bytes(BuildCfHtml(autoHtml));
-                    string autoRtf = SafeHtmlToRtf(html);
-                    if (!string.IsNullOrEmpty(autoRtf)) formats[CfRtf] = RtfBytes(autoRtf);
-                    formats[CF_UNICODETEXT] = UnicodeBytes(plainText);
-                    break;
-            }
-            return formats;
-        }
+        /// <summary>What a paste choice makes of a template's stored HTML: its profile, or its fallback or Auto when
+        /// that isn't installed. Pure, so it is safe off the UI thread.</summary>
+        internal static PasteOutput Render(ProfileSet profiles, string content, PasteChoice paste) =>
+            profiles.Render(profiles.Resolve(paste.ProfileId, paste.FallbackId).Id, PrepareContent(content), AutoTextFormat.Plaintext);
 
         /// <summary>The clipboard payloads of a profile's output: text always, HTML and RTF when the profile filled them.</summary>
         internal static Dictionary<uint, byte[]> BuildFormats(PasteOutput output)
@@ -186,35 +132,16 @@ namespace TextTemplateManager.Services.Pasting
         }
 
         /// <summary>
-        /// Formats a template's content for the given paste mode and places it on the clipboard
+        /// Formats a template's content with the given paste choice and places it on the clipboard
         /// WITHOUT pasting — used by the tree's "Copy" / "Copy As" actions. The content stays on
         /// the clipboard for the user to paste manually.
         /// </summary>
-        public static async Task CopyToClipboardAsync(string content, PasteMode mode)
+        public static async Task CopyToClipboardAsync(string content, PasteChoice paste)
         {
-            var (html, plainText) = PrepareContent(content);
-            var formats = BuildFormatsForMode(html, plainText, mode);
-            await SetClipboardFormatsAsync(formats);
+            await SetClipboardFormatsAsync(BuildFormats(Render(Profiles, content, paste)));
         }
 
-        /// <summary>Renders a template's content to its string form for a paste mode, for
-        /// out-of-process consumers (the browser connector). Returns the content and a MIME type.
-        /// Pure — no clipboard, no UI — so it is safe to call off the UI thread.</summary>
-        public static (string content, string contentType) RenderForMode(string rawContent, PasteMode mode)
-        {
-            var (html, plainText) = PrepareContent(rawContent);
-            return mode switch
-            {
-                PasteMode.Plaintext => (plainText, "text/plain"),
-                PasteMode.Markdown => (HtmlToMarkdown.Convert(html), "text/markdown"),
-                PasteMode.RTF => (SafeHtmlToRtf(html), "application/rtf"),
-                PasteMode.HTML => (PanelHtml.ToStyledHtml(html), "text/html"),
-                PasteMode.Jira => (PanelHtml.Prepare(html), "text/html"),
-                _ => (PanelHtml.ToStyledHtml(html), "text/html"),   // Auto — most compatible
-            };
-        }
-
-        public static async Task HandlePaste(string content, PasteMode mode)
+        public static async Task HandlePaste(string content, PasteChoice paste)
         {
             IntPtr targetHwnd = WindowHelper.GetTargetWindow();
 
@@ -222,15 +149,13 @@ namespace TextTemplateManager.Services.Pasting
             // back after the paste completes (see restore at the end of this method).
             var previousClipboard = await SnapshotClipboardAsync();
 
-            // 2. Prepare Content
-            var (html, plainText) = PrepareContent(content);
+            // 2. Render the content with its profile.
+            var output = Render(Profiles, content, paste);
 
-            // 3. Build the clipboard payloads for this mode and write them to the OS clipboard
+            // 3. Build the clipboard payloads and write them to the OS clipboard
             // via the Win32 API. This is EAGER (no delayed rendering), builds a correct CF_HTML
             // header ourselves, and avoids WinRT's Flush lock and stray "Preferred DropEffect".
-            var formats = BuildFormatsForMode(html, plainText, mode);
-
-            await SetClipboardFormatsAsync(AsTransient(formats));
+            await SetClipboardFormatsAsync(AsTransient(BuildFormats(output)));
 
             // 5. EXECUTE PASTE
             // Bring the original target back to the foreground first.

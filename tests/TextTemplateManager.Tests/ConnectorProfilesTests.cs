@@ -18,7 +18,7 @@ public class ConnectorProfilesTests
     private static readonly PasteChoice Xurrent = PasteChoice.For("my.xurrent", ProfileIds.Markdown);
 
     private static (string Content, string ContentType) Expected(string profile) =>
-        ProfileSet.Bundled.Render(profile, PasteService.PrepareContent(Html).html, AutoTextFormat.Plaintext).ForConnector;
+        ProfileSet.Bundled.Render(profile, PasteService.PrepareContent(Html), AutoTextFormat.Plaintext).ForConnector;
 
     private static (string Mode, string Profile, bool? Missing, string Content, string ContentType) Render(
         PasteChoice own, string? mode = null, string? profile = null, ProfileSet? set = null) =>

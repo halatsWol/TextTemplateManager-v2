@@ -1,5 +1,7 @@
 using TextTemplateManager.Common;
 using TextTemplateManager.Data;
+using TextTemplateManager.Engine.Profiles;
+using TextTemplateManager.Models;
 using TextTemplateManager.Services.Pasting;
 using TextTemplateManager.Services.Platform;
 using Xunit;
@@ -24,6 +26,6 @@ public class SmokeTests
     [Fact]
     public void App_assembly_non_ui_types_load()
     {
-        Assert.Equal("hello", PasteService.RenderForMode("<p>hello</p>", PasteMode.Plaintext).content.Trim());
+        Assert.Equal("hello", PasteService.Render(ProfileSet.Bundled, "<p>hello</p>", new PasteChoice(PasteMode.Plaintext)).Text.Trim());
     }
 }
