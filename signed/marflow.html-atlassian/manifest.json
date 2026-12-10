@@ -1,0 +1,9 @@
+{
+  "id": "marflow.html-atlassian",
+  "version": "1.0.0",
+  "files": {
+    "profile.json": "40ff7dd0db483faa933f096b1e7f8ea780a0126704912d5d3648aa3b8a1af543",
+    "tests/panel-and-colours.expected.html": "3f2a222d9efd0aeede8cf48998d8e665b9618f2da63d319183182b6557da40a5",
+    "tests/panel-and-colours.html": "192f8cb5626c84111548c7769c0ce53880e6f42820fc38d7b9147f238ee5378a"
+  }
+}
