@@ -80,7 +80,7 @@ Get **TextTemplateManager** from the [Microsoft Store](https://apps.microsoft.co
 
 Prerequisites:
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) (the app targets .NET 10 and uses C# 14)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) 10.0.405 or later (the app targets .NET 10 and uses C# 14; `global.json` sets the minimum, as the self-contained build ships the runtime of the SDK that builds it)
 - Windows 10 19041+ / Windows 11
 - [Node.js](https://nodejs.org/), only to rebuild the editor after changing `src/editor` (the bundle in the app's assets is committed)
 
