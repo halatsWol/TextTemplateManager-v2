@@ -56,6 +56,7 @@ class TreeNode <<ObservableObject>> {
   +Children : ObservableCollection<TreeNode>
   +IsExpanded
   +IsMultiSelected
+  +MissingProfile : string?
 }
 class ItemDraft {
   +Original : BaseItem

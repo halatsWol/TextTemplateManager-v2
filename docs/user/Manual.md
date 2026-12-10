@@ -204,7 +204,7 @@ The modes are listed below in the order they appear in the app.
 | Markdown | Markdown source text. Callout panels become a labeled blockquote. |
 | Plaintext | Unformatted text only. |
 
-A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one.
+A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead.
 
 ---
 

@@ -120,6 +120,8 @@ namespace TextTemplateManager
             _backupScheduler.Start();
 
             PasteService.AutoText = () => _store.CurrentSettings.AutoTextFormat;
+            PasteService.ProfileMissing = paste =>
+                ShowTrayBalloon(Loc.Get("PasteProfile_MissingTitle"), PasteOptions.MissingText(PasteService.Profiles, paste) ?? "");
             try { PasteService.Profiles = await Task.Run(LoadProfiles); }
             catch (Exception ex) { LogCrash("PasteProfiles", ex); }
 

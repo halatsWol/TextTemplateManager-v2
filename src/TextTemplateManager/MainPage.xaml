@@ -235,6 +235,10 @@
                                                   Visibility="{x:Bind Item.HasSyncWriteProblem, Mode=OneWay, Converter={StaticResource BoolToVis}}"
                                                   AutomationProperties.Name="{x:Bind Item.SyncWriteProblem, Mode=OneWay}"
                                                   ToolTipService.ToolTip="{x:Bind Item.SyncWriteProblem, Mode=OneWay}"/>
+                                        <FontIcon Glyph="&#xE7BA;" FontSize="12" Foreground="#E6A700" VerticalAlignment="Center"
+                                                  Visibility="{x:Bind HasMissingProfile, Mode=OneWay, Converter={StaticResource BoolToVis}}"
+                                                  AutomationProperties.Name="{x:Bind MissingProfile, Mode=OneWay}"
+                                                  ToolTipService.ToolTip="{x:Bind MissingProfile, Mode=OneWay}"/>
                                     </StackPanel>
                                     </Grid>
                                 </TreeViewItem>

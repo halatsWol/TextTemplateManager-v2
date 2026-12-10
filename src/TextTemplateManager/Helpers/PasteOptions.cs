@@ -44,6 +44,14 @@ public static class PasteOptions
         return missing ? Loc.Format("PasteMode_Missing", paste.ProfileId, Name(profiles, used)) : Name(profiles, used);
     }
 
+    /// <summary>Why a template pastes something other than its profile (the badge in the tree, the paste notice);
+    /// null when the profile is installed.</summary>
+    public static string? MissingText(ProfileSet profiles, PasteChoice paste)
+    {
+        var (used, missing) = profiles.Resolve(paste.ProfileId, paste.FallbackId);
+        return missing ? Loc.Format("PasteProfile_MissingText", paste.ProfileId, Name(profiles, used)) : null;
+    }
+
     private static PasteOption Option(ProfileSet profiles, string id, string? fallback) =>
         new(Name(profiles, id), PasteChoice.For(id, fallback));
 

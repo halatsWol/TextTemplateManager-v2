@@ -953,6 +953,12 @@
   <data name="PasteMode_Missing" xml:space="preserve">
     <value>{0} (missing – using {1})</value>
   </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Paste profile missing</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>The paste profile {0} isn't installed on this PC, so {1} is pasted instead.</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Templates</value>
   </data>

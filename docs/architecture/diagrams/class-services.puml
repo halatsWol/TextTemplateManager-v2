@@ -104,9 +104,13 @@ package "Services.Platform" {
 }
 
 package "Services.Pasting" {
+  class MissingProfileNotices {
+    +FirstTime(profiles, paste) : bool
+  }
   class PasteService <<static>> {
     +Profiles : ProfileSet
     +AutoText : Func<AutoTextFormat>
+    +ProfileMissing : Action<PasteChoice>
     +HandlePaste(content, paste)
     +CopyToClipboardAsync(content, paste)
     ~PrepareContent(content) : string
@@ -270,6 +274,7 @@ package "Helpers" {
   class PasteOptions <<static>> {
     +All(profiles) / For(profiles, current, appDefault)
     +Label(profiles, paste)
+    +MissingText(profiles, paste)
   }
   class PastePicker {
     +Show(current, appDefault)
@@ -365,6 +370,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
 }
 
 PasteService ..> WindowHelper
+PasteService ..> MissingProfileNotices : once per profile
 PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines

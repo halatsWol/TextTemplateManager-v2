@@ -61,7 +61,7 @@
     <value>Modos de pegado</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automático elige el mejor formato para la aplicación en la que pegas; HTML/Atlassian conserva los paneles destacados para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso. Haz clic derecho en una plantilla para copiarla en otro modo.</value>
+    <value>Automático elige el mejor formato para la aplicación en la que pegas; HTML/Atlassian conserva los paneles destacados para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso. Haz clic derecho en una plantilla para copiarla en otro modo. Un icono de advertencia marca una plantilla cuyo formato de pegado no está instalado en este equipo.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Guardar</value>

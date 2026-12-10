@@ -61,7 +61,7 @@
     <value>Modalità Incolla</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automatica sceglie il formato migliore per l'app in cui incolli; HTML/Atlassian mantiene i pannelli in evidenza per Jira; HTML, RTF, Markdown e Solo testo incollano esattamente quello. Fai clic destro su un modello per copiarlo in un'altra modalità.</value>
+    <value>Automatica sceglie il formato migliore per l'app in cui incolli; HTML/Atlassian mantiene i pannelli in evidenza per Jira; HTML, RTF, Markdown e Solo testo incollano esattamente quello. Fai clic destro su un modello per copiarlo in un'altra modalità. Un'icona di avviso indica un modello il cui formato Incolla non è installato su questo PC.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Salvataggio</value>

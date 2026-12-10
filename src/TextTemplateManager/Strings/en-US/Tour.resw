@@ -61,7 +61,7 @@
     <value>Paste modes</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Auto picks the best format for the app you paste into; HTML/Atlassian keeps callout panels for Jira; HTML, RTF, Markdown and Plaintext paste just that. Right-click a template to copy it in another mode.</value>
+    <value>Auto picks the best format for the app you paste into; HTML/Atlassian keeps callout panels for Jira; HTML, RTF, Markdown and Plaintext paste just that. Right-click a template to copy it in another mode. A warning icon marks a template whose paste format isn't installed on this PC.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Saving</value>

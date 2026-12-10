@@ -2,6 +2,8 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
+using TextTemplateManager.ViewModels;
+using TextTemplateManager.Services.Pasting;
 using Xunit;
 
 namespace TextTemplateManager.Tests;
@@ -81,5 +83,43 @@ public class PasteOptionsTests
         Assert.Equal("Auto", options[selected].Label);
         (options, selected) = PasteOptions.For(ProfileSet.Bundled, Missing, "App default");
         Assert.Equal(Missing, options[selected].Paste);
+    }
+
+    [Fact]
+    public void A_missing_profile_says_what_is_pasted_instead_and_an_installed_one_nothing()
+    {
+        Assert.Equal("The paste profile my.notes isn't installed on this PC, so Markdown is pasted instead.",
+            PasteOptions.MissingText(ProfileSet.Bundled, Missing));
+        Assert.Null(PasteOptions.MissingText(ProfileSet.Bundled, new PasteChoice(PasteMode.Jira)));
+        Assert.Null(PasteOptions.MissingText(new ProfileSet(CoreProfiles.Bundled, [Custom("my.notes", "Notes")]), Missing));
+    }
+
+    [Fact]
+    public void Each_missing_profile_gets_its_notice_once_a_session()
+    {
+        var notices = new MissingProfileNotices();
+        Assert.False(notices.FirstTime(ProfileSet.Bundled, new PasteChoice(PasteMode.Jira)));
+        Assert.True(notices.FirstTime(ProfileSet.Bundled, Missing));
+        Assert.False(notices.FirstTime(ProfileSet.Bundled, Missing));
+        Assert.True(notices.FirstTime(ProfileSet.Bundled, PasteChoice.For("my.other", ProfileIds.Html)));
+        // Without the official profiles, HTML/Atlassian is missing too.
+        Assert.True(notices.FirstTime(CoreOnly, new PasteChoice(PasteMode.Jira)));
+    }
+
+    [Fact]
+    public void The_tree_badge_follows_the_templates_paste_fields()
+    {
+        var template = new Template { Title = "T", Paste = Missing };
+        var node = new TreeNode(template);
+        var changed = new List<string?>();
+        node.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        Assert.True(node.HasMissingProfile);
+        Assert.Contains("my.notes", node.MissingProfile);
+        template.Paste = new PasteChoice(PasteMode.HTML);
+        Assert.False(node.HasMissingProfile);
+        Assert.Null(node.MissingProfile);
+        Assert.Contains(nameof(TreeNode.HasMissingProfile), changed);
+        Assert.False(new TreeNode(new Folder { Title = "F" }).HasMissingProfile);
     }
 }

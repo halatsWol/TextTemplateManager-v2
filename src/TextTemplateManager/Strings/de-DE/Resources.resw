@@ -953,6 +953,12 @@
   <data name="PasteMode_Missing" xml:space="preserve">
     <value>{0} (fehlt – verwendet wird {1})</value>
   </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Einfügeprofil fehlt</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>Das Einfügeprofil {0} ist auf diesem PC nicht installiert, deshalb wird {1} eingefügt.</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Vorlagen</value>
   </data>

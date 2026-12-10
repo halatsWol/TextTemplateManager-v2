@@ -25,6 +25,11 @@ namespace TextTemplateManager.Services.Pasting
         /// <summary>The text Auto puts next to HTML and RTF (Settings ▸ General); read at every paste.</summary>
         public static Func<AutoTextFormat> AutoText { get; set; } = () => AutoTextFormat.Plaintext;
 
+        /// <summary>Told the first time in a session that a paste or copy uses a profile that isn't installed.</summary>
+        public static Action<PasteChoice>? ProfileMissing { get; set; }
+
+        private static readonly MissingProfileNotices Notices = new();
+
         // ---- Win32 clipboard helpers ----
 
         private const uint CF_UNICODETEXT = 13;
@@ -143,6 +148,7 @@ namespace TextTemplateManager.Services.Pasting
         public static async Task CopyToClipboardAsync(string content, PasteChoice paste)
         {
             await SetClipboardFormatsAsync(BuildFormats(Render(Profiles, content, paste, AutoText())));
+            if (Notices.FirstTime(Profiles, paste)) ProfileMissing?.Invoke(paste);
         }
 
         public static async Task HandlePaste(string content, PasteChoice paste)
@@ -155,6 +161,7 @@ namespace TextTemplateManager.Services.Pasting
 
             // 2. Render the content with its profile.
             var output = Render(Profiles, content, paste, AutoText());
+            if (Notices.FirstTime(Profiles, paste)) ProfileMissing?.Invoke(paste);
 
             // 3. Build the clipboard payloads and write them to the OS clipboard
             // via the Win32 API. This is EAGER (no delayed rendering), builds a correct CF_HTML

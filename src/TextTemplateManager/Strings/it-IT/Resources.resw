@@ -953,6 +953,12 @@
   <data name="PasteMode_Missing" xml:space="preserve">
     <value>{0} (mancante – si usa {1})</value>
   </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Profilo Incolla mancante</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>Il profilo Incolla {0} non è installato su questo PC, quindi viene incollato {1}.</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Modelli</value>
   </data>
