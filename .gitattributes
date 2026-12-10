@@ -1,6 +1,7 @@
 # Expected serializer output, compared byte for byte by FileFormatTests: never convert line endings.
 tests/TextTemplateManager.Tests/Fixtures/** -text
 # Signed byte for byte on the profiles branch: a converted line ending breaks the signature.
+src/TextTemplateManager.Engine/Profiles/Core/** -text
 src/TextTemplateManager.Engine/Profiles/Official/** -text
 # Written by src/editor/build.mjs with LF, so a rebuild leaves them unchanged.
 src/TextTemplateManager/Assets/editor/*.html text eol=lf

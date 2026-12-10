@@ -7,7 +7,7 @@ How a release is published, and how to renew the Partner Center credentials the 
 ## How a release is published
 
 1. Update `store-submission/<language>/` for every UI language (`en-US`, `de-DE`, …); there is one set, for the release being made, and older ones are at their git tags. In each, `release.md` has the "What's new in this release" section with the changes since the last tag; the app shows the one of its language once after the update (English if that language has none), and the English one is the GitHub release text. `store.md` holds that language's Store listing: name, descriptions, features, search terms, "What's new" (at most 1500 characters), the screenshot captions and the texts in the screenshot images; `screenshots/` its Store screenshots (see *Store screenshots* below; they stay until new ones are made). A tag's build fails when a language's `release.md` or "What's new" hasn't changed since the previous tag, so old notes can't ship by accident. The submission settings that don't depend on the language are in [`store.md`](../store.md) at the root.
-2. Commit and push, then check that **Tests** and **CodeQL** are green for that commit under **Actions**, and that **Security** (Code scanning, Dependabot) shows no open alert you haven't looked at. A merged Dependabot npm update reaches the app only after `npm ci` and `npm run build` in `src/editor` and a commit of the rebuilt bundle.
+2. Commit and push, then check that **Tests** and **CodeQL** are green for that commit under **Actions**, and that **Security** (Code scanning, Dependabot) shows no open alert you haven't looked at. A merged Dependabot npm update reaches the app only after `npm ci` and `npm run build` in `src/editor` and a commit of the rebuilt bundle. `pwsh -File build/Update-Profiles.ps1 -Check -Version X.Y.Z` shows whether the bundled paste profiles are up to date; a tag's build stops if not (see *Official paste profiles*).
 3. Create an **annotated** tag and push it:
    ```bash
    git tag -a v2.0.1 -m 'v2.0.1'
@@ -87,7 +87,7 @@ The manuals, a help page and the privacy policy are published at <https://softwa
 
 The official paste profiles are on the branch `profiles`, one folder per id, and are signed there by its workflow **Sign profiles** after an approval. Commands in the commit message decide what is built and its version, for example `minor-update: marflow.html-atlassian`; without commands nothing is built. How to change a profile is in that branch's `README.md`.
 
-The app ships the signed versions of its bundled profiles as committed copies. After one of them changed on the branch, copy it before the release with `pwsh -File build/Update-Profiles.ps1`, run the tests and commit.
+The app ships the signed versions of its bundled profiles (the four core ones and HTML/Atlassian) as committed copies. After one of them changed on the branch, copy it before the release with `pwsh -File build/Update-Profiles.ps1`, run the tests and commit. A tag's build stops when a bundled profile is outdated.
 
 ### One-time setup
 

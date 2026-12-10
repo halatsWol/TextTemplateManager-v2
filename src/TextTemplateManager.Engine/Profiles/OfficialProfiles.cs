@@ -16,10 +16,7 @@ public static class OfficialProfiles
     /// <summary>The signed packages of the bundled profiles, ready to install.</summary>
     public static IReadOnlyList<ProfilePackage> Packages() => Bundled.Select(Package).ToList();
 
-    internal static ProfilePackage Package(string id) => new(
-        typeof(OfficialProfiles).Assembly.GetManifestResourceNames()
-            .Where(n => n.StartsWith(Folder(id), StringComparison.Ordinal))
-            .ToDictionary(n => n[Folder(id).Length..], n => CoreProfiles.ResourceBytes(n)!, StringComparer.Ordinal));
+    internal static ProfilePackage Package(string id) => CoreProfiles.ResourcePackage(Folder(id));
 
     private static string Folder(string id) => $"Profiles.Official/{id}/";
 }

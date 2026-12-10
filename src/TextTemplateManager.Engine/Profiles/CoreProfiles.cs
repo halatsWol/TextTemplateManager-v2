@@ -29,7 +29,16 @@ public sealed class CoreProfiles
     }
 
     /// <summary>The profile.json of a bundled core profile as shipped.</summary>
-    public static string BundledJson(string id) => Resource($"Profiles.Core.{id}.json") ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
+    public static string BundledJson(string id) => Resource(Folder(id) + ProfilePackage.ProfileFile) ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
+
+    internal static ProfilePackage Package(string id) => ResourcePackage(Folder(id));
+
+    private static string Folder(string id) => $"Profiles.Core/{id}/";
+
+    internal static ProfilePackage ResourcePackage(string folder) => new(
+        typeof(CoreProfiles).Assembly.GetManifestResourceNames()
+            .Where(n => n.StartsWith(folder, StringComparison.Ordinal))
+            .ToDictionary(n => n[folder.Length..], n => ResourceBytes(n)!, StringComparer.Ordinal));
 
     internal static string? Resource(string name)
     {

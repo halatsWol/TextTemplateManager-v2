@@ -14,6 +14,9 @@ public class ProfilePackageTests
     private static readonly TestSigner Main = new("main"), Backup = new("backup", mayRevokeKeys: true), Stranger = new("stranger");
     private static readonly ProfileTrust Trust = new([Main.Key, Backup.Key]);
 
+    private static readonly (string Id, ProfilePackage Package)[] Shipped =
+        [.. ProfileIds.Core.Select(id => (id, CoreProfiles.Package(id))), .. OfficialProfiles.Bundled.Select(id => (id, OfficialProfiles.Package(id)))];
+
     private static ProfileErrorCode Refusal(Dictionary<string, byte[]> files, ProfileTrust? trust = null) =>
         Assert.Single(new ProfilePackage(files).LoadOfficial(trust ?? Trust).Errors).Code;
 
@@ -184,10 +187,10 @@ public class ProfilePackageTests
     [Fact]
     public void Every_bundled_profile_is_signed_with_a_key_the_app_trusts_and_no_test_version()
     {
-        Assert.NotEmpty(OfficialProfiles.Bundled);
-        Assert.All(OfficialProfiles.Bundled, id =>
+        Assert.All(Shipped, shipped =>
         {
-            var result = OfficialProfiles.Package(id).LoadOfficial(ProfileTrust.App);
+            var (id, package) = shipped;
+            var result = package.LoadOfficial(ProfileTrust.App);
             Assert.True(result.Success, string.Join("; ", result.Errors));
             Assert.True(result.Profile!.Version.Major > 0, $"{id} {result.Profile.Version}");
         });
@@ -204,9 +207,8 @@ public class ProfilePackageTests
     [Fact]
     public void Every_bundled_profile_passes_the_check_before_signing_and_its_own_tests()
     {
-        foreach (string id in OfficialProfiles.Bundled)
+        foreach (var (id, package) in Shipped)
         {
-            var package = OfficialProfiles.Package(id);
             Assert.Contains(package.Files.Keys, p => p.StartsWith("tests/"));
             Assert.Empty(package.CheckContent(id));
         }
