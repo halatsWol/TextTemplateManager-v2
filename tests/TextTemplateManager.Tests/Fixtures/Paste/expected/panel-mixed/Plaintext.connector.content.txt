@@ -1,0 +1,6 @@
+Attention: red inside a panel.
+List in a panel
+
+Second item
+
+Coloured green text outside.

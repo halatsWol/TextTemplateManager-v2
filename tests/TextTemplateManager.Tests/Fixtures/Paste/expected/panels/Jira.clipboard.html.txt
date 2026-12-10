@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000636
+StartFragment:0000000141
+EndFragment:0000000600
+<html>
+<body>
+<!--StartFragment--><div data-pm-slice="0 0 []"><p>Intro line.</p><div data-panel-type="info" class="ak-editor-panel"><p>Info panel</p></div><div data-panel-type="note" class="ak-editor-panel"><p>Note panel</p></div><div data-panel-type="success" class="ak-editor-panel"><p>Success panel</p></div><div data-panel-type="warning" class="ak-editor-panel"><p>Warning panel</p></div><div data-panel-type="error" class="ak-editor-panel"><p>Error panel</p></div><p>Outro line.</p></div><!--EndFragment-->
+</body>
+</html>

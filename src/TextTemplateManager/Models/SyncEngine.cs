@@ -129,7 +129,7 @@ namespace TextTemplateManager.Models
                 tt.SingleKeyShortcut = ft.SingleKeyShortcut;
                 tt.MultiKeyShortcut = ft.MultiKeyShortcut;
                 tt.TagsCsv = ft.TagsCsv;
-                tt.DefaultPasteMode = ft.DefaultPasteMode;
+                tt.Paste = ft.Paste;
                 tt.Language = ft.Language;
                 tt.LanguageId = ft.LanguageId;
                 tt.AltLanguages = ft.AltLanguages;

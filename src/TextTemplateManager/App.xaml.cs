@@ -10,7 +10,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using TextTemplateManager.Common;
 using TextTemplateManager.Data;
+using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
+using TextTemplateManager.Services.Pasting;
 using TextTemplateManager.Services.Platform;
 using TextTemplateManager.Services.Updates;
 using WinRT.Interop;
@@ -116,6 +118,12 @@ namespace TextTemplateManager
 
             _backupScheduler = new BackupScheduler(Backups, _store.Storage);
             _backupScheduler.Start();
+
+            PasteService.AutoText = () => _store.CurrentSettings.AutoTextFormat;
+            PasteService.ProfileMissing = paste =>
+                ShowTrayBalloon(Loc.Get("PasteProfile_MissingTitle"), PasteOptions.MissingText(PasteService.Profiles, paste) ?? "");
+            try { PasteService.Profiles = await Task.Run(LoadProfiles); }
+            catch (Exception ex) { LogCrash("PasteProfiles", ex); }
 
             _translationUpdater = new Services.Translation.TranslationUpdater(_store.CurrentSettings,
                 new Services.Translation.ModelStore(_store.Storage.TranslationModelDirectory), Services.Translation.ModelStore.Http,
@@ -357,7 +365,7 @@ namespace TextTemplateManager
 
             if (_connectorData == null)
             {
-                _connectorData = new AppConnectorData(_store)
+                _connectorData = new AppConnectorData(_store, PasteService.Profiles)
                 {
                     ChangeTemplate = async (t, change) =>
                     {
@@ -405,6 +413,18 @@ namespace TextTemplateManager
             if (page == null) return false;
             ShowMainWindow();
             return await page.AskQuitAfterErrorAsync(saved, _store.Storage.GetCrashLogPath());
+        }
+
+        private ProfileSet LoadProfiles()
+        {
+            // A dev build's version isn't a plain one, which skips the minAppVersion check.
+            var store = new OfficialProfileStore(_store.Storage.OfficialProfileDirectory, ProfileTrust.App,
+                SemVersion.TryParse(AppInfo.Version, out var version) ? version : null);
+            var refused = store.InstallBundled(OfficialProfiles.Packages());
+            var installed = store.LoadAll();
+            foreach (var problem in refused.Concat(installed.Broken))
+                System.Diagnostics.Debug.WriteLine($"[PROFILES] {problem.Id}: {string.Join("; ", problem.Errors)}");
+            return ProfileSet.From(installed);
         }
 
         private void LogCrash(string source, Exception? ex)

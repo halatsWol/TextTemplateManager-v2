@@ -31,9 +31,14 @@ package "ttm2.exe (WinUI 3, .NET 10)" {
     [UpdateService\nStore source / PackageSwitcher] as Updates
   }
   package "Helpers" {
-    [HtmlToRtf / HtmlToMarkdown\nPanelHtml / HtmlSanitizer\nVariableHelper] as Convert
+    [HtmlSanitizer\nVariableHelper] as Convert
     [WindowHelper\n(Win32)] as Win32
   }
+}
+
+package "TextTemplateManager.Engine.dll (.NET 10, no WinUI)" {
+  [Paste profiles\n(ProfileSet, ProfileRenderer)] as Profiles
+  [HtmlToRtf / HtmlToMarkdown\nPanelHtml / HtmlUtils] as Engine
 }
 
 database "LocalState\n(data, settings,\nsync settings)" as Files
@@ -72,10 +77,13 @@ Backup --> Backups
 Restore --> Files
 Restore --> SyncFiles
 Paste --> Convert
+Paste --> Profiles : render
+Profiles --> Engine
 Paste --> Win32
 Paste --> Target : clipboard + Ctrl+V
 Connector --> Store
-Connector --> Paste : render content
+Connector --> Paste : prepare content
+Connector --> Profiles : render
 Browser --> Connector : HTTP 127.0.0.1
 Hotkey --> App : WM_HOTKEY
 @enduml

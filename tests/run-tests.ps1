@@ -1,6 +1,6 @@
-# Runs the test suite.
+# Runs the test suite: the engine's tests (plain .NET), then the app's.
 #
-# The two -p: properties are required, not optional polish. The tests reference the app assembly, whose
+# The two -p: properties of the app tests are required, not optional polish. They reference the app assembly, whose
 # module initializer boots the Windows App Runtime as soon as any of its types load. Built the default
 # (framework-dependent, packaged-type-unset) way, that initializer throws REGDB_E_CLASSNOTREG inside a
 # test host and every test fails before it starts. These properties build the app unpackaged and
@@ -14,8 +14,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$proj = Join-Path $PSScriptRoot "TextTemplateManager.Tests\TextTemplateManager.Tests.csproj"
 
+$engineArgs = @("test", (Join-Path $PSScriptRoot "TextTemplateManager.Engine.Tests\TextTemplateManager.Engine.Tests.csproj"),
+    "-c", $Configuration, "--nologo")
+if ($Filter) { $engineArgs += @("--filter", $Filter) }
+& dotnet @engineArgs
+if ($LASTEXITCODE -ne 0) { throw "engine tests failed" }
+
+$proj = Join-Path $PSScriptRoot "TextTemplateManager.Tests\TextTemplateManager.Tests.csproj"
 $dotnetArgs = @(
     "test", $proj,
     "-c", $Configuration,

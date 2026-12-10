@@ -19,10 +19,14 @@ public sealed partial class GeneralSettingsPage : Page
 {
     public AppSettings ViewModel { get; set; } = null!;   // set in OnNavigatedTo
 
+    private readonly PastePicker _pastePicker;
+
     public GeneralSettingsPage()
     {
         this.InitializeComponent();
-        PasteModeCombo.ItemsSource = PasteModeLabel.DisplayOrder;
+        _pastePicker = new(PasteModeCombo, paste => { if (paste is { } p) ViewModel.DefaultPaste = p; });
+        AutoTextCombo.Items.Add(Loc.Get("PasteMode_Plaintext"));
+        AutoTextCombo.Items.Add("Markdown");
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -30,6 +34,8 @@ public sealed partial class GeneralSettingsPage : Page
         if (e.Parameter is AppSettings settings)
         {
             ViewModel = settings;
+            _pastePicker.Show(settings.DefaultPaste);
+            AutoTextCombo.SelectedIndex = (int)settings.AutoTextFormat;
         }
         HotkeyTextBox.Text = FormatHotkey(ViewModel?.PasteWindowHotkey);
         HotkeyUnavailableInfo.IsOpen = Application.Current is App { HotkeyRegistered: false };
@@ -37,6 +43,12 @@ public sealed partial class GeneralSettingsPage : Page
         InitStartupUi();
         InitUpdatesUi();
         base.OnNavigatedTo(e);
+    }
+
+    private void AutoTextCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ViewModel != null && AutoTextCombo.SelectedIndex >= 0)
+            ViewModel.AutoTextFormat = (Engine.Profiles.AutoTextFormat)AutoTextCombo.SelectedIndex;
     }
 
     // ---- Language ----

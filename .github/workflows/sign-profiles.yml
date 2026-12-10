@@ -1,0 +1,21 @@
+name: Sign profiles
+
+# The button for signing every official paste profile again, after a new signing key. GitHub offers "Run workflow" only
+# for workflows on the default branch, so this one just starts the workflow of the same name on the branch profiles,
+# which does the work after its approval. See docs/PUBLISHING.md.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start it on the branch profiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sign-profiles.yml --repo "$GITHUB_REPOSITORY" --ref profiles

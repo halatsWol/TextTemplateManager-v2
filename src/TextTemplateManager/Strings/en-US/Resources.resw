@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Default paste mode</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Auto: text format</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>The text Auto puts on the clipboard next to HTML and RTF, for apps that take only text.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Auto: text format</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Startup</value>
   </data>
@@ -915,7 +924,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> format with the toolbar — headings, lists, tables, colors, and Info/Note/Success/Warning/Error panels. Use the HTML/Jira paste mode to paste panels into Jira. The tabs above the toolbar hold the template in several languages: + adds one, right-click a tab for more; the first one is pasted by default.</value>
+    <value> format with the toolbar — headings, lists, tables, colors, and Info/Note/Success/Warning/Error panels. Use the HTML/Atlassian paste mode to paste panels into Jira. The tabs above the toolbar hold the template in several languages: + adds one, right-click a tab for more; the first one is pasted by default.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +949,15 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Plaintext</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (missing – using {1})</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Paste profile missing</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>The paste profile {0} isn't installed on this PC, so {1} is pasted instead.</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Templates</value>
@@ -1517,12 +1535,6 @@ Your templates weren't affected. The update stays ready; you can try again.</val
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Paste As</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Auto</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Plaintext</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Usage Help</value>
   </data>
@@ -1602,7 +1614,7 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Right-click:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Paste, or Paste As — Plaintext, Markdown, RTF, HTML, HTML/Jira or Auto; Paste Language for a template in several languages. Also on the shortcut lists.</value>
+    <value> Paste, or Paste As — Plaintext, Markdown, RTF, HTML, HTML/Atlassian or Auto; Paste Language for a template in several languages. Also on the shortcut lists.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Search:</value>

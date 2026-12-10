@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modo de pegado predeterminado</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automático: formato de texto</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>El texto que Automático pone en el portapapeles junto a HTML y RTF, para las aplicaciones que solo aceptan texto.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automático: formato de texto</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Inicio</value>
   </data>
@@ -915,7 +924,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> da formato con la barra de herramientas — títulos, listas, tablas, colores y paneles Información/Nota/Correcto/Advertencia/Error. Usa el modo de pegado HTML/Jira para pegar paneles en Jira. Las pestañas sobre la barra contienen la plantilla en varios idiomas: + añade uno, el clic derecho en una pestaña ofrece más; por defecto se pega la primera.</value>
+    <value> da formato con la barra de herramientas — títulos, listas, tablas, colores y paneles Información/Nota/Correcto/Advertencia/Error. Usa el modo de pegado HTML/Atlassian para pegar paneles en Jira. Las pestañas sobre la barra contienen la plantilla en varios idiomas: + añade uno, el clic derecho en una pestaña ofrece más; por defecto se pega la primera.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +949,15 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Texto sin formato</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (falta – se usa {1})</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Falta un perfil de pegado</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>El perfil de pegado {0} no está instalado en este equipo, así que se pega {1} en su lugar.</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Plantillas</value>
@@ -1517,12 +1535,6 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Pegar como</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automático</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Texto sin formato</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Instrucciones de uso</value>
   </data>
@@ -1602,7 +1614,7 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
     <value>Clic derecho:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Pegar o Pegar como — Texto sin formato, Markdown, RTF, HTML, HTML/Jira o Automático; Pegar idioma para una plantilla en varios idiomas. También en las listas de abreviaturas.</value>
+    <value> Pegar o Pegar como — Texto sin formato, Markdown, RTF, HTML, HTML/Atlassian o Automático; Pegar idioma para una plantilla en varios idiomas. También en las listas de abreviaturas.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Buscar:</value>

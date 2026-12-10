@@ -61,7 +61,7 @@
     <value>Modos de pegado</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automático elige el mejor formato para la aplicación en la que pegas; HTML/Jira conserva los paneles destacados para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso. Haz clic derecho en una plantilla para copiarla en otro modo.</value>
+    <value>Automático elige el mejor formato para la aplicación en la que pegas; HTML/Atlassian conserva los paneles destacados para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso. Haz clic derecho en una plantilla para copiarla en otro modo. Un icono de advertencia marca una plantilla cuyo formato de pegado no está instalado en este equipo.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Guardar</value>
@@ -85,7 +85,7 @@
     <value>Configuración ▸ General</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>Archivo ▸ Configuración: el idioma de la aplicación, el método abreviado global que abre Quick Paste, el modo de pegado de las plantillas nuevas, el inicio con Windows (oculta en el área de notificación si quieres), el guardado automático y las actualizaciones.</value>
+    <value>Archivo ▸ Configuración: el idioma de la aplicación, el método abreviado global que abre Quick Paste, el modo de pegado de las plantillas nuevas, lo que Automático pega en las aplicaciones que solo aceptan texto, el inicio con Windows (oculta en el área de notificación si quieres), el guardado automático y las actualizaciones.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Configuración ▸ Integraciones</value>

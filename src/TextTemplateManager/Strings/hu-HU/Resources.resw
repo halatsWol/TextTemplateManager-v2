@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Alapértelmezett beillesztési mód</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automatikus: szövegformátum</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>Az a szöveg, amelyet az Automatikus a HTML és az RTF mellé a vágólapra tesz, a csak szöveget fogadó alkalmazásoknak.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automatikus: szövegformátum</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Indítás</value>
   </data>
@@ -915,7 +924,7 @@
     <value>Szerkesztő:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> formázz az eszköztárral — címsorok, listák, táblázatok, színek és Információ/Megjegyzés/Siker/Figyelmeztetés/Hiba panelek. A HTML/Jira beillesztési móddal a paneleket a Jirába is beillesztheted. Az eszköztár feletti lapokon a sablon több nyelven is szerepelhet: a + újat ad hozzá, egy lapra jobb gombbal kattintva több lehetőség nyílik; alapértelmezetten az első lap illesztődik be.</value>
+    <value> formázz az eszköztárral — címsorok, listák, táblázatok, színek és Információ/Megjegyzés/Siker/Figyelmeztetés/Hiba panelek. A HTML/Atlassian beillesztési móddal a paneleket a Jirába is beillesztheted. Az eszköztár feletti lapokon a sablon több nyelven is szerepelhet: a + újat ad hozzá, egy lapra jobb gombbal kattintva több lehetőség nyílik; alapértelmezetten az első lap illesztődik be.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +949,15 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Csak szöveg</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (hiányzik – helyette: {1})</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Hiányzó beillesztési profil</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>A(z) {0} beillesztési profil nincs telepítve ezen a gépen, ezért helyette {1} kerül beillesztésre.</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Sablonok</value>
@@ -1520,12 +1538,6 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Beillesztés másként</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automatikus</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Csak szöveg</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Használati útmutató</value>
   </data>
@@ -1605,7 +1617,7 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
     <value>Jobb gomb:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Beillesztés vagy Beillesztés másként — Csak szöveg, Markdown, RTF, HTML, HTML/Jira vagy Automatikus; több nyelvű sablonnál Nyelv beillesztése. A rövidítéslistákban is.</value>
+    <value> Beillesztés vagy Beillesztés másként — Csak szöveg, Markdown, RTF, HTML, HTML/Atlassian vagy Automatikus; több nyelvű sablonnál Nyelv beillesztése. A rövidítéslistákban is.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Keresés:</value>

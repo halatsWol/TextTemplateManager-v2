@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Mode de collage par défaut</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automatique : format du texte</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>Le texte qu'Automatique place dans le Presse-papiers à côté du HTML et du RTF, pour les applications qui n'acceptent que du texte.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automatique : format du texte</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Démarrage</value>
   </data>
@@ -915,7 +924,7 @@
     <value>Éditeur :</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> mettez en forme avec la barre d'outils — titres, listes, tableaux, couleurs et panneaux Info/Note/Réussite/Avertissement/Erreur. Utilisez le mode de collage HTML/Jira pour coller les panneaux dans Jira. Les onglets au-dessus de la barre contiennent le modèle en plusieurs langues : + en ajoute une, un clic droit sur un onglet en propose plus ; le premier est collé par défaut.</value>
+    <value> mettez en forme avec la barre d'outils — titres, listes, tableaux, couleurs et panneaux Info/Note/Réussite/Avertissement/Erreur. Utilisez le mode de collage HTML/Atlassian pour coller les panneaux dans Jira. Les onglets au-dessus de la barre contiennent le modèle en plusieurs langues : + en ajoute une, un clic droit sur un onglet en propose plus ; le premier est collé par défaut.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste :</value>
@@ -940,6 +949,15 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Texte brut</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (manquant – {1} utilisé à la place)</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Profil de collage manquant</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>Le profil de collage {0} n'est pas installé sur ce PC ; {1} est collé à la place.</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Modèles</value>
@@ -1517,12 +1535,6 @@ Les modèles n'ont pas été touchés. La mise à jour reste prête ; vous pouv
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Coller en tant que</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automatique</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Texte brut</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Mode d'emploi</value>
   </data>
@@ -1602,7 +1614,7 @@ Les modèles n'ont pas été touchés. La mise à jour reste prête ; vous pouv
     <value>Clic droit :</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Coller, ou Coller en tant que — Texte brut, Markdown, RTF, HTML, HTML/Jira ou Automatique ; Coller la langue pour un modèle en plusieurs langues. Aussi dans les listes d'abréviations.</value>
+    <value> Coller, ou Coller en tant que — Texte brut, Markdown, RTF, HTML, HTML/Atlassian ou Automatique ; Coller la langue pour un modèle en plusieurs langues. Aussi dans les listes d'abréviations.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Rechercher :</value>

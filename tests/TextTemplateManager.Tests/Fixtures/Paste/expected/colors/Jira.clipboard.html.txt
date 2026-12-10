@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000851
+StartFragment:0000000141
+EndFragment:0000000815
+<html>
+<body>
+<!--StartFragment--><p><span style="color: #ff5630; --custom-palette-color: #ff5630;" data-text-custom-color="#ff5630" class="fabric-text-color-mark">Red text</span>, <span style="color: #4c9aff; --custom-palette-color: #4c9aff;" data-text-custom-color="#4c9aff" class="fabric-text-color-mark">blue text</span>, <span style="color: #000000;">black text</span> and <mark data-color="#fff100" style="background-color: #fff100; color: inherit;">highlighted</mark> plus <mark data-color="#00ff00" style="background-color: #00ff00; color: inherit;"><span style="color: #ff5630; --custom-palette-color: #ff5630;" data-text-custom-color="#ff5630" class="fabric-text-color-mark">both</span></mark>.</p><!--EndFragment-->
+</body>
+</html>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The paste engine: converters and paste profiles. Plain .NET without WinUI, so it builds anywhere
+         (the profiles branch's checks run it on Linux). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>TextTemplateManager.Engine</RootNamespace>
+    <Nullable>enable</Nullable>
+    <Company>Marflow Software</Company>
+    <Product>TextTemplateManager</Product>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TextTemplateManager.Tests" />
+    <InternalsVisibleTo Include="TextTemplateManager.Engine.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Whole signed packages, one folder per id, copied from the profiles branch by build/Update-Profiles.ps1. -->
+    <EmbeddedResource Include="Profiles\Core\**" LogicalName="Profiles.Core/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Profiles\Official\**" LogicalName="Profiles.Official/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+  </ItemGroup>
+
+</Project>

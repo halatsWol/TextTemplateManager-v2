@@ -6,6 +6,7 @@ node "Microsoft Store" as Store
 node "Windows PC" {
   node "MSIX package MarflowSoftware.TextTemplateManager\n(C:\\Program Files\\WindowsApps, read-only)" as Pkg {
     artifact "ttm2.exe\n(.NET 10 self-contained)" as Exe
+    artifact "TextTemplateManager.Engine.dll\n(paste converters)" as EngineDll
     artifact "Assets\\editor\\*.html\n(TipTap bundles)" as EditorAssets
     artifact "Assets\\translator\n(Bergamot engine, worker)" as TranslatorAssets
     artifact "Manual.pdf, release.md, LICENSE" as Docs

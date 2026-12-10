@@ -1,0 +1,9 @@
+Umlaute: Grüße, Straße, Ärger
+
+Emoji: ✅ ⚠️ ℹ️ 👍
+
+Accents: café, naïve, Łódź, Ελληνικά
+
+CJK: 日本語テキスト
+
+Symbols: € © ® ™ — – … „quotes“ «guillemets»

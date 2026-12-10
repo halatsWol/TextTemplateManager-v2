@@ -1,0 +1,9 @@
+## Centered heading
+
+Centered paragraph.
+
+Right aligned.
+
+Justified paragraph text.
+
+Default left.

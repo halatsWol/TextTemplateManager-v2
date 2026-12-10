@@ -1,0 +1,1 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 Segoe UI;}{\f1\fmodern Consolas;}}{\colortbl;\red222\green235\blue255;\red38\green132\blue255;\red234\green230\blue255;\red101\green84\blue192;\red227\green252\blue239;\red54\green179\blue126;\red255\green250\blue230;\red255\green171\blue0;\red255\green235\blue230;\red255\green86\blue48;}\f0\fs22 Visit the example site, mail support or open a page.}

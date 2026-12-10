@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.UI.Dispatching;
 using TextTemplateManager.Common;
 using TextTemplateManager.Data;
+using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
-using TextTemplateManager.Services.Pasting;
 
 namespace TextTemplateManager.Services.Platform;
 
@@ -17,12 +17,17 @@ namespace TextTemplateManager.Services.Platform;
 public sealed class AppConnectorData : IConnectorDataSource
 {
     private sealed record Snap(List<ConnectorNodeDto> Tree, Dictionary<string, TemplateEntry> Templates);
-    private sealed record TemplateEntry(string Name, IReadOnlyList<TemplateLanguage> Offered, PasteMode Default);
+    private sealed record TemplateEntry(string Name, IReadOnlyList<TemplateLanguage> Offered, PasteChoice Paste);
 
     private volatile Snap _snap = new(new(), new());
     private readonly DataNode _store;
+    private readonly ProfileSet _profiles;
 
-    public AppConnectorData(DataNode store) => _store = store;
+    public AppConnectorData(DataNode store, ProfileSet? profiles = null)
+    {
+        _store = store;
+        _profiles = profiles ?? ProfileSet.Bundled;
+    }
 
     // Captured on the UI thread (this is constructed there); writes marshal back to it.
     private readonly DispatcherQueue? _ui = DispatcherQueue.GetForCurrentThread();
@@ -32,19 +37,20 @@ public sealed class AppConnectorData : IConnectorDataSource
     public IReadOnlyList<PasteModeDto> PasteModes() =>
         PasteModeLabel.DisplayOrder.Select(m => new PasteModeDto(m.ToString(), PasteModeLabel.Invariant(m))).ToList();
 
+    public IReadOnlyList<ProfileDto> Profiles() => ConnectorProfiles.List(_profiles);
+
     public IReadOnlyList<ConnectorNodeDto> Tree() => _snap.Tree;
 
-    public TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null)
+    public TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null, string? profile = null)
     {
         if (!_snap.Templates.TryGetValue(id, out var t)) return null;
         var tab = ConnectorLanguages.Find(t.Offered, language, languageId);
-        PasteMode m = ParseMode(mode, t.Default);
         // Outgoing content is allow-list sanitized before rendering so nothing active can ride a
         // connector reply back into the browser — even if a template's stored HTML predates the
         // incoming sanitizer or was edited in-app from a pasted web selection.
-        var (content, contentType) = PasteService.RenderForMode(HtmlSanitizer.Sanitize(tab.Content), m);
-        return new TemplateContentDto(id, PlainName(t.Name), m.ToString(), contentType, content,
-            tab.Language, t.Offered.Count > 1 ? tab.Id : null);
+        var r = ConnectorProfiles.Render(_profiles, t.Paste, mode, profile, HtmlSanitizer.Sanitize(tab.Content));
+        return new TemplateContentDto(id, PlainName(t.Name), r.Mode, r.ContentType, r.Content,
+            tab.Language, t.Offered.Count > 1 ? tab.Id : null, r.Profile, r.Missing);
     }
 
     /// <summary>Creates a template in the local area with the given content (and languages) and returns its id/name.
@@ -57,7 +63,7 @@ public sealed class AppConnectorData : IConnectorDataSource
         {
             Id = Guid.NewGuid(),
             Content = HtmlSanitizer.Sanitize(template.Content),
-            DefaultPasteMode = _store.CurrentSettings.DefaultPasteMode,
+            Paste = _store.CurrentSettings.DefaultPaste,
         };
         // Checked here, so a refused request adds nothing.
         ConnectorLanguages.ApplyNew(item, template.Language,
@@ -148,9 +154,10 @@ public sealed class AppConnectorData : IConnectorDataSource
             if (item is Template t)
             {
                 var offered = TemplateLanguages.Offered(t);
-                templates[id] = new TemplateEntry(t.Title, offered, t.DefaultPasteMode);
+                templates[id] = new TemplateEntry(t.Title, offered, t.Paste);
                 var (language, languages) = ConnectorLanguages.Describe(offered);
-                list.Add(new ConnectorNodeDto(id, PlainName(t.Title), "template", t.DefaultPasteMode.ToString(), source, null, language, languages));
+                var (profile, missing) = ConnectorProfiles.Describe(_profiles, t.Paste);
+                list.Add(new ConnectorNodeDto(id, PlainName(t.Title), "template", t.DefaultPasteMode.ToString(), source, null, language, languages, profile, missing));
             }
             else if (item is Folder f)
             {
@@ -158,13 +165,6 @@ public sealed class AppConnectorData : IConnectorDataSource
             }
         }
         return list;
-    }
-
-    private static PasteMode ParseMode(string? mode, PasteMode fallback)
-    {
-        if (string.IsNullOrWhiteSpace(mode) || mode.Equals("default", StringComparison.OrdinalIgnoreCase))
-            return fallback;
-        return Enum.TryParse<PasteMode>(mode, ignoreCase: true, out var m) && Enum.IsDefined(m) ? m : fallback;
     }
 
 }

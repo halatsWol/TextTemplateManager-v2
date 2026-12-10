@@ -61,7 +61,7 @@
     <value>Beillesztési módok</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Az Automatikus a legjobb formátumot választja ahhoz az alkalmazáshoz, amelybe beillesztesz; a HTML/Jira megtartja a kiemelő paneleket a Jirához; a HTML, RTF, Markdown és Csak szöveg pontosan azt illeszti be. Kattints jobb gombbal egy sablonra, ha más módban szeretnéd másolni.</value>
+    <value>Az Automatikus a legjobb formátumot választja ahhoz az alkalmazáshoz, amelybe beillesztesz; a HTML/Atlassian megtartja a kiemelő paneleket a Jirához; a HTML, RTF, Markdown és Csak szöveg pontosan azt illeszti be. Kattints jobb gombbal egy sablonra, ha más módban szeretnéd másolni. Figyelmeztető ikon jelzi azt a sablont, amelynek beillesztési formátuma nincs telepítve ezen a gépen.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Mentés</value>
@@ -85,7 +85,7 @@
     <value>Beállítások ▸ Általános</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>Fájl ▸ Beállítások: az alkalmazás nyelve, a Quick Paste-et megnyitó globális billentyűparancs, az új sablonok beillesztési módja, indítás a Windowszal (akár rejtve az értesítési területen), Automatikus mentés és frissítések.</value>
+    <value>Fájl ▸ Beállítások: az alkalmazás nyelve, a Quick Paste-et megnyitó globális billentyűparancs, az új sablonok beillesztési módja, hogy mit illeszt be az Automatikus a csak szöveget fogadó alkalmazásokba, indítás a Windowszal (akár rejtve az értesítési területen), Automatikus mentés és frissítések.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Beállítások ▸ Integrációk</value>

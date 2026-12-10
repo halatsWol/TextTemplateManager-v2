@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using TextTemplateManager.Engine;
 using TextTemplateManager.Helpers;
 
 namespace TextTemplateManager.Models;

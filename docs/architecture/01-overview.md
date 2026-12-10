@@ -28,19 +28,23 @@ TextTemplateManager stores reusable text templates (rich text as HTML) in a tree
 | `  Services/Platform/` | Environment (packaged or dev), hotkey, tray, browser connector, TextTemplateManager 1 handling, error handler, log export |
 | `  Services/Pasting/` | `PasteService` (clipboard and `Ctrl+V`) |
 | `  Services/Updates/` | The in-app updater: `UpdateService`, Store and test sources, package switch, update policy (see [13](13-updates.md)) |
-| `  Helpers/` | HTML conversions (RTF, Markdown, panels, sanitizer), template variables, Win32 window helpers, converters, `Loc` (UI text set in code) |
+| `  Helpers/` | HTML sanitizer, template variables, Win32 window helpers, converters, `Loc` (UI text set in code), `PasteOptions` and `PastePicker` (the paste profiles in menus and drop-downs) |
 | `  Strings/<language>/` | UI text (`Resources.resw`), the guided tour's texts and samples (`Tour.resw`) and the editor page's text (`Editor.resw`); en-US is the source (see [11](11-platform-build-release.md)) |
 | `  Controls/` | User controls: editor, settings view, conflict panel, search options, tutorial overlay, About |
 | `  Tutorial/` | Tour steps and sample data, startup greeting, What's new parser |
+| `src/TextTemplateManager.Engine/` | The paste engine (`TextTemplateManager.Engine.dll`, namespace `TextTemplateManager.Engine`): the HTML conversions (RTF, Markdown, panels, plain text) and, in `Profiles/`, the paste profile model and `ProfileLoader` (reads and validates a profile.json) and `profile.schema.json` (the JSON schema for editing profiles, which the loader is held to), the rules engine (`RulesEngine` writes HTML through a profile's block and inline templates, `Escaper` applies its escape rules in one pass), the html engine (`HtmlEngine` keeps the HTML and replaces only elements with a template; `ColorPalette` snaps text colours to a profile's palette), the core profiles bundled as signed packages in `Profiles/Core/` (`CoreProfiles`, wrapping the converters through `BuiltinConverters`), the official profiles shipped beside them, one folder per id in `Profiles/Official/` (`OfficialProfiles`: `marflow.html-atlassian`, which replaces `PanelHtml.Prepare`), `ProfileRenderer`, which runs a profile or the Auto mode into a `PasteOutput` (text, HTML, RTF), the signature check (`ProfilePackage`, `ProfileTrust`), the store of installed official profiles (`OfficialProfileStore`, see [2](02-data-model-and-files.md#official-paste-profiles)) and `ProfileSet`, the profiles a paste can use. Plain .NET 10 without WinUI, so it builds on any OS; the app references it |
 | `src/editor/` | TipTap editor and preview sources, the translator worker, their JavaScript tests |
-| `tests/TextTemplateManager.Tests/` | xUnit tests |
+| `tests/TextTemplateManager.Engine.Tests/` | xUnit tests of the engine alone (plain .NET, any OS) |
+| `tests/TextTemplateManager.Tests/` | xUnit tests of the app |
 | `tools/ManualGen/` | Renders the Markdown manuals to PDF (QuestPDF) |
-| `build/` | Release build, release-notes and website scripts, the pseudo-language generator |
+| `tools/ProfileCheck/` | Checks official paste profiles before they are signed (run by the `profiles` branch's workflow, see [11](11-platform-build-release.md)) |
+| `build/` | Release build, release-notes and website scripts, the copy of the signed paste profiles, the pseudo-language generator |
 | `website/` | The documentation site's own pages and MkDocs settings (see [11](11-platform-build-release.md)) |
 | `design/logo/` | The logo as SVG and the script that renders the icon and tile assets from it |
 | `design/store/` | Store listing images: Photoshop scripts and templates, the screenshot builder (`Make-StoreScreenshots.ps1`), window captures and sample data per language (`captures/<language>/`, `samples/<language>.json`), the rendered PNGs |
 | `store-submission/<language>/` | Per UI language, for the release being made (older ones at their git tags): `release.md` (release notes, in-app What's new), `store.md` (Store listing and What's new), `screenshots/` (see [11](11-platform-build-release.md)) |
 | `.github/workflows/release.yml`, `publish-when-live.yml`, `pages.yml` | Release workflow, publishing the GitHub release once the Store has the version live, and the documentation website (see [11](11-platform-build-release.md)) |
+| `.github/workflows/sign-profiles.yml` | The button for signing all official paste profiles again; the work is done on the `profiles` branch (see [11](11-platform-build-release.md)) |
 | `.github/workflows/tests.yml`, `codeql.yml`, `.github/dependabot.yml` | Tests on pushes and pull requests, code scanning, dependency updates (see [11](11-platform-build-release.md)) |
 
 ## Layers
