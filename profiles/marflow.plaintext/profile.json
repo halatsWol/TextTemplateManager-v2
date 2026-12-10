@@ -1,0 +1,15 @@
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+  "id": "marflow.plaintext",
+  "kind": "single",
+  "name": "Plaintext",
+  "description": "Plain text, no formatting.",
+  "version": "0.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.9.0",
+  "output": {
+    "slot": "text",
+    "engine": "builtin:plaintext",
+    "blankLines": "merge"
+  }
+}

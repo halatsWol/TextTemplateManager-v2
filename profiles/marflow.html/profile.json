@@ -1,0 +1,14 @@
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+  "id": "marflow.html",
+  "kind": "single",
+  "name": "HTML",
+  "description": "HTML with panels as styled boxes, for web editors and email.",
+  "version": "0.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.9.0",
+  "output": {
+    "slot": "html",
+    "engine": "builtin:html"
+  }
+}
