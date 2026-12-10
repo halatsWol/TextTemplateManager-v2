@@ -12,13 +12,9 @@ Coming from TextTemplateManager 1: your templates and settings are backed up at 
 
 ### What's new in this release
 
-#### Improved
+#### Security
 
-- **Help ▸ About** now links to the release notes of the installed version on GitHub.
-
-#### Fixed
-
-- **Updates:** on Windows in a language other than English, the app didn't recognize an update Windows had already downloaded: it kept offering **Download** and said Windows hadn't prepared the update yet. It now shows **Restart to update**, which installs it.
+- **.NET:** the bundled .NET runtime is updated to version 10.0.16, with Microsoft's security fixes of December 2026. Nothing else changes.
 
 {{CHANGELOG}}
 

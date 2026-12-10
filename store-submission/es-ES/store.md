@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Corregido: en un Windows en un idioma distinto del inglés, la aplicación ahora reconoce una actualización descargada; Actualizar ahora la instala, en lugar de ofrecer Descargar una y otra vez. Ayuda, Acerca de ahora enlaza las notas de la versión en GitHub.
+Seguridad: el runtime de .NET incluido se actualiza a la versión 10.0.16, con las correcciones de seguridad de Microsoft de diciembre de 2026. No hay otros cambios.
 ```
