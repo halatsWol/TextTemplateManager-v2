@@ -294,6 +294,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   }
   class OfficialProfiles <<static>> {
     +BundledJson(id) : string
+    +Packages()
   }
   class BuiltinConverters <<static>> {
     +Run(output, html) : string

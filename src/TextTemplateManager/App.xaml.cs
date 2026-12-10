@@ -418,7 +418,7 @@ namespace TextTemplateManager
             // A dev build's version isn't a plain one, which skips the minAppVersion check.
             var store = new OfficialProfileStore(_store.Storage.OfficialProfileDirectory, ProfileTrust.App,
                 SemVersion.TryParse(AppInfo.Version, out var version) ? version : null);
-            var refused = store.InstallBundled(OfficialProfiles.SignedPackages());
+            var refused = store.InstallBundled(OfficialProfiles.Packages());
             var installed = store.LoadAll();
             foreach (var problem in refused.Concat(installed.Broken))
                 System.Diagnostics.Debug.WriteLine($"[PROFILES] {problem.Id}: {string.Join("; ", problem.Errors)}");

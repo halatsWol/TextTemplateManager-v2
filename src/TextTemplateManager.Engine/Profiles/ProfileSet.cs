@@ -22,11 +22,11 @@ public sealed class ProfileSet
     /// <summary>The core profiles and the bundled official ones, as shipped in the package.</summary>
     public static ProfileSet Bundled { get; } = new(CoreProfiles.Bundled, OfficialProfiles.Bundled.Select(LoadOfficial));
 
-    /// <summary>The profiles of the official store over the bundled core ones. A bundled profile that ships without a
-    /// signature can't be installed, so it is used from the package.</summary>
+    /// <summary>The profiles of the official store over the bundled core ones. A bundled profile that
+    /// couldn't be installed (a folder that can't be written) is used from the package.</summary>
     public static ProfileSet From(InstalledProfiles store) => new(
         CoreProfiles.Bundled.With(store.Profiles),
-        store.Profiles.Concat(OfficialProfiles.Bundled.Where(id => OfficialProfiles.SignedPackage(id) is null).Select(LoadOfficial)).DistinctBy(p => p.Id));
+        store.Profiles.Concat(OfficialProfiles.Bundled.Select(LoadOfficial)).DistinctBy(p => p.Id));
 
     public CoreProfiles Core { get; }
 

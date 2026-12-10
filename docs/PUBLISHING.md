@@ -87,6 +87,8 @@ The manuals, a help page and the privacy policy are published at <https://softwa
 
 The official paste profiles are on the branch `profiles`, one folder per id, and are signed there by its workflow **Sign profiles** after an approval. Commands in the commit message decide what is built and its version, for example `minor-update: marflow.html-atlassian`; without commands nothing is built. How to change a profile is in that branch's `README.md`.
 
+The app ships the signed versions of its bundled profiles as committed copies. After one of them changed on the branch, copy it before the release with `pwsh -File build/Update-Profiles.ps1`, run the tests and commit.
+
 ### One-time setup
 
 1. Create the branch `profiles` (no shared history) with the signing scripts and the profiles.

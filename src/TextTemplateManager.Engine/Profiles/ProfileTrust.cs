@@ -30,8 +30,11 @@ public sealed class ProfileTrust
         this.revokedVersions = revokedVersions;
     }
 
-    /// <summary>The keys this app trusts. Empty until the signing keys exist, so nothing counts as signed yet.</summary>
-    public static ProfileTrust App { get; } = new([]);
+    /// <summary>The keys this app trusts, as in keys.json on the branch profiles.</summary>
+    public static ProfileTrust App { get; } = new([
+        new("main-2026", "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6lg0HJzbJv8wCucV8lH7U0M/eBXCcSSPb6+abLnlMoFNNEsu2h2YWfmMDAYrw4ZZMxPevI/YPg0I5efADUWL8w=="),
+        new("backup-2026", "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAhtvDjBXems5B5DBTCHOtwjBHIrqX74G0gkUCON7fKjeqYsyXTVeMhnFeou7ME9eO0pDBVbXrm57qkETzYy+Ig==", MayRevokeKeys: true),
+    ]);
 
     public bool IsRevoked(string id, SemVersion version) => revokedVersions.Contains(new(id, version));
 

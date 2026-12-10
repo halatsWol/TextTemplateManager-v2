@@ -13,13 +13,9 @@ public static class OfficialProfiles
     public static string BundledJson(string id) =>
         CoreProfiles.Resource(Folder(id) + ProfilePackage.ProfileFile) ?? throw new ArgumentException($"{id} is not a bundled official profile", nameof(id));
 
-    /// <summary>The bundled profiles that ship with their manifest and signature, ready to install.</summary>
-    public static IReadOnlyList<ProfilePackage> SignedPackages() => Bundled.Select(SignedPackage).OfType<ProfilePackage>().ToList();
+    /// <summary>The signed packages of the bundled profiles, ready to install.</summary>
+    public static IReadOnlyList<ProfilePackage> Packages() => Bundled.Select(Package).ToList();
 
-    internal static ProfilePackage? SignedPackage(string id) =>
-        Package(id) is var package && package.Files.ContainsKey(ProfilePackage.SignatureFile) ? package : null;
-
-    /// <summary>All files of a bundled official profile as shipped, signed or not.</summary>
     internal static ProfilePackage Package(string id) => new(
         typeof(OfficialProfiles).Assembly.GetManifestResourceNames()
             .Where(n => n.StartsWith(Folder(id), StringComparison.Ordinal))

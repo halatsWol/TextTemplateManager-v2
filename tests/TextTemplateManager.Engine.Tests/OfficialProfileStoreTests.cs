@@ -172,11 +172,25 @@ public sealed class OfficialProfileStoreTests : IDisposable
         Assert.Equal((ProfileIds.Auto, true), set.Resolve("marflow.composite.x", ProfileIds.Auto));
     }
 
-    // Goes with the first signed package: the bundled profiles then come from the store only.
     [Fact]
-    public void A_bundled_profile_without_a_signature_is_used_from_the_package()
+    public void The_shipped_profiles_install_with_the_keys_the_app_trusts()
     {
-        Assert.Empty(OfficialProfiles.SignedPackages());
-        Assert.True(ProfileSet.From(store.LoadAll()).Contains(Id));
+        var app = new OfficialProfileStore(root, ProfileTrust.App);
+        Assert.Empty(app.InstallBundled(OfficialProfiles.Packages()));
+        Assert.Equal(OfficialProfiles.Bundled, app.LoadAll().Profiles.Select(p => p.Id));
+        Assert.Empty(app.LoadAll().Broken);
+    }
+
+    [Fact]
+    public void A_shipped_profile_that_cant_be_installed_is_used_from_the_package()
+    {
+        File.WriteAllText(root, "");   // a file where the folder should be
+        try
+        {
+            var app = new OfficialProfileStore(root, ProfileTrust.App);
+            Assert.Equal(ProfileErrorCode.FileAccess, Assert.Single(Assert.Single(app.InstallBundled(OfficialProfiles.Packages())).Errors).Code);
+            Assert.Equal((Id, false), ProfileSet.From(app.LoadAll()).Resolve(Id, ProfileIds.Html));
+        }
+        finally { File.Delete(root); }
     }
 }

@@ -38,7 +38,7 @@ TextTemplateManager stores reusable text templates (rich text as HTML) in a tree
 | `tests/TextTemplateManager.Tests/` | xUnit tests of the app |
 | `tools/ManualGen/` | Renders the Markdown manuals to PDF (QuestPDF) |
 | `tools/ProfileCheck/` | Checks official paste profiles before they are signed (run by the `profiles` branch's workflow, see [11](11-platform-build-release.md)) |
-| `build/` | Release build, release-notes and website scripts, the pseudo-language generator |
+| `build/` | Release build, release-notes and website scripts, the copy of the signed paste profiles, the pseudo-language generator |
 | `website/` | The documentation site's own pages and MkDocs settings (see [11](11-platform-build-release.md)) |
 | `design/logo/` | The logo as SVG and the script that renders the icon and tile assets from it |
 | `design/store/` | Store listing images: Photoshop scripts and templates, the screenshot builder (`Make-StoreScreenshots.ps1`), window captures and sample data per language (`captures/<language>/`, `samples/<language>.json`), the rendered PNGs |

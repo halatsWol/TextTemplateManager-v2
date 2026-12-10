@@ -182,6 +182,26 @@ public class ProfilePackageTests
         new ProfilePackage(more.Prepend((ProfilePackage.ProfileFile, json)).ToDictionary(f => f.Item1, f => Encoding.UTF8.GetBytes(f.Item2))).CheckContent(id);
 
     [Fact]
+    public void Every_bundled_profile_is_signed_with_a_key_the_app_trusts_and_no_test_version()
+    {
+        Assert.NotEmpty(OfficialProfiles.Bundled);
+        Assert.All(OfficialProfiles.Bundled, id =>
+        {
+            var result = OfficialProfiles.Package(id).LoadOfficial(ProfileTrust.App);
+            Assert.True(result.Success, string.Join("; ", result.Errors));
+            Assert.True(result.Profile!.Version.Major > 0, $"{id} {result.Profile.Version}");
+        });
+    }
+
+    [Fact]
+    public void Of_the_apps_keys_only_the_backup_key_can_revoke_the_other()
+    {
+        var shipped = OfficialProfiles.Package(ProfileIds.HtmlAtlassian);
+        Assert.True(shipped.LoadOfficial(ProfileTrust.App.Revoke("main-2026", ["backup-2026", "main-2026"], [])).Success);
+        Assert.Equal(ProfileErrorCode.RevokedKey, Assert.Single(shipped.LoadOfficial(ProfileTrust.App.Revoke("backup-2026", ["main-2026"], [])).Errors).Code);
+    }
+
+    [Fact]
     public void Every_bundled_profile_passes_the_check_before_signing_and_its_own_tests()
     {
         foreach (string id in OfficialProfiles.Bundled)
