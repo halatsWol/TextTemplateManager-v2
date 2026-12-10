@@ -83,6 +83,28 @@ The manuals, a help page and the privacy policy are published at <https://softwa
 - **Local build:** `pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"`, then `pwsh -File build/Build-Website.ps1`; the site is in `out/website/site`. The build fails on a broken page or section link.
 - **Domain:** the account's Pages site (repository `halatsWol.github.io`) has the custom domain `software.kmarflow.com` (DNS: `CNAME software → halatswol.github.io`). Every project site of the account appears under it at `/<repository>/`, so this repository has no domain of its own. **Settings ▸ Pages** of this repository: source **GitHub Actions**.
 
+## Official paste profiles
+
+The official paste profiles are on the branch `profiles`, one folder per id, and are signed there by its workflow **Sign profiles** after an approval. How to change a profile is in that branch's `README.md`.
+
+### One-time setup
+
+1. Create the branch `profiles` (no shared history) with the signing scripts and the profiles.
+2. GitHub ▸ **Settings ▸ Environments ▸ New environment** `profile-signing`: add yourself as a **required reviewer**, untick **Allow administrators to bypass configured protection rules**, and under **Deployment branches and tags** choose **Selected branches and tags** with the one branch `profiles`.
+3. In the branch's folder, make the keys with `New-ProfileKeys.ps1`. Put the main `.pfx` into the password manager and the backup `.pfx` in a separate place offline, each with its password, then delete the folder.
+4. Write the secret `PROFILE_SIGNING_KEY` with `Set-SigningSecret.ps1` (it needs the GitHub CLI, signed in). It refuses the backup key, and an environment without the reviewer or the branch limit.
+5. Push the branch with the new `keys.json`, approve the run, and put the two public keys into `ProfileTrust.App`.
+
+### Lost or stolen keys
+
+| Case | What to do |
+| --- | --- |
+| Secret lost | `Set-SigningSecret.ps1` with the main `.pfx` |
+| Main key lost | Sign with the backup `.pfx` (`Sign-Profiles.ps1 -KeyFile`); the next app release gets a new main key |
+| Main key stolen | Delete the secret; the next app release removes the key. Once there is a catalog, the backup key revokes it there at once |
+| Backup key stolen | The next app release replaces it |
+| Both lost | An app release with new keys; installed profiles keep working until then |
+
 ## First release (v2.0.0)
 
 The Store API can only update an app that already has a published submission, so the first one goes in by hand:
@@ -103,6 +125,7 @@ Stored in **GitHub ▸ repo ▸ Settings ▸ Secrets and variables ▸ Actions**
 | `MSSTORE_CLIENT_ID` | Same page, the application's Client ID | No |
 | `MSSTORE_CLIENT_SECRET` | Same page ▸ the application ▸ **Add new key** (shown once) | **Yes: 1 or 2 years** |
 | `MSSTORE_SELLER_ID` | Not used any more (it was for the Store Developer CLI); can be deleted | No |
+| `PROFILE_SIGNING_KEY` | Secret of the environment `profile-signing`, not of the repository: the main profile signing key (see *Official paste profiles*) | No |
 
 A missing secret fails the `microsoft-store` job with its name; the draft GitHub release exists by then.
 
@@ -110,7 +133,7 @@ A missing secret fails the `microsoft-store` job with its name; the draft GitHub
 
 1. Partner Center ▸ **Account settings ▸ User management ▸ Microsoft Entra applications ▸ Create Microsoft Entra application** (or add an existing one), role **Manager**.
 2. Open the application, **Add new key**, and copy the client secret right away; it isn't shown again. Note the expiry date.
-3. Add the three secrets above in GitHub.
+3. Add the three `MSSTORE_` secrets (tenant, client ID, client secret) in GitHub.
 4. GitHub ▸ **Settings ▸ Environments ▸ New environment** `store-release`, and add yourself as a **required reviewer**.
 
 ### Renewing the client secret

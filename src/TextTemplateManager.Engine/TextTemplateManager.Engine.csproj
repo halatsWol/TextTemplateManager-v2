@@ -18,7 +18,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Profiles\Core\*.json" LogicalName="Profiles.Core.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Profiles\Official\*.json" LogicalName="Profiles.Official.%(Filename)%(Extension)" />
+    <!-- Whole packages, one folder per id: the manifest lists every file. -->
+    <EmbeddedResource Include="Profiles\Official\**" LogicalName="Profiles.Official/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

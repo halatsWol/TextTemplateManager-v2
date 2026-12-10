@@ -177,4 +177,39 @@ public class ProfilePackageTests
         var mainRevoked = Trust.Revoke("backup", ["main"], []);
         Assert.Same(mainRevoked, mainRevoked.Revoke("main", ["backup"], [version]));
     }
+
+    private static IReadOnlyList<string> Check(string id, string json, params (string Path, string Content)[] more) =>
+        new ProfilePackage(more.Prepend((ProfilePackage.ProfileFile, json)).ToDictionary(f => f.Item1, f => Encoding.UTF8.GetBytes(f.Item2))).CheckContent(id);
+
+    [Fact]
+    public void Every_bundled_profile_passes_the_check_before_signing_and_its_own_tests()
+    {
+        foreach (string id in OfficialProfiles.Bundled)
+        {
+            var package = OfficialProfiles.Package(id);
+            Assert.Contains(package.Files.Keys, p => p.StartsWith("tests/"));
+            Assert.Empty(package.CheckContent(id));
+        }
+    }
+
+    [Fact]
+    public void The_check_before_signing_names_what_is_wrong()
+    {
+        Assert.Equal(["no profile.json"], new ProfilePackage(new Dictionary<string, byte[]>()).CheckContent("marflow.x"));
+        Assert.Contains("InvalidJson", Assert.Single(Check(ProfileIds.HtmlAtlassian, "{")));
+        Assert.Contains("expected marflow.other", Assert.Single(Check("marflow.other", Atlassian)));
+        Assert.Contains("not an official id", Assert.Single(Check("acme.x", Edit(Atlassian, j => j["id"] = "acme.x"))));
+        Assert.Contains("a b.txt", Assert.Single(Check(ProfileIds.HtmlAtlassian, Atlassian, ("a b.txt", ""))));
+    }
+
+    [Fact]
+    public void A_package_test_compares_the_output_and_never_goes_unrun()
+    {
+        string markdown = CoreProfiles.BundledJson(ProfileIds.Markdown);
+        Assert.Empty(Check(ProfileIds.Markdown, markdown, ("tests/a.html", "<p><strong>x</strong></p>\r\n"), ("tests/a.expected.txt", "**x**\r\n")));
+        Assert.Contains("got\n**x**", Assert.Single(Check(ProfileIds.Markdown, markdown, ("tests/a.html", "<p><strong>x</strong></p>"), ("tests/a.expected.txt", "x"))));
+        Assert.Contains("no tests/a.expected.txt", Assert.Single(Check(ProfileIds.Markdown, markdown, ("tests/a.html", "<p>x</p>"))));
+        Assert.Contains("no input", Assert.Single(Check(ProfileIds.Markdown, markdown, ("tests/a.expected.txt", "x"))));
+        Assert.NotEmpty(Check(ProfileIds.Markdown, markdown, ("tests/a.html", "<p>x</p>"), ("tests/a.expected.html", "<p>x</p>")));
+    }
 }

@@ -11,18 +11,19 @@ public static class OfficialProfiles
 
     /// <summary>The profile.json of a bundled official profile as shipped.</summary>
     public static string BundledJson(string id) =>
-        CoreProfiles.Resource($"Profiles.Official.{id}.json") ?? throw new ArgumentException($"{id} is not a bundled official profile", nameof(id));
+        CoreProfiles.Resource(Folder(id) + ProfilePackage.ProfileFile) ?? throw new ArgumentException($"{id} is not a bundled official profile", nameof(id));
 
     /// <summary>The bundled profiles that ship with their manifest and signature, ready to install.</summary>
     public static IReadOnlyList<ProfilePackage> SignedPackages() => Bundled.Select(SignedPackage).OfType<ProfilePackage>().ToList();
 
     internal static ProfilePackage? SignedPackage(string id) =>
-        CoreProfiles.ResourceBytes($"Profiles.Official.{id}.json") is { } profile
-        && CoreProfiles.ResourceBytes($"Profiles.Official.{id}.manifest.json") is { } manifest
-        && CoreProfiles.ResourceBytes($"Profiles.Official.{id}.signature.json") is { } signature
-            ? new(new Dictionary<string, byte[]>
-            {
-                [ProfilePackage.ProfileFile] = profile, [ProfilePackage.ManifestFile] = manifest, [ProfilePackage.SignatureFile] = signature,
-            })
-            : null;
+        Package(id) is var package && package.Files.ContainsKey(ProfilePackage.SignatureFile) ? package : null;
+
+    /// <summary>All files of a bundled official profile as shipped, signed or not.</summary>
+    internal static ProfilePackage Package(string id) => new(
+        typeof(OfficialProfiles).Assembly.GetManifestResourceNames()
+            .Where(n => n.StartsWith(Folder(id), StringComparison.Ordinal))
+            .ToDictionary(n => n[Folder(id).Length..], n => CoreProfiles.ResourceBytes(n)!, StringComparer.Ordinal));
+
+    private static string Folder(string id) => $"Profiles.Official/{id}/";
 }

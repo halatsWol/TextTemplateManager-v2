@@ -314,6 +314,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class ProfilePackage {
     +{static} Read(folder)
     +LoadOfficial(trust, appVersion)
+    +CheckContent(id)
   }
   class ProfileTrust {
     +{static} App

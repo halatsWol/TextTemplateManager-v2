@@ -56,6 +56,39 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
         return result;
     }
 
+    /// <summary>Checks what is inside, signed or not, against the id the package should have: it loads, and every
+    /// tests/NAME.html renders to its tests/NAME.expected.(html, txt or rtf). Gives the problems found.</summary>
+    public IReadOnlyList<string> CheckContent(string id)
+    {
+        if (!files.TryGetValue(ProfileFile, out var json)) return [$"no {ProfileFile}"];
+        var result = ProfileLoader.Parse(Text(json));
+        if (result.Profile is not { } profile) return [.. result.Errors.Select(e => e.ToString())];
+
+        var problems = new List<string>();
+        if (profile.Id != id) problems.Add($"the id is {profile.Id}, expected {id}");
+        if (!profile.Id.StartsWith(ProfileIds.OfficialPrefix + ".", StringComparison.Ordinal)) problems.Add($"{profile.Id} is not an official id");
+        problems.AddRange(files.Keys.Where(p => !SafePath.IsMatch(p)).Select(p => $"{p}: file name not allowed"));
+
+        string[] tests = [.. files.Keys.Where(p => p.StartsWith("tests/", StringComparison.Ordinal)).Order(StringComparer.Ordinal)];
+        if (tests.Length > 0 && profile.Output is null) return [.. problems, "tests of composite profiles come with phase 2"];
+
+        string extension = profile.Output?.Slot switch { ProfileSlot.Html => ".html", ProfileSlot.Rtf => ".rtf", _ => ".txt" };
+        var expected = tests.Where(p => p.EndsWith(".expected" + extension, StringComparison.Ordinal)).ToHashSet();
+        foreach (string input in tests.Except(expected).ToList())
+        {
+            // Every other file is an input; one without its expected output would be a test that never runs.
+            string output = Path.ChangeExtension(input, null) + ".expected" + extension;
+            if (!input.EndsWith(".html", StringComparison.Ordinal) || !expected.Remove(output)) { problems.Add($"{input}: no {output}"); continue; }
+            string want = Lines(Text(files[output])), got = Lines(ProfileRenderer.Default.Render(profile, Lines(Text(files[input]))).PrimaryContent);
+            if (want != got) problems.Add($"{input}: expected\n{want}\ngot\n{got}");
+        }
+        problems.AddRange(expected.Select(p => $"{p}: no input"));
+        return problems;
+    }
+
+    // Line endings and the last line break depend on the editor, not on the profile.
+    private static string Lines(string text) => text.ReplaceLineEndings("\n").TrimEnd('\n');
+
     private static (string KeyId, byte[] Bytes)? ReadSignature(byte[] json)
     {
         try
