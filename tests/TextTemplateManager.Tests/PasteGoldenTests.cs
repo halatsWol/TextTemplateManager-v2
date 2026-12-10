@@ -96,8 +96,10 @@ public class PasteGoldenTests
     public void Profiles_give_the_recorded_connector_rendering(string fixture, PasteMode mode)
     {
         var (html, _) = PasteService.PrepareContent(HtmlSanitizer.Sanitize(Input(fixture)));
-        var output = RenderProfile(html, mode);
-        Verify(fixture, $"{mode}.connector", new Dictionary<string, string> { ["type"] = output.ContentType, ["content"] = output.PrimaryContent }, record: false);
+        var (content, contentType) = RenderProfile(html, mode).ForConnector;
+        // The connector never sends RTF: an RTF profile sends what Plaintext was recorded with.
+        string recorded = mode == PasteMode.RTF ? nameof(PasteMode.Plaintext) : mode.ToString();
+        Verify(fixture, $"{recorded}.connector", new Dictionary<string, string> { ["type"] = contentType, ["content"] = content }, record: false);
     }
 
     private static Dictionary<string, string> Decode(Dictionary<uint, byte[]> formats)

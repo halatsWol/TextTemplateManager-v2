@@ -17,6 +17,11 @@ public sealed record PasteOutput(string Text, string? Html, string? Rtf, Profile
         ProfileSlot.Rtf => Rtf ?? "",
         _ => Text,
     };
+
+    /// <summary>The one output the browser connector sends. RTF never: web editors don't read it, so an RTF profile
+    /// sends its text.</summary>
+    public (string Content, string ContentType) ForConnector =>
+        Primary == ProfileSlot.Rtf ? (Text, "text/plain") : (PrimaryContent, ContentType);
 }
 
 /// <summary>Runs a profile, or the Auto mode, over a template's prepared HTML (variables filled in, colours

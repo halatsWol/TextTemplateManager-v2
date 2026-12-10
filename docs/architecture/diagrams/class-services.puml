@@ -54,14 +54,15 @@ package "Services.Platform" {
   interface IConnectorDataSource {
     +AppVersion
     +PasteModes()
+    +Profiles()  (v4)
     +Tree()
-    +Template(id, mode, language, languageId)
+    +Template(id, mode, language, languageId, profile)
     +CreateTemplateAsync(template)
     +SetLanguageAsync(id, language, languageId, content)
   }
   class BrowserConnector {
     +{static} ProtocolVersion = 2  (default)
-    +{static} MaxProtocolVersion = 3  (x-ttm-protocol)
+    +{static} MaxProtocolVersion = 4  (x-ttm-protocol)
     +Start(port, token) / Stop()
     +Busy : bool
     -AcceptLoopAsync()
@@ -77,8 +78,14 @@ package "Services.Platform" {
     +ApplyNew(template, language, languages)
     +Write(template, language, languageId, content)
   }
+  class ConnectorProfiles <<static>> {
+    +List(profiles) / Describe(profiles, paste)
+    +Requested(own, mode, profile)
+    +Render(profiles, own, mode, profile, html)
+  }
   IConnectorDataSource <|.. AppConnectorData
   AppConnectorData ..> ConnectorLanguages
+  AppConnectorData ..> ConnectorProfiles
   BrowserConnector --> IConnectorDataSource
   class LogExport <<static>> {
     +Export(zipPath, dataDirectory, events, redactor, now)
@@ -295,7 +302,16 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Render(profile, html) : PasteOutput
     +RenderAuto(html, textFormat) : PasteOutput
   }
-  class PasteOutput <<record>>
+  class ProfileSet {
+    +Bundled : ProfileSet  (core + bundled official)
+    +Contains(id) / Resolve(profile, fallback)
+    +Render(id, html, textFormat) : PasteOutput
+  }
+  class PasteOutput <<record>> {
+    +ForConnector  (RTF -> text)
+  }
+  ProfileSet ..> ProfileRenderer
+  ProfileSet ..> OfficialProfiles
   ProfileLoader ..> PasteProfile : validated file
   RulesEngine ..> PasteProfile : rules output
   RulesEngine ..> Escaper : one pass at the end
@@ -321,7 +337,8 @@ PasteService ..> HtmlUtils
 PasteService ..> PanelHtml
 PasteService ..> HtmlToRtfHelper
 PasteService ..> HtmlToMarkdown
-AppConnectorData ..> PasteService : RenderForMode
+ConnectorProfiles ..> ProfileSet
+ConnectorProfiles ..> PasteService : PrepareContent
 AppConnectorData ..> HtmlSanitizer : created and served content
 LegacyAutostart ..> IAppEnvironment
 @enduml

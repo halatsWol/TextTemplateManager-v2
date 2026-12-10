@@ -44,7 +44,7 @@ Version 1 shipped as a per-user installer from GitHub with its own updater. Vers
 - **Automatic backups**: after changes, every two hours and daily; restore all or part of a backup, or export one to move to another PC.
 - **Import and export** of `.ttmdata` files.
 - **Guided tour** on sample templates, and an in-app **manual** (PDF).
-- **Browser connector**: an opt-in local API for the companion extension [TTM-Connect](https://github.com/halatsWol/TTM-Connect) to list, paste and create templates, and from protocol 3 on to read and add a template's languages ([API docs](docs/user/BrowserConnectorApi.md)); content going in and out is sanitized. Available on:
+- **Browser connector**: an opt-in local API for the companion extension [TTM-Connect](https://github.com/halatsWol/TTM-Connect) to list, paste and create templates, from protocol 3 on to read and add a template's languages, and from protocol 4 on to paste with paste profiles ([API docs](docs/user/BrowserConnectorApi.md)); content going in and out is sanitized. Available on:
   - [Chrome Web Store](https://chrome.google.com/webstore/detail/jclopjpjdldbknjdhmjldehlkgbihlmi)
   - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ttm-connect/fbpmhopmnaoedcnbegdkpfblekhaindm)
   - [Firefox Add-ons](https://addons.mozilla.org/addon/ttm-connect/)
