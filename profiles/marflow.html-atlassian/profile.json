@@ -1,0 +1,32 @@
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+  "id": "marflow.html-atlassian",
+  "kind": "single",
+  "name": "HTML/Atlassian",
+  "description": "HTML with native Atlassian panels and text colours.",
+  "targets": ["Atlassian Jira Cloud"],
+  "version": "0.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.9.0",
+  "fallback": "marflow.html",
+  "output": {
+    "slot": "html",
+    "engine": "html",
+    "closedSlice": "withPanels",
+    "blocks": {
+      "panel": "<div data-panel-type=\"{type}\" class=\"ak-editor-panel\">{content}</div>"
+    },
+    "inline": {
+      "color": "<span style=\"color: {color}; --custom-palette-color: {color};\" data-text-custom-color=\"{color}\" class=\"fabric-text-color-mark\">{content}</span>"
+    },
+    "textColors": {
+      "palette": [
+        "#0747a6", "#008da6", "#006644", "#ff991f", "#bf2600", "#403294",
+        "#4c9aff", "#00b8d9", "#36b37e", "#ffc400", "#ff5630", "#6554c0",
+        "#b3d4ff", "#b3f5ff", "#abf5d1", "#fff0b3", "#ffbdad", "#eae6ff",
+        "#97a0af", "#ffffff"
+      ],
+      "neutral": ["#000000", "#172b4d", "#253858", "#42526e"]
+    }
+  }
+}

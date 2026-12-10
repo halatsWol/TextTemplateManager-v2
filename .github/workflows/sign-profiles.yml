@@ -1,0 +1,93 @@
+name: Sign profiles
+
+# Every push to profiles: build the profiles its commit messages name ("minor-update: marflow.x"), check them with the
+# app's engine, wait for the approval of the environment profile-signing, then sign them and commit them to signed/.
+# A push without commands ends after the first job. Run by hand (the button is on main's workflow of the same name), it
+# signs every profile again with the next minor version, for a new key. The signing job runs no third-party code: checkout and the scripts
+# of this branch. See README.md.
+
+on:
+  push:
+    branches: [profiles]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The branch whose engine checks the profiles. Change to develop once feature/paste-profiles is merged.
+  ENGINE_REF: feature/paste-profiles
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      sign: ${{ steps.plan.outputs.sign }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: branch
+          fetch-depth: 0   # the commit messages, and the versions of deleted profiles
+          persist-credentials: false
+
+      - name: Commands in the commit messages
+        id: plan
+        shell: pwsh
+        env:
+          BEFORE: ${{ github.event.before }}
+          COMPARE_URL: ${{ github.event.compare }}
+        run: |
+          $what = $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' ? @{ ResignAll = $true } : @{ Since = $env:BEFORE }
+          ./branch/Sign-Profiles.ps1 @what -Check -BuildTo built
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.plan.outputs.build == 'true'
+        with:
+          ref: ${{ env.ENGINE_REF }}
+          path: app
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        if: steps.plan.outputs.build == 'true'
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Profiles load and pass their tests
+        if: steps.plan.outputs.build == 'true'
+        run: dotnet run --project app/tools/ProfileCheck -- built
+
+  sign:
+    needs: check
+    if: needs.check.outputs.sign == 'true'
+    runs-on: ubuntu-latest
+    environment: profile-signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sign
+        shell: pwsh
+        env:
+          BEFORE: ${{ github.event.before }}
+          PROFILE_SIGNING_KEY: ${{ secrets.PROFILE_SIGNING_KEY }}
+        run: |
+          $what = $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' ? @{ ResignAll = $true } : @{ Since = $env:BEFORE }
+          ./Sign-Profiles.ps1 @what
+
+      # Pushes made while this run waited stay. If one of them changed the same signed profile, the rebase fails and
+      # nothing is pushed: push the command again.
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git add --all
+          git commit -m 'sign profiles'
+          git pull --rebase origin profiles
+          git push origin HEAD:refs/heads/profiles
