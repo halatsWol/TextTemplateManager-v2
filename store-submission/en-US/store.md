@@ -141,5 +141,5 @@ Copyright © 2026 Marflow Software
 This block is the Store's "What's new" (Microsoft asks for it on updates only). It lists only what changed since the previous release; keep it in step with `release.md` in this folder.
 
 ```text
-Fixed: on Windows in a language other than English, the app now recognizes a downloaded update; Restart to update installs it instead of the app offering Download again and again. Help, About now links to the release notes on GitHub.
+Security: the bundled .NET runtime is updated to 10.0.16, with Microsoft's security fixes of December 2026. No other changes.
 ```

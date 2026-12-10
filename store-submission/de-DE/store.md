@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Behoben: Auf einem Windows in einer anderen Sprache als Englisch erkennt die App ein heruntergeladenes Update jetzt; Jetzt aktualisieren installiert es, statt dass immer wieder Herunterladen angeboten wird. Hilfe, Über verlinkt jetzt die Versionshinweise auf GitHub.
+Sicherheit: Die mitgelieferte .NET-Laufzeit ist auf 10.0.16 aktualisiert, mit den Sicherheitskorrekturen von Microsoft vom Dezember 2026. Sonst keine Änderungen.
 ```

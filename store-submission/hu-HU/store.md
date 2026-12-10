@@ -135,5 +135,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Javítva: nem angol nyelvű Windowson az alkalmazás most felismeri a letöltött frissítést; a Frissítés most telepíti, és nem kínálja újra és újra a Letöltés gombot. A Súgó, Névjegy most a GitHubon lévő kiadási megjegyzésekre mutat.
+Biztonság: a mellékelt .NET-futtatókörnyezet a 10.0.16-os verzióra frissült, a Microsoft 2026. decemberi biztonsági javításaival. Más nem változott.
 ```

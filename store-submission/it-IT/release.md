@@ -1,9 +1,5 @@
 ### Novità di questa versione
 
-#### Miglioramenti
+#### Sicurezza
 
-- **Guida ▸ Informazioni** ora rimanda alle note di rilascio della versione installata su GitHub.
-
-#### Correzioni
-
-- **Aggiornamenti:** su Windows in una lingua diversa dall'inglese l'app non riconosceva un aggiornamento già scaricato da Windows: continuava a proporre **Scarica** e diceva che Windows non aveva ancora preparato l'aggiornamento. Ora mostra **Aggiorna ora**, che lo installa.
+- **.NET:** il runtime .NET incluso è aggiornato alla versione 10.0.16, con le correzioni di sicurezza di Microsoft di dicembre 2026. Nient'altro cambia.
