@@ -85,7 +85,7 @@
     <value>Einstellungen ▸ Allgemein</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>Datei ▸ Einstellungen: die Sprache der App, die globale Tastenkombination für Quick Paste, der Einfügemodus für neue Vorlagen, der Start mit Windows (auf Wunsch ausgeblendet im Infobereich), Automatisch speichern und Updates.</value>
+    <value>Datei ▸ Einstellungen: die Sprache der App, die globale Tastenkombination für Quick Paste, der Einfügemodus für neue Vorlagen, was Automatisch in Apps einfügt, die nur Text annehmen, der Start mit Windows (auf Wunsch ausgeblendet im Infobereich), Automatisch speichern und Updates.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Einstellungen ▸ Integrationen</value>

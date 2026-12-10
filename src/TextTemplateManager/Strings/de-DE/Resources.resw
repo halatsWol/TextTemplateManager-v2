@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Standard-Einfügemodus</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automatisch: Textformat</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>Der Text, den Automatisch neben HTML und RTF in die Zwischenablage legt, für Apps, die nur Text annehmen.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automatisch: Textformat</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Start</value>
   </data>

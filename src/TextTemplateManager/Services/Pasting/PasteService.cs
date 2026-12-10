@@ -22,6 +22,9 @@ namespace TextTemplateManager.Services.Pasting
         /// <summary>The profiles pastes use: the bundled ones until the app has loaded the installed ones.</summary>
         public static ProfileSet Profiles { get; set; } = ProfileSet.Bundled;
 
+        /// <summary>The text Auto puts next to HTML and RTF (Settings ▸ General); read at every paste.</summary>
+        public static Func<AutoTextFormat> AutoText { get; set; } = () => AutoTextFormat.Plaintext;
+
         // ---- Win32 clipboard helpers ----
 
         private const uint CF_UNICODETEXT = 13;
@@ -118,8 +121,9 @@ namespace TextTemplateManager.Services.Pasting
 
         /// <summary>What a paste choice makes of a template's stored HTML: its profile, or its fallback or Auto when
         /// that isn't installed. Pure, so it is safe off the UI thread.</summary>
-        internal static PasteOutput Render(ProfileSet profiles, string content, PasteChoice paste) =>
-            profiles.Render(profiles.Resolve(paste.ProfileId, paste.FallbackId).Id, PrepareContent(content), AutoTextFormat.Plaintext);
+        internal static PasteOutput Render(ProfileSet profiles, string content, PasteChoice paste,
+            AutoTextFormat autoText = AutoTextFormat.Plaintext) =>
+            profiles.Render(profiles.Resolve(paste.ProfileId, paste.FallbackId).Id, PrepareContent(content), autoText);
 
         /// <summary>The clipboard payloads of a profile's output: text always, HTML and RTF when the profile filled them.</summary>
         internal static Dictionary<uint, byte[]> BuildFormats(PasteOutput output)
@@ -138,7 +142,7 @@ namespace TextTemplateManager.Services.Pasting
         /// </summary>
         public static async Task CopyToClipboardAsync(string content, PasteChoice paste)
         {
-            await SetClipboardFormatsAsync(BuildFormats(Render(Profiles, content, paste)));
+            await SetClipboardFormatsAsync(BuildFormats(Render(Profiles, content, paste, AutoText())));
         }
 
         public static async Task HandlePaste(string content, PasteChoice paste)
@@ -150,7 +154,7 @@ namespace TextTemplateManager.Services.Pasting
             var previousClipboard = await SnapshotClipboardAsync();
 
             // 2. Render the content with its profile.
-            var output = Render(Profiles, content, paste);
+            var output = Render(Profiles, content, paste, AutoText());
 
             // 3. Build the clipboard payloads and write them to the OS clipboard
             // via the Win32 API. This is EAGER (no delayed rendering), builds a correct CF_HTML

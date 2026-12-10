@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Alapértelmezett beillesztési mód</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automatikus: szövegformátum</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>Az a szöveg, amelyet az Automatikus a HTML és az RTF mellé a vágólapra tesz, a csak szöveget fogadó alkalmazásoknak.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automatikus: szövegformátum</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Indítás</value>
   </data>

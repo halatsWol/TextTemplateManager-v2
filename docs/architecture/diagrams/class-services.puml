@@ -106,10 +106,11 @@ package "Services.Platform" {
 package "Services.Pasting" {
   class PasteService <<static>> {
     +Profiles : ProfileSet
+    +AutoText : Func<AutoTextFormat>
     +HandlePaste(content, paste)
     +CopyToClipboardAsync(content, paste)
     ~PrepareContent(content) : string
-    ~Render(profiles, content, paste) : PasteOutput
+    ~Render(profiles, content, paste, autoText) : PasteOutput
     -SnapshotClipboardAsync()
     ~BuildFormats(output)
     -RestoreClipboardAsync(snapshot)

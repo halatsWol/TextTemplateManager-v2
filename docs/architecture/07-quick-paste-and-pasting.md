@@ -50,14 +50,14 @@ Rules worth knowing:
 
 | Paste mode | Profile | Clipboard formats |
 | --- | --- | --- |
-| Auto | `marflow.auto` | `HTML Format` (panels as styled boxes) + `Rich Text Format` + Unicode text |
+| Auto | `marflow.auto` | `HTML Format` (panels as styled boxes) + `Rich Text Format` + Unicode text (plain, or Markdown when Settings ▸ General says so) |
 | HTML | `marflow.html` | `HTML Format` (panels as styled boxes) + Unicode text |
-| HTML/Jira | `marflow.html-atlassian` | `HTML Format` with `data-panel-type` panels Jira turns back into native panels, no RTF + Unicode text |
+| HTML/Atlassian | `marflow.html-atlassian` | `HTML Format` with `data-panel-type` panels Jira turns back into native panels, no RTF + Unicode text |
 | RTF | `marflow.rtf` | `Rich Text Format` + Unicode text |
 | Markdown | `marflow.markdown` | Unicode text with Markdown source |
 | Plaintext | `marflow.plaintext` | Unicode text |
 
-Any other profile fills its own slot, with Unicode text from `marflow.plaintext` next to HTML or RTF. `PasteService.Profiles` is the bundled set until `App.LoadProfiles` has loaded the installed ones at start; the browser connector uses the same set.
+Any other profile fills its own slot, with Unicode text from `marflow.plaintext` next to HTML or RTF. `PasteService.Profiles` is the bundled set until `App.LoadProfiles` has loaded the installed ones at start; the browser connector uses the same set. Auto's text comes from `PasteService.AutoText`, which `App` points at `AppSettings.AutoTextFormat`, so a change in Settings counts from the next paste or copy; the connector sends Auto's HTML only, so the setting doesn't touch it.
 
 Conversions, in the engine library (`src/TextTemplateManager.Engine`, no WinUI): `PanelHtml` (callout panels per target), `HtmlToRtfHelper` (paragraphs, headings, lists, emphasis, code blocks; non-cp1252 characters as `\uN?`), `HtmlToMarkdown` (headings, emphasis, code, links, nested lists, GitHub tables, panels as labelled blockquotes), `HtmlUtils` (plain text, colours). The core profiles run them through `BuiltinConverters`; `marflow.html-atlassian` runs on the html engine instead of `PanelHtml`.
 

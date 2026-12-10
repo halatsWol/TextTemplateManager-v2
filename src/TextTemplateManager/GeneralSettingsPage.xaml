@@ -64,6 +64,13 @@
                 <ComboBox x:Name="PasteModeCombo" x:Uid="GeneralPage_PasteModeCombo"
                           MinWidth="200"/>
             </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock x:Uid="GeneralPage_AutoTextLabel"/>
+                <TextBlock x:Uid="GeneralPage_AutoTextText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <ComboBox x:Name="AutoTextCombo" x:Uid="GeneralPage_AutoTextCombo"
+                          MinWidth="200" SelectionChanged="AutoTextCombo_SelectionChanged"/>
+            </StackPanel>
         </StackPanel>
 
         <Rectangle Height="1" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" Margin="0,5"/>

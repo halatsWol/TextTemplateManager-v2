@@ -1,4 +1,5 @@
 using TextTemplateManager.Common;
+using TextTemplateManager.Data;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Models;
 using TextTemplateManager.Services.Pasting;
@@ -23,6 +24,34 @@ public class PasteProfilesTests
 
     private static PasteOutput As(string profile) =>
         ProfileSet.Bundled.Render(profile, PasteService.PrepareContent(Html), AutoTextFormat.Plaintext);
+
+    [Fact]
+    public void Auto_puts_plain_text_or_markdown_next_to_html_and_rtf()
+    {
+        var auto = new PasteChoice(PasteMode.Auto);
+        var plain = PasteService.Render(CoreOnly, Html, auto);
+        var markdown = PasteService.Render(CoreOnly, Html, auto, AutoTextFormat.Markdown);
+
+        Assert.Equal(As(ProfileIds.Plaintext).Text, plain.Text);
+        Assert.Equal(As(ProfileIds.Markdown).Text, markdown.Text);
+        Assert.NotEqual(plain.Text, markdown.Text);
+        Assert.Equal(plain.Html, markdown.Html);
+        Assert.Equal(plain.Rtf, markdown.Rtf);
+    }
+
+    [Fact]
+    public async Task The_auto_text_format_is_stored_only_when_it_is_markdown()
+    {
+        var storage = new StorageService(TestEnvironment.NewScratchDir());
+        string file = Path.Combine(Path.GetDirectoryName(storage.GetDataPath())!, "settings.ttmsettings");
+
+        await storage.SaveSettingsAsync(new AppSettings());
+        Assert.DoesNotContain(nameof(AppSettings.AutoTextFormat), File.ReadAllText(file));
+        Assert.Equal(AutoTextFormat.Plaintext, (await storage.LoadSettingsAsync()).AutoTextFormat);
+
+        await storage.SaveSettingsAsync(new AppSettings { AutoTextFormat = AutoTextFormat.Markdown });
+        Assert.Equal(AutoTextFormat.Markdown, (await storage.LoadSettingsAsync()).AutoTextFormat);
+    }
 
     [Fact]
     public void An_installed_profile_pastes_itself_not_its_fallback()

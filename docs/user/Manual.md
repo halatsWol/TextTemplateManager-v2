@@ -197,7 +197,7 @@ The modes are listed below in the order they appear in the app.
 
 | Mode | Description |
 | --- | --- |
-| Auto | Chooses the most suitable format for the target application — the most broadly compatible choice. Callout panels render as colored boxes. |
+| Auto | Chooses the most suitable format for the target application — the most broadly compatible choice. Callout panels render as colored boxes. Apps that take only text get plain text, or Markdown if you choose so in *Settings ▸ General*. |
 | HTML/Atlassian | HTML tuned for Atlassian Jira: callout panels and text colors are preserved so Jira's comment editor rebuilds them natively (colors snap to Jira's nearest palette color). Called HTML/Jira before. |
 | HTML | HTML markup. Callout panels are rendered as colored boxes, for broad compatibility with email clients, word processors, and web apps. |
 | RTF | Rich Text Format. Callout panels are rendered as shaded, bordered boxes. |
@@ -323,6 +323,7 @@ Open settings from **File ▸ Settings**. It has a **General**, an **Integration
 
 - **Global shortcut** — the hotkey that opens Quick Paste from any application; click the field and press the combination. If another application already uses that combination, a warning appears below the field (and once at startup); choose a different one.
 - **Default paste mode** — the mode applied to newly created templates (see *Paste modes*). A synchronized folder can have its own (see *Sync*).
+- **Auto: text format** — what Auto pastes into apps that take only text: **Plaintext** (the default) or **Markdown**. Apps that take HTML or RTF aren't affected. This setting belongs to this PC.
 
 **Startup**
 

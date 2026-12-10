@@ -85,7 +85,7 @@
     <value>Impostazioni ▸ Generale</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>File ▸ Impostazioni: la lingua dell'app, la scelta rapida globale che apre Quick Paste, la modalità Incolla per i nuovi modelli, l'avvio con Windows (anche nascosta nell'area di notifica), il salvataggio automatico e gli aggiornamenti.</value>
+    <value>File ▸ Impostazioni: la lingua dell'app, la scelta rapida globale che apre Quick Paste, la modalità Incolla per i nuovi modelli, cosa incolla Automatica nelle app che accettano solo testo, l'avvio con Windows (anche nascosta nell'area di notifica), il salvataggio automatico e gli aggiornamenti.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Impostazioni ▸ Integrazioni</value>

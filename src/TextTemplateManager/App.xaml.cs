@@ -119,6 +119,7 @@ namespace TextTemplateManager
             _backupScheduler = new BackupScheduler(Backups, _store.Storage);
             _backupScheduler.Start();
 
+            PasteService.AutoText = () => _store.CurrentSettings.AutoTextFormat;
             try { PasteService.Profiles = await Task.Run(LoadProfiles); }
             catch (Exception ex) { LogCrash("PasteProfiles", ex); }
 
