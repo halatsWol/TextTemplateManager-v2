@@ -266,6 +266,14 @@ package "Helpers" {
     +PumpMessagesUntil(done, timeout)
   }
   class VariableHelper <<static>>
+  class PasteOptions <<static>> {
+    +All(profiles) / For(profiles, current, appDefault)
+    +Label(profiles, paste)
+  }
+  class PastePicker {
+    +Show(current, appDefault)
+  }
+  PastePicker ..> PasteOptions
   class HtmlSanitizer <<static>>
 }
 
@@ -356,6 +364,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
 }
 
 PasteService ..> WindowHelper
+PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines
 PasteService ..> ProfileSet : Resolve, Render

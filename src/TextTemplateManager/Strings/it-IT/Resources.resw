@@ -915,7 +915,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> formatta con la barra degli strumenti — titoli, elenchi, tabelle, colori e pannelli Info/Nota/Riuscito/Avviso/Errore. Usa la modalità Incolla HTML/Jira per incollare i pannelli in Jira. Le schede sopra la barra contengono il modello in più lingue: + ne aggiunge una, il clic destro su una scheda offre altro; per impostazione predefinita viene incollata la prima.</value>
+    <value> formatta con la barra degli strumenti — titoli, elenchi, tabelle, colori e pannelli Info/Nota/Riuscito/Avviso/Errore. Usa la modalità Incolla HTML/Atlassian per incollare i pannelli in Jira. Le schede sopra la barra contengono il modello in più lingue: + ne aggiunge una, il clic destro su una scheda offre altro; per impostazione predefinita viene incollata la prima.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +940,9 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Solo testo</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (mancante – si usa {1})</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Modelli</value>
@@ -1517,12 +1520,6 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Incolla come</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automatica</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Solo testo</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Istruzioni per l'uso</value>
   </data>
@@ -1602,7 +1599,7 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
     <value>Clic destro:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Incolla o Incolla come — Solo testo, Markdown, RTF, HTML, HTML/Jira o Automatica; Incolla lingua per un modello in più lingue. Anche negli elenchi delle abbreviazioni.</value>
+    <value> Incolla o Incolla come — Solo testo, Markdown, RTF, HTML, HTML/Atlassian o Automatica; Incolla lingua per un modello in più lingue. Anche negli elenchi delle abbreviazioni.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Cerca:</value>

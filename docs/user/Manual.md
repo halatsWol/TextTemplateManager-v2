@@ -198,11 +198,13 @@ The modes are listed below in the order they appear in the app.
 | Mode | Description |
 | --- | --- |
 | Auto | Chooses the most suitable format for the target application — the most broadly compatible choice. Callout panels render as colored boxes. |
-| HTML/Jira | HTML tuned for Atlassian Jira: callout panels and text colors are preserved so Jira's comment editor rebuilds them natively (colors snap to Jira's nearest palette color). |
+| HTML/Atlassian | HTML tuned for Atlassian Jira: callout panels and text colors are preserved so Jira's comment editor rebuilds them natively (colors snap to Jira's nearest palette color). Called HTML/Jira before. |
 | HTML | HTML markup. Callout panels are rendered as colored boxes, for broad compatibility with email clients, word processors, and web apps. |
 | RTF | Rich Text Format. Callout panels are rendered as shaded, bordered boxes. |
 | Markdown | Markdown source text. Callout panels become a labeled blockquote. |
 | Plaintext | Unformatted text only. |
+
+A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one.
 
 ---
 

@@ -115,7 +115,7 @@ A tree file looks like this (polymorphism through the `$type` discriminator, `Ti
 
 `data.ttmdata` also holds each active synced folder (a top-level folder with a `SyncId`) as a **cached copy**: it is what the folder shows while its sync file is missing, and what a restore can put back.
 
-`DefaultPasteMode` is stored as a number: `Plaintext` 0, `Markdown` 1, `RTF` 2, `HTML` 3, `Auto` 4, `Jira` 5 (shown as "HTML/Jira").
+`DefaultPasteMode` is stored as a number: `Plaintext` 0, `Markdown` 1, `RTF` 2, `HTML` 3, `Auto` 4, `Jira` 5 (shown as "HTML/Atlassian", the name of its profile).
 
 ### Paste fields
 

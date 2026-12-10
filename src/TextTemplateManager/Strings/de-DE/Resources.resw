@@ -915,7 +915,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> formatiere mit der Symbolleiste — Überschriften, Listen, Tabellen, Farben und die Felder Info/Hinweis/Erfolg/Warnung/Fehler. Mit dem Einfügemodus HTML/Jira fügst du Felder in Jira ein. Die Tabs über der Symbolleiste enthalten die Vorlage in mehreren Sprachen: + fügt eine hinzu, Rechtsklick auf einen Tab bietet mehr; der erste wird standardmäßig eingefügt.</value>
+    <value> formatiere mit der Symbolleiste — Überschriften, Listen, Tabellen, Farben und die Felder Info/Hinweis/Erfolg/Warnung/Fehler. Mit dem Einfügemodus HTML/Atlassian fügst du Felder in Jira ein. Die Tabs über der Symbolleiste enthalten die Vorlage in mehreren Sprachen: + fügt eine hinzu, Rechtsklick auf einen Tab bietet mehr; der erste wird standardmäßig eingefügt.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +940,9 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Nur Text</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (fehlt – verwendet wird {1})</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Vorlagen</value>
@@ -1517,12 +1520,6 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Einfügen als</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automatisch</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Nur Text</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Bedienungshilfe</value>
   </data>
@@ -1602,7 +1599,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>Rechtsklick:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Einfügen oder Einfügen als — Nur Text, Markdown, RTF, HTML, HTML/Jira oder Automatisch; Sprache einfügen bei einer Vorlage in mehreren Sprachen. Auch in den Kürzellisten.</value>
+    <value> Einfügen oder Einfügen als — Nur Text, Markdown, RTF, HTML, HTML/Atlassian oder Automatisch; Sprache einfügen bei einer Vorlage in mehreren Sprachen. Auch in den Kürzellisten.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Suche:</value>

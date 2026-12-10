@@ -19,10 +19,12 @@ public sealed partial class GeneralSettingsPage : Page
 {
     public AppSettings ViewModel { get; set; } = null!;   // set in OnNavigatedTo
 
+    private readonly PastePicker _pastePicker;
+
     public GeneralSettingsPage()
     {
         this.InitializeComponent();
-        PasteModeCombo.ItemsSource = PasteModeLabel.DisplayOrder;
+        _pastePicker = new(PasteModeCombo, paste => { if (paste is { } p) ViewModel.DefaultPaste = p; });
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -30,6 +32,7 @@ public sealed partial class GeneralSettingsPage : Page
         if (e.Parameter is AppSettings settings)
         {
             ViewModel = settings;
+            _pastePicker.Show(settings.DefaultPaste);
         }
         HotkeyTextBox.Text = FormatHotkey(ViewModel?.PasteWindowHotkey);
         HotkeyUnavailableInfo.IsOpen = Application.Current is App { HotkeyRegistered: false };

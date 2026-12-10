@@ -62,14 +62,7 @@
                 <TextBlock x:Uid="GeneralPage_PasteModeLabel"/>
                 <TextBlock x:Uid="GeneralPage_PasteModeText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 <ComboBox x:Name="PasteModeCombo" x:Uid="GeneralPage_PasteModeCombo"
-                          MinWidth="200"
-                          SelectedItem="{x:Bind ViewModel.DefaultPasteMode, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource PasteModeLabelConverter}}"/>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                          MinWidth="200"/>
             </StackPanel>
         </StackPanel>
 

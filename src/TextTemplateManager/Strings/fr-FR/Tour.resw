@@ -61,7 +61,7 @@
     <value>Modes de collage</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automatique choisit le meilleur format pour l'application dans laquelle vous collez ; HTML/Jira conserve les panneaux pour Jira ; HTML, RTF, Markdown et Texte brut collent exactement cela. Cliquez avec le bouton droit sur un modèle pour le copier dans un autre mode.</value>
+    <value>Automatique choisit le meilleur format pour l'application dans laquelle vous collez ; HTML/Atlassian conserve les panneaux pour Jira ; HTML, RTF, Markdown et Texte brut collent exactement cela. Cliquez avec le bouton droit sur un modèle pour le copier dans un autre mode.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Enregistrement</value>

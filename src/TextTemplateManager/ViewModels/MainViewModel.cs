@@ -18,7 +18,6 @@ namespace TextTemplateManager.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    public List<PasteMode> PasteModes { get; } = PasteModeLabel.DisplayOrder.ToList();
     private readonly DataNode _dataNode;
     private DispatcherQueue _ui;
     private DispatcherQueueTimer _syncPollTimer = null!;   // set in the constructor's timer setup

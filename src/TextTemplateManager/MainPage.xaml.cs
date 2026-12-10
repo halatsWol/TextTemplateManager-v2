@@ -43,6 +43,7 @@ namespace TextTemplateManager
         {
             _store = store;
             this.InitializeComponent();
+            _pastePicker = new(PasteModeBox, paste => { if (_pastePickerTemplate is { } t && paste is { } p) t.Paste = p; });
 
             // handledEventsToo: the TreeView marks Enter/Space handled, so a plain KeyDown handler
             // never sees them — attach here to still get folder expand/collapse on those keys.
@@ -239,6 +240,28 @@ namespace TextTemplateManager
 
 
         // Shows the selected template in the editor (an empty editor for a folder or no selection).
+        private readonly PastePicker _pastePicker;
+        private Template? _pastePickerTemplate;
+
+        // Follows the edited template, also when its paste fields change from outside (sync, the connector).
+        private void PasteModeBox_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
+        {
+            var template = args.NewValue as Template;
+            if (ReferenceEquals(template, _pastePickerTemplate)) return;
+            if (_pastePickerTemplate != null) _pastePickerTemplate.PropertyChanged -= PastePickerTemplate_PropertyChanged;
+            _pastePickerTemplate = template;
+            if (template == null) return;
+            template.PropertyChanged += PastePickerTemplate_PropertyChanged;
+            _pastePicker.Show(template.Paste);
+        }
+
+        private void PastePickerTemplate_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName is nameof(Models.Template.DefaultPasteMode) or nameof(Models.Template.PasteProfile) or nameof(Models.Template.PasteFallback)
+                && _pastePickerTemplate is { } template)
+                _pastePicker.Show(template.Paste);
+        }
+
         private void PushTemplateToEditor() => Editor.Show(ViewModel.EditedTemplate, ViewModel.IsSelectedEditable);
 
         /// <summary>Makes <paramref name="change"/>, a change from outside the window (the browser connector), to
@@ -301,16 +324,15 @@ namespace TextTemplateManager
                 dup.Click += (_, _) => ViewModel.CloneItemCommand.Execute(null);
                 flyout.Items.Add(dup);
 
-                var copy = new MenuFlyoutItem { Text = Loc.Format("Main_CopyItem", PasteModeLabel.For(t.DefaultPasteMode)) };
+                var copy = new MenuFlyoutItem { Text = Loc.Format("Main_CopyItem", PasteOptions.Label(PasteService.Profiles, t.Paste)) };
                 copy.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, t.Paste);
                 flyout.Items.Add(copy);
 
                 var copyAs = new MenuFlyoutSubItem { Text = Loc.Get("Main_CopyAsItem") };
-                foreach (PasteMode mode in ViewModel.PasteModes)
+                foreach (var option in PasteOptions.All(PasteService.Profiles))
                 {
-                    var captured = new PasteChoice(mode);
-                    var mi = new MenuFlyoutItem { Text = PasteModeLabel.For(mode) };
-                    mi.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, captured);
+                    var mi = new MenuFlyoutItem { Text = option.Label };
+                    mi.Click += (_, _) => _ = PasteService.CopyToClipboardAsync(t.Content, option.Paste!.Value);
                     copyAs.Items.Add(mi);
                 }
                 flyout.Items.Add(copyAs);

@@ -61,7 +61,7 @@
     <value>Einfügemodi</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automatisch wählt das beste Format für die App, in die du einfügst; HTML/Jira behält Hinweisfelder für Jira; HTML, RTF, Markdown und Nur Text fügen genau das ein. Klick mit der rechten Maustaste auf eine Vorlage, um sie in einem anderen Modus zu kopieren.</value>
+    <value>Automatisch wählt das beste Format für die App, in die du einfügst; HTML/Atlassian behält Hinweisfelder für Jira; HTML, RTF, Markdown und Nur Text fügen genau das ein. Klick mit der rechten Maustaste auf eine Vorlage, um sie in einem anderen Modus zu kopieren.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Speichern</value>

@@ -916,6 +916,16 @@ namespace TextTemplateManager
             if (sender is not MenuFlyout menu) return;
             if (menu.Target is FrameworkElement { DataContext: var data })
                 _contextTemplate = data switch { TreeViewNode node => node.Content as Template, ShortcutRow row => row.Template, _ => _contextTemplate };
+            if (menu.Items.OfType<MenuFlyoutSubItem>().FirstOrDefault(i => i.Tag as string == "PasteAs") is { } pasteAs)
+            {
+                pasteAs.Items.Clear();
+                foreach (var option in PasteOptions.All(PasteService.Profiles))
+                {
+                    var item = new MenuFlyoutItem { Text = option.Label };
+                    item.Click += (_, _) => { if (_contextTemplate is { } t) ExecutePaste(t, option.Paste!.Value); };
+                    pasteAs.Items.Add(item);
+                }
+            }
             if (menu.Items.OfType<MenuFlyoutSubItem>().FirstOrDefault(i => i.Tag as string == "Languages") is not { } languages) return;
             languages.Items.Clear();
             var offered = _contextTemplate != null ? TemplateLanguages.Offered(_contextTemplate) : [];
@@ -933,13 +943,6 @@ namespace TextTemplateManager
         private void CtxPaste_Click(object sender, RoutedEventArgs e)
         {
             if (_contextTemplate != null) ExecutePaste(_contextTemplate, _entry.PlainText);
-        }
-
-        private void CtxPasteAs_Click(object sender, RoutedEventArgs e)
-        {
-            if (_contextTemplate != null && sender is MenuFlyoutItem mi && mi.Tag is string tag
-                && Enum.TryParse<PasteMode>(tag, out var mode))
-                ExecutePaste(_contextTemplate, new PasteChoice(mode));
         }
 
         // ---- Single Key / Multi Key tabs ----

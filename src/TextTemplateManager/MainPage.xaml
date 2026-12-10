@@ -320,14 +320,7 @@
                             <ComboBox x:Name="PasteModeBox" x:Uid="MainPage_PasteModeBox"
                                       HorizontalAlignment="Stretch"
                                       IsEnabled="{x:Bind ViewModel.IsSelectedEditable, Mode=OneWay}"
-                                      ItemsSource="{Binding DataContext.ViewModel.PasteModes, ElementName=ItemTreeView}"
-                                      SelectedItem="{Binding DefaultPasteMode, Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding Converter={StaticResource PasteModeLabelConverter}}"/>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                                      DataContextChanged="PasteModeBox_DataContextChanged"/>
                         </StackPanel>
                     </Grid>
 
