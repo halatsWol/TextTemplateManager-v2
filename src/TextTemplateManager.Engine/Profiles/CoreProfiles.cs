@@ -18,6 +18,16 @@ public sealed class CoreProfiles
 
     public IEnumerable<PasteProfile> All => ProfileIds.Core.Select(id => profiles[id]);
 
+    /// <summary>These with installed newer versions in place of the bundled ones. A core profile whose installed
+    /// version doesn't load isn't in the list, so it stays the bundled one.</summary>
+    public CoreProfiles With(IEnumerable<PasteProfile> installed)
+    {
+        var merged = new Dictionary<string, PasteProfile>(profiles, StringComparer.Ordinal);
+        foreach (var p in installed)
+            if (merged.TryGetValue(p.Id, out var bundled) && p.Version > bundled.Version) merged[p.Id] = p;
+        return new CoreProfiles(merged);
+    }
+
     /// <summary>The profile.json of a bundled core profile as shipped.</summary>
     public static string BundledJson(string id) => Resource($"Profiles.Core.{id}.json") ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
 
@@ -27,6 +37,15 @@ public sealed class CoreProfiles
         if (stream is null) return null;
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
+    }
+
+    internal static byte[]? ResourceBytes(string name)
+    {
+        using var stream = typeof(CoreProfiles).Assembly.GetManifestResourceStream(name);
+        if (stream is null) return null;
+        using var bytes = new MemoryStream();
+        stream.CopyTo(bytes);
+        return bytes.ToArray();
     }
 
     // A bundled file that doesn't load is a build mistake, which the engine tests catch; nothing to fall back to here.

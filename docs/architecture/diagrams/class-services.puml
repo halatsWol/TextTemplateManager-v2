@@ -304,12 +304,32 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   }
   class ProfileSet {
     +Bundled : ProfileSet  (core + bundled official)
+    +From(store) : ProfileSet
     +Contains(id) / Resolve(profile, fallback)
     +Render(id, html, textFormat) : PasteOutput
   }
   class PasteOutput <<record>> {
     +ForConnector  (RTF -> text)
   }
+  class ProfilePackage {
+    +{static} Read(folder)
+    +LoadOfficial(trust, appVersion)
+  }
+  class ProfileTrust {
+    +{static} App
+    +Verify(keyId, data, signature)
+    +Revoke(signedBy, keyIds, versions)
+  }
+  class OfficialProfileStore {
+    +InstallBundled(packages)
+    +Install(package)
+    +LoadAll() / Load(id)
+  }
+  OfficialProfileStore ..> ProfilePackage : every install and load
+  ProfilePackage ..> ProfileTrust
+  ProfilePackage ..> ProfileLoader
+  OfficialProfiles ..> ProfilePackage : signed bundled
+  ProfileSet ..> OfficialProfileStore : LoadAll
   ProfileSet ..> ProfileRenderer
   ProfileSet ..> OfficialProfiles
   ProfileLoader ..> PasteProfile : validated file

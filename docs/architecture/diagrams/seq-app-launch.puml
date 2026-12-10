@@ -34,6 +34,7 @@ opt v1 backup was just created
   App -> App : LegacyAutostart.CarryOverAsync()
 end
 App -> BackupScheduler : new + Start() (ticks every 30 s)
+App -> App : LoadProfiles()\n(copy signed bundled paste profiles in, check and load the installed ones)
 App -> HotkeyListener : Register(settings.PasteWindowHotkey)
 App -> MainPage : new MainPage(store)\nMainWindow.Content = page
 App -> App : icon, min size 720x560,\n1200x820 centred (at most 90 % of the work area),\nWM_QUERYENDSESSION / WM_ENDSESSION hook,\ntray icon, Closing -> hide to tray

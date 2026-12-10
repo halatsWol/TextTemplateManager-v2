@@ -14,12 +14,19 @@ public sealed class ProfileSet
     public ProfileSet(CoreProfiles core, IEnumerable<PasteProfile> installed)
     {
         Core = core;
-        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id)).ToDictionary(p => p.Id, StringComparer.Ordinal);
+        // Composites come with phase 2; until then one counts as missing and its fallback pastes.
+        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id) && p.Output is not null).ToDictionary(p => p.Id, StringComparer.Ordinal);
         renderer = new ProfileRenderer(core);
     }
 
-    /// <summary>The core profiles and the bundled official ones, until there is a profile store to install from.</summary>
+    /// <summary>The core profiles and the bundled official ones, as shipped in the package.</summary>
     public static ProfileSet Bundled { get; } = new(CoreProfiles.Bundled, OfficialProfiles.Bundled.Select(LoadOfficial));
+
+    /// <summary>The profiles of the official store over the bundled core ones. A bundled profile that ships without a
+    /// signature can't be installed, so it is used from the package.</summary>
+    public static ProfileSet From(InstalledProfiles store) => new(
+        CoreProfiles.Bundled.With(store.Profiles),
+        store.Profiles.Concat(OfficialProfiles.Bundled.Where(id => OfficialProfiles.SignedPackage(id) is null).Select(LoadOfficial)).DistinctBy(p => p.Id));
 
     public CoreProfiles Core { get; }
 

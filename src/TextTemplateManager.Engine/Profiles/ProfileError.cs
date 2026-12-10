@@ -21,6 +21,14 @@ public enum ProfileErrorCode
     UnknownKey,
     UnknownPlaceholder,
     NotAllowedHere,
+    NotSigned,
+    UntrustedKey,
+    RevokedKey,
+    BadSignature,
+    InvalidManifest,
+    FileMismatch,
+    RevokedVersion,
+    FileAccess,
 }
 
 /// <summary>Why a profile file was refused. <see cref="Path"/> points at the field ("output.blocks.h"), empty for the
