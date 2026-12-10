@@ -1,0 +1,9 @@
+{
+  "id": "marflow.plaintext",
+  "version": "1.0.0",
+  "files": {
+    "profile.json": "3a34c97c2b0a2f154833a272e1799ab5319f4f2d7e927265ed4437e6156d82a6",
+    "tests/basic.expected.txt": "07d17e87401e962eaecdb048a0e89e953c0489d9de4c2f8584a495f3613ac9bf",
+    "tests/basic.html": "ee4fbf7011abd3925756033b7304dd0dc95b659426d936d9e455b302e9c7607b"
+  }
+}
