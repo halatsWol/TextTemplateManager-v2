@@ -274,7 +274,7 @@ package "Helpers" {
   class PasteOptions <<static>> {
     +All(profiles) / For(profiles, current, appDefault)
     +Label(profiles, paste)
-    +MissingText(profiles, paste)
+    +MissingText(profiles, paste, textFormat)
   }
   class PastePicker {
     +Show(current, appDefault)
@@ -326,6 +326,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Contains(id) / Resolve(profile, fallback)
     +Render(id, html, textFormat) : PasteOutput  (composites per slot)
     +MissingParts(id) : ComposePart[]
+    +{static} Replacement(part, textFormat)
   }
   class PasteOutput <<record>> {
     +ForConnector  (RTF -> text)

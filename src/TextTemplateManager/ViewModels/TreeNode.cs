@@ -27,7 +27,7 @@ public sealed partial class TreeNode : ObservableObject
     public BaseItem Item { get; }
 
     /// <summary>Set when the template's paste profile isn't installed here; the tree shows it as a badge.</summary>
-    public string? MissingProfile => Item is Template t ? PasteOptions.MissingText(PasteService.Profiles, t.Paste) : null;
+    public string? MissingProfile => Item is Template t ? PasteOptions.MissingText(PasteService.Profiles, t.Paste, PasteService.AutoText()) : null;
 
     public bool HasMissingProfile => MissingProfile != null;
 

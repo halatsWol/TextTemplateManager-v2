@@ -959,6 +959,12 @@
   <data name="PasteProfile_MissingText" xml:space="preserve">
     <value>A(z) {0} beillesztési profil nincs telepítve ezen a gépen, ezért helyette {1} kerül beillesztésre.</value>
   </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>A(z) {0} beillesztési profil egyes részei nincsenek telepítve ezen a gépen: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (helyette: {1})</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Sablonok</value>
   </data>

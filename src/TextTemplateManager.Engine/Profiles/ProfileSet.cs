@@ -62,7 +62,7 @@ public sealed class ProfileSet
     // empty. The connector gets the HTML slot if there is one, else the text.
     private PasteOutput RenderComposite(PasteProfile profile, string html, AutoTextFormat textFormat)
     {
-        var slots = profile.Compose.ToDictionary(part => part.Slot, part => Usable(part) ?? Core[part.Fallback ?? AutoSlot(part.Slot, textFormat)].Output!);
+        var slots = profile.Compose.ToDictionary(part => part.Slot, part => Usable(part) ?? Core[Replacement(part, textFormat)].Output!);
         var text = slots.GetValueOrDefault(ProfileSlot.Text) ?? Core[ProfileIds.Plaintext].Output!;
         var primary = slots.ContainsKey(ProfileSlot.Html) ? ProfileSlot.Html : ProfileSlot.Text;
         string? Run(ProfileSlot slot) => slots.TryGetValue(slot, out var output) ? ProfileRenderer.RenderOutput(output, html) : null;
@@ -75,7 +75,8 @@ public sealed class ProfileSet
         : installed.TryGetValue(part.From, out var profile) && profile.Output is { } output && output.Slot == part.Slot ? output
         : null;
 
-    private static string AutoSlot(ProfileSlot slot, AutoTextFormat textFormat) => slot switch
+    /// <summary>What pastes in a missing part's slot: its fallback, else the core profile Auto puts there.</summary>
+    public static string Replacement(ComposePart part, AutoTextFormat textFormat) => part.Fallback ?? part.Slot switch
     {
         ProfileSlot.Html => ProfileIds.Html,
         ProfileSlot.Rtf => ProfileIds.Rtf,

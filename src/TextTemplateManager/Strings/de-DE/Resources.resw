@@ -959,6 +959,12 @@
   <data name="PasteProfile_MissingText" xml:space="preserve">
     <value>Das Einfügeprofil {0} ist auf diesem PC nicht installiert, deshalb wird {1} eingefügt.</value>
   </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>Teile des Einfügeprofils {0} sind auf diesem PC nicht installiert: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (stattdessen {1})</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Vorlagen</value>
   </data>

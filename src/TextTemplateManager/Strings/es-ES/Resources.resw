@@ -959,6 +959,12 @@
   <data name="PasteProfile_MissingText" xml:space="preserve">
     <value>El perfil de pegado {0} no está instalado en este equipo, así que se pega {1} en su lugar.</value>
   </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>Algunas partes del perfil de pegado {0} no están instaladas en este equipo: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (se usa {1} en su lugar)</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Plantillas</value>
   </data>

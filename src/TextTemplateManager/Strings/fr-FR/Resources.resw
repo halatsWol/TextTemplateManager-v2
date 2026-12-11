@@ -959,6 +959,12 @@
   <data name="PasteProfile_MissingText" xml:space="preserve">
     <value>Le profil de collage {0} n'est pas installé sur ce PC ; {1} est collé à la place.</value>
   </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>Certaines parties du profil de collage {0} ne sont pas installées sur ce PC : {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} ({1} utilisé à la place)</value>
+  </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Modèles</value>
   </data>

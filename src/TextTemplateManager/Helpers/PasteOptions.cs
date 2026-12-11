@@ -44,12 +44,17 @@ public static class PasteOptions
         return missing ? Loc.Format("PasteMode_Missing", paste.ProfileId, Name(profiles, used)) : Name(profiles, used);
     }
 
-    /// <summary>Why a template pastes something other than its profile (the badge in the tree, the paste notice);
-    /// null when the profile is installed.</summary>
-    public static string? MissingText(ProfileSet profiles, PasteChoice paste)
+    /// <summary>Why a template pastes something other than its profile (the badge in the tree, the paste notice): the
+    /// profile isn't installed, or parts of its composite aren't. Null when it pastes as defined.</summary>
+    public static string? MissingText(ProfileSet profiles, PasteChoice paste, AutoTextFormat textFormat = AutoTextFormat.Plaintext)
     {
         var (used, missing) = profiles.Resolve(paste.ProfileId, paste.FallbackId);
-        return missing ? Loc.Format("PasteProfile_MissingText", paste.ProfileId, Name(profiles, used)) : null;
+        if (missing) return Loc.Format("PasteProfile_MissingText", paste.ProfileId, Name(profiles, used));
+
+        var parts = profiles.MissingParts(paste.ProfileId);
+        if (parts.Count == 0) return null;
+        var list = parts.Select(p => Loc.Format("PasteProfile_MissingPart", NameOrId(profiles, p.From), Name(profiles, ProfileSet.Replacement(p, textFormat))));
+        return Loc.Format("PasteProfile_MissingPartsText", Name(profiles, paste.ProfileId), string.Join(", ", list));
     }
 
     private static PasteOption Option(ProfileSet profiles, string id, string? fallback) =>
@@ -61,4 +66,7 @@ public static class PasteOptions
         ProfileIds.Plaintext => Loc.Get("PasteMode_Plaintext"),
         _ => profiles.All.First(p => p.Id == id).Name,
     };
+
+    // A part that fills another slot is installed and has a name; a missing one only its id.
+    private static string NameOrId(ProfileSet profiles, string id) => profiles.All.FirstOrDefault(p => p.Id == id)?.Name ?? id;
 }
