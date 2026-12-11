@@ -11,7 +11,10 @@ public enum AutoTextFormat { Plaintext, Markdown }
 /// gets.</summary>
 public sealed record PasteOutput(string Text, string? Html, string? Rtf, ProfileSlot Primary, string ContentType)
 {
-    public string PrimaryContent => Primary switch
+    public string PrimaryContent => this[Primary];
+
+    /// <summary>What a slot holds; empty when it is left out.</summary>
+    public string this[ProfileSlot slot] => slot switch
     {
         ProfileSlot.Html => Html ?? "",
         ProfileSlot.Rtf => Rtf ?? "",
@@ -33,7 +36,7 @@ public sealed class ProfileRenderer(CoreProfiles core)
     /// <summary>A single profile fills its own slot; next to HTML or RTF the text comes from marflow.plaintext.</summary>
     public PasteOutput Render(PasteProfile profile, string html)
     {
-        if (profile.Output is not { } output) throw new NotSupportedException("composite profiles come with phase 2");
+        if (profile.Output is not { } output) throw new NotSupportedException("a composite needs its parts, see ProfileSet.Render");
 
         string content = RenderOutput(output, html);
         string type = ContentType(output);

@@ -70,21 +70,40 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
         problems.AddRange(files.Keys.Where(p => !SafePath.IsMatch(p)).Select(p => $"{p}: file name not allowed"));
 
         string[] tests = [.. files.Keys.Where(p => p.StartsWith("tests/", StringComparison.Ordinal)).Order(StringComparer.Ordinal)];
-        if (tests.Length > 0 && profile.Output is null) return [.. problems, "tests of composite profiles come with phase 2"];
 
-        string extension = profile.Output?.Slot switch { ProfileSlot.Html => ".html", ProfileSlot.Rtf => ".rtf", _ => ".txt" };
-        var expected = tests.Where(p => p.EndsWith(".expected" + extension, StringComparison.Ordinal)).ToHashSet();
+        // A single profile is tested on its one slot; a composite on any slot it fills, with the bundled profiles as
+        // its parts.
+        ProfileSlot[] slots = profile.Output is { } single ? [single.Slot] : [.. profile.Compose.Select(p => p.Slot).Append(ProfileSlot.Text).Distinct()];
+        var set = ProfileSet.Bundled.With(profile);
+        IReadOnlyList<ComposePart> missing = tests.Length > 0 ? set.MissingParts(profile.Id) : [];
+        if (missing.Count > 0) return [.. problems, .. missing.Select(p => $"{p.From}: not bundled, so the tests can't run with it")];
+
+        var expected = tests.Where(p => slots.Any(s => p.EndsWith(".expected" + Extension(s), StringComparison.Ordinal))).ToHashSet();
         foreach (string input in tests.Except(expected).ToList())
         {
-            // Every other file is an input; one without its expected output would be a test that never runs.
-            string output = Path.ChangeExtension(input, null) + ".expected" + extension;
-            if (!input.EndsWith(".html", StringComparison.Ordinal) || !expected.Remove(output)) { problems.Add($"{input}: no {output}"); continue; }
-            string want = Lines(Text(files[output])), got = Lines(ProfileRenderer.Default.Render(profile, Lines(Text(files[input]))).PrimaryContent);
-            if (want != got) problems.Add($"{input}: expected\n{want}\ngot\n{got}");
+            // Every other file is an input; one without an expected output would be a test that never runs.
+            string stem = Path.ChangeExtension(input, null) + ".expected";
+            var outputs = slots.Where(s => expected.Contains(stem + Extension(s))).ToList();
+            if (!input.EndsWith(".html", StringComparison.Ordinal) || outputs.Count == 0)
+            {
+                problems.Add($"{input}: no {string.Join(" or ", slots.Select(s => stem + Extension(s)))}");
+                continue;
+            }
+            string source = Lines(Text(files[input]));
+            var rendered = profile.Output is null ? set.Render(profile.Id, source, AutoTextFormat.Plaintext) : ProfileRenderer.Default.Render(profile, source);
+            foreach (var slot in outputs)
+            {
+                string output = stem + Extension(slot);
+                expected.Remove(output);
+                string want = Lines(Text(files[output])), got = Lines(rendered[slot]);
+                if (want != got) problems.Add($"{input}: expected\n{want}\ngot\n{got}");
+            }
         }
         problems.AddRange(expected.Select(p => $"{p}: no input"));
         return problems;
     }
+
+    private static string Extension(ProfileSlot slot) => slot switch { ProfileSlot.Html => ".html", ProfileSlot.Rtf => ".rtf", _ => ".txt" };
 
     // Line endings and the last line break depend on the editor, not on the profile.
     private static string Lines(string text) => text.ReplaceLineEndings("\n").TrimEnd('\n');

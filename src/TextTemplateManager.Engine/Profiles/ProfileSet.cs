@@ -14,8 +14,7 @@ public sealed class ProfileSet
     public ProfileSet(CoreProfiles core, IEnumerable<PasteProfile> installed)
     {
         Core = core;
-        // Composites come with phase 2; until then one counts as missing and its fallback pastes.
-        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id) && p.Output is not null).ToDictionary(p => p.Id, StringComparer.Ordinal);
+        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id)).ToDictionary(p => p.Id, StringComparer.Ordinal);
         renderer = new ProfileRenderer(core);
     }
 
@@ -29,6 +28,9 @@ public sealed class ProfileSet
         store.Profiles.Concat(OfficialProfiles.Bundled.Select(LoadOfficial)).DistinctBy(p => p.Id));
 
     public CoreProfiles Core { get; }
+
+    /// <summary>This set with <paramref name="profile"/> added, or in place of the installed one with its id.</summary>
+    public ProfileSet With(PasteProfile profile) => new(Core, installed.Values.Where(p => p.Id != profile.Id).Append(profile));
 
     /// <summary>The core profiles first, then the installed ones.</summary>
     public IEnumerable<PasteProfile> All => Core.All.Concat(installed.Values);
@@ -48,8 +50,37 @@ public sealed class ProfileSet
         var profile = ProfileIds.IsCore(id) ? Core[id]
             : installed.TryGetValue(id, out var found) ? found
             : throw new ArgumentException($"{id} is not available", nameof(id));
-        return renderer.Render(profile, html);
+        return profile.Kind == ProfileKind.Composite ? RenderComposite(profile, html, textFormat) : renderer.Render(profile, html);
     }
+
+    /// <summary>The parts of an installed composite that can't paste as defined: not installed, or not producing their
+    /// slot's format. Their slots get the part's fallback, else what Auto puts there. Empty for anything else.</summary>
+    public IReadOnlyList<ComposePart> MissingParts(string id) =>
+        installed.TryGetValue(id, out var profile) ? [.. profile.Compose.Where(part => Usable(part) is null)] : [];
+
+    // Text is always filled, from marflow.plaintext when the composite has no text part; a slot it doesn't name stays
+    // empty. The connector gets the HTML slot if there is one, else the text.
+    private PasteOutput RenderComposite(PasteProfile profile, string html, AutoTextFormat textFormat)
+    {
+        var slots = profile.Compose.ToDictionary(part => part.Slot, part => Usable(part) ?? Core[part.Fallback ?? AutoSlot(part.Slot, textFormat)].Output!);
+        var text = slots.GetValueOrDefault(ProfileSlot.Text) ?? Core[ProfileIds.Plaintext].Output!;
+        var primary = slots.ContainsKey(ProfileSlot.Html) ? ProfileSlot.Html : ProfileSlot.Text;
+        string? Run(ProfileSlot slot) => slots.TryGetValue(slot, out var output) ? ProfileRenderer.RenderOutput(output, html) : null;
+        return new(ProfileRenderer.RenderOutput(text, html), Run(ProfileSlot.Html), Run(ProfileSlot.Rtf), primary,
+            ProfileRenderer.ContentType(primary == ProfileSlot.Html ? slots[ProfileSlot.Html] : text));
+    }
+
+    private ProfileOutput? Usable(ComposePart part) =>
+        ProfileIds.IsCore(part.From) ? Core[part.From].Output
+        : installed.TryGetValue(part.From, out var profile) && profile.Output is { } output && output.Slot == part.Slot ? output
+        : null;
+
+    private static string AutoSlot(ProfileSlot slot, AutoTextFormat textFormat) => slot switch
+    {
+        ProfileSlot.Html => ProfileIds.Html,
+        ProfileSlot.Rtf => ProfileIds.Rtf,
+        _ => textFormat == AutoTextFormat.Markdown ? ProfileIds.Markdown : ProfileIds.Plaintext,
+    };
 
     private static PasteProfile LoadOfficial(string id)
     {

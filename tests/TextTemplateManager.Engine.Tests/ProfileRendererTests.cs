@@ -108,7 +108,7 @@ public class ProfileRendererTests
     }
 
     [Fact]
-    public void Composites_are_not_rendered_yet()
+    public void The_renderer_leaves_composites_to_the_profile_set()
     {
         Assert.Throws<NotSupportedException>(() => Renderer.Render(Load(Composite), Html));
     }

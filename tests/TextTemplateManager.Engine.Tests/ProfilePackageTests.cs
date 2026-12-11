@@ -234,4 +234,35 @@ public class ProfilePackageTests
         Assert.Contains("no input", Assert.Single(Check(ProfileIds.Markdown, markdown, ("tests/a.expected.txt", "x"))));
         Assert.NotEmpty(Check(ProfileIds.Markdown, markdown, ("tests/a.html", "<p>x</p>"), ("tests/a.expected.html", "<p>x</p>")));
     }
+
+    private const string OfficialComposite = "marflow.composite.x";
+
+    private static string CompositeWith(string textPart) => Edit(Composite, j =>
+    {
+        j["id"] = OfficialComposite;
+        j["name"] = "X";
+        j["compose"]![2]!["from"] = textPart;
+        j["compose"]![2]!.AsObject().Remove("fallback");
+    });
+
+    [Fact]
+    public void A_composites_tests_check_each_slot_they_name_with_the_bundled_parts()
+    {
+        const string input = "<p>Hi <strong>you</strong></p>";
+        var expected = ProfileSet.Bundled.Render(ProfileIds.Auto, input, AutoTextFormat.Markdown);
+        string json = CompositeWith(ProfileIds.Markdown);
+
+        Assert.Empty(Check(OfficialComposite, json, ("tests/a.html", input), ("tests/a.expected.html", expected.Html!), ("tests/a.expected.txt", expected.Text)));
+        Assert.Empty(Check(OfficialComposite, json, ("tests/a.html", input), ("tests/a.expected.rtf", expected.Rtf!)));
+        Assert.Contains("expected", Assert.Single(Check(OfficialComposite, json, ("tests/a.html", input), ("tests/a.expected.txt", "wrong"))));
+        Assert.Contains("no tests/a.expected.html or tests/a.expected.rtf or tests/a.expected.txt", Assert.Single(Check(OfficialComposite, json, ("tests/a.html", input))));
+    }
+
+    [Fact]
+    public void A_composites_tests_need_every_part_bundled()
+    {
+        string json = CompositeWith("marflow.other");
+        Assert.Empty(Check(OfficialComposite, json));
+        Assert.Contains("marflow.other: not bundled", Assert.Single(Check(OfficialComposite, json, ("tests/a.html", "<p>x</p>"), ("tests/a.expected.txt", "x"))));
+    }
 }

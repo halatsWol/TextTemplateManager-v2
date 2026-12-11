@@ -322,8 +322,10 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class ProfileSet {
     +Bundled : ProfileSet  (core + bundled official)
     +From(store) : ProfileSet
+    +With(profile) : ProfileSet
     +Contains(id) / Resolve(profile, fallback)
-    +Render(id, html, textFormat) : PasteOutput
+    +Render(id, html, textFormat) : PasteOutput  (composites per slot)
+    +MissingParts(id) : ComposePart[]
   }
   class PasteOutput <<record>> {
     +ForConnector  (RTF -> text)

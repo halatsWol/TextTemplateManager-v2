@@ -159,7 +159,7 @@ public sealed class OfficialProfileStoreTests : IDisposable
     }
 
     [Fact]
-    public void The_set_takes_the_stores_profiles_and_leaves_composites_missing()
+    public void The_set_takes_the_stores_profiles_composites_included()
     {
         store.Install(Version("1.4.0"));
         store.Install(Version("1.0.0", "marflow.other"));
@@ -169,7 +169,7 @@ public sealed class OfficialProfileStoreTests : IDisposable
         var set = ProfileSet.From(store.LoadAll());
         Assert.Equal("1.4.0", set.All.Single(p => p.Id == Id).Version.ToString());
         Assert.True(set.Contains("marflow.other"));
-        Assert.Equal((ProfileIds.Auto, true), set.Resolve("marflow.composite.x", ProfileIds.Auto));
+        Assert.Equal(("marflow.composite.x", false), set.Resolve("marflow.composite.x", ProfileIds.Auto));
     }
 
     [Fact]
