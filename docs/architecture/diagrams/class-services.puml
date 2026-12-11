@@ -323,6 +323,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Bundled : ProfileSet  (core + bundled official)
     +From(store) : ProfileSet
     +With(profile) : ProfileSet
+    +IsCustom(id)
     +Contains(id) / Resolve(profile, fallback)
     +Render(id, html, textFormat) : PasteOutput  (composites per slot)
     +MissingParts(id) : ComposePart[]
@@ -333,7 +334,10 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   }
   class ProfilePackage {
     +{static} Read(folder)
+    +{static} ReadZip(stream) / WriteZip(stream)  (.ttmprofile)
     +LoadOfficial(trust, appVersion)
+    +LoadCustom(appVersion)  (unsigned, no marflow id)
+    +WithId(id)  (copy, file text kept)
     +CheckContent(id)
   }
   class ProfileTrust {
@@ -344,13 +348,25 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class OfficialProfileStore {
     +InstallBundled(packages)
     +Install(package)
-    +LoadAll() / Load(id)
+    +LoadAll() / Load(id) / Package(id)
   }
+  class CustomProfileStore {
+    +Install(package) / Remove(id)
+    +LoadAll() / Load(id) / Package(id)
+  }
+  class ProfileImporter {
+    +Check(file, installed) : ImportPlan
+    +Apply(plan, installed, newId)
+  }
+  ProfileImporter ..> OfficialProfileStore : signed
+  ProfileImporter ..> CustomProfileStore : unsigned
+  CustomProfileStore ..> ProfilePackage : every install and load
   OfficialProfileStore ..> ProfilePackage : every install and load
   ProfilePackage ..> ProfileTrust
   ProfilePackage ..> ProfileLoader
   OfficialProfiles ..> ProfilePackage : signed bundled
   ProfileSet ..> OfficialProfileStore : LoadAll
+  ProfileSet ..> CustomProfileStore : LoadAll
   ProfileSet ..> ProfileRenderer
   ProfileSet ..> OfficialProfiles
   ProfileLoader ..> PasteProfile : validated file

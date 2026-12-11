@@ -98,6 +98,16 @@ public sealed class OfficialProfileStore(string root, ProfileTrust trust, SemVer
         }
     }
 
+    /// <summary>The installed files of one profile, signature included, for export; null when it isn't installed or
+    /// can't be read.</summary>
+    public ProfilePackage? Package(string id)
+    {
+        if (!ProfileIds.IsWellFormed(id)) return null;
+        string current = Path.Combine(root, id, Current);
+        try { return Load(id) is { Success: true } ? ProfilePackage.Read(current) : null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+    }
+
     // An install cut off between its renames left no current version: the new one when it is complete, else the old.
     private bool FinishInstall(string folder, string current)
     {

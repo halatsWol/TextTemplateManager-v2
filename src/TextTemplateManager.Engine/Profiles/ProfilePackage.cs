@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -18,6 +19,13 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
     public const string ManifestFile = "manifest.json";
     public const string SignatureFile = "signature.json";
 
+    /// <summary>A profile as one file, the only way profiles move between PCs: a zip of the package's files.</summary>
+    public const string FileExtension = ".ttmprofile";
+
+    // Profiles are small text files; anything far beyond that isn't one.
+    private const int MaxFiles = 256;
+    private const long MaxFileSize = 4 * 1024 * 1024, MaxTotalSize = 16 * 1024 * 1024;
+
     private static readonly Regex SafePath = new(@"\A[A-Za-z0-9_-][A-Za-z0-9._-]*(?<!\.)(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*(?<!\.))*\z", RegexOptions.Compiled);
 
     private sealed record Manifest(string Id, SemVersion Version, IReadOnlyDictionary<string, string> Files);
@@ -28,6 +36,86 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
     public static ProfilePackage Read(string folder) => new(
         Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories)
             .ToDictionary(f => Path.GetRelativePath(folder, f).Replace('\\', '/'), File.ReadAllBytes, StringComparer.Ordinal));
+
+    /// <summary>Reads a .ttmprofile. Throws <see cref="InvalidDataException"/> for anything that isn't one: not a zip,
+    /// a path that isn't plain and relative, a name twice, or far too large.</summary>
+    public static ProfilePackage ReadZip(Stream stream)
+    {
+        var files = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        long total = 0;
+        using var zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
+        foreach (var entry in zip.Entries)
+        {
+            if (entry.FullName.EndsWith('/')) continue;
+            if (files.Count == MaxFiles) throw new InvalidDataException($"more than {MaxFiles} files");
+            if (!SafePath.IsMatch(entry.FullName)) throw new InvalidDataException($"{entry.FullName}: file name not allowed");
+            if (entry.Length > MaxFileSize || (total += entry.Length) > MaxTotalSize) throw new InvalidDataException($"{entry.FullName}: too large");
+
+            // The sizes in the zip's directory can lie, so the reading itself stops at the limit too.
+            using var input = entry.Open();
+            using var content = new MemoryStream();
+            var buffer = new byte[81920];
+            int read;
+            while ((read = input.Read(buffer)) > 0)
+            {
+                if (content.Length + read > MaxFileSize) throw new InvalidDataException($"{entry.FullName}: too large");
+                content.Write(buffer, 0, read);
+            }
+            if (!files.TryAdd(entry.FullName, content.ToArray())) throw new InvalidDataException($"{entry.FullName}: twice");
+        }
+        return new(files);
+    }
+
+    /// <summary>Writes the package as a .ttmprofile, the files in path order.</summary>
+    public void WriteZip(Stream stream)
+    {
+        using var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true);
+        foreach (var (path, content) in files.OrderBy(f => f.Key, StringComparer.Ordinal))
+        {
+            using var output = zip.CreateEntry(path, CompressionLevel.Optimal).Open();
+            output.Write(content);
+        }
+    }
+
+    /// <summary>Whether it carries a signature, and so must load as official or not at all.</summary>
+    public bool IsSigned => files.ContainsKey(ManifestFile) || files.ContainsKey(SignatureFile);
+
+    /// <summary>Loads the package as a custom profile: unsigned, plain paths, and never a marflow id.</summary>
+    public ProfileLoadResult LoadCustom(SemVersion? appVersion = null)
+    {
+        if (IsSigned) return Refused(null, ProfileErrorCode.InvalidPackage, files.ContainsKey(ManifestFile) ? ManifestFile : SignatureFile);
+        if (files.Keys.FirstOrDefault(p => !SafePath.IsMatch(p)) is { } unsafePath) return Refused(null, ProfileErrorCode.InvalidPackage, unsafePath);
+        if (!files.TryGetValue(ProfileFile, out var json)) return Refused(null, ProfileErrorCode.InvalidPackage, ProfileFile);
+
+        var result = ProfileLoader.Parse(Text(json), appVersion);
+        if (result.Profile is { } profile && profile.Id.StartsWith(ProfileIds.OfficialPrefix + ".", StringComparison.Ordinal))
+            return Refused(profile.Id, ProfileErrorCode.ReservedId, "id", profile.Id);
+        return result;
+    }
+
+    /// <summary>Whether both have the same files with the same bytes.</summary>
+    public bool SameContent(ProfilePackage other) =>
+        files.Count == other.Files.Count
+        && files.All(f => other.Files.TryGetValue(f.Key, out var content) && content.AsSpan().SequenceEqual(f.Value));
+
+    /// <summary>A copy whose profile.json has another id, changed in place so the rest of the file (comments, layout)
+    /// stays as it was. Only for custom profiles: a signed one would no longer load.</summary>
+    public ProfilePackage WithId(string id)
+    {
+        byte[] json = files[ProfileFile];
+        int bom = json.AsSpan().StartsWith(Encoding.UTF8.Preamble) ? Encoding.UTF8.Preamble.Length : 0;
+        var reader = new Utf8JsonReader(json.AsSpan(bom), new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        while (reader.Read())
+        {
+            if (reader.CurrentDepth != 1 || reader.TokenType != JsonTokenType.PropertyName || !reader.ValueTextEquals("id")) continue;
+            if (!reader.Read() || reader.TokenType != JsonTokenType.String) break;
+            int start = bom + (int)reader.TokenStartIndex, end = bom + (int)reader.BytesConsumed;
+            byte[] changed = [.. json.AsSpan(0, start), .. JsonSerializer.SerializeToUtf8Bytes(id), .. json.AsSpan(end)];
+            var copy = new Dictionary<string, byte[]>(files, StringComparer.Ordinal) { [ProfileFile] = changed };
+            return new(copy);
+        }
+        throw new InvalidDataException("profile.json has no id");
+    }
 
     /// <summary>Loads the package as an official profile: signed by a trusted key, every file as the manifest lists
     /// it, a marflow id, and manifest and profile naming the same id and version. What is parsed is the bytes that

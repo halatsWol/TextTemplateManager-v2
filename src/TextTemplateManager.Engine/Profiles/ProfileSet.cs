@@ -5,16 +5,20 @@ using System.Linq;
 namespace TextTemplateManager.Engine.Profiles;
 
 /// <summary>The profiles a paste can use: the core ones, which can never be missing, Auto, and the installed
-/// others.</summary>
+/// others, official and custom.</summary>
 public sealed class ProfileSet
 {
     private readonly Dictionary<string, PasteProfile> installed;
+    private readonly HashSet<string> custom;
     private readonly ProfileRenderer renderer;
 
-    public ProfileSet(CoreProfiles core, IEnumerable<PasteProfile> installed)
+    /// <param name="custom">Custom profiles; one with a marflow id is left out, it could only pass for an official one.</param>
+    public ProfileSet(CoreProfiles core, IEnumerable<PasteProfile> installed, IEnumerable<PasteProfile>? custom = null)
     {
         Core = core;
-        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id)).ToDictionary(p => p.Id, StringComparer.Ordinal);
+        var mine = (custom ?? []).Where(p => !p.Id.StartsWith(ProfileIds.OfficialPrefix + ".", StringComparison.Ordinal)).ToList();
+        this.installed = installed.Where(p => !ProfileIds.IsCore(p.Id)).Concat(mine).ToDictionary(p => p.Id, StringComparer.Ordinal);
+        this.custom = mine.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
         renderer = new ProfileRenderer(core);
     }
 
@@ -23,14 +27,19 @@ public sealed class ProfileSet
 
     /// <summary>The profiles of the official store over the bundled core ones. A bundled profile that
     /// couldn't be installed (a folder that can't be written) is used from the package.</summary>
-    public static ProfileSet From(InstalledProfiles store) => new(
+    public static ProfileSet From(InstalledProfiles store, InstalledProfiles? custom = null) => new(
         CoreProfiles.Bundled.With(store.Profiles),
-        store.Profiles.Concat(OfficialProfiles.Bundled.Select(LoadOfficial)).DistinctBy(p => p.Id));
+        store.Profiles.Concat(OfficialProfiles.Bundled.Select(LoadOfficial)).DistinctBy(p => p.Id),
+        custom?.Profiles);
 
     public CoreProfiles Core { get; }
 
     /// <summary>This set with <paramref name="profile"/> added, or in place of the installed one with its id.</summary>
-    public ProfileSet With(PasteProfile profile) => new(Core, installed.Values.Where(p => p.Id != profile.Id).Append(profile));
+    public ProfileSet With(PasteProfile profile) => new(Core, installed.Values.Where(p => p.Id != profile.Id && !custom.Contains(p.Id)).Append(profile),
+        installed.Values.Where(p => p.Id != profile.Id && custom.Contains(p.Id)));
+
+    /// <summary>Whether a profile is a custom one.</summary>
+    public bool IsCustom(string id) => custom.Contains(id);
 
     /// <summary>The core profiles first, then the installed ones.</summary>
     public IEnumerable<PasteProfile> All => Core.All.Concat(installed.Values);
