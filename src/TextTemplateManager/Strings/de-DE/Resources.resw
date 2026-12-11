@@ -2135,4 +2135,19 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Profile neu geladen.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Das Dateifenster konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>{0} wird geprüft…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>{0} wird installiert…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Profile werden geladen…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Tests werden ausgeführt ({0})…</value>
+  </data>
 </root>

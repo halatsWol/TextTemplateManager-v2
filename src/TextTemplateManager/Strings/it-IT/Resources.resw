@@ -2135,4 +2135,19 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Profili ricaricati.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Impossibile aprire la finestra dei file: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Verifica di {0} in corso…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Installazione di {0} in corso…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Caricamento dei profili in corso…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Esecuzione dei test ({0}) in corso…</value>
+  </data>
 </root>

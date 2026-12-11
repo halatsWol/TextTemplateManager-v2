@@ -12,7 +12,7 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Services.Pasting;
-using Windows.Storage.Pickers;
+using Microsoft.Windows.Storage.Pickers;
 
 namespace TextTemplateManager;
 
@@ -89,20 +89,21 @@ public sealed partial class PasteProfilesSettingsPage : Page
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
         if (_library is not { } library) return;
-        var picker = new FileOpenPicker();
-        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow));
+        var picker = new FileOpenPicker(App.MainWindow.AppWindow.Id);
         picker.FileTypeFilter.Add(ProfilePackage.FileExtension);
-        if ((await picker.PickSingleFileAsync())?.Path is not { } path) return;
+        if (await PickAsync(() => picker.PickSingleFileAsync().AsTask()) is not { } path) return;
 
         string file = Path.GetFileName(path);
         var installed = PasteService.Profiles;
         ImportPlan plan;
+        Busy(Loc.Format("PasteProfiles_Checking", file));
         try { plan = await Task.Run(() => { using var stream = File.OpenRead(path); return library.Importer.Check(stream, installed); }); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, ex.Message));
             return;
         }
+        finally { Busy(null); }
         if (plan.Result.Profile is not { } profile)
         {
             ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, string.Join("; ", plan.Result.Errors)));
@@ -128,16 +129,29 @@ public sealed partial class PasteProfilesSettingsPage : Page
                 break;
         }
 
-        var result = library.Importer.Apply(plan, installed, newId);
-        if (!result.Success)
+        ProfileLoadResult result;
+        IReadOnlyList<string>? tests = null;
+        try
         {
-            ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, string.Join("; ", result.Errors)));
-            return;
-        }
-        PasteService.ReloadProfiles();
-        BuildRows();
+            Busy(Loc.Format("PasteProfiles_Installing", profile.Name));
+            result = await Task.Run(() => library.Importer.Apply(plan, installed, newId));
+            if (!result.Success)
+            {
+                ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, string.Join("; ", result.Errors)));
+                return;
+            }
+            Busy(Loc.Get("PasteProfiles_Loading"));
+            await PasteService.ReloadProfilesAsync();
+            BuildRows();
 
-        var tests = plan.Package!.TestCount > 0 ? plan.Package.RunTests(result.Profile!, PasteService.Profiles) : null;
+            if (plan.Package!.TestCount > 0)
+            {
+                Busy(Loc.Format("PasteProfiles_Testing", plan.Package.TestCount));
+                var profiles = PasteService.Profiles;
+                tests = await Task.Run(() => plan.Package.RunTests(result.Profile!, profiles));
+            }
+        }
+        finally { Busy(null); }
         if (tests is null) ShowInfo(InfoBarSeverity.Success, Loc.Format("PasteProfiles_Imported", result.Profile!.Name, result.Profile.Version));
         else if (tests.Count == 0) ShowInfo(InfoBarSeverity.Success, Loc.Format("PasteProfiles_ImportedTests", result.Profile!.Name, result.Profile.Version, plan.Package.TestCount));
         else ShowInfo(InfoBarSeverity.Warning, Loc.Format("PasteProfiles_ImportedTestsFailed", result.Profile!.Name, result.Profile.Version, string.Join("\n", tests)));
@@ -190,14 +204,24 @@ public sealed partial class PasteProfilesSettingsPage : Page
         catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException) { return ContentDialogResult.None; }
     }
 
+    private async Task<string?> PickAsync(Func<Task<PickFileResult?>> pick)
+    {
+        try { return (await pick())?.Path is { Length: > 0 } path ? path : null; }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException)
+        {
+            ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_PickerFailed", ex.Message));
+            return null;
+        }
+    }
+
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || PackageOf(row) is not { } package) return;
-        var picker = new FileSavePicker();
-        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow));
+        var picker = new FileSavePicker(App.MainWindow.AppWindow.Id);
         picker.FileTypeChoices.Add(Loc.Get("PasteProfiles_FileType"), new List<string> { ProfilePackage.FileExtension });
+        picker.DefaultFileExtension = ProfilePackage.FileExtension;
         picker.SuggestedFileName = row.Id;
-        if ((await picker.PickSaveFileAsync())?.Path is not { } path) return;
+        if (await PickAsync(() => picker.PickSaveFileAsync().AsTask()) is not { } path) return;
 
         string? problem = await Task.Run(() =>
         {
@@ -229,17 +253,37 @@ public sealed partial class PasteProfilesSettingsPage : Page
         if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || _library is not { } library) return;
         if (await AskAsync(Loc.Format("PasteProfiles_RemoveTitle", row.Name), Loc.Get("PasteProfiles_RemoveText"),
                 Loc.Get("PasteProfiles_RemoveButton")) != ContentDialogResult.Primary) return;
-        if (!library.Custom.Remove(row.Id)) ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
-        else Info.IsOpen = false;
-        PasteService.ReloadProfiles();
-        BuildRows();
+        try
+        {
+            Busy(Loc.Get("PasteProfiles_Loading"));
+            if (!await Task.Run(() => library.Custom.Remove(row.Id))) ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
+            else Info.IsOpen = false;
+            await PasteService.ReloadProfilesAsync();
+            BuildRows();
+        }
+        finally { Busy(null); }
     }
 
-    private void Reload_Click(object sender, RoutedEventArgs e)
+    private async void Reload_Click(object sender, RoutedEventArgs e)
     {
-        PasteService.ReloadProfiles();
-        BuildRows();
+        try
+        {
+            Busy(Loc.Get("PasteProfiles_Loading"));
+            await PasteService.ReloadProfilesAsync();
+            BuildRows();
+        }
+        finally { Busy(null); }
         ShowInfo(InfoBarSeverity.Success, Loc.Get("PasteProfiles_Reloaded"));
+    }
+
+    // While a status shows, the ring turns and nothing on the page that changes profiles can be clicked.
+    private void Busy(string? status)
+    {
+        bool busy = status != null;
+        BusyRing.IsActive = busy;
+        BusyRing.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        BusyText.Text = status ?? "";
+        ImportButton.IsEnabled = ReloadButton.IsEnabled = OfficialList.IsEnabled = CustomList.IsEnabled = !busy;
     }
 
     private void ShowInfo(InfoBarSeverity severity, string message)

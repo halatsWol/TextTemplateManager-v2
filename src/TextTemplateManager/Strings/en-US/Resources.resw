@@ -2135,4 +2135,19 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Profiles reloaded.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>The file dialog couldn't be opened: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Checking {0}…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Installing {0}…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Loading the profiles…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Running the tests ({0})…</value>
+  </data>
 </root>

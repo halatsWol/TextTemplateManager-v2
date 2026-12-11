@@ -2135,4 +2135,19 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Profils rechargés.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Impossible d'ouvrir la fenêtre de fichiers : {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Vérification de {0}…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Installation de {0}…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Chargement des profils…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Exécution des tests ({0})…</value>
+  </data>
 </root>

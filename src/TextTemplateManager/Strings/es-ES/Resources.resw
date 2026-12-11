@@ -2135,4 +2135,19 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Perfiles recargados.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>No se pudo abrir la ventana de archivos: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Comprobando {0}…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Instalando {0}…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Cargando los perfiles…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Ejecutando las pruebas ({0})…</value>
+  </data>
 </root>

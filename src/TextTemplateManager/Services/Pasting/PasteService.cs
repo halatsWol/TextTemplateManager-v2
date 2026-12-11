@@ -28,11 +28,11 @@ namespace TextTemplateManager.Services.Pasting
         /// <summary>Raised on the UI thread after <see cref="Profiles"/> was replaced (an import or a removal).</summary>
         public static event Action? ProfilesChanged;
 
-        /// <summary>Reads the installed profiles again, after a change in Settings.</summary>
-        public static void ReloadProfiles()
+        /// <summary>Reads the installed profiles again off the UI thread, after a change in Settings.</summary>
+        public static async Task ReloadProfilesAsync()
         {
             if (Library is not { } library) return;
-            Profiles = library.Load();
+            Profiles = await Task.Run(() => library.Load());
             ProfilesChanged?.Invoke();
         }
 

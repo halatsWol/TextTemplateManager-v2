@@ -2138,4 +2138,19 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>A profilok újratöltve.</value>
   </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Nem sikerült megnyitni a fájlablakot: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>{0} ellenőrzése…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>{0} telepítése…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Profilok betöltése…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Tesztek futtatása ({0})…</value>
+  </data>
 </root>
