@@ -157,14 +157,26 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
         if (!profile.Id.StartsWith(ProfileIds.OfficialPrefix + ".", StringComparison.Ordinal)) problems.Add($"{profile.Id} is not an official id");
         problems.AddRange(files.Keys.Where(p => !SafePath.IsMatch(p)).Select(p => $"{p}: file name not allowed"));
 
+        problems.AddRange(RunTests(profile, ProfileSet.Bundled, "not bundled"));
+        return problems;
+    }
+
+    /// <summary>How many tests the package carries (tests/NAME.html inputs).</summary>
+    public int TestCount => files.Keys.Count(p => p.StartsWith("tests/", StringComparison.Ordinal) && !p.Contains(".expected.", StringComparison.Ordinal));
+
+    /// <summary>Runs the package's tests for <paramref name="profile"/>, read from it; a composite's parts come from
+    /// <paramref name="parts"/>. Gives the problems found; a part that isn't there stops the tests, named with
+    /// <paramref name="missingReason"/>.</summary>
+    public IReadOnlyList<string> RunTests(PasteProfile profile, ProfileSet parts, string missingReason = "not installed")
+    {
+        var problems = new List<string>();
         string[] tests = [.. files.Keys.Where(p => p.StartsWith("tests/", StringComparison.Ordinal)).Order(StringComparer.Ordinal)];
 
-        // A single profile is tested on its one slot; a composite on any slot it fills, with the bundled profiles as
-        // its parts.
+        // A single profile is tested on its one slot; a composite on any slot it fills.
         ProfileSlot[] slots = profile.Output is { } single ? [single.Slot] : [.. profile.Compose.Select(p => p.Slot).Append(ProfileSlot.Text).Distinct()];
-        var set = ProfileSet.Bundled.With(profile);
+        var set = parts.With(profile);
         IReadOnlyList<ComposePart> missing = tests.Length > 0 ? set.MissingParts(profile.Id) : [];
-        if (missing.Count > 0) return [.. problems, .. missing.Select(p => $"{p.From}: not bundled, so the tests can't run with it")];
+        if (missing.Count > 0) return [.. missing.Select(p => $"{p.From}: {missingReason}, so the tests can't run with it")];
 
         var expected = tests.Where(p => slots.Any(s => p.EndsWith(".expected" + Extension(s), StringComparison.Ordinal))).ToHashSet();
         foreach (string input in tests.Except(expected).ToList())

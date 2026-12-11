@@ -16,7 +16,8 @@ public static class OfficialProfiles
     /// <summary>The signed packages of the bundled profiles, ready to install.</summary>
     public static IReadOnlyList<ProfilePackage> Packages() => Bundled.Select(Package).ToList();
 
-    internal static ProfilePackage Package(string id) => CoreProfiles.ResourcePackage(Folder(id));
+    /// <summary>A bundled official profile's signed package as the app brings it.</summary>
+    public static ProfilePackage Package(string id) => CoreProfiles.ResourcePackage(Folder(id));
 
     private static string Folder(string id) => $"Profiles.Official/{id}/";
 }

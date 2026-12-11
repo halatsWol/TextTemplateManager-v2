@@ -2000,4 +2000,139 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="LanguagePicker_ChangeTitle" xml:space="preserve">
     <value>Change language</value>
   </data>
+  <data name="SettingsView_PasteProfiles.Content" xml:space="preserve">
+    <value>Paste profiles</value>
+  </data>
+  <data name="PasteProfilesPage_Title.Text" xml:space="preserve">
+    <value>Paste profiles</value>
+  </data>
+  <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
+    <value>A paste profile decides how a template is formatted when it is pasted. Official profiles come with the app. Profiles of your own are imported as .ttmprofile files, for example from a colleague.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
+    <value>Official profiles</value>
+  </data>
+  <data name="PasteProfilesPage_CustomHeader.Text" xml:space="preserve">
+    <value>My profiles</value>
+  </data>
+  <data name="PasteProfilesPage_ImportButton.Content" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
+    <value>After editing a profile's file, choose Reload to use the changes.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Official profiles</value>
+  </data>
+  <data name="PasteProfilesPage_CustomList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>My profiles</value>
+  </data>
+  <data name="PasteProfiles_ExportButton" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="PasteProfiles_EditButton" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="PasteProfiles_RemoveButton" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PasteProfiles_ExportName" xml:space="preserve">
+    <value>Export {0}</value>
+  </data>
+  <data name="PasteProfiles_EditName" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="PasteProfiles_RemoveName" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="PasteProfile_CustomName" xml:space="preserve">
+    <value>{0} (custom)</value>
+  </data>
+  <data name="PasteProfiles_RowDetail" xml:space="preserve">
+    <value>{0} · version {1}</value>
+  </data>
+  <data name="PasteProfiles_RowTargets" xml:space="preserve">
+    <value>Used in: {0}</value>
+  </data>
+  <data name="PasteProfiles_RowBroken" xml:space="preserve">
+    <value>Doesn't load: {0}</value>
+  </data>
+  <data name="PasteProfiles_NoCustom" xml:space="preserve">
+    <value>None yet. Import a .ttmprofile file to add one.</value>
+  </data>
+  <data name="PasteProfiles_FileType" xml:space="preserve">
+    <value>Paste profile</value>
+  </data>
+  <data name="PasteProfiles_ImportFailed" xml:space="preserve">
+    <value>{0} couldn't be imported: {1}</value>
+  </data>
+  <data name="PasteProfiles_Imported" xml:space="preserve">
+    <value>{0} {1} is installed.</value>
+  </data>
+  <data name="PasteProfiles_ImportedTests" xml:space="preserve">
+    <value>{0} {1} is installed, and its tests pass ({2}).</value>
+  </data>
+  <data name="PasteProfiles_ImportedTestsFailed" xml:space="preserve">
+    <value>{0} {1} is installed, but its tests fail: {2}</value>
+  </data>
+  <data name="PasteProfiles_AlreadyInstalled" xml:space="preserve">
+    <value>{0} {1} is already installed.</value>
+  </data>
+  <data name="PasteProfiles_ConflictTitle" xml:space="preserve">
+    <value>{0} {1} is already installed</value>
+  </data>
+  <data name="PasteProfiles_ConflictText" xml:space="preserve">
+    <value>The installed profile has the same version but different content. Keep yours, replace it with the imported file, or import the file as a copy with a new id.</value>
+  </data>
+  <data name="PasteProfiles_ReplaceButton" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="PasteProfiles_CopyButton" xml:space="preserve">
+    <value>Import as copy</value>
+  </data>
+  <data name="PasteProfiles_KeepButton" xml:space="preserve">
+    <value>Keep mine</value>
+  </data>
+  <data name="PasteProfiles_CopyTitle" xml:space="preserve">
+    <value>Id for the copy</value>
+  </data>
+  <data name="PasteProfiles_CopyText" xml:space="preserve">
+    <value>Lowercase letters, digits and hyphens in at least two parts separated by dots, for example my.xurrent-2. A composite profile's id has composite as its second part.</value>
+  </data>
+  <data name="PasteProfiles_CopyImportButton" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="PasteProfiles_DowngradeTitle" xml:space="preserve">
+    <value>Install an older version?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeText" xml:space="preserve">
+    <value>{0} {1} is installed. Replace it with the older version {2}?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeButton" xml:space="preserve">
+    <value>Install older version</value>
+  </data>
+  <data name="PasteProfiles_RemoveTitle" xml:space="preserve">
+    <value>Remove {0}?</value>
+  </data>
+  <data name="PasteProfiles_RemoveText" xml:space="preserve">
+    <value>Templates that use it paste their fallback instead until it is imported again.</value>
+  </data>
+  <data name="PasteProfiles_RemoveFailed" xml:space="preserve">
+    <value>{0} couldn't be removed. A file of it may be open in another app.</value>
+  </data>
+  <data name="PasteProfiles_Exported" xml:space="preserve">
+    <value>Saved to {0}.</value>
+  </data>
+  <data name="PasteProfiles_ExportFailed" xml:space="preserve">
+    <value>The profile couldn't be saved: {0}</value>
+  </data>
+  <data name="PasteProfiles_EditFailed" xml:space="preserve">
+    <value>The file couldn't be opened: {0}</value>
+  </data>
+  <data name="PasteProfiles_Reloaded" xml:space="preserve">
+    <value>Profiles reloaded.</value>
+  </data>
 </root>

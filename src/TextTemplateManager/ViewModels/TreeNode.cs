@@ -31,6 +31,13 @@ public sealed partial class TreeNode : ObservableObject
 
     public bool HasMissingProfile => MissingProfile != null;
 
+    /// <summary>The installed profiles changed: the badge is worked out again.</summary>
+    public void RefreshMissingProfile()
+    {
+        OnPropertyChanged(nameof(MissingProfile));
+        OnPropertyChanged(nameof(HasMissingProfile));
+    }
+
     public ObservableCollection<TreeNode> Children { get; } = new();
 
     [ObservableProperty]

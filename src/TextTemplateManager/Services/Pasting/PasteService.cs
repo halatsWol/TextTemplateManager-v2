@@ -22,6 +22,20 @@ namespace TextTemplateManager.Services.Pasting
         /// <summary>The profiles pastes use: the bundled ones until the app has loaded the installed ones.</summary>
         public static ProfileSet Profiles { get; set; } = ProfileSet.Bundled;
 
+        /// <summary>The installed profiles; set by the app at start. Null until then (and in tests).</summary>
+        public static ProfileLibrary? Library { get; set; }
+
+        /// <summary>Raised on the UI thread after <see cref="Profiles"/> was replaced (an import or a removal).</summary>
+        public static event Action? ProfilesChanged;
+
+        /// <summary>Reads the installed profiles again, after a change in Settings.</summary>
+        public static void ReloadProfiles()
+        {
+            if (Library is not { } library) return;
+            Profiles = library.Load();
+            ProfilesChanged?.Invoke();
+        }
+
         /// <summary>The text Auto puts next to HTML and RTF (Settings ▸ General); read at every paste.</summary>
         public static Func<AutoTextFormat> AutoText { get; set; } = () => AutoTextFormat.Plaintext;
 

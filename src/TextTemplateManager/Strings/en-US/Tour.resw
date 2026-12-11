@@ -87,6 +87,12 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>File ▸ Settings: the app's language, the global shortcut that opens Quick Paste, the paste mode for new templates, what Auto pastes into apps that take only text, starting with Windows (hidden in the tray if you like), Autosave and updates.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Settings ▸ Paste profiles</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>Paste profiles decide how a template is formatted when it is pasted. The official ones come with the app; profiles of your own, for example from a colleague, are imported as .ttmprofile files. Any profile can be exported to pass it on.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Settings ▸ Integrations</value>
   </data>

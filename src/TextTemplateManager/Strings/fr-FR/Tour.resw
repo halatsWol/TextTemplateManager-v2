@@ -87,6 +87,12 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>Fichier ▸ Paramètres : la langue de l'application, le raccourci clavier global qui ouvre Quick Paste, le mode de collage des nouveaux modèles, ce qu'Automatique colle dans les applications qui n'acceptent que du texte, le démarrage avec Windows (masqué dans la zone de notification si vous le souhaitez), l'enregistrement automatique et les mises à jour.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Paramètres ▸ Profils de collage</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>Les profils de collage déterminent la mise en forme d'un modèle lorsqu'il est collé. Les profils officiels sont fournis avec l'application ; les profils personnels, par exemple d'un collègue, s'importent sous forme de fichiers .ttmprofile. Tout profil peut être exporté pour le transmettre.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Paramètres ▸ Intégrations</value>
   </data>

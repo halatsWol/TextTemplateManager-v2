@@ -31,7 +31,8 @@ public sealed class CoreProfiles
     /// <summary>The profile.json of a bundled core profile as shipped.</summary>
     public static string BundledJson(string id) => Resource(Folder(id) + ProfilePackage.ProfileFile) ?? throw new ArgumentException($"{id} is not a bundled core profile", nameof(id));
 
-    internal static ProfilePackage Package(string id) => ResourcePackage(Folder(id));
+    /// <summary>A core profile's signed package as the app brings it (export of one that isn't installed).</summary>
+    public static ProfilePackage Package(string id) => ResourcePackage(Folder(id));
 
     private static string Folder(string id) => $"Profiles.Core/{id}/";
 

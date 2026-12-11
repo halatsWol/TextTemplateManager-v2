@@ -87,6 +87,12 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>Datei ▸ Einstellungen: die Sprache der App, die globale Tastenkombination für Quick Paste, der Einfügemodus für neue Vorlagen, was Automatisch in Apps einfügt, die nur Text annehmen, der Start mit Windows (auf Wunsch ausgeblendet im Infobereich), Automatisch speichern und Updates.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Einstellungen ▸ Einfügeprofile</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>Einfügeprofile legen fest, wie eine Vorlage beim Einfügen formatiert wird. Die offiziellen kommen mit der App; eigene Profile, zum Beispiel von einem Kollegen, importierst du als .ttmprofile-Dateien. Jedes Profil lässt sich exportieren, um es weiterzugeben.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Einstellungen ▸ Integrationen</value>
   </data>

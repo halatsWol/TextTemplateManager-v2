@@ -87,6 +87,12 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>Fájl ▸ Beállítások: az alkalmazás nyelve, a Quick Paste-et megnyitó globális billentyűparancs, az új sablonok beillesztési módja, hogy mit illeszt be az Automatikus a csak szöveget fogadó alkalmazásokba, indítás a Windowszal (akár rejtve az értesítési területen), Automatikus mentés és frissítések.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Beállítások ▸ Beillesztési profilok</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>A beillesztési profilok határozzák meg, milyen formázással kerül beillesztésre egy sablon. A hivatalosak az alkalmazással érkeznek; a saját profilokat, például egy kollégától, .ttmprofile fájlként importálhatod. Bármelyik profilt exportálhatod, hogy továbbadd.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Beállítások ▸ Integrációk</value>
   </data>

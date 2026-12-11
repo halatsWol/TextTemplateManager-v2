@@ -204,7 +204,9 @@ The modes are listed below in the order they appear in the app.
 | Markdown | Markdown source text. Callout panels become a labeled blockquote. |
 | Plaintext | Unformatted text only. |
 
-A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead.
+Paste profiles you add in *Settings ▸ Paste profiles* appear in the same list, by their name. One of your own named like an official one reads *name (custom)*.
+
+A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead. A profile that combines other profiles, one for each kind of content an app can take, gets the same warning when some of those profiles aren't installed; it names each one and what is pasted in its place.
 
 ---
 
@@ -311,7 +313,7 @@ cross-area shortcut warnings** in **Settings ▸ General**.
 
 ## Settings
 
-Open settings from **File ▸ Settings**. It has a **General**, an **Integrations**, a **Sync**, a **Backups**, a **Translation** and a **Support** tab (for backups, see *Automatic backups* and *Restoring a backup*).
+Open settings from **File ▸ Settings**. It has a **General**, a **Paste profiles**, an **Integrations**, a **Sync**, a **Backups**, a **Translation** and a **Support** tab (for backups, see *Automatic backups* and *Restoring a backup*).
 
 ### General
 
@@ -349,6 +351,14 @@ If TextTemplateManager 1 was set up on this PC, both switches take over its choi
 ![Settings ▸ General: the app language, the Quick Paste shortcut, the default paste mode for new templates, startup and the start of Editing.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings1.png)
 
 ![Settings ▸ General, scrolled down: Autosave, Updates with the version, what the updater is doing, Check for updates, the switches for automatic updates and idle install, then Other.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings2.png)
+
+### Paste profiles
+
+A paste profile decides how a template is formatted when it is pasted; the paste modes (see *Paste modes*) are profiles too. **Official profiles** lists the ones that come with the app, each with its id, version and, where known, the apps it is made for. **Export…** saves any of them as a `.ttmprofile` file, for example for a colleague without internet access; an official profile stays official on the other PC.
+
+**My profiles** lists the profiles you added. **Import…** installs a `.ttmprofile` file, your own or an official one. The file is checked before anything is installed; if it is refused, the page says why. If the same profile is already installed, the version decides: a newer one replaces it, the same one is left as it is, an older one is installed only after you confirm. The same version with other content asks whether to keep yours, replace it, or import the file as a copy with a new id. If the file carries tests, they run after the import and the page shows the result.
+
+**Edit** opens a profile's file in the app Windows uses for `.json` files; after saving it, choose **Reload** to use the changes. **Remove** deletes a profile of your own; templates that use it paste their fallback format until it is installed again. A profile that doesn't load is listed with the reason, and can be edited or removed.
 
 ### Integrations
 
@@ -611,7 +621,7 @@ Application data is stored per user in the app's own package folder:
 
 `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalState`
 
-This folder contains your template data, application settings, and synchronization configuration. Windows removes it when you uninstall the app or reset it in **Settings ▸ Apps**. Shared synchronization files are stored wherever you place them, and are not kept in this folder. The automatic backups are in `Documents\TextTemplateManager\Backups`, outside this folder, so they stay when the app is reset or removed. Downloaded translation languages are in the package's `LocalCache\TranslationModels` folder next to it; they aren't part of backups, since they can be downloaded again, and Reset and Uninstall remove them too.
+This folder contains your template data, application settings, and synchronization configuration. Windows removes it when you uninstall the app or reset it in **Settings ▸ Apps**. Shared synchronization files are stored wherever you place them, and are not kept in this folder. The automatic backups are in `Documents\TextTemplateManager\Backups`, outside this folder, so they stay when the app is reset or removed. Paste profiles are in its `PasteProfiles` folder (`Official` and `Custom`); they aren't part of backups, so export profiles of your own (see *Paste profiles*) to keep a copy. Downloaded translation languages are in the package's `LocalCache\TranslationModels` folder next to it; they aren't part of backups, since they can be downloaded again, and Reset and Uninstall remove them too.
 
 Exiting from **File ▸ Exit** or the tray icon, and signing out of or shutting down Windows, first save anything still pending; if a synced file is slow to respond, a "Saving changes…" message appears until it is done. Changes to a template or folder that you haven't saved (with **Autosave** off) are asked about first, as when closing the window; when Windows signs out or shuts down, they are saved.
 

@@ -418,13 +418,11 @@ namespace TextTemplateManager
         private ProfileSet LoadProfiles()
         {
             // A dev build's version isn't a plain one, which skips the minAppVersion check.
-            var store = new OfficialProfileStore(_store.Storage.OfficialProfileDirectory, ProfileTrust.App,
+            var library = new ProfileLibrary(_store.Storage.OfficialProfileDirectory, _store.Storage.CustomProfileDirectory,
                 SemVersion.TryParse(AppInfo.Version, out var version) ? version : null);
-            var refused = store.InstallBundled(OfficialProfiles.Packages());
-            var installed = store.LoadAll();
-            foreach (var problem in refused.Concat(installed.Broken))
-                System.Diagnostics.Debug.WriteLine($"[PROFILES] {problem.Id}: {string.Join("; ", problem.Errors)}");
-            return ProfileSet.From(installed);
+            var set = library.Load(installBundled: true);
+            PasteService.Library = library;
+            return set;
         }
 
         private void LogCrash(string source, Exception? ex)

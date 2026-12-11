@@ -104,11 +104,19 @@ package "Services.Platform" {
 }
 
 package "Services.Pasting" {
+  class ProfileLibrary {
+    +Official / Custom / Importer
+    +BrokenOfficial / BrokenCustom
+    +Load(installBundled) : ProfileSet
+  }
   class MissingProfileNotices {
     +FirstTime(profiles, paste) : bool
   }
   class PasteService <<static>> {
     +Profiles : ProfileSet
+    +Library : ProfileLibrary
+    +ProfilesChanged : event
+    +ReloadProfiles()
     +AutoText : Func<AutoTextFormat>
     +ProfileMissing : Action<PasteChoice>
     +HandlePaste(content, paste)
@@ -390,6 +398,9 @@ package "Engine (TextTemplateManager.Engine.dll)" {
 
 PasteService ..> WindowHelper
 PasteService ..> MissingProfileNotices : once per profile
+PasteService o-- ProfileLibrary : Library
+ProfileLibrary ..> ProfileImporter
+ProfileLibrary ..> ProfileSet : Load
 PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines

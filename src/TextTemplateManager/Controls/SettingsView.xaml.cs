@@ -6,7 +6,7 @@ using TextTemplateManager.Data;
 
 namespace TextTemplateManager.Controls;
 
-public enum SettingsPage { General, Integrations, Sync, Backups, Translation, Support }
+public enum SettingsPage { General, PasteProfiles, Integrations, Sync, Backups, Translation, Support }
 
 /// <summary>The in-window Settings: a page list on the left and the selected page on the right.</summary>
 public sealed partial class SettingsView : UserControl
@@ -65,6 +65,9 @@ public sealed partial class SettingsView : UserControl
         {
             case SettingsPage.General:
                 PageFrame.Navigate(typeof(GeneralSettingsPage), store.CurrentSettings);
+                break;
+            case SettingsPage.PasteProfiles:
+                PageFrame.Navigate(typeof(PasteProfilesSettingsPage));
                 break;
             case SettingsPage.Integrations:
                 PageFrame.Navigate(typeof(IntegrationsSettingsPage), store.CurrentSettings);

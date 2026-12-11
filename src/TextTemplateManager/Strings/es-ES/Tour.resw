@@ -87,6 +87,12 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>Archivo ▸ Configuración: el idioma de la aplicación, el método abreviado global que abre Quick Paste, el modo de pegado de las plantillas nuevas, lo que Automático pega en las aplicaciones que solo aceptan texto, el inicio con Windows (oculta en el área de notificación si quieres), el guardado automático y las actualizaciones.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Configuración ▸ Perfiles de pegado</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>Los perfiles de pegado deciden cómo se da formato a una plantilla al pegarla. Los oficiales vienen con la aplicación; los perfiles propios, por ejemplo de un compañero, se importan como archivos .ttmprofile. Cualquier perfil se puede exportar para compartirlo.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Configuración ▸ Integraciones</value>
   </data>

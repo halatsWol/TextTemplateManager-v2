@@ -102,6 +102,9 @@ class SettingsView <<UserControl>> {
   +PageArea
 }
 class GeneralSettingsPage
+class PasteProfilesSettingsPage {
+  Import / Export / Edit / Remove / Reload
+}
 class IntegrationsSettingsPage
 class SyncSettingsPage
 class BackupsSettingsPage
@@ -163,6 +166,7 @@ FirstLanguageDetection ..> TemplateEditor : Detect = DetectLanguageAsync
 MainViewModel ..> ConflictReport
 ConflictPanel ..> ConflictReport
 SettingsView o-- GeneralSettingsPage
+SettingsView o-- PasteProfilesSettingsPage
 SettingsView o-- IntegrationsSettingsPage
 SettingsView o-- SyncSettingsPage
 SettingsView o-- BackupsSettingsPage

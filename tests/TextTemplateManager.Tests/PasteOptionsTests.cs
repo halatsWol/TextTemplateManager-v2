@@ -151,6 +151,31 @@ public class PasteOptionsTests
     }
 
     [Fact]
+    public void A_custom_profile_named_like_another_gets_the_custom_suffix_where_names_show()
+    {
+        var set = new ProfileSet(CoreProfiles.Bundled, ProfileSet.Bundled.All.Where(p => !ProfileIds.IsCore(p.Id)),
+            [Custom("my.atlassian", "html/atlassian"), Custom("my.plain", " Plaintext "), Custom("my.notes", "Notes")]);
+
+        Assert.Equal("html/atlassian (custom)", PasteOptions.Name(set, "my.atlassian"));
+        Assert.Equal(" Plaintext  (custom)", PasteOptions.Name(set, "my.plain"));
+        Assert.Equal("Notes", PasteOptions.Name(set, "my.notes"));
+        Assert.Equal("HTML/Atlassian", PasteOptions.Name(set, ProfileIds.HtmlAtlassian));
+        Assert.Contains("html/atlassian (custom)", PasteOptions.All(set).Select(o => o.Label));
+        // Without the official profile there is nothing to tell it apart from.
+        Assert.Equal("html/atlassian", PasteOptions.Name(new ProfileSet(CoreProfiles.Bundled, [], [Custom("my.atlassian", "html/atlassian")]), "my.atlassian"));
+    }
+
+    [Fact]
+    public void A_badge_is_worked_out_again_when_the_profiles_change()
+    {
+        var node = new TreeNode(new Template { Title = "T", Paste = Missing });
+        var changed = new List<string?>();
+        node.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        node.RefreshMissingProfile();
+        Assert.Equal([nameof(TreeNode.MissingProfile), nameof(TreeNode.HasMissingProfile)], changed);
+    }
+
+    [Fact]
     public void Each_missing_profile_gets_its_notice_once_a_session()
     {
         var notices = new MissingProfileNotices();
