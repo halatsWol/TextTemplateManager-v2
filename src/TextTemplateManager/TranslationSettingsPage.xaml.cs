@@ -14,7 +14,6 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
 using TextTemplateManager.Services.Translation;
-using Windows.Storage.Pickers;
 
 namespace TextTemplateManager;
 
@@ -299,11 +298,8 @@ public sealed partial class TranslationSettingsPage : Page
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
         if (_store is not { } store) return;
-        var picker = new FileSavePicker();
-        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow));
-        picker.FileTypeChoices.Add(Loc.Get("Translation_ExportFileType"), new List<string> { ".zip" });
-        picker.SuggestedFileName = Loc.Get("Translation_ExportFileName");
-        if ((await picker.PickSaveFileAsync())?.Path is not { } path) return;
+        if (await DataFilePicker.SaveAsync(WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow),
+                Loc.Get("Translation_ExportFileType"), ".zip", Loc.Get("Translation_ExportFileName")) is not { } path) return;
 
         var installed = store.Installed();
         string? problem = await Task.Run(() =>
@@ -318,10 +314,7 @@ public sealed partial class TranslationSettingsPage : Page
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
         if (_store is not { } store) return;
-        var picker = new FileOpenPicker();
-        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow));
-        picker.FileTypeFilter.Add(".zip");
-        if ((await picker.PickSingleFileAsync())?.Path is not { } path) return;
+        if (await DataFilePicker.OpenAsync(WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow), ".zip") is not { } path) return;
 
         (IReadOnlyList<ModelInfo>? imported, string? problem) = await Task.Run<(IReadOnlyList<ModelInfo>?, string?)>(() =>
         {
