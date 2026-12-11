@@ -54,7 +54,7 @@ After a re-apply, `TreeChanged` makes `MainViewModel` refresh the tree in place 
 
 ## Opening a .ttmdata file
 
-The package registers `.ttmdata`. Opening one (double-click, Open with) activates the app with the file; a second launch hands the activation to the running instance (`AppInstance.RedirectActivationToAsync`). `MainPage.HandleOpenTtmDataFile` links it as a new active source and shows Settings > Sync (or just shows it when it is already linked; the app's own data file is never added).
+The package registers `.ttmdata` and `.ttmprofile`. Opening one (double-click, Open with) activates the app with the file (`AppEnvironment.FirstOpenableFile`); a second launch hands the activation to the running instance (`AppInstance.RedirectActivationToAsync`). `MainPage.HandleOpenFile` sends a `.ttmprofile` to Settings ▸ Paste profiles (`PasteProfileImportRequest`), which runs the same import as its Import button. For a `.ttmdata`, `MainPage.HandleOpenTtmDataFile` links it as a new active source and shows Settings > Sync (or just shows it when it is already linked; the app's own data file is never added).
 
 ---
 

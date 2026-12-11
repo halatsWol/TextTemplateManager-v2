@@ -23,7 +23,7 @@ public enum AutostartState
     OffByPolicy,
 }
 
-/// <summary>What a launch asks for: started by Windows at sign-in, and/or a .ttmdata to open.</summary>
+/// <summary>What a launch asks for: started by Windows at sign-in, and/or a .ttmdata or .ttmprofile to open.</summary>
 public readonly record struct LaunchRequest(bool IsAutostart, string? File);
 
 /// <summary>What differs between the Store package and an unpackaged dev run. Chosen once at startup
@@ -44,7 +44,7 @@ public interface IAppEnvironment
     /// applies).</summary>
     bool IsAutostartLaunch { get; }
 
-    /// <summary>The .ttmdata this launch was asked to open (double-click in Explorer, Open with), or null.</summary>
+    /// <summary>The .ttmdata or .ttmprofile this launch was asked to open (double-click in Explorer, Open with), or null.</summary>
     string? OpenedFile { get; }
 
     /// <summary>What a later launch, redirected to this running instance, asks for.</summary>
@@ -76,12 +76,13 @@ public static class AppEnvironment
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     private static extern int GetCurrentPackageFullName(ref int packageFullNameLength, IntPtr packageFullName);
 
-    /// <summary>The first existing .ttmdata among the given paths, as a full path.</summary>
-    internal static string? FirstTtmDataFile(IEnumerable<string> paths)
+    /// <summary>The first existing .ttmdata or .ttmprofile among the given paths, as a full path.</summary>
+    internal static string? FirstOpenableFile(IEnumerable<string> paths)
     {
         foreach (var p in paths)
         {
-            if (!p.EndsWith(".ttmdata", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!p.EndsWith(".ttmdata", StringComparison.OrdinalIgnoreCase)
+                && !p.EndsWith(".ttmprofile", StringComparison.OrdinalIgnoreCase)) continue;
             try { if (File.Exists(p)) return Path.GetFullPath(p); }
             catch { }
         }
@@ -92,13 +93,13 @@ public static class AppEnvironment
     /// for Windows starting the app.</summary>
     internal static LaunchRequest FromArguments(IReadOnlyList<string> args, bool hiddenFlag) => new(
         hiddenFlag && args.Any(a => string.Equals(a, "--hidden", StringComparison.OrdinalIgnoreCase)),
-        FirstTtmDataFile(args));
+        FirstOpenableFile(args));
 
     internal static LaunchRequest FromActivation(AppActivationArguments activation, bool hiddenFlag) => activation.Kind switch
     {
         ExtendedActivationKind.StartupTask => new(true, null),
         ExtendedActivationKind.File when activation.Data is IFileActivatedEventArgs file =>
-            new(false, FirstTtmDataFile(file.Files.Select(f => f.Path))),
+            new(false, FirstOpenableFile(file.Files.Select(f => f.Path))),
         ExtendedActivationKind.Launch when activation.Data is ILaunchActivatedEventArgs launch =>
             FromArguments(SplitCommandLine(launch.Arguments), hiddenFlag),
         _ => default,

@@ -97,7 +97,7 @@
     <value>Impostazioni ▸ Integrazioni</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>Browser Connector permette all'estensione del browser TTM-Connect di incollare i modelli nelle pagine web e di salvare il testo selezionato come nuovo modello. Aprire un file .ttmdata (doppio clic in Esplora file) avvia TextTemplateManager e aggiunge il file come cartella sincronizzata; se un'altra app ha preso in carico i file .ttmdata, imposta di nuovo TextTemplateManager in App predefinite.</value>
+    <value>Browser Connector permette all'estensione del browser TTM-Connect di incollare i modelli nelle pagine web e di salvare il testo selezionato come nuovo modello. Aprire un file .ttmdata (doppio clic in Esplora file) avvia TextTemplateManager e aggiunge il file come cartella sincronizzata, e aprire un file .ttmprofile importa il profilo Incolla; se un'altra app ha preso in carico questi file, Imposta come predefinita li riporta indietro.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Impostazioni ▸ Sincronizzazione</value>

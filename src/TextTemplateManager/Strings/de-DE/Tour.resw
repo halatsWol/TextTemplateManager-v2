@@ -97,7 +97,7 @@
     <value>Einstellungen ▸ Integrationen</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>Mit dem Browser-Connector fügt die Browsererweiterung TTM-Connect die Vorlagen auf Webseiten ein und speichert markierten Text als neue Vorlage. Das Öffnen einer .ttmdata-Datei (Doppelklick im Explorer) startet TextTemplateManager und fügt die Datei als synchronisierten Ordner hinzu; hat eine andere App .ttmdata-Dateien übernommen, leg in Standard-Apps wieder TextTemplateManager fest.</value>
+    <value>Mit dem Browser-Connector fügt die Browsererweiterung TTM-Connect die Vorlagen auf Webseiten ein und speichert markierten Text als neue Vorlage. Das Öffnen einer .ttmdata-Datei (Doppelklick im Explorer) startet TextTemplateManager und fügt die Datei als synchronisierten Ordner hinzu, das Öffnen einer .ttmprofile-Datei importiert das Einfügeprofil; hat eine andere App diese Dateien übernommen, holt „Als Standard-App festlegen“ sie zurück.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Einstellungen ▸ Sync</value>

@@ -72,7 +72,7 @@ namespace TextTemplateManager
 
         protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            // Single instance: a later launch (a .ttmdata opened from Explorer, the Start menu) hands its
+            // Single instance: a later launch (a file opened from Explorer, the Start menu) hands its
             // activation to the running instance and exits rather than run twice.
             _uiDispatcher = DispatcherQueue.GetForCurrentThread();
             string? fileArg = _environment.OpenedFile;
@@ -174,7 +174,7 @@ namespace TextTemplateManager
             };
 
             // Started by Windows at sign-in with "start hidden" on: stay in the tray, never show the window.
-            // A .ttmdata to open, or a data file that couldn't be read, overrides this.
+            // A file to open, or a data file that couldn't be read, overrides this.
             bool startHidden = _environment.IsAutostartLaunch && _store.CurrentSettings.StartHidden
                 && fileArg == null && unreadableFiles.Count == 0;
             if (!startHidden)
@@ -209,9 +209,9 @@ namespace TextTemplateManager
                 ReportStartupProblem(Loc.Get("App_ConnectorUnavailableTitle"),
                     Loc.Format("App_ConnectorUnavailableText", _store.CurrentSettings.BrowserConnectorPort), startHidden);
 
-            // A .ttmdata passed to this (first) launch: add it as a sync source once the UI is up.
+            // A file passed to this (first) launch: opened once the UI is up.
             if (fileArg != null)
-                (MainWindow.Content as MainPage)?.HandleOpenTtmDataFile(fileArg);
+                (MainWindow.Content as MainPage)?.HandleOpenFile(fileArg);
 
             // Last of the startup questions; the first-start choice offers the tour itself when starting fresh. What's
             // new waits for the window when the app started hidden.
@@ -248,7 +248,7 @@ namespace TextTemplateManager
         {
             ShowMainWindow();
             if (request.File != null)
-                (MainWindow.Content as MainPage)?.HandleOpenTtmDataFile(request.File);
+                (MainWindow.Content as MainPage)?.HandleOpenFile(request.File);
         }
 
         // Redirects that arrive while OnLaunched is still loading (before the window exists) wait for its end.

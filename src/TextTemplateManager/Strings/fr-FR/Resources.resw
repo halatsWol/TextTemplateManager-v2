@@ -141,13 +141,13 @@
     <value>Mode de collage par défaut</value>
   </data>
   <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
-    <value>Automatique : format du texte</value>
+    <value>Automatique : format du texte</value>
   </data>
   <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
     <value>Le texte qu'Automatique place dans le Presse-papiers à côté du HTML et du RTF, pour les applications qui n'acceptent que du texte.</value>
   </data>
   <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Automatique : format du texte</value>
+    <value>Automatique : format du texte</value>
   </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Démarrage</value>
@@ -231,13 +231,13 @@
     <value>Afficher la documentation de l'API</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Association de fichiers</value>
+    <value>Associations de fichiers</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Les fichiers .ttmdata s'ouvrent avec TextTemplateManager (en ouvrir un l'ajoute comme source de synchronisation). Si une autre application les a repris, choisissez de nouveau TextTemplateManager pour .ttmdata dans Paramètres Windows › Applications › Applications par défaut.</value>
+    <value>Les fichiers .ttmdata et .ttmprofile s'ouvrent avec TextTemplateManager : ouvrir un .ttmdata l'ajoute comme source de synchronisation, ouvrir un .ttmprofile importe le profil de collage. Si une autre application les a repris, Définir par défaut ouvre TextTemplateManager dans Paramètres Windows › Applications › Applications par défaut, où vous le choisissez de nouveau pour chaque type de fichier.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Ouvrir Applications par défaut</value>
+    <value>Définir par défaut…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Version {0}</value>
@@ -957,10 +957,10 @@
     <value>Profil de collage manquant</value>
   </data>
   <data name="PasteProfile_MissingText" xml:space="preserve">
-    <value>Le profil de collage {0} n'est pas installé sur ce PC ; {1} est collé à la place.</value>
+    <value>Le profil de collage {0} n'est pas installé sur ce PC ; {1} est collé à la place.</value>
   </data>
   <data name="PasteProfile_MissingPartsText" xml:space="preserve">
-    <value>Certaines parties du profil de collage {0} ne sont pas installées sur ce PC : {1}.</value>
+    <value>Certaines parties du profil de collage {0} ne sont pas installées sur ce PC : {1}.</value>
   </data>
   <data name="PasteProfile_MissingPart" xml:space="preserve">
     <value>{0} ({1} utilisé à la place)</value>
@@ -2055,10 +2055,10 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>{0} · version {1}</value>
   </data>
   <data name="PasteProfiles_RowTargets" xml:space="preserve">
-    <value>Utilisé dans : {0}</value>
+    <value>Utilisé dans : {0}</value>
   </data>
   <data name="PasteProfiles_RowBroken" xml:space="preserve">
-    <value>Ne se charge pas : {0}</value>
+    <value>Ne se charge pas : {0}</value>
   </data>
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>Aucun pour l'instant. Importez un fichier .ttmprofile pour en ajouter un.</value>
@@ -2067,7 +2067,7 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>Profil de collage</value>
   </data>
   <data name="PasteProfiles_ImportFailed" xml:space="preserve">
-    <value>Impossible d'importer {0} : {1}</value>
+    <value>Impossible d'importer {0} : {1}</value>
   </data>
   <data name="PasteProfiles_Imported" xml:space="preserve">
     <value>{0} {1} est installé.</value>
@@ -2076,7 +2076,7 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>{0} {1} est installé et ses tests réussissent ({2}).</value>
   </data>
   <data name="PasteProfiles_ImportedTestsFailed" xml:space="preserve">
-    <value>{0} {1} est installé, mais ses tests échouent : {2}</value>
+    <value>{0} {1} est installé, mais ses tests échouent : {2}</value>
   </data>
   <data name="PasteProfiles_AlreadyInstalled" xml:space="preserve">
     <value>{0} {1} est déjà installé.</value>
@@ -2127,16 +2127,16 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>Enregistré dans {0}.</value>
   </data>
   <data name="PasteProfiles_ExportFailed" xml:space="preserve">
-    <value>Impossible d'enregistrer le profil : {0}</value>
+    <value>Impossible d'enregistrer le profil : {0}</value>
   </data>
   <data name="PasteProfiles_EditFailed" xml:space="preserve">
-    <value>Impossible d'ouvrir le fichier : {0}</value>
+    <value>Impossible d'ouvrir le fichier : {0}</value>
   </data>
   <data name="PasteProfiles_Reloaded" xml:space="preserve">
     <value>Profils rechargés.</value>
   </data>
   <data name="PasteProfiles_PickerFailed" xml:space="preserve">
-    <value>Impossible d'ouvrir la fenêtre de fichiers : {0}</value>
+    <value>Impossible d'ouvrir la fenêtre de fichiers : {0}</value>
   </data>
   <data name="PasteProfiles_Checking" xml:space="preserve">
     <value>Vérification de {0}…</value>

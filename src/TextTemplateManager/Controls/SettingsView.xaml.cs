@@ -67,7 +67,7 @@ public sealed partial class SettingsView : UserControl
                 PageFrame.Navigate(typeof(GeneralSettingsPage), store.CurrentSettings);
                 break;
             case SettingsPage.PasteProfiles:
-                PageFrame.Navigate(typeof(PasteProfilesSettingsPage));
+                PageFrame.Navigate(typeof(PasteProfilesSettingsPage), parameter);
                 break;
             case SettingsPage.Integrations:
                 PageFrame.Navigate(typeof(IntegrationsSettingsPage), store.CurrentSettings);

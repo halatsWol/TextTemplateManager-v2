@@ -231,13 +231,13 @@
     <value>API-Dokumentation anzeigen</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Dateizuordnung</value>
+    <value>Dateizuordnungen</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>.ttmdata-Dateien öffnen sich mit TextTemplateManager (das Öffnen fügt die Datei als Sync-Quelle hinzu). Hat eine andere App sie übernommen, wähle in den Windows-Einstellungen › Apps › Standard-Apps wieder TextTemplateManager für .ttmdata.</value>
+    <value>.ttmdata- und .ttmprofile-Dateien öffnen sich mit TextTemplateManager: Eine geöffnete .ttmdata wird als Sync-Quelle hinzugefügt, ein geöffnetes .ttmprofile als Einfügeprofil importiert. Hat eine andere App sie übernommen, öffnet „Als Standard-App festlegen“ TextTemplateManager in den Windows-Einstellungen › Apps › Standard-Apps; dort wählst du es für jeden Dateityp wieder aus.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Standard-Apps öffnen</value>
+    <value>Als Standard-App festlegen…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Version {0}</value>

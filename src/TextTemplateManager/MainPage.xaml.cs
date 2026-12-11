@@ -507,10 +507,20 @@ namespace TextTemplateManager
             ViewModel.ValidateAllShortcuts();
         }
 
-        // ---- File association (.ttmdata) ----
+        // ---- File associations (.ttmdata, .ttmprofile) ----
 
         /// <summary>Opens the in-window Settings directly on the Sync page.</summary>
         public void OpenSyncSettings() => Settings.Open(SettingsPage.Sync);
+
+        /// <summary>A file opened via a file association: a .ttmprofile is imported in Settings ▸ Paste profiles, a
+        /// .ttmdata linked as a sync source.</summary>
+        public void HandleOpenFile(string path)
+        {
+            if (path.EndsWith(Engine.Profiles.ProfilePackage.FileExtension, StringComparison.OrdinalIgnoreCase))
+                Settings.Open(SettingsPage.PasteProfiles, new PasteProfileImportRequest(path));
+            else
+                HandleOpenTtmDataFile(path);
+        }
 
         /// <summary>Handles a .ttmdata opened via the file association: links it as a sync source
         /// (unless it's this app's own data file or already linked), then shows Sync settings.</summary>

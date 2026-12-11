@@ -231,13 +231,13 @@
     <value>View API documentation</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>File association</value>
+    <value>File associations</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>.ttmdata files open with TextTemplateManager (opening one adds it as a sync source). If another app took them over, choose TextTemplateManager for .ttmdata again in Windows Settings › Apps › Default apps.</value>
+    <value>.ttmdata and .ttmprofile files open with TextTemplateManager: opening a .ttmdata adds it as a sync source, opening a .ttmprofile imports the paste profile. If another app took them over, Set as default app opens TextTemplateManager in Windows Settings › Apps › Default apps, where you choose it again for each file type.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Open Default apps</value>
+    <value>Set as default app…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Version {0}</value>

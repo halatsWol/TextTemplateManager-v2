@@ -97,7 +97,7 @@
     <value>Configuración ▸ Integraciones</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>Browser Connector permite que la extensión del navegador TTM-Connect pegue las plantillas en páginas web y guarde el texto seleccionado como plantilla nueva. Abrir un archivo .ttmdata (doble clic en el Explorador de archivos) inicia TextTemplateManager y agrega el archivo como carpeta sincronizada; si otra aplicación tomó los archivos .ttmdata, vuelve a establecer TextTemplateManager en Aplicaciones predeterminadas.</value>
+    <value>Browser Connector permite que la extensión del navegador TTM-Connect pegue las plantillas en páginas web y guarde el texto seleccionado como plantilla nueva. Abrir un archivo .ttmdata (doble clic en el Explorador de archivos) inicia TextTemplateManager y agrega el archivo como carpeta sincronizada, y abrir un archivo .ttmprofile importa el perfil de pegado; si otra aplicación tomó estos archivos, Establecer como predeterminada los recupera.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Configuración ▸ Sincronización</value>

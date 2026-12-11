@@ -40,11 +40,32 @@ public class AppEnvironmentTests
         File.WriteAllText(existing, "{}");
         File.WriteAllText(Path.Combine(dir, "notes.txt"), "");
 
-        Assert.Equal(existing, AppEnvironment.FirstTtmDataFile(new[]
+        Assert.Equal(existing, AppEnvironment.FirstOpenableFile(new[]
         {
             "--hidden", Path.Combine(dir, "notes.txt"), Path.Combine(dir, "missing.ttmdata"), existing,
         }));
-        Assert.Null(AppEnvironment.FirstTtmDataFile(new[] { Path.Combine(dir, "missing.ttmdata"), "a\0b.ttmdata" }));
+        Assert.Null(AppEnvironment.FirstOpenableFile(new[] { Path.Combine(dir, "missing.ttmdata"), "a\0b.ttmdata" }));
+    }
+
+    [Fact]
+    public void A_paste_profile_opens_too_and_other_files_do_not()
+    {
+        string dir = TestEnvironment.NewScratchDir();
+        string profile = Path.Combine(dir, "notes.TTMPROFILE");
+        File.WriteAllText(profile, "");
+        File.WriteAllText(Path.Combine(dir, "notes.zip"), "");
+
+        Assert.Equal(profile, AppEnvironment.FirstOpenableFile(new[] { Path.Combine(dir, "notes.zip"), profile }));
+        var args = AppEnvironment.SplitCommandLine($@"""C:\x\ttm.exe"" ""{profile}""");
+        Assert.Equal(new LaunchRequest(false, profile), AppEnvironment.FromArguments(args, hiddenFlag: false));
+    }
+
+    [Fact]
+    public void Default_apps_opens_on_the_apps_own_page_when_packaged()
+    {
+        Assert.Equal("ms-settings:defaultapps?registeredAUMID=MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny%21App",
+            TextTemplateManager.Helpers.ExternalLinks.DefaultAppsUri("MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny!App"));
+        Assert.Equal("ms-settings:defaultapps", TextTemplateManager.Helpers.ExternalLinks.DefaultAppsUri(null));
     }
 
     [Theory]

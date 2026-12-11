@@ -16,6 +16,9 @@ using Microsoft.Windows.Storage.Pickers;
 
 namespace TextTemplateManager;
 
+/// <summary>Opens Settings ▸ Paste profiles and imports <paramref name="Path"/> (a .ttmprofile opened in Explorer).</summary>
+public sealed record PasteProfileImportRequest(string Path);
+
 /// <summary>A profile in Settings ▸ Paste profiles: an installed one, or one that doesn't load with the reason.</summary>
 public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport)
 {
@@ -49,6 +52,7 @@ public sealed partial class PasteProfilesSettingsPage : Page
         _library = PasteService.Library;
         ImportButton.IsEnabled = _library != null;
         BuildRows();
+        if (e.Parameter is PasteProfileImportRequest request) _ = ImportAsync(request.Path);
     }
 
     private void BuildRows()
@@ -88,11 +92,16 @@ public sealed partial class PasteProfilesSettingsPage : Page
 
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
-        if (_library is not { } library) return;
+        if (_library is null) return;
         var picker = new FileOpenPicker(App.MainWindow.AppWindow.Id);
         picker.FileTypeFilter.Add(ProfilePackage.FileExtension);
         if (await PickAsync(() => picker.PickSingleFileAsync().AsTask()) is not { } path) return;
+        await ImportAsync(path);
+    }
 
+    private async Task ImportAsync(string path)
+    {
+        if (_library is not { } library) return;
         string file = Path.GetFileName(path);
         var installed = PasteService.Profiles;
         ImportPlan plan;

@@ -57,7 +57,7 @@
         <StackPanel Spacing="8">
             <TextBlock x:Uid="IntegrationsPage_FileAssociationHeading" Style="{StaticResource BodyStrongTextBlockStyle}"/>
             <TextBlock x:Uid="IntegrationsPage_FileAssociationText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-            <HyperlinkButton x:Uid="IntegrationsPage_DefaultAppsLink" Padding="0" Click="OpenDefaultApps_Click"/>
+            <Button x:Uid="IntegrationsPage_DefaultAppsLink" Click="OpenDefaultApps_Click"/>
         </StackPanel>
     </StackPanel>
     </ScrollViewer>

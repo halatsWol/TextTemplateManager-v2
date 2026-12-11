@@ -47,7 +47,7 @@ group startup questions (queued dialogs, one at a time)
   App -> MainPage : OfferFirstStart(v1, newest)  [no data file yet and something to start from]
   App -> MainPage : OfferLegacyRemoval()  [packaged, 1.x installed, not offered before]
   App -> MainPage : ReportStartupProblem()  [hotkey taken, connector port unusable]
-  App -> MainPage : HandleOpenTtmDataFile(file)  [launched with a .ttmdata]
+  App -> MainPage : HandleOpenFile(file)  [launched with a .ttmdata or .ttmprofile]
   App -> MainPage : OfferTour() or ShowWhatsNew()  [StartupGreeting]
 end
 App -> UpdateService : StartUpdates(): EvaluateStartup()\n(last switch worked?), Start() (checks in 2 min,\nthen every 6 h), idle-install timer

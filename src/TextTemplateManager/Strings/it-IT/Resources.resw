@@ -231,13 +231,13 @@
     <value>Visualizza la documentazione dell'API</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Associazione file</value>
+    <value>Associazioni file</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>I file .ttmdata si aprono con TextTemplateManager (aprirne uno lo aggiunge come origine di sincronizzazione). Se un'altra app li ha presi in carico, scegli di nuovo TextTemplateManager per .ttmdata in Impostazioni di Windows › App › App predefinite.</value>
+    <value>I file .ttmdata e .ttmprofile si aprono con TextTemplateManager: aprire un .ttmdata lo aggiunge come origine di sincronizzazione, aprire un .ttmprofile importa il profilo Incolla. Se un'altra app li ha presi in carico, Imposta come predefinita apre TextTemplateManager in Impostazioni di Windows › App › App predefinite, dove lo scegli di nuovo per ogni tipo di file.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Apri App predefinite</value>
+    <value>Imposta come predefinita…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Versione {0}</value>

@@ -356,14 +356,14 @@ If TextTemplateManager 1 was set up on this PC, both switches take over its choi
 
 A paste profile decides how a template is formatted when it is pasted; the paste modes (see *Paste modes*) are profiles too. **Official profiles** lists the ones that come with the app, each with its id, version and, where known, the apps it is made for. **Export…** saves any of them as a `.ttmprofile` file, for example for a colleague without internet access; an official profile stays official on the other PC.
 
-**My profiles** lists the profiles you added. **Import…** installs a `.ttmprofile` file, your own or an official one. The file is checked before anything is installed; if it is refused, the page says why. If the same profile is already installed, the version decides: a newer one replaces it, the same one is left as it is, an older one is installed only after you confirm. The same version with other content asks whether to keep yours, replace it, or import the file as a copy with a new id. If the file carries tests, they run after the import and the page shows the result.
+**My profiles** lists the profiles you added. **Import…** installs a `.ttmprofile` file, your own or an official one; opening a `.ttmprofile` file in File Explorer does the same. The file is checked before anything is installed; if it is refused, the page says why. If the same profile is already installed, the version decides: a newer one replaces it, the same one is left as it is, an older one is installed only after you confirm. The same version with other content asks whether to keep yours, replace it, or import the file as a copy with a new id. If the file carries tests, they run after the import and the page shows the result.
 
 **Edit** opens a profile's file in the app Windows uses for `.json` files; after saving it, choose **Reload** to use the changes. **Remove** deletes a profile of your own; templates that use it paste their fallback format until it is installed again. A profile that doesn't load is listed with the reason, and can be edited or removed.
 
 ### Integrations
 
 - **Browser extension** — enable a local connector for a companion browser extension (see below).
-- **File association** — `.ttmdata` files open with this app (opening one adds it as a sync source — see the **Sync** tab). If another program took them over, **Open Default apps** takes you to Windows Settings ▸ Apps ▸ Default apps, where you can choose this app for `.ttmdata` again.
+- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` adds it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
 
 ![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the .ttmdata file association.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
 

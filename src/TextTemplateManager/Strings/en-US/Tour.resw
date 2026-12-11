@@ -97,7 +97,7 @@
     <value>Settings ▸ Integrations</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>The browser connector lets the TTM-Connect browser extension paste your templates on web pages and save selected text as a new template. Opening a .ttmdata file (a double-click in Explorer) starts TextTemplateManager and adds the file as a synced folder; if another app took .ttmdata files over, set TextTemplateManager again in Default apps.</value>
+    <value>The browser connector lets the TTM-Connect browser extension paste your templates on web pages and save selected text as a new template. Opening a .ttmdata file (a double-click in Explorer) starts TextTemplateManager and adds the file as a synced folder, and opening a .ttmprofile file imports the paste profile; if another app took these files over, Set as default app gets them back.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Settings ▸ Sync</value>

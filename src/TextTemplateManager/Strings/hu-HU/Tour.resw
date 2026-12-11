@@ -97,7 +97,7 @@
     <value>Beállítások ▸ Integrációk</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>A Browser Connectorral a TTM-Connect böngészőbővítmény weboldalakon illesztheti be a sablonokat, és a kijelölt szöveget új sablonként mentheti. Egy .ttmdata fájl megnyitása (dupla kattintás az Intézőben) elindítja a TextTemplateManagert, és szinkronizált mappaként adja hozzá a fájlt; ha egy másik alkalmazás átvette a .ttmdata fájlokat, állítsd vissza a TextTemplateManagert az Alapértelmezett alkalmazások között.</value>
+    <value>A Browser Connectorral a TTM-Connect böngészőbővítmény weboldalakon illesztheti be a sablonokat, és a kijelölt szöveget új sablonként mentheti. Egy .ttmdata fájl megnyitása (dupla kattintás az Intézőben) elindítja a TextTemplateManagert, és szinkronizált mappaként adja hozzá a fájlt, egy .ttmprofile fájl megnyitása pedig importálja a beillesztési profilt; ha egy másik alkalmazás átvette ezeket a fájlokat, a Beállítás alapértelmezettként visszaszerzi őket.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Beállítások ▸ Szinkronizálás</value>

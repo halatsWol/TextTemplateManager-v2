@@ -231,13 +231,13 @@
     <value>API-dokumentáció megtekintése</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Fájltársítás</value>
+    <value>Fájltársítások</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>A .ttmdata fájlok a TextTemplateManagerrel nyílnak meg (a megnyitás szinkronizálási forrásként hozzáadja a fájlt). Ha egy másik alkalmazás átvette őket, a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen válaszd újra a TextTemplateManagert a .ttmdata fájlokhoz.</value>
+    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása szinkronizálási forrásként adja hozzá a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Alapértelmezett alkalmazások megnyitása</value>
+    <value>Beállítás alapértelmezettként…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Verzió: {0}</value>

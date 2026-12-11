@@ -23,7 +23,7 @@ class MainPage <<Page>> {
   +ResolveUnsavedEditsAsync() : bool
   +OfferFirstStart() / OfferLegacyRemoval()
   +OfferTour() / ShowWhatsNew()
-  +HandleOpenTtmDataFile(path)
+  +HandleOpenFile(path)  (.ttmprofile: import, .ttmdata: sync source)
   -ShowDialogAsync(dialog)  (the one place dialogs open)
 }
 note right of MainPage
@@ -104,6 +104,7 @@ class SettingsView <<UserControl>> {
 class GeneralSettingsPage
 class PasteProfilesSettingsPage {
   Import / Export / Edit / Remove / Reload
+  OnNavigatedTo(PasteProfileImportRequest)
 }
 class IntegrationsSettingsPage
 class SyncSettingsPage
