@@ -235,7 +235,7 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
     // Line endings and the last line break depend on the editor, not on the profile.
     private static string Lines(string text) => text.ReplaceLineEndings("\n").TrimEnd('\n');
 
-    private static (string KeyId, byte[] Bytes)? ReadSignature(byte[] json)
+    internal static (string KeyId, byte[] Bytes)? ReadSignature(byte[] json)
     {
         try
         {

@@ -361,6 +361,12 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +PreviousVersion(id) / SwapPrevious(id)
     +Remove(id)
   }
+  class ProfileCatalog {
+    +{static} Read(json, signature, trust, notBefore)
+    +Apply(trust)  (revocations)
+    +Installable(id, appVersion, trust) / Newest(id, trust)
+    +{static} CheckDownload(id, version, download, trust)
+  }
   class StarterProfile <<static>> {
     +{static} Package()  (my.starter, unsigned)
   }
@@ -378,6 +384,8 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   CustomProfileStore ..> ProfilePackage : every install and load
   OfficialProfileStore ..> ProfilePackage : every install and load
   ProfilePackage ..> ProfileTrust
+  ProfileCatalog ..> ProfileTrust : signed, revocations
+  ProfileCatalog ..> ProfilePackage : downloads
   ProfilePackage ..> ProfileLoader
   OfficialProfiles ..> ProfilePackage : signed bundled
   StarterProfile ..> ProfilePackage : annotated custom
