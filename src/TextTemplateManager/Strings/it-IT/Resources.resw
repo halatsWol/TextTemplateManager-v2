@@ -2069,6 +2069,30 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Basato su {0} {1}; è disponibile la versione {2} dell'originale</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Ripristina {0} alla versione inclusa nell'app</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Ripristinare {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>La versione installata {0} viene rimossa; si torna a usare la versione {1} dell'app.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Usa {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Usa la versione {1} di {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>È in uso {0} {1}; {2} resta disponibile per tornare indietro.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>Impossibile cambiare {0}: {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Modifica {0}</value>
   </data>

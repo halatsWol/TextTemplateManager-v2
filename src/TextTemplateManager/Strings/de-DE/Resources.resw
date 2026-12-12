@@ -2069,6 +2069,30 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Basiert auf {0} {1}; Version {2} des Originals ist verfügbar</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>{0} auf die Version der App zurücksetzen</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>{0} zurücksetzen?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>Die installierte Version {0} wird entfernt; die Version {1} der App gilt wieder.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>{0} verwenden</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Version {1} von {0} verwenden</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>{0} {1} wird verwendet; {2} bleibt zum Zurückwechseln erhalten.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>{0} konnte nicht gewechselt werden: {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>{0} bearbeiten</value>
   </data>

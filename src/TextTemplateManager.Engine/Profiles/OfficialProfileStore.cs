@@ -66,6 +66,50 @@ public sealed class OfficialProfileStore(string root, ProfileTrust trust, SemVer
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }   // installed; the next install clears it
     }
 
+    /// <summary>The version kept before the current one, checked; null when there is none or it doesn't load.</summary>
+    public PasteProfile? PreviousVersion(string id)
+    {
+        if (!ProfileIds.IsWellFormed(id)) return null;
+        string previous = Path.Combine(root, id, Previous);
+        try
+        {
+            if (!Directory.Exists(previous)) return null;
+            return ProfilePackage.Read(previous).LoadOfficial(trust, appVersion).Profile is { } p && p.Id == id ? p : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    /// <summary>Makes the previous version the current one and the current one the previous, so the same call undoes
+    /// it. Refused when the previous version doesn't load or is revoked; then nothing changes.</summary>
+    public ProfileLoadResult SwapPrevious(string id)
+    {
+        if (PreviousVersion(id) is not { } older) return Broken(id, ProfileErrorCode.InvalidPackage, Previous);
+        if (trust.IsRevoked(id, older.Version)) return Broken(id, ProfileErrorCode.RevokedVersion, older.Version.ToString());
+
+        string folder = Path.Combine(root, id);
+        string current = Path.Combine(folder, Current), previous = Path.Combine(folder, Previous), discarded = Path.Combine(folder, Discarded);
+        try
+        {
+            Delete(discarded);
+            // A crash after the first rename leaves no current version: FinishInstall takes the previous one, which is
+            // the one asked for.
+            if (Directory.Exists(current)) Directory.Move(current, discarded);
+            Directory.Move(previous, current);
+            if (Directory.Exists(discarded)) Directory.Move(discarded, previous);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return Broken(id, ProfileErrorCode.FileAccess, e.Message); }
+        return Load(id)!;
+    }
+
+    /// <summary>Removes a profile with both its versions. False when it couldn't be removed; true also when it wasn't
+    /// there. A bundled profile comes back from the package.</summary>
+    public bool Remove(string id)
+    {
+        if (!ProfileIds.IsWellFormed(id)) return true;
+        try { Delete(Path.Combine(root, id)); return true; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+    }
+
     /// <summary>Every installed profile, checked.</summary>
     public InstalledProfiles LoadAll()
     {

@@ -2069,6 +2069,30 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Based on {0} {1}; version {2} of the original is available</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Reset {0} to the version that comes with the app</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Reset {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>The installed version {0} is removed; the app's own version {1} is used again.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Use {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Use version {1} of {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>{0} {1} is in use; {2} is kept to switch back.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>Couldn't switch {0}: {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Edit {0}</value>
   </data>

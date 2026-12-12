@@ -129,6 +129,61 @@ public sealed class OfficialProfileStoreTests : IDisposable
     }
 
     [Fact]
+    public void Going_back_swaps_the_two_versions_and_can_be_undone()
+    {
+        store.Install(Version("1.0.0"));
+        Assert.Null(store.PreviousVersion(Id));
+        Assert.False(store.SwapPrevious(Id).Success);
+
+        store.Install(Version("1.1.0"));
+        Assert.Equal("1.0.0", store.PreviousVersion(Id)!.Version.ToString());
+        Assert.Equal("1.0.0", store.SwapPrevious(Id).Profile!.Version.ToString());
+        Assert.Equal(("1.0.0", "1.1.0"), (Installed(), Previous()));
+        store.SwapPrevious(Id);
+        Assert.Equal(("1.1.0", "1.0.0"), (Installed(), Previous()));
+        Assert.Equal(["current", "previous"], Directory.GetDirectories(Path.Combine(root, Id)).Select(Path.GetFileName).Order());
+    }
+
+    [Fact]
+    public void Going_back_to_a_broken_or_revoked_version_changes_nothing()
+    {
+        store.Install(Version("1.0.0"));
+        store.Install(Version("1.1.0"));
+        var revoked = new OfficialProfileStore(root, Trust.Revoke("main", [], [new RevokedVersion(Id, new SemVersion(1, 0, 0))]));
+        Assert.Equal(ProfileErrorCode.RevokedVersion, Assert.Single(revoked.SwapPrevious(Id).Errors).Code);
+
+        Break(Folder("previous"));
+        Assert.Null(store.PreviousVersion(Id));
+        Assert.False(store.SwapPrevious(Id).Success);
+        Assert.Equal("1.1.0", Installed());
+    }
+
+    [Fact]
+    public void A_swap_cut_off_after_the_first_rename_ends_on_the_version_asked_for()
+    {
+        store.Install(Version("1.0.0"));
+        store.Install(Version("1.1.0"));
+        Directory.Move(Folder("current"), Folder("discarded"));
+        Assert.Equal("1.0.0", Installed());
+    }
+
+    [Fact]
+    public void Remove_takes_both_versions_and_a_bundled_profile_stays_in_the_set()
+    {
+        store.Install(Version("1.1.0"));
+        store.Install(Version("1.2.0"));
+        store.Install(Version("1.0.0", "marflow.other"));
+        Assert.True(store.Remove(Id));
+        Assert.True(store.Remove("marflow.other"));
+        Assert.True(store.Remove("marflow.never-installed"));
+        Assert.False(Directory.Exists(Path.Combine(root, Id)));
+
+        var set = ProfileSet.From(store.LoadAll());
+        Assert.False(set.Contains("marflow.other"));
+        Assert.Equal(OfficialProfiles.Package(Id).LoadOfficial(ProfileTrust.App).Profile!.Version, set.All.Single(p => p.Id == Id).Version);
+    }
+
+    [Fact]
     public void An_install_cut_off_between_the_renames_is_finished()
     {
         store.Install(Version("1.0.0"));

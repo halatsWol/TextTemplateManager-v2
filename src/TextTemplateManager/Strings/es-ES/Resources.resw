@@ -2069,6 +2069,30 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Basado en {0} {1}; la versión {2} del original está disponible</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Restablecer {0} a la versión incluida en la aplicación</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>¿Restablecer {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>Se quita la versión instalada {0}; se vuelve a usar la versión {1} de la aplicación.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Usar {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Usar la versión {1} de {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>Se usa {0} {1}; {2} se conserva para volver.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>No se pudo cambiar {0}: {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Editar {0}</value>
   </data>

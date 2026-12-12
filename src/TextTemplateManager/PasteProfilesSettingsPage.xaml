@@ -21,10 +21,14 @@
                             Visibility="{x:Bind DuplicateVisibility}" AutomationProperties.Name="{x:Bind DuplicateName}"/>
                     <Button Content="{x:Bind ExportText}" Tag="{x:Bind}" Click="Export_Click"
                             Visibility="{x:Bind ExportVisibility}" AutomationProperties.Name="{x:Bind ExportName}"/>
+                    <Button Content="{x:Bind SwitchText}" Tag="{x:Bind}" Click="Switch_Click"
+                            Visibility="{x:Bind SwitchVisibility}" AutomationProperties.Name="{x:Bind SwitchName}"/>
+                    <Button Content="{x:Bind ResetText}" Tag="{x:Bind}" Click="Reset_Click"
+                            Visibility="{x:Bind ResetVisibility}" AutomationProperties.Name="{x:Bind ResetName}"/>
                     <Button Content="{x:Bind EditText}" Tag="{x:Bind}" Click="Edit_Click"
                             Visibility="{x:Bind CustomVisibility}" AutomationProperties.Name="{x:Bind EditName}"/>
                     <Button Content="{x:Bind RemoveText}" Tag="{x:Bind}" Click="Remove_Click"
-                            Visibility="{x:Bind CustomVisibility}" AutomationProperties.Name="{x:Bind RemoveName}"/>
+                            Visibility="{x:Bind RemoveVisibility}" AutomationProperties.Name="{x:Bind RemoveName}"/>
                 </StackPanel>
             </Grid>
         </DataTemplate>

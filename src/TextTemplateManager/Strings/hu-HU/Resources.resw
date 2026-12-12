@@ -2072,6 +2072,30 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Alapja: {0} {1}; az eredeti {2} verziója elérhető</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>A(z) {0} visszaállítása az alkalmazással érkező verzióra</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Visszaállítod: {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>A telepített {0} verzió törlődik; ismét az alkalmazás saját {1} verziója lesz használatban.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>{0} használata</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>A(z) {0} {1} verziójának használata</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>A(z) {0} {1} van használatban; a(z) {2} megmarad a visszaváltáshoz.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>A(z) {0} váltása nem sikerült: {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>{0} szerkesztése</value>
   </data>

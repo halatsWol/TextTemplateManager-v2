@@ -358,6 +358,8 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +InstallBundled(packages)
     +Install(package)
     +LoadAll() / Load(id) / Package(id)
+    +PreviousVersion(id) / SwapPrevious(id)
+    +Remove(id)
   }
   class StarterProfile <<static>> {
     +{static} Package()  (my.starter, unsigned)

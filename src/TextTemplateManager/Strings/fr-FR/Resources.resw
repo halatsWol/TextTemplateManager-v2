@@ -2069,6 +2069,30 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
     <value>Basé sur {0} {1} ; la version {2} de l'original est disponible</value>
   </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Réinitialiser {0} à la version fournie avec l'application</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Réinitialiser {0} ?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>La version installée {0} est supprimée ; la version {1} de l'application est de nouveau utilisée.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Utiliser {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Utiliser la version {1} de {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>{0} {1} est utilisé ; {2} est conservé pour y revenir.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>Impossible de changer {0} : {1}</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Modifier {0}</value>
   </data>

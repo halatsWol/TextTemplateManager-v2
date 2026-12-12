@@ -19,8 +19,10 @@ namespace TextTemplateManager;
 /// <summary>Opens Settings ▸ Paste profiles and imports <paramref name="Path"/> (a .ttmprofile opened in Explorer).</summary>
 public sealed record PasteProfileImportRequest(string Path);
 
-/// <summary>A profile in Settings ▸ Paste profiles: an installed one, or one that doesn't load with the reason.</summary>
-public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport, bool canDuplicate = false)
+/// <summary>A profile in Settings ▸ Paste profiles: an installed one, or one that doesn't load with the reason.
+/// <paramref name="switchTo"/> is the kept previous version of an official one.</summary>
+public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport, bool canDuplicate = false,
+    bool canRemove = false, bool canReset = false, string? switchTo = null)
 {
     public string Id { get; } = id;
     public string Name { get; } = name;
@@ -30,15 +32,23 @@ public sealed class PasteProfileRow(string id, string name, string detail, bool 
     public Visibility ExportVisibility { get; } = canExport ? Visibility.Visible : Visibility.Collapsed;
     public Visibility CustomVisibility => Custom ? Visibility.Visible : Visibility.Collapsed;
     public Visibility DuplicateVisibility { get; } = canDuplicate ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility RemoveVisibility { get; } = canRemove ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ResetVisibility { get; } = canReset ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility SwitchVisibility { get; } = switchTo != null ? Visibility.Visible : Visibility.Collapsed;
+    public string? SwitchTo { get; } = switchTo;
 
     public string DuplicateText => Loc.Get("PasteProfiles_DuplicateButton");
     public string ExportText => Loc.Get("PasteProfiles_ExportButton");
     public string EditText => Loc.Get("PasteProfiles_EditButton");
     public string RemoveText => Loc.Get("PasteProfiles_RemoveButton");
+    public string ResetText => Loc.Get("PasteProfiles_ResetButton");
+    public string SwitchText => Loc.Format("PasteProfiles_SwitchButton", SwitchTo ?? "");
     public string DuplicateName => Loc.Format("PasteProfiles_DuplicateName", Name);
     public string ExportName => Loc.Format("PasteProfiles_ExportName", Name);
     public string EditName => Loc.Format("PasteProfiles_EditName", Name);
     public string RemoveName => Loc.Format("PasteProfiles_RemoveName", Name);
+    public string ResetName => Loc.Format("PasteProfiles_ResetName", Name);
+    public string SwitchName => Loc.Format("PasteProfiles_SwitchName", Name, SwitchTo ?? "");
 }
 
 /// <summary>Settings ▸ Paste profiles: the official profiles and the user's own, with import, export, edit and
@@ -78,7 +88,16 @@ public sealed partial class PasteProfilesSettingsPage : Page
         string detail = Loc.Format("PasteProfiles_RowDetail", p.Id, p.Version);
         if (p.Targets.Count > 0) detail += "\n" + Loc.Format("PasteProfiles_RowTargets", string.Join(", ", p.Targets));
         if (custom && p.BasedOn is { } basis) detail += "\n" + BasedOn(set, basis);
-        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: !custom);
+        if (custom) return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canRemove: true);
+
+        // A bundled profile can't be removed, only reset to its bundled version; going back below that version would
+        // be undone by the next start, so it isn't offered.
+        var bundled = ProfileSet.Bundled.All.FirstOrDefault(b => b.Id == p.Id)?.Version;
+        bool installed = _library?.Official.Load(p.Id)?.Success == true;
+        var previous = _library?.Official.PreviousVersion(p.Id)?.Version;
+        string? switchTo = previous is { } v && (bundled is null || v >= bundled) ? v.ToString() : null;
+        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: true,
+            canRemove: installed && bundled is null, canReset: installed && bundled is { } b && p.Version > b, switchTo: switchTo);
     }
 
     // Only a note: a copy never follows its original.
@@ -92,7 +111,8 @@ public sealed partial class PasteProfilesSettingsPage : Page
     }
 
     private static PasteProfileRow Broken(ProfileLoadResult result, bool custom) =>
-        new(result.Id ?? "", result.Id ?? "", Loc.Format("PasteProfiles_RowBroken", string.Join("; ", result.Errors)), custom, canExport: false);
+        new(result.Id ?? "", result.Id ?? "", Loc.Format("PasteProfiles_RowBroken", string.Join("; ", result.Errors)), custom, canExport: false,
+            canRemove: custom || !ProfileSet.Bundled.Contains(result.Id ?? ""));
 
     // An installed package as it is (an official one with its signature); a bundled one that isn't installed from the app.
     private ProfilePackage? PackageOf(PasteProfileRow row)
@@ -311,12 +331,51 @@ public sealed partial class PasteProfilesSettingsPage : Page
         try
         {
             Busy(Loc.Get("PasteProfiles_Loading"));
-            if (!await Task.Run(() => library.Custom.Remove(row.Id))) ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
+            if (!await Task.Run(() => row.Custom ? library.Custom.Remove(row.Id) : library.Official.Remove(row.Id)))
+                ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
             else Info.IsOpen = false;
             await PasteService.ReloadProfilesAsync();
             BuildRows();
         }
         finally { Busy(null); }
+    }
+
+    private async void Reset_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || _library is not { } library) return;
+        var installed = PasteService.Profiles.All.FirstOrDefault(p => p.Id == row.Id)?.Version;
+        var bundled = ProfileSet.Bundled.All.FirstOrDefault(p => p.Id == row.Id)?.Version;
+        if (await AskAsync(Loc.Format("PasteProfiles_ResetTitle", row.Name), Loc.Format("PasteProfiles_ResetText", installed, bundled),
+                Loc.Get("PasteProfiles_ResetButton")) != ContentDialogResult.Primary) return;
+        try
+        {
+            Busy(Loc.Get("PasteProfiles_Loading"));
+            // A bundled official profile goes back into the store at once, as the next start would do.
+            bool done = await Task.Run(() => library.Official.Remove(row.Id)
+                && (!OfficialProfiles.Bundled.Contains(row.Id) || library.Official.Install(OfficialProfiles.Package(row.Id)).Success));
+            if (!done) ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
+            else Info.IsOpen = false;
+            await PasteService.ReloadProfilesAsync();
+            BuildRows();
+        }
+        finally { Busy(null); }
+    }
+
+    private async void Switch_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || _library is not { } library) return;
+        var before = PasteService.Profiles.All.FirstOrDefault(p => p.Id == row.Id)?.Version;
+        ProfileLoadResult result;
+        try
+        {
+            Busy(Loc.Get("PasteProfiles_Loading"));
+            result = await Task.Run(() => library.Official.SwapPrevious(row.Id));
+            await PasteService.ReloadProfilesAsync();
+            BuildRows();
+        }
+        finally { Busy(null); }
+        if (result.Profile is { } now) ShowInfo(InfoBarSeverity.Success, Loc.Format("PasteProfiles_Switched", row.Name, now.Version, before));
+        else ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_SwitchFailed", row.Name, string.Join("; ", result.Errors)));
     }
 
     private async void Reload_Click(object sender, RoutedEventArgs e)
