@@ -1853,6 +1853,12 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Hay versiones más recientes de {0}. Instálalas en Configuración ▸ Traducción.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Actualizaciones de perfiles de pegado</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Hay versiones más recientes de {0}. Instálalas en Configuración ▸ Perfiles de pegado.</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>Datos de TextTemplateManager</value>
   </data>

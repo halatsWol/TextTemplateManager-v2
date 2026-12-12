@@ -83,6 +83,10 @@ public sealed class StorageService
     /// <summary>The user's own paste profiles, one folder per id. Created by the first import.</summary>
     public string CustomProfileDirectory => Path.Combine(_baseDirectory, "PasteProfiles", "Custom");
 
+    /// <summary>The last profile catalog accepted and the versions the user went back from. Created by the first
+    /// check.</summary>
+    public string ProfileCatalogDirectory => Path.Combine(_baseDirectory, "PasteProfiles", "Catalog");
+
     /// <summary>True when <paramref name="content"/> loads as a file of the given kind with the app's own
     /// loaders (backups only keep files that do).</summary>
     internal static bool Parses(BackupFileKind kind, byte[] content)

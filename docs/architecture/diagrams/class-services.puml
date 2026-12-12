@@ -108,6 +108,16 @@ package "Services.Pasting" {
     +Official / Custom / Importer
     +BrokenOfficial / BrokenCustom
     +Load(installBundled) : ProfileSet
+    +Catalog / Trust  (kept catalog, revocations)
+    +AcceptCatalog(json, signature)
+    +Skipped(id) / Skip(id, version)
+  }
+  class ProfileUpdater {
+    +Start()
+    +TickAsync() : once a day, if on
+    +CheckAsync(install, notify)
+    +InstallAsync(id, version)
+    +{static} Plan(library, set) : ProfileUpdate[]
   }
   class MissingProfileNotices {
     +FirstTime(profiles, paste) : bool
@@ -417,6 +427,9 @@ PasteService ..> MissingProfileNotices : once per profile
 PasteService o-- ProfileLibrary : Library
 ProfileLibrary ..> ProfileImporter
 ProfileLibrary ..> ProfileSet : Load
+ProfileLibrary ..> ProfileCatalog : kept, AcceptCatalog
+ProfileUpdater ..> ProfileLibrary : catalog, installs
+ProfileUpdater ..> ProfileCatalog : CheckDownload
 PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines

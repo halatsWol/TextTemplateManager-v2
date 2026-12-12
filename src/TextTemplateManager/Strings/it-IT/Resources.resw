@@ -1853,6 +1853,12 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Sono disponibili nuove versioni di {0}. Installale in Impostazioni ▸ Traduzione.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Aggiornamenti dei profili Incolla</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Sono disponibili nuove versioni di {0}. Installale in Impostazioni ▸ Profili Incolla.</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>Dati di TextTemplateManager</value>
   </data>

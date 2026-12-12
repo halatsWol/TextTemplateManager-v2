@@ -354,7 +354,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
             bool done = await Task.Run(() => library.Official.Remove(row.Id)
                 && (!OfficialProfiles.Bundled.Contains(row.Id) || library.Official.Install(OfficialProfiles.Package(row.Id)).Success));
             if (!done) ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_RemoveFailed", row.Name));
-            else Info.IsOpen = false;
+            else
+            {
+                Info.IsOpen = false;
+                library.Skip(row.Id, installed);
+            }
             await PasteService.ReloadProfilesAsync();
             BuildRows();
         }
@@ -370,6 +374,8 @@ public sealed partial class PasteProfilesSettingsPage : Page
         {
             Busy(Loc.Get("PasteProfiles_Loading"));
             result = await Task.Run(() => library.Official.SwapPrevious(row.Id));
+            // Going back keeps the daily check from installing the version left again; going forward undoes that.
+            if (result.Profile is { } swapped) library.Skip(row.Id, swapped.Version < before ? before : null);
             await PasteService.ReloadProfilesAsync();
             BuildRows();
         }

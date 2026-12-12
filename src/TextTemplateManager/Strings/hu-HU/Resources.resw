@@ -1856,6 +1856,12 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Újabb verziók érhetők el: {0}. Telepítsd őket a Beállítások ▸ Fordítás részen.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Beillesztési profilok frissítései</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Újabb verziók érhetők el: {0}. Telepítsd őket a Beállítások ▸ Beillesztési profilok részen.</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager-adatok</value>
   </data>

@@ -38,6 +38,8 @@ public sealed class ProfileTrust
 
     public bool IsRevoked(string id, SemVersion version) => revokedVersions.Contains(new(id, version));
 
+    public bool IsRevokedKey(string keyId) => revokedKeys.Contains(keyId);
+
     /// <summary>Checks a signature (r and s, 64 bytes) over the exact bytes; null when it is good.</summary>
     public ProfileErrorCode? Verify(string keyId, ReadOnlySpan<byte> data, ReadOnlySpan<byte> signature)
     {

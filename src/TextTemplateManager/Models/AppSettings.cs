@@ -103,4 +103,15 @@ public partial class AppSettings : ObservableObject
     public partial bool TranslationAutoInstall { get; set; } = false;
 
     [ObservableProperty] public partial string? TranslationLastCheck { get; set; }
+
+    // Settings > Paste profiles: the same daily check against the profile catalog, for the official profiles in use.
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial bool ProfileAutoCheck { get; set; } = false;
+
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial bool ProfileAutoInstall { get; set; } = false;
+
+    [ObservableProperty] public partial string? ProfileLastCheck { get; set; }
 }

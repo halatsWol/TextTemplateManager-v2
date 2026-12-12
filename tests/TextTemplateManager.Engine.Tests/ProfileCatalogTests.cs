@@ -182,12 +182,12 @@ public sealed class ProfileCatalogTests
         var byMain = Read(json).Catalog!;
         var trust = byMain.Apply(Trust);
         Assert.Equal("1.0.0", byMain.Installable(Id, null, trust)?.Version.ToString());
-        Assert.NotEqual(ProfileErrorCode.RevokedKey, trust.Verify("main", [], new byte[64]));
+        Assert.False(trust.IsRevokedKey("main"));
 
         var byBackup = Read(json, Backup).Catalog!;
         trust = byBackup.Apply(Trust);
-        Assert.Equal(ProfileErrorCode.RevokedKey, trust.Verify("main", [], new byte[64]));
-        Assert.NotEqual(ProfileErrorCode.RevokedKey, trust.Verify("backup", [], new byte[64]));
+        Assert.True(trust.IsRevokedKey("main"));
+        Assert.False(trust.IsRevokedKey("backup"));
     }
 
     [Fact]

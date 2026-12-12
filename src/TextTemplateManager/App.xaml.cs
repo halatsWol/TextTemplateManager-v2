@@ -34,6 +34,7 @@ namespace TextTemplateManager
         private AppConnectorData? _connectorData;
         private BackupScheduler? _backupScheduler;
         private Services.Translation.TranslationUpdater? _translationUpdater;
+        private ProfileUpdater? _profileUpdater;
         private UpdateService? _updates;
         private DispatcherQueueTimer? _idleInstallTimer;
         // The tray notice comes once per run: the Store doesn't name the version, so "once per version" can't be told apart.
@@ -129,6 +130,10 @@ namespace TextTemplateManager
                 new Services.Translation.ModelStore(_store.Storage.TranslationModelDirectory), Services.Translation.ModelStore.Http,
                 (title, message) => ShowTrayBalloon(title, message));
             _translationUpdater.Start();
+
+            _profileUpdater = new ProfileUpdater(_store.CurrentSettings, () => PasteService.Library, ReloadProfilesOnUiAsync,
+                (title, message) => ShowTrayBalloon(title, message));
+            _profileUpdater.Start();
 
             _hotkeyListener = new HotkeyListener();
             _hotkeyListener.HotkeyPressed += OnGlobalHotkeyPressed;
@@ -419,10 +424,24 @@ namespace TextTemplateManager
         {
             // A dev build's version isn't a plain one, which skips the minAppVersion check.
             var library = new ProfileLibrary(_store.Storage.OfficialProfileDirectory, _store.Storage.CustomProfileDirectory,
-                SemVersion.TryParse(AppInfo.Version, out var version) ? version : null);
+                SemVersion.TryParse(AppInfo.Version, out var version) ? version : null, _store.Storage.ProfileCatalogDirectory);
             var set = library.Load(installBundled: true);
             PasteService.Library = library;
             return set;
+        }
+
+        // The updater runs off the UI thread; ProfilesChanged must be raised on it.
+        private Task ReloadProfilesOnUiAsync()
+        {
+            var done = new TaskCompletionSource();
+            if (!_uiDispatcher.TryEnqueue(async () =>
+                {
+                    try { await PasteService.ReloadProfilesAsync(); }
+                    catch (Exception ex) { LogCrash("PasteProfiles", ex); }
+                    done.SetResult();
+                }))
+                done.SetResult();
+            return done.Task;
         }
 
         private void LogCrash(string source, Exception? ex)
@@ -827,6 +846,7 @@ namespace TextTemplateManager
             try { _connector?.Stop(); } catch { }
             try { _backupScheduler?.Dispose(); } catch { }
             try { _translationUpdater?.Dispose(); } catch { }
+            try { _profileUpdater?.Dispose(); } catch { }
             // From here a new launch starts fresh instead of redirecting to this exiting instance.
             try { AppInstance.GetCurrent().UnregisterKey(); } catch { }
             try { _trayService?.Dispose(); } catch { }

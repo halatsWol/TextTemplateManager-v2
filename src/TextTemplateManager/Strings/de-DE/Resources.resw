@@ -1853,6 +1853,12 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Neuere Versionen von {0} sind verfügbar. Installieren unter Einstellungen ▸ Übersetzung.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Updates für Einfügeprofile</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Neuere Versionen von {0} sind verfügbar. Installieren unter Einstellungen ▸ Einfügeprofile.</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager-Daten</value>
   </data>

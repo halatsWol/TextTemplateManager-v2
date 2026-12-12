@@ -1853,6 +1853,12 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Newer versions of {0} are available. Install them in Settings ▸ Translation.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Paste profile updates</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Newer versions of {0} are available. Install them in Settings ▸ Paste profiles.</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager data</value>
   </data>
