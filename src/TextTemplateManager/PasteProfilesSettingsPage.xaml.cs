@@ -225,11 +225,17 @@ public sealed partial class PasteProfilesSettingsPage : Page
 
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || PackageOf(row) is not { } package) return;
+        if ((sender as FrameworkElement)?.Tag is PasteProfileRow row && PackageOf(row) is { } package) await ExportAsync(package, row.Id);
+    }
+
+    private async void ExportStarter_Click(object sender, RoutedEventArgs e) => await ExportAsync(StarterProfile.Package(), StarterProfile.Id);
+
+    private async Task ExportAsync(ProfilePackage package, string suggestedName)
+    {
         var picker = new FileSavePicker(App.MainWindow.AppWindow.Id);
         picker.FileTypeChoices.Add(Loc.Get("PasteProfiles_FileType"), new List<string> { ProfilePackage.FileExtension });
         picker.DefaultFileExtension = ProfilePackage.FileExtension;
-        picker.SuggestedFileName = row.Id;
+        picker.SuggestedFileName = suggestedName;
         if (await PickAsync(() => picker.PickSaveFileAsync().AsTask()) is not { } path) return;
 
         string? problem = await Task.Run(() =>

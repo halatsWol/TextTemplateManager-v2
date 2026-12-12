@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Json.Schema;
@@ -22,7 +23,8 @@ public class ProfileSchemaTests
 
     private static EvaluationResults Evaluate(string json)
     {
-        using var doc = JsonDocument.Parse(json);
+        // Editors that read a profile's $schema allow its comments, like the loader.
+        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
         return Schema.Evaluate(doc.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
     }
 
@@ -106,6 +108,7 @@ public class ProfileSchemaTests
         CoreProfiles.BundledJson(ProfileIds.Rtf),
         CoreProfiles.BundledJson(ProfileIds.Html),
         OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian),
+        Encoding.UTF8.GetString(StarterProfile.Package().Files[ProfilePackage.ProfileFile]),
         Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#abc", "#A0B1C2"], "neutral": ["#000000"] }""")),
         Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("blankLines"); }),
         Edit(Core, j => Output(j)["blankLines"] = "keep"),

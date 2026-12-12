@@ -358,6 +358,9 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Install(package)
     +LoadAll() / Load(id) / Package(id)
   }
+  class StarterProfile <<static>> {
+    +{static} Package()  (my.starter, unsigned)
+  }
   class CustomProfileStore {
     +Install(package) / Remove(id)
     +LoadAll() / Load(id) / Package(id)
@@ -373,6 +376,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   ProfilePackage ..> ProfileTrust
   ProfilePackage ..> ProfileLoader
   OfficialProfiles ..> ProfilePackage : signed bundled
+  StarterProfile ..> ProfilePackage : annotated custom
   ProfileSet ..> OfficialProfileStore : LoadAll
   ProfileSet ..> CustomProfileStore : LoadAll
   ProfileSet ..> ProfileRenderer

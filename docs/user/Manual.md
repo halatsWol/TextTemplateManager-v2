@@ -358,6 +358,8 @@ A paste profile decides how a template is formatted when it is pasted; the paste
 
 **My profiles** lists the profiles you added. **Import…** installs a `.ttmprofile` file, your own or an official one; opening a `.ttmprofile` file in File Explorer does the same. The file is checked before anything is installed; if it is refused, the page says why. If the same profile is already installed, the version decides: a newer one replaces it, the same one is left as it is, an older one is installed only after you confirm. The same version with other content asks whether to keep yours, replace it, or import the file as a copy with a new id. If the file carries tests, they run after the import and the page shows the result.
 
+**Export starter profile…** saves a profile to start your own from: every setting with an example and a comment on what it does, and one test. Import it, choose **Edit**, change what your target needs and choose **Reload**.
+
 **Edit** opens a profile's file in the app Windows uses for `.json` files; after saving it, choose **Reload** to use the changes. **Remove** deletes a profile of your own; templates that use it paste their fallback format until it is installed again. A profile that doesn't load is listed with the reason, and can be edited or removed.
 
 ### Integrations

@@ -91,7 +91,7 @@
     <value>Settings ▸ Paste profiles</value>
   </data>
   <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
-    <value>Paste profiles decide how a template is formatted when it is pasted. The official ones come with the app; profiles of your own, for example from a colleague, are imported as .ttmprofile files. Any profile can be exported to pass it on.</value>
+    <value>Paste profiles decide how a template is formatted when it is pasted. The official ones come with the app; profiles of your own, for example from a colleague, are imported as .ttmprofile files. Any profile can be exported to pass it on; Export starter profile gives you one to build your own from.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Settings ▸ Integrations</value>

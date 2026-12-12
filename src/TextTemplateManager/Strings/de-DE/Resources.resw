@@ -2021,8 +2021,11 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
     <value>Neu laden</value>
   </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Startprofil exportieren…</value>
+  </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Nach dem Bearbeiten der Datei eines Profils „Neu laden“ wählen, damit die Änderungen gelten.</value>
+    <value>Für ein eigenes Profil das Startprofil exportieren, importieren und „Bearbeiten“ wählen. Nach dem Bearbeiten der Datei eines Profils „Neu laden“ wählen, damit die Änderungen gelten.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Offizielle Profile</value>

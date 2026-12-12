@@ -104,6 +104,7 @@ class SettingsView <<UserControl>> {
 class GeneralSettingsPage
 class PasteProfilesSettingsPage {
   Import / Export / Edit / Remove / Reload
+  Export starter profile
   OnNavigatedTo(PasteProfileImportRequest)
 }
 class IntegrationsSettingsPage

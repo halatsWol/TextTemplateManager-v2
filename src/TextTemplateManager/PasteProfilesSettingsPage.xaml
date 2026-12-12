@@ -49,6 +49,7 @@
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button x:Name="ImportButton" x:Uid="PasteProfilesPage_ImportButton" Click="Import_Click" Style="{StaticResource AccentButtonStyle}"/>
                 <Button x:Name="ReloadButton" x:Uid="PasteProfilesPage_ReloadButton" Click="Reload_Click"/>
+                <Button x:Name="StarterButton" x:Uid="PasteProfilesPage_StarterButton" Click="ExportStarter_Click"/>
                 <ProgressRing x:Name="BusyRing" Width="20" Height="20" IsActive="False" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 <TextBlock x:Name="BusyText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            AutomationProperties.LiveSetting="Polite"/>

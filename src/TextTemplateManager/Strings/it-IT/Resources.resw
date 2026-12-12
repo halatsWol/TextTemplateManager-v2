@@ -2021,8 +2021,11 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
     <value>Ricarica</value>
   </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Esporta profilo iniziale…</value>
+  </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Dopo aver modificato il file di un profilo, scegli Ricarica per usare le modifiche.</value>
+    <value>Per creare un profilo tuo, esporta il profilo iniziale, importalo e scegli Modifica. Dopo aver modificato il file di un profilo, scegli Ricarica per usare le modifiche.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Profili ufficiali</value>

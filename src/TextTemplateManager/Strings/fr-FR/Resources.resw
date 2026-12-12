@@ -2021,8 +2021,11 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
     <value>Recharger</value>
   </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Exporter le profil de départ…</value>
+  </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Après avoir modifié le fichier d'un profil, choisissez Recharger pour appliquer les modifications.</value>
+    <value>Pour créer votre propre profil, exportez le profil de départ, importez-le et choisissez Modifier. Après avoir modifié le fichier d'un profil, choisissez Recharger pour appliquer les modifications.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Profils officiels</value>

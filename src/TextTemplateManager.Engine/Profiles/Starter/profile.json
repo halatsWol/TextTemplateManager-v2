@@ -1,0 +1,105 @@
+// A starting point for your own paste profile: plain text with Markdown-like marks.
+// Change what your target needs and delete the rest. Comments like this one are allowed.
+// Editors that read "$schema" check the file and suggest every key as you type.
+// tests/example.html is pasted as tests/example.expected.txt; an import runs it, so keep both in step.
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+
+  // Your own prefix and a name, lowercase a-z, 0-9 and -, joined by a dot. The prefix marflow is reserved.
+  "id": "my.starter",
+  "kind": "single",
+  // Shown in the paste menus, with "(custom)" after it. Never "Auto".
+  "name": "Starter",
+  "description": "Plain text with Markdown-like marks, a start for your own profile.",
+  // The systems whose editors this is for, by their official names, for example ["Example Wiki"].
+  "targets": [],
+  // Raise it with every change you pass on: an import tells newer from older by it.
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  // Pasted instead on a PC that doesn't have this profile: marflow.plaintext, marflow.markdown, marflow.rtf or marflow.html.
+  "fallback": "marflow.markdown",
+
+  "output": {
+    // The clipboard format it fills: text, html or rtf.
+    "slot": "text",
+    // rules writes every element through the templates below. html changes the built-in HTML writer;
+    // builtin:plaintext, builtin:markdown, builtin:rtf and builtin:html are the core converters with "options".
+    "engine": "rules",
+
+    // A template per block element. {content} is the converted inside; an element without a template keeps only it.
+    // A line break before and after each block leaves one blank line between blocks once blankLines merges them.
+    "blocks": {
+      "p": "\n{content}\n",
+      // An empty paragraph; without this key it is an empty "p".
+      "p:empty": "\n",
+      // {level} is 1 to 6, {hashes} as many # signs.
+      "h": "\n{hashes} {content}\n",
+      // {indent} is two spaces per nesting level, {n} the item's number.
+      "li:ul": "{indent}- {content}\n",
+      "li:ol": "{indent}{n}. {content}\n",
+      "blockquote": "\n{content}\n",
+      // Written at the start of every line inside the quote.
+      "blockquote:line": "> ",
+      "pre": "\n```\n{content}\n```\n",
+      "table": "\n{content}\n",
+      "tr": "|{content}\n",
+      "td": " {content} |",
+      "th": " **{content}** |",
+      "hr": "\n---\n",
+      "br": "\n",
+      // A panel from the editor. {type} is info, note, success, warning or error, {emoji} its symbol.
+      "panel": "\n{emoji} {type}{content}\n",
+      // Written at the start of every line inside the panel.
+      "panel:line": "    "
+    },
+
+    // A template per inline mark. {content} is the marked text.
+    "inline": {
+      "strong": "**{content}**",
+      "em": "*{content}*",
+      "u": "{content}",
+      "s": "~~{content}~~",
+      "code": "`{content}`",
+      // {href} is the link target.
+      "a": "[{content}]({href})",
+      // {color} is the colour as #rrggbb.
+      "color": "{content}",
+      "background": "{content}"
+    },
+
+    // Text from the template is written as it is; only text from the template's content is escaped.
+    "escapes": {
+      // A built-in set to start from: none, markdown, html, xml or rtf.
+      "extends": "markdown",
+      // Rules of that set to drop, by their match ("1." for the numbered-list rule).
+      "remove": ["<"],
+      // Own rules per place: text, url (in {href}), attribute (in {color}) and code (in code and pre).
+      // The longest match wins; atLineStart only matches at the start of a line.
+      "text": [
+        { "match": "(c)", "replace": "©" },
+        { "match": "=", "replace": "\\=", "atLineStart": true }
+      ],
+      "url": [
+        { "match": "\"", "replace": "%22" }
+      ],
+      "attribute": [],
+      "code": [
+        { "match": "\t", "replace": "    " }
+      ],
+      // Characters by their code point: {char} is the character, {dec} and {hex} its number.
+      "codepoints": [
+        { "range": "U+2192-U+2192", "format": "->" }
+      ]
+    },
+
+    // keep or merge: merge turns runs of blank lines into one.
+    "blankLines": "merge",
+    // Written before and after the whole output.
+    "header": "",
+    "footer": ""
+
+    // Only these colours reach {color}: each one becomes the nearest of "palette", none when a "neutral" one is nearer.
+    // ,"textColors": { "palette": ["#bf2600", "#006644"], "neutral": ["#000000"] }
+  }
+}

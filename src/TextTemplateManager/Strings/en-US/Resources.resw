@@ -2021,8 +2021,11 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
     <value>Reload</value>
   </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Export starter profile…</value>
+  </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>After editing a profile's file, choose Reload to use the changes.</value>
+    <value>To start your own profile, export the starter profile, import it and choose Edit. After editing a profile's file, choose Reload to use the changes.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Official profiles</value>

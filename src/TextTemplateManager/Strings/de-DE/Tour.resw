@@ -91,7 +91,7 @@
     <value>Einstellungen ▸ Einfügeprofile</value>
   </data>
   <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
-    <value>Einfügeprofile legen fest, wie eine Vorlage beim Einfügen formatiert wird. Die offiziellen kommen mit der App; eigene Profile, zum Beispiel von einem Kollegen, importierst du als .ttmprofile-Dateien. Jedes Profil lässt sich exportieren, um es weiterzugeben.</value>
+    <value>Einfügeprofile legen fest, wie eine Vorlage beim Einfügen formatiert wird. Die offiziellen kommen mit der App; eigene Profile, zum Beispiel von einem Kollegen, importierst du als .ttmprofile-Dateien. Jedes Profil lässt sich exportieren, um es weiterzugeben; „Startprofil exportieren“ liefert eine Vorlage für ein eigenes.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Einstellungen ▸ Integrationen</value>

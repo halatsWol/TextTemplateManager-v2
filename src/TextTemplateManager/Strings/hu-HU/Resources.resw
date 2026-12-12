@@ -2024,8 +2024,11 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
     <value>Újratöltés</value>
   </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Kezdőprofil exportálása…</value>
+  </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Egy profil fájljának szerkesztése után válaszd az Újratöltés lehetőséget, hogy a módosítások érvénybe lépjenek.</value>
+    <value>Saját profilhoz exportáld a kezdőprofilt, importáld, majd válaszd a Szerkesztés lehetőséget. Egy profil fájljának szerkesztése után válaszd az Újratöltés lehetőséget, hogy a módosítások érvénybe lépjenek.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Hivatalos profilok</value>
