@@ -20,7 +20,7 @@ namespace TextTemplateManager;
 public sealed record PasteProfileImportRequest(string Path);
 
 /// <summary>A profile in Settings ▸ Paste profiles: an installed one, or one that doesn't load with the reason.</summary>
-public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport)
+public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport, bool canDuplicate = false)
 {
     public string Id { get; } = id;
     public string Name { get; } = name;
@@ -29,10 +29,13 @@ public sealed class PasteProfileRow(string id, string name, string detail, bool 
 
     public Visibility ExportVisibility { get; } = canExport ? Visibility.Visible : Visibility.Collapsed;
     public Visibility CustomVisibility => Custom ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility DuplicateVisibility { get; } = canDuplicate ? Visibility.Visible : Visibility.Collapsed;
 
+    public string DuplicateText => Loc.Get("PasteProfiles_DuplicateButton");
     public string ExportText => Loc.Get("PasteProfiles_ExportButton");
     public string EditText => Loc.Get("PasteProfiles_EditButton");
     public string RemoveText => Loc.Get("PasteProfiles_RemoveButton");
+    public string DuplicateName => Loc.Format("PasteProfiles_DuplicateName", Name);
     public string ExportName => Loc.Format("PasteProfiles_ExportName", Name);
     public string EditName => Loc.Format("PasteProfiles_EditName", Name);
     public string RemoveName => Loc.Format("PasteProfiles_RemoveName", Name);
@@ -74,7 +77,18 @@ public sealed partial class PasteProfilesSettingsPage : Page
     {
         string detail = Loc.Format("PasteProfiles_RowDetail", p.Id, p.Version);
         if (p.Targets.Count > 0) detail += "\n" + Loc.Format("PasteProfiles_RowTargets", string.Join(", ", p.Targets));
-        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true);
+        if (custom && p.BasedOn is { } basis) detail += "\n" + BasedOn(set, basis);
+        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: !custom);
+    }
+
+    // Only a note: a copy never follows its original.
+    private static string BasedOn(ProfileSet set, ProfileBasis basis)
+    {
+        var original = set.All.FirstOrDefault(o => o.Id == basis.Id && !set.IsCustom(o.Id));
+        string name = original is null ? basis.Id : PasteOptions.Name(set, basis.Id);
+        return original is not null && original.Version > basis.Version
+            ? Loc.Format("PasteProfiles_RowBasedOnNewer", name, basis.Version, original.Version)
+            : Loc.Format("PasteProfiles_RowBasedOn", name, basis.Version);
     }
 
     private static PasteProfileRow Broken(ProfileLoadResult result, bool custom) =>
@@ -133,7 +147,7 @@ public sealed partial class PasteProfilesSettingsPage : Page
             case ImportAction.Conflict:
                 var answer = await AskAsync(Loc.Format("PasteProfiles_ConflictTitle", profile.Name, profile.Version), Loc.Get("PasteProfiles_ConflictText"),
                     Loc.Get("PasteProfiles_ReplaceButton"), Loc.Get("PasteProfiles_CopyButton"), Loc.Get("PasteProfiles_KeepButton"));
-                if (answer == ContentDialogResult.Secondary && await AskIdAsync(FreeId(profile.Id, installed)) is { } id) newId = id;
+                if (answer == ContentDialogResult.Secondary && await AskIdAsync(FreeId(profile.Id, installed), Loc.Get("PasteProfiles_CopyImportButton")) is { } id) newId = id;
                 else if (answer != ContentDialogResult.Primary) return;
                 break;
         }
@@ -166,6 +180,32 @@ public sealed partial class PasteProfilesSettingsPage : Page
         else ShowInfo(InfoBarSeverity.Warning, Loc.Format("PasteProfiles_ImportedTestsFailed", result.Profile!.Name, result.Profile.Version, string.Join("\n", tests)));
     }
 
+    private async void Duplicate_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PasteProfileRow row || _library is not { } library || PackageOf(row) is not { } package) return;
+        var installed = PasteService.Profiles;
+        // marflow.html-atlassian -> my.html-atlassian, a composite keeps its composite part.
+        string suggested = "my" + row.Id[row.Id.IndexOf('.')..];
+        if (installed.Contains(suggested) || library.Custom.Load(suggested) is not null) suggested = FreeId(suggested, installed);
+        if (await AskIdAsync(suggested, Loc.Get("PasteProfiles_DuplicateConfirm"), Loc.Get("PasteProfiles_DuplicateText")) is not { } id) return;
+
+        ProfileLoadResult result;
+        try
+        {
+            Busy(Loc.Format("PasteProfiles_Installing", row.Name));
+            result = await Task.Run(() => library.Importer.Duplicate(package, id, installed));
+            if (result.Success)
+            {
+                Busy(Loc.Get("PasteProfiles_Loading"));
+                await PasteService.ReloadProfilesAsync();
+                BuildRows();
+            }
+        }
+        finally { Busy(null); }
+        if (result.Success) ShowInfo(InfoBarSeverity.Success, Loc.Format("PasteProfiles_Duplicated", row.Name, id));
+        else ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_DuplicateFailed", row.Name, string.Join("; ", result.Errors)));
+    }
+
     // The id with -2, -3 ... until it isn't taken.
     private string FreeId(string id, ProfileSet installed)
     {
@@ -176,19 +216,19 @@ public sealed partial class PasteProfilesSettingsPage : Page
         }
     }
 
-    private async Task<string?> AskIdAsync(string suggested)
+    private async Task<string?> AskIdAsync(string suggested, string primary, string? note = null)
     {
         var box = new TextBox { Text = suggested };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(box, Loc.Get("PasteProfiles_CopyTitle"));
+        var content = new StackPanel { Spacing = 8 };
+        if (note != null) content.Children.Add(new TextBlock { Text = note, TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(new TextBlock { Text = Loc.Get("PasteProfiles_CopyText"), TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(box);
         var dialog = new ContentDialog
         {
             Title = Loc.Get("PasteProfiles_CopyTitle"),
-            Content = new StackPanel
-            {
-                Spacing = 8,
-                Children = { new TextBlock { Text = Loc.Get("PasteProfiles_CopyText"), TextWrapping = TextWrapping.Wrap }, box },
-            },
-            PrimaryButtonText = Loc.Get("PasteProfiles_CopyImportButton"),
+            Content = content,
+            PrimaryButtonText = primary,
             CloseButtonText = Loc.Get("Common_CancelButton"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = XamlRoot,

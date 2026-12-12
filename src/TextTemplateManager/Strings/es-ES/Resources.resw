@@ -2045,6 +2045,30 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_ExportName" xml:space="preserve">
     <value>Exportar {0}</value>
   </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplicar…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Duplicar {0} como perfil propio</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>La copia es un perfil propio que puedes editar. Las actualizaciones del original no la cambian; la lista indica cuando hay una versión más reciente del original.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplicar</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>{0} se copió como {1}. Elige Editar para cambiarlo.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>No se pudo duplicar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Basado en {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Basado en {0} {1}; la versión {2} del original está disponible</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Editar {0}</value>
   </data>

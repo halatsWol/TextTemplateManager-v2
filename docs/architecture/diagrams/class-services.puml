@@ -346,6 +346,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +LoadOfficial(trust, appVersion)
     +LoadCustom(appVersion)  (unsigned, no marflow id)
     +WithId(id)  (copy, file text kept)
+    +AsCustomCopy(id, basis, fallback)  (unsigned)
     +CheckContent(id)
   }
   class ProfileTrust {
@@ -368,6 +369,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class ProfileImporter {
     +Check(file, installed) : ImportPlan
     +Apply(plan, installed, newId)
+    +Duplicate(original, newId, installed)  (basedOn)
   }
   ProfileImporter ..> OfficialProfileStore : signed
   ProfileImporter ..> CustomProfileStore : unsigned

@@ -160,6 +160,55 @@ public sealed class ProfileImporterTests : IDisposable
     }
 
     [Fact]
+    public void Duplicate_as_custom_drops_the_signature_and_records_the_original()
+    {
+        string json = "// mine\n" + OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian);
+        var signed = Main.Package(json, ("tests/a.html", "<p>x</p>"), ("tests/a.expected.html", "<p>x</p>"));
+        var result = importer.Duplicate(signed, "my.atlassian", Installed);
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+
+        var copy = custom.Package("my.atlassian")!;
+        Assert.Equal(["profile.json", "tests/a.expected.html", "tests/a.html"], copy.Files.Keys.Order(StringComparer.Ordinal));
+        Assert.StartsWith("// mine\n", Encoding.UTF8.GetString(copy.Files["profile.json"]));
+        var profile = custom.Load("my.atlassian")!.Profile!;
+        Assert.Equal(new ProfileBasis(ProfileIds.HtmlAtlassian, new SemVersion(1, 0, 0)), profile.BasedOn);
+        Assert.Equal(ProfileIds.Html, profile.Fallback);
+        Assert.Empty(copy.RunTests(profile, Installed));
+        Assert.Empty(official.LoadAll().Profiles);
+    }
+
+    [Fact]
+    public void A_core_profiles_copy_falls_back_to_the_original()
+    {
+        var result = importer.Duplicate(Main.Package(CoreProfiles.BundledJson(ProfileIds.Markdown)), "my.markdown", Installed);
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+        Assert.Equal(ProfileIds.Markdown, result.Profile!.Fallback);
+        Assert.Equal(ProfileIds.Markdown, result.Profile.BasedOn!.Id);
+    }
+
+    [Theory]
+    [InlineData("my.taken", ProfileErrorCode.IdTaken)]
+    [InlineData("marflow.html", ProfileErrorCode.IdTaken)]
+    [InlineData("marflow.mine", ProfileErrorCode.ReservedId)]
+    [InlineData("my.composite.mine", ProfileErrorCode.InvalidId)]
+    [InlineData("My.Mine", ProfileErrorCode.InvalidId)]
+    public void Duplicate_refuses_a_taken_reserved_or_wrong_id(string id, ProfileErrorCode code)
+    {
+        Assert.True(Import(Custom(Edit(Xurrent, j => j["id"] = "my.taken"))).Success);
+        var result = importer.Duplicate(Main.Package(OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian)), id, Installed);
+        Assert.Equal(code, Assert.Single(result.Errors).Code);
+        Assert.Equal(["my.taken"], custom.LoadAll().Profiles.Select(p => p.Id));
+    }
+
+    [Fact]
+    public void Only_a_signed_profile_is_duplicated()
+    {
+        var result = importer.Duplicate(Custom(Xurrent), "my.copy", Installed);
+        Assert.Equal(ProfileErrorCode.NotSigned, Assert.Single(result.Errors).Code);
+        Assert.Empty(custom.LoadAll().Profiles);
+    }
+
+    [Fact]
     public void A_revoked_official_version_is_refused()
     {
         var revoked = new ProfileImporter(official, custom, Trust.Revoke("main", [], [new RevokedVersion(ProfileIds.HtmlAtlassian, new SemVersion(1, 0, 0))]));

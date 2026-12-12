@@ -74,6 +74,20 @@ public sealed class ProfileImporter(OfficialProfileStore official, CustomProfile
         return custom.Install(package.WithId(newId));
     }
 
+    /// <summary>Installs an official profile (signed, installed or bundled) as a custom one under <paramref name="newId"/>,
+    /// which mustn't be taken and must match its kind. The copy records the original's id and version in basedOn; a
+    /// core profile's copy falls back to the original.</summary>
+    public ProfileLoadResult Duplicate(ProfilePackage original, string newId, ProfileSet installed)
+    {
+        var source = original.LoadOfficial(trust, appVersion);
+        if (source.Profile is not { } profile) return source;
+        if (installed.Contains(newId) || custom.Load(newId) is not null) return new(null, newId, [new ProfileError(ProfileErrorCode.IdTaken, "id", newId)]);
+        if (!ProfileIds.IsWellFormed(newId) || ProfileIds.LooksComposite(newId) != (profile.Kind == ProfileKind.Composite))
+            return new(null, newId, [new ProfileError(ProfileErrorCode.InvalidId, "id", newId)]);
+        string? fallback = profile.Fallback is null ? profile.Id : null;
+        return custom.Install(original.AsCustomCopy(newId, new ProfileBasis(profile.Id, profile.Version), fallback));
+    }
+
     // A part must produce its slot's format: a composite's parts that are installed are checked at its import, a part
     // installed later against the composites using it.
     private static ProfileError? PartProblem(PasteProfile profile, ProfileSet installed)

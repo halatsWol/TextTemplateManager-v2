@@ -91,7 +91,7 @@
     <value>Impostazioni ▸ Profili Incolla</value>
   </data>
   <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
-    <value>I profili Incolla stabiliscono come viene formattato un modello quando viene incollato. Quelli ufficiali sono inclusi nell'app; i profili personali, ad esempio di un collega, si importano come file .ttmprofile. Qualsiasi profilo può essere esportato per passarlo ad altri; Esporta profilo iniziale te ne dà uno da cui creare il tuo.</value>
+    <value>I profili Incolla stabiliscono come viene formattato un modello quando viene incollato. Quelli ufficiali sono inclusi nell'app; i profili personali, ad esempio di un collega, si importano come file .ttmprofile. Qualsiasi profilo può essere esportato per passarlo ad altri, e uno ufficiale duplicato per modificarlo; Esporta profilo iniziale te ne dà uno da cui creare il tuo.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Impostazioni ▸ Integrazioni</value>

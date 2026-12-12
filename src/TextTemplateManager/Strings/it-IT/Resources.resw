@@ -2045,6 +2045,30 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfiles_ExportName" xml:space="preserve">
     <value>Esporta {0}</value>
   </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplica…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Duplica {0} come profilo personale</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>La copia è un profilo personale che puoi modificare. Gli aggiornamenti dell'originale non la cambiano; l'elenco indica quando è disponibile una versione più recente dell'originale.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplica</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>{0} è stato copiato come {1}. Scegli Modifica per cambiarlo.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>Impossibile duplicare {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Basato su {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Basato su {0} {1}; è disponibile la versione {2} dell'originale</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Modifica {0}</value>
   </data>

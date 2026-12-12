@@ -265,4 +265,35 @@ public class ProfilePackageTests
         Assert.Empty(Check(OfficialComposite, json));
         Assert.Contains("marflow.other: not bundled", Assert.Single(Check(OfficialComposite, json, ("tests/a.html", "<p>x</p>"), ("tests/a.expected.txt", "x"))));
     }
+
+    [Fact]
+    public void A_custom_copy_changes_profile_json_in_place()
+    {
+        // basedOn replaced where it is, fallback added after the last value and before the closing comment.
+        string json = """
+            {
+              "id": "marflow.x", // the id
+              "basedOn": { "id": "marflow.old", "version": "0.1.0" },
+              "output": { "slot": "text" }
+              // trailing note
+            }
+            """;
+        var copy = new ProfilePackage(new Dictionary<string, byte[]>
+        {
+            [ProfilePackage.ProfileFile] = Encoding.UTF8.GetBytes(json),
+            [ProfilePackage.ManifestFile] = [1],
+            [ProfilePackage.SignatureFile] = [2],
+        }).AsCustomCopy("my.x", new ProfileBasis("marflow.x", new SemVersion(1, 2, 3)), "marflow.plaintext");
+
+        Assert.Equal([ProfilePackage.ProfileFile], copy.Files.Keys);
+        Assert.Equal("""
+            {
+              "id": "my.x", // the id
+              "basedOn": { "id": "marflow.x", "version": "1.2.3" },
+              "output": { "slot": "text" },
+              "fallback": "marflow.plaintext"
+              // trailing note
+            }
+            """.ReplaceLineEndings("\n"), Encoding.UTF8.GetString(copy.Files[ProfilePackage.ProfileFile]).ReplaceLineEndings("\n"));
+    }
 }

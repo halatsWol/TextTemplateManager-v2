@@ -2045,6 +2045,30 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_ExportName" xml:space="preserve">
     <value>Export {0}</value>
   </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplicate…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Duplicate {0} as a profile of your own</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>The copy is a profile of your own that you can edit. Updates of the original don't change it; the list shows when a newer version of the original is available.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>Copied {0} as {1}. Choose Edit to change it.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>{0} couldn't be duplicated: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Based on {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Based on {0} {1}; version {2} of the original is available</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Edit {0}</value>
   </data>

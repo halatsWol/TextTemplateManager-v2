@@ -2048,6 +2048,30 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_ExportName" xml:space="preserve">
     <value>{0} exportálása</value>
   </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplikálás…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>A(z) {0} duplikálása saját profilként</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>A másolat egy saját profil, amelyet szerkeszthetsz. Az eredeti frissítései nem változtatják meg; a lista jelzi, ha az eredetinek újabb verziója érhető el.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplikálás</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>A(z) {0} másolata elkészült: {1}. A módosításhoz válaszd a Szerkesztés lehetőséget.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>A(z) {0} duplikálása nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Alapja: {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Alapja: {0} {1}; az eredeti {2} verziója elérhető</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>{0} szerkesztése</value>
   </data>

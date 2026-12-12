@@ -91,7 +91,7 @@
     <value>Configuración ▸ Perfiles de pegado</value>
   </data>
   <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
-    <value>Los perfiles de pegado deciden cómo se da formato a una plantilla al pegarla. Los oficiales vienen con la aplicación; los perfiles propios, por ejemplo de un compañero, se importan como archivos .ttmprofile. Cualquier perfil se puede exportar para compartirlo; Exportar perfil inicial te da uno para crear el tuyo.</value>
+    <value>Los perfiles de pegado deciden cómo se da formato a una plantilla al pegarla. Los oficiales vienen con la aplicación; los perfiles propios, por ejemplo de un compañero, se importan como archivos .ttmprofile. Cualquier perfil se puede exportar para compartirlo, y uno oficial duplicar para cambiarlo; Exportar perfil inicial te da uno para crear el tuyo.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Configuración ▸ Integraciones</value>

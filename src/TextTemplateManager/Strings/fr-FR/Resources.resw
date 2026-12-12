@@ -2045,6 +2045,30 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfiles_ExportName" xml:space="preserve">
     <value>Exporter {0}</value>
   </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Dupliquer…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Dupliquer {0} comme profil personnel</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>La copie est un profil personnel que vous pouvez modifier. Les mises à jour de l'original ne la changent pas ; la liste indique quand une version plus récente de l'original est disponible.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Dupliquer</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>{0} a été copié sous {1}. Choisissez Modifier pour le changer.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>Impossible de dupliquer {0} : {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Basé sur {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Basé sur {0} {1} ; la version {2} de l'original est disponible</value>
+  </data>
   <data name="PasteProfiles_EditName" xml:space="preserve">
     <value>Modifier {0}</value>
   </data>

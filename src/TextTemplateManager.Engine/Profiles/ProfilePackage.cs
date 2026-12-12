@@ -100,21 +100,48 @@ public sealed class ProfilePackage(IReadOnlyDictionary<string, byte[]> files)
 
     /// <summary>A copy whose profile.json has another id, changed in place so the rest of the file (comments, layout)
     /// stays as it was. Only for custom profiles: a signed one would no longer load.</summary>
-    public ProfilePackage WithId(string id)
+    public ProfilePackage WithId(string id) => WithProfileJson(SetField(files[ProfileFile], "id", JsonSerializer.SerializeToUtf8Bytes(id)));
+
+    /// <summary>An official profile as a custom one under <paramref name="id"/>: without its signature, with basedOn
+    /// naming the original, and with <paramref name="fallback"/> when the original has none (a core profile). The
+    /// rest of profile.json and every other file stay as they were.</summary>
+    public ProfilePackage AsCustomCopy(string id, ProfileBasis basis, string? fallback)
     {
-        byte[] json = files[ProfileFile];
+        byte[] json = SetField(files[ProfileFile], "id", JsonSerializer.SerializeToUtf8Bytes(id));
+        string based = $"{{ \"id\": {JsonSerializer.Serialize(basis.Id)}, \"version\": \"{basis.Version}\" }}";
+        json = SetField(json, "basedOn", Encoding.UTF8.GetBytes(based));
+        if (fallback is not null) json = SetField(json, "fallback", JsonSerializer.SerializeToUtf8Bytes(fallback));
+        var copy = WithProfileJson(json).Files.Where(f => f.Key is not (ManifestFile or SignatureFile)).ToDictionary(StringComparer.Ordinal);
+        return new(copy);
+    }
+
+    private ProfilePackage WithProfileJson(byte[] json) => new(new Dictionary<string, byte[]>(files, StringComparer.Ordinal) { [ProfileFile] = json });
+
+    // Replaces a top-level field's value, or adds the field after the last one; comments and layout stay. An added
+    // field goes right after the last value, so it never lands inside a comment that follows it.
+    private static byte[] SetField(byte[] json, string name, byte[] value)
+    {
         int bom = json.AsSpan().StartsWith(Encoding.UTF8.Preamble) ? Encoding.UTF8.Preamble.Length : 0;
         var reader = new Utf8JsonReader(json.AsSpan(bom), new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        int lastValueEnd = -1;
         while (reader.Read())
         {
-            if (reader.CurrentDepth != 1 || reader.TokenType != JsonTokenType.PropertyName || !reader.ValueTextEquals("id")) continue;
-            if (!reader.Read() || reader.TokenType != JsonTokenType.String) break;
-            int start = bom + (int)reader.TokenStartIndex, end = bom + (int)reader.BytesConsumed;
-            byte[] changed = [.. json.AsSpan(0, start), .. JsonSerializer.SerializeToUtf8Bytes(id), .. json.AsSpan(end)];
-            var copy = new Dictionary<string, byte[]>(files, StringComparer.Ordinal) { [ProfileFile] = changed };
-            return new(copy);
+            if (reader.CurrentDepth != 1) continue;
+            if (reader.TokenType == JsonTokenType.PropertyName && reader.ValueTextEquals(name))
+            {
+                if (!reader.Read()) break;
+                int start = bom + (int)reader.TokenStartIndex;
+                if (reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray) reader.Skip();
+                int end = bom + (int)reader.BytesConsumed;
+                return [.. json.AsSpan(0, start), .. value, .. json.AsSpan(end)];
+            }
+            if (reader.TokenType is not (JsonTokenType.PropertyName or JsonTokenType.StartObject or JsonTokenType.StartArray))
+                lastValueEnd = bom + (int)reader.BytesConsumed;
         }
-        throw new InvalidDataException("profile.json has no id");
+        if (lastValueEnd < 0) throw new InvalidDataException("profile.json has no fields");
+        string newline = json.AsSpan().IndexOf("\r\n"u8) >= 0 ? "\r\n" : "\n";
+        byte[] field = [.. Encoding.UTF8.GetBytes($",{newline}  {JsonSerializer.Serialize(name)}: "), .. value];
+        return [.. json.AsSpan(0, lastValueEnd), .. field, .. json.AsSpan(lastValueEnd)];
     }
 
     /// <summary>Loads the package as an official profile: signed by a trusted key, every file as the manifest lists
