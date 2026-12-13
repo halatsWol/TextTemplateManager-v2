@@ -663,6 +663,6 @@ None of this touches the backups in `Documents\TextTemplateManager\Backups` or y
 ## Support
 
 For questions, permission requests, or to report an issue, contact 
-[contact@kmarflow.com](mailto:contact@kmarflow.com), or open the website with **Help ▸ Go to website** ([software.kmarflow.com/TextTemplateManager-v2](https://software.kmarflow.com/TextTemplateManager-v2/)): its **Help & troubleshooting** page answers common questions and has forms for problem reports and feature requests, by e-mail or on GitHub. **Settings ▸ Support** has the same buttons in the app, with the app and Windows version already filled in, and **Export logs…** for the logs to attach.
+[contact@kmarflow.com](mailto:contact@kmarflow.com), or open the website with **Help ▸ Go to website** ([software.kmarflow.com/TextTemplateManager-v2](https://software.kmarflow.com/TextTemplateManager-v2/)): its **Help & troubleshooting** page answers common questions and has forms for problem reports, feature requests and paste profile requests, by e-mail or on GitHub. **Settings ▸ Support** has the problem report and feature request buttons in the app, with the app and Windows version already filled in, and **Export logs…** for the logs to attach.
 
 To report a security vulnerability, please don't open a public issue: write to [contact@kmarflow.com](mailto:contact@kmarflow.com), or, with a GitHub account, open the **Security** tab on the project's GitHub page and choose **Report a vulnerability**. Only the developer sees the report until a fix is out.

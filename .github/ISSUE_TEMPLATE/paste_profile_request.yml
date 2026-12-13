@@ -1,0 +1,49 @@
+name: Paste profile request
+description: A web service or app doesn't take pasted templates well and needs its own paste profile.
+labels: [paste profile]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A paste profile decides how a template is formatted when it is pasted, so that a service's editor keeps the lists, tables, blank lines and panels it can show. Describe where you paste and what goes wrong; the editor's HTML shows what the service expects.
+        Issues are public: use a template without private text, and look through the HTML before you post it.
+  - type: input
+    id: service
+    attributes:
+      label: Service or app
+      description: Its official name, as the vendor writes it.
+      placeholder: "NinjaOne, Jira Cloud, Xurrent"
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Version or edition
+      description: If you know it, for example Cloud or Data Center 9.12, or the version in the app's About window.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong when you paste today?
+      description: "Which paste mode or profile the template uses, what you pasted (list, table, blank lines, panel, link …), and what the editor shows instead. For example: blank lines disappear, a table loses its borders, a panel is pasted as plain text."
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: HTML of the editor
+      description: |
+        For a web service, copy the HTML of the whole editor from your browser:
+        1. Open the editor where you paste, for example a new comment or note, and paste the template from above into it.
+        2. Right-click into the editor and choose **Inspect**.
+        3. In the panel that opens, click your way up from the highlighted element to the one that holds the whole editor, toolbar included; the page highlights it while you point at it.
+        4. Right-click that element and choose **Copy ▸ Copy outerHTML** (Firefox: **Copy ▸ Outer HTML**), then paste it here.
+
+        It contains what is on the page around the editor; remove names, addresses and other private text. For a Windows app, write "Windows app" here.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: The pasted template in the editor, and how it looks after saving. Drag them in here.
