@@ -1,6 +1,6 @@
 # Official paste profiles
 
-The official paste profiles of [TextTemplateManager](https://github.com/halatsWol/TextTemplateManager-v2), one folder per id. `profiles/` is where they are edited, `signed/` holds the versions built and signed from it, which the app uses. This branch shares no history with the app's code.
+The official paste profiles of [TextTemplateManager](https://github.com/halatsWol/TextTemplateManager-v2), one folder per id. `profiles/` is where they are edited, `signed/` holds the versions built and signed from it, which the app uses, and `catalog/` the signed list the app checks for updates. This branch shares no history with the app's code.
 
 ## Changing a profile
 
@@ -19,7 +19,7 @@ The official paste profiles of [TextTemplateManager](https://github.com/halatsWo
    ```
 
 3. Push. **Sign profiles** works out the versions, builds the named profiles and checks them with the app's engine; one failure stops the whole push.
-4. Read the run's summary and the commits it links, then approve it under **Review deployments**. The workflow signs the profiles and commits them to `signed/`.
+4. Read the run's summary and the commits it links, then approve it under **Review deployments**. The workflow signs the profiles, commits them to `signed/` and the new catalog to `catalog/`, and starts the app's **Website** workflow, which puts the catalog online.
 
 Approve only commits you know: the approval is what makes a profile official.
 
@@ -30,14 +30,35 @@ Approve only commits you know: the approval is what makes a profile official.
 | `patch-update:` | 1.2.3 to 1.2.4 |
 | `minor-update:` | 1.2.3 to 1.3.0 |
 | `major-update:` | 1.2.3 to 2.0.0 |
-| `delete:` | removes the profile from `profiles/` and `signed/`; added again later, it starts at the next major version |
+| `delete:` | removes the profile from `profiles/`, `signed/` and the catalog; added again later, it starts at the next major version |
 
 - Each command has its own line, all of them can be in one commit, and a profile is named only once.
+- The comments are the release notes of the versions the commit makes, shown in the app (always for a major update). Write them for users.
 - Commands and comments are both optional. Without commands nothing is built or signed; the changes wait in `profiles/` until a later commit names the profile.
 - A profile that isn't named stays as it is in `signed/`, changed or not.
 - The commands of all commits in a push count, the newest one for a profile. A failed push has built nothing: fix it and push a commit with the commands again (`git commit --allow-empty` if there is nothing to fix in the files).
 - `pwsh -File Sign-Profiles.ps1 -Check` shows the result before the push.
 - Tests go in `profiles/<id>/tests/`: `NAME.html` is the template, `NAME.expected.html` (`.txt` or `.rtf` for a profile that fills that slot) what the profile must make of it.
+
+## Catalog
+
+`catalog/` is served at `https://software.kmarflow.com/TextTemplateManager-v2/profiles/`. The app loads it when the update check is on or on **Check now**.
+
+- `catalog.json` lists every profile in `signed/` with all versions signed since, newest first, each with its `formatVersion`, `minAppVersion`, size, SHA-256 and release notes; `catalog.signature.json` signs its exact bytes.
+- `<id>/<version>.ttmprofile` is the download of each version, made once when it is signed and never changed again: apps check it by the SHA-256 listed.
+- `Sign-Profiles.ps1` keeps it up to date; never edit it by hand. A push whose catalog doesn't match `signed/` and `revoked.json` gets it signed again, also without commands.
+
+### Revoking
+
+`revoked.json` holds the revocations still in force; the catalog carries them all.
+
+```json
+{ "versions": [ { "id": "marflow.html", "version": "1.2.0" } ], "keys": [ "main-2026" ] }
+```
+
+- A revoked version is removed from the catalog. Apps no longer install it; one that is installed stays in use.
+- A revoked key fails everything it signed, installed or not, and the catalog drops those versions. Only the backup key may revoke a key: sign on this PC with `Sign-Profiles.ps1 -KeyFile <backup .pfx>` and push the result. Then sign everything again with a new main key (see below).
+- Never take a revocation out again while apps may still have it.
 
 ## Keys
 

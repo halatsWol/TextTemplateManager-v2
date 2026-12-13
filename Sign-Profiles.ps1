@@ -1,7 +1,9 @@
 #Requires -Version 7.4
 # Builds the profiles named in the commit messages: copies profiles/ID to signed/ID with its new version and adds
 # manifest.json (id, version, SHA-256 of every file) and signature.json (over the manifest's exact bytes). Profiles that
-# aren't named stay as they are in signed/. One problem stops it before anything is written.
+# aren't named stay as they are in signed/. Then it brings catalog/ up to date, the list the app checks for updates
+# (served under /profiles/ of the website): a .ttmprofile of every version signed since, catalog.json and
+# catalog.signature.json. One problem stops it before anything is written.
 #
 # Commit message: title, commands, comments, with an empty line between them. Without commands nothing is built.
 # One command per line, each with one or more ids separated by commas:
@@ -10,7 +12,11 @@
 #   patch-update: ID    1.2.3 -> 1.2.4
 #   minor-update: ID    1.2.3 -> 1.3.0
 #   major-update: ID    1.2.3 -> 2.0.0
-#   delete: ID          removes it from profiles/ and signed/
+#   delete: ID          removes it from profiles/, signed/ and catalog/
+#
+# The comments become the release notes of the versions the commands make. Revocations still in force are in
+# revoked.json: { "versions": [ { "id": ID, "version": V } ], "keys": [ KEYID ] }. A changed revoked.json, or a catalog
+# that doesn't match signed/, is signed without commands too; revoking a key needs the backup key (-KeyFile).
 #
 #   -Since      the commands of the commits after this one count (default: what isn't pushed yet); if it doesn't exist,
 #               those of the last commit
@@ -23,11 +29,14 @@
 param([string]$Since = '@{upstream}', [switch]$ResignAll, [switch]$Check, [string]$BuildTo, [string]$KeyFile, [securestring]$Password)
 
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Import-Module "$PSScriptRoot/ProfileKeys.psm1" -Force
 
 $utf8 = [Text.UTF8Encoding]::new($false)
 $public = Get-Content "$PSScriptRoot/keys.json" -Raw | ConvertFrom-Json -AsHashtable
 $verbs = 'add', 'test', 'patch-update', 'minor-update', 'major-update', 'delete'
+$catalogDir = "$PSScriptRoot/catalog"
+$catalogUrl = 'https://software.kmarflow.com/TextTemplateManager-v2/profiles/'
 
 function Test-Signature([byte[]]$Data, [string]$KeyId, [byte[]]$Signature) {
     if (-not $public.ContainsKey($KeyId)) { return $false }
@@ -49,6 +58,7 @@ function Get-Messages {
 # The commands of one message: its second paragraph, if that has any.
 function Get-Commands([string]$Message) {
     $paragraphs = @($Message.Trim() -split '\n\s*\n')
+    $notes = ($paragraphs | Select-Object -Skip 2) -join "`n`n"
     for ($i = 0; $i -lt $paragraphs.Count; $i++) {
         $lines = @($paragraphs[$i] -split '\n' | ForEach-Object Trim)
         if ($i -ne 1) {
@@ -64,7 +74,7 @@ function Get-Commands([string]$Message) {
             if ($null -eq $ids -or $verb -cnotin $verbs) { throw "Commit message: '$line' is not a command. Use $($verbs -join ', '), and an empty line before comments." }
             foreach ($id in $ids -split '[,\s]+' | Where-Object { $_ }) {
                 if ($id -cnotmatch '\Amarflow(\.[a-z0-9-]+)+\z') { throw "Commit message: '$id' is not a marflow id." }
-                [pscustomobject]@{ Verb = $verb; Id = $id }
+                [pscustomobject]@{ Verb = $verb; Id = $id; Notes = $notes ? $notes : $null }
             }
         }
         $twice = $commands | Group-Object Id | Where-Object Count -GT 1 | Select-Object -First 1
@@ -149,9 +159,128 @@ function Write-Files([string]$Folder, $Files) {
     }
 }
 
+function Read-Folder([string]$Folder) {
+    $files = [Collections.Generic.SortedDictionary[string, byte[]]]::new([StringComparer]::Ordinal)
+    foreach ($file in [IO.Directory]::GetFiles($Folder, '*', 'AllDirectories')) { $files[[IO.Path]::GetRelativePath($Folder, $file).Replace('\', '/')] = [IO.File]::ReadAllBytes($file) }
+    , $files
+}
+
+# The .ttmprofile of a signed folder, files in path order with a fixed time.
+function Get-Package($Files) {
+    $stream = [IO.MemoryStream]::new()
+    $zip = [IO.Compression.ZipArchive]::new($stream, 'Create', $true)
+    foreach ($path in $Files.Keys) {
+        $entry = $zip.CreateEntry($path, 'Optimal')
+        $entry.LastWriteTime = [DateTimeOffset]::new(1980, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+        $output = $entry.Open()
+        try { $output.Write($Files[$path], 0, $Files[$path].Length) } finally { $output.Dispose() }
+    }
+    $zip.Dispose()
+    , $stream.ToArray()
+}
+
+function Read-Package([byte[]]$Zip) {
+    $archive = [IO.Compression.ZipArchive]::new([IO.MemoryStream]::new($Zip), 'Read')
+    try {
+        $text = foreach ($name in 'profile.json', 'signature.json') {
+            $reader = [IO.StreamReader]::new($archive.GetEntry($name).Open(), $utf8)
+            try { $reader.ReadToEnd().TrimStart([char]0xFEFF) } finally { $reader.Dispose() }
+        }
+        @{ Profile = $text[0] | ConvertFrom-Json -AsHashtable; KeyId = ($text[1] | ConvertFrom-Json -AsHashtable)['keyId'] }
+    }
+    finally { $archive.Dispose() }
+}
+
+function Read-Catalog {
+    $path = "$catalogDir/catalog.json"
+    if (-not (Test-Path $path)) { return $null }
+    $text = [IO.File]::ReadAllText($path)
+    @{ Text = $text; Fields = $text | ConvertFrom-Json -AsHashtable; Published = [regex]::Match($text, '(?<="published"\s*:\s*")[^"]*').Value }
+}
+
+function Get-Revocations {
+    $file = "$PSScriptRoot/revoked.json"
+    $fields = (Test-Path $file) ? ([IO.File]::ReadAllText($file) | ConvertFrom-Json -AsHashtable) : @{}
+    $versions = @($fields['versions'] | Where-Object { $_ } | ForEach-Object { [ordered]@{ id = $_['id']; version = $_['version'] } })
+    foreach ($v in $versions) { if ($v.id -cnotmatch '\Amarflow(\.[a-z0-9-]+)+\z' -or $v.version -cnotmatch '\A\d+\.\d+\.\d+\z') { throw "revoked.json: '$($v.id) $($v.version)' is not an id and a version." } }
+    $keys = @($fields['keys'] | Where-Object { $_ })
+    $catalog = Read-Catalog
+    $old = $catalog ? $catalog.Fields : $null
+    @{ Versions = $versions; Keys = $keys; NewKeys = @($keys | Where-Object { $_ -cnotin @($old ? $old['keys']['revoked'] : @()) }) }
+}
+
+# catalog/ as signed/ and revoked.json make it: every version signed so far that isn't revoked, newest first. A
+# .ttmprofile is made once, for the version in signed/, and never again: apps check it by the SHA-256 listed.
+function Get-Catalog {
+    $revocations = Get-Revocations
+    $old = Read-Catalog
+    $oldNotes = @{}
+    foreach ($p in @($old ? $old.Fields['profiles'] : @())) { foreach ($v in $p['versions']) { $oldNotes["$($p['id'])/$($v['version'])"] = $v['releaseNotes'] } }
+
+    $write = [ordered]@{}
+    $remove = [Collections.Generic.List[string]]::new()
+    $ids = @(Get-ChildItem "$PSScriptRoot/signed" -Directory -ErrorAction Ignore | ForEach-Object Name | Sort-Object)
+    Get-ChildItem $catalogDir -Directory -ErrorAction Ignore | Where-Object Name -CNotIn $ids | ForEach-Object { $remove.Add($_.Name) }
+
+    $profiles = foreach ($id in $ids) {
+        $files = Read-Folder "$PSScriptRoot/signed/$id"
+        $current = ($utf8.GetString($files['manifest.json']) | ConvertFrom-Json -AsHashtable)['version']
+        $packages = @{}
+        foreach ($file in Get-ChildItem "$catalogDir/$id" -Filter *.ttmprofile -ErrorAction Ignore) { $packages[$file.BaseName] = [IO.File]::ReadAllBytes($file.FullName) }
+        if (-not $packages.ContainsKey($current)) { $packages[$current] = $write["$id/$current.ttmprofile"] = Get-Package $files }
+
+        $newest = $null
+        $versions = @(foreach ($version in $packages.Keys | Sort-Object { [version]$_ } -Descending) {
+            $package = Read-Package $packages[$version]
+            if ("$id $version" -cin @($revocations.Versions | ForEach-Object { "$($_.id) $($_.version)" }) -or $package.KeyId -cin $revocations.Keys) {
+                if (-not $write.Contains("$id/$version.ttmprofile")) { $remove.Add("$id/$version.ttmprofile") }
+                $write.Remove("$id/$version.ttmprofile")
+                continue
+            }
+            $newest ??= $package.Profile
+            $notes = $write.Contains("$id/$version.ttmprofile") ? $releaseNotes[$id] : $oldNotes["$id/$version"]
+            $entry = [ordered]@{
+                version = $version
+                formatVersion = $package.Profile['formatVersion']
+                minAppVersion = $package.Profile['minAppVersion']
+                size = $packages[$version].Length
+                sha256 = [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData($packages[$version])).ToLowerInvariant()
+                url = "$catalogUrl$id/$version.ttmprofile"
+            }
+            if ($notes) { $entry.releaseNotes = $notes }
+            $entry
+        })
+        # The app refuses a catalog with an entry without versions.
+        if (-not $versions) { continue }
+        $entry = [ordered]@{ id = $id; name = $newest['name'] }
+        if ($newest['description']) { $entry.description = $newest['description'] }
+        $entry.targets = @($newest['targets'] | Where-Object { $_ })
+        $entry.versions = $versions
+        $entry
+    }
+
+    $fields = [ordered]@{
+        formatVersion = 1
+        published = $null
+        profiles = @($profiles)
+        revoked = $revocations.Versions
+        keys = [ordered]@{ revoked = $revocations.Keys }
+    }
+    $format = { param($published) $fields.published = $published; ($fields | ConvertTo-Json -Depth 8).Replace("`r`n", "`n") + "`n" }.GetNewClosure()
+    $upToDate = $old -and $old.Text -ceq (& $format $old.Published) -and (Test-Path "$catalogDir/catalog.signature.json") -and $(
+        $signature = [IO.File]::ReadAllText("$catalogDir/catalog.signature.json") | ConvertFrom-Json -AsHashtable
+        Test-Signature $utf8.GetBytes($old.Text) $signature['keyId'] ([Convert]::FromBase64String($signature['signature'])))
+    @{ Format = $format; Write = $write; Remove = $remove; Changed = -not $upToDate -or $write.Count -or $remove.Count; Revocations = $revocations }
+}
+
 # Over several commits the newest command for a profile wins.
 $commands = [ordered]@{}
-if (-not $ResignAll) { foreach ($message in Get-Messages) { foreach ($c in Get-Commands $message) { if (-not $commands.Contains($c.Id)) { $commands[$c.Id] = $c.Verb } } } }
+$releaseNotes = @{}
+if (-not $ResignAll) {
+    foreach ($message in Get-Messages) {
+        foreach ($c in Get-Commands $message) { if (-not $commands.Contains($c.Id)) { $commands[$c.Id] = $c.Verb; $releaseNotes[$c.Id] = $c.Notes } }
+    }
+}
 
 $work = @(if ($ResignAll) {
     foreach ($id in Get-ChildItem "$PSScriptRoot/signed" -Directory -ErrorAction Ignore | ForEach-Object Name | Sort-Object) {
@@ -180,34 +309,48 @@ else { foreach ($id in $commands.Keys | Sort-Object) {
 $nothing = $ResignAll ? 'signed/ is empty: nothing to sign again.' : 'No commands in the commit messages: nothing to build.'
 $builds = @($work | Where-Object Files)
 
+$catalog = $work ? $null : (Get-Catalog)
+$revocations = $catalog ? $catalog.Revocations : (Get-Revocations)
+$newKeys = $revocations.NewKeys ? "Revoking $($revocations.NewKeys -join ', ') needs the backup key: sign on this PC with -KeyFile." : $null
+
 if ($Check) {
-    $text = $work ? (($work | ForEach-Object { "- $($_.Verb): $($_.Id) $($_.Version ? "$($_.Version) (was: $($_.Was))" : "(was: $($_.Was))")" }) -join "`n") : $nothing
+    $lines = @($work | ForEach-Object { "- $($_.Verb): $($_.Id) $($_.Version ? "$($_.Version) (was: $($_.Was))" : "(was: $($_.Was))")" })
+    if ($catalog.Changed) { $lines += '- catalog: signed again, it doesn''t match signed/ and revoked.json' }
+    if ($newKeys) { $lines += "- $newKeys" }
+    $text = $lines ? ($lines -join "`n") : $nothing
     Write-Host $text
     if ($BuildTo) { foreach ($w in $builds) { Write-Files "$BuildTo/$($w.Id)" $w.Files } }
-    if ($env:GITHUB_OUTPUT) { "sign=$($work ? 'true' : 'false')", "build=$($builds ? 'true' : 'false')" >> $env:GITHUB_OUTPUT }
+    if ($env:GITHUB_OUTPUT) { "sign=$($work -or $catalog.Changed ? 'true' : 'false')", "build=$($builds ? 'true' : 'false')" >> $env:GITHUB_OUTPUT }
     if ($env:GITHUB_STEP_SUMMARY) { ($env:COMPARE_URL ? "$text`n`n[What this push changed]($env:COMPARE_URL)" : $text) >> $env:GITHUB_STEP_SUMMARY }
+    if ($newKeys -and $env:GITHUB_ACTIONS) { throw $newKeys }
     return
 }
-if (-not $work) { Write-Host $nothing; return }
+if (-not $work -and -not $catalog.Changed) { Write-Host $nothing; return }
 
-if ($builds) {
-    if ($KeyFile) { $key = Read-KeyFile $KeyFile ($Password ? $Password : (Read-Host "Password of $(Split-Path $KeyFile -Leaf)" -AsSecureString)) }
-    else {
-        if (-not $env:PROFILE_SIGNING_KEY) { throw 'PROFILE_SIGNING_KEY is empty.' }
-        $key = [System.Security.Cryptography.ECDsa]::Create()
-        $read = 0
-        $key.ImportPkcs8PrivateKey([Convert]::FromBase64String($env:PROFILE_SIGNING_KEY), [ref]$read)
-    }
-    $own = Get-PublicKey $key
-    $keyId = $public.GetEnumerator() | Where-Object Value -CEQ $own | ForEach-Object Key
-    if (-not $keyId) { throw "The key isn't one of those in keys.json." }
+if ($KeyFile) { $key = Read-KeyFile $KeyFile ($Password ? $Password : (Read-Host "Password of $(Split-Path $KeyFile -Leaf)" -AsSecureString)) }
+else {
+    if (-not $env:PROFILE_SIGNING_KEY) { throw 'PROFILE_SIGNING_KEY is empty.' }
+    $key = [System.Security.Cryptography.ECDsa]::Create()
+    $read = 0
+    $key.ImportPkcs8PrivateKey([Convert]::FromBase64String($env:PROFILE_SIGNING_KEY), [ref]$read)
 }
+$own = Get-PublicKey $key
+$keyId = $public.GetEnumerator() | Where-Object Value -CEQ $own | ForEach-Object Key
+if (-not $keyId) { throw "The key isn't one of those in keys.json." }
+# The app trusts only the backup key to revoke keys, and no catalog signed by a revoked one.
+if ($newKeys -and $keyId -cnotlike 'backup-*') { throw $newKeys }
+if ($keyId -cin $revocations.Keys) { throw "revoked.json revokes $keyId, the key this would be signed with." }
+
+function New-Signature([byte[]]$Data) {
+    $signature = $key.SignData($Data, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+    if (-not (Test-Signature $Data $keyId $signature)) { throw "The new signature doesn't verify." }
+    $utf8.GetBytes("{`n  ""keyId"": ""$keyId"",`n  ""signature"": ""$([Convert]::ToBase64String($signature))""`n}`n")
+}
+
 foreach ($w in $builds) {
     $manifest = $utf8.GetBytes((Get-Manifest $w.Id $w.Version $w.Files))
-    $signature = $key.SignData($manifest, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
-    if (-not (Test-Signature $manifest $keyId $signature)) { throw "$($w.Id): the new signature doesn't verify." }
+    $w.Files['signature.json'] = New-Signature $manifest
     $w.Files['manifest.json'] = $manifest
-    $w.Files['signature.json'] = $utf8.GetBytes("{`n  ""keyId"": ""$keyId"",`n  ""signature"": ""$([Convert]::ToBase64String($signature))""`n}`n")
 }
 
 foreach ($w in $work) {
@@ -216,3 +359,17 @@ foreach ($w in $work) {
     if ($w.Files) { Write-Files "$PSScriptRoot/signed/$($w.Id)" $w.Files; Write-Host "Signed $($w.Id) $($w.Version) with $keyId." }
     else { Write-Host "Deleted $($w.Id)." }
 }
+
+$catalog = Get-Catalog
+if (-not $catalog.Changed) { return }
+foreach ($path in $catalog.Remove) { Remove-Item "$catalogDir/$path" -Recurse -Force }
+foreach ($path in $catalog.Write.Keys) {
+    $null = New-Item -ItemType Directory -Force (Split-Path "$catalogDir/$path")
+    [IO.File]::WriteAllBytes("$catalogDir/$path", $catalog.Write[$path])
+}
+$json = $utf8.GetBytes((& $catalog.Format ([DateTimeOffset]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))))
+$signature = New-Signature $json
+$null = New-Item -ItemType Directory -Force $catalogDir
+[IO.File]::WriteAllBytes("$catalogDir/catalog.json", $json)
+[IO.File]::WriteAllBytes("$catalogDir/catalog.signature.json", $signature)
+Write-Host "Catalog signed with $keyId$($catalog.Write.Count ? ", new: $($catalog.Write.Keys -join ', ')" : '')."
