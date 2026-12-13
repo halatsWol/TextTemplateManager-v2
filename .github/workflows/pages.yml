@@ -2,7 +2,8 @@ name: Website
 
 # The documentation site on GitHub Pages: https://software.kmarflow.com/TextTemplateManager-v2/ (the account's Pages
 # domain; this repository has no domain of its own). Built from website/ and the manuals in docs/user by
-# build/Build-Website.ps1 on every push to main that touches them, or by hand. See docs/PUBLISHING.md.
+# build/Build-Website.ps1 on every push to main that touches them, or by hand. The paste profile catalog comes from the
+# folder catalog/ of the branch profiles, whose Sign profiles workflow starts this one after signing. See docs/PUBLISHING.md.
 
 on:
   push:
@@ -33,6 +34,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Only the signed catalog and its files; the branch may not have one yet.
+      - uses: actions/checkout@v7
+        with:
+          ref: profiles
+          path: profiles-branch
+          sparse-checkout: catalog
+          persist-credentials: false
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -43,7 +52,9 @@ jobs:
 
       - name: Build the site
         shell: pwsh
-        run: ./build/Build-Website.ps1 -OutDir out/website
+        run: |
+          $catalog = (Test-Path profiles-branch/catalog) ? @{ Profiles = 'profiles-branch/catalog' } : @{}
+          ./build/Build-Website.ps1 -OutDir out/website @catalog
 
       - uses: actions/configure-pages@v6
 

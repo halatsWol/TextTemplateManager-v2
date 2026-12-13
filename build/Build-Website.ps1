@@ -1,12 +1,15 @@
 # Builds the documentation site (GitHub Pages, https://software.kmarflow.com/TextTemplateManager-v2/) with MkDocs.
 # The pages in website/pages are the site's own; the manuals and the privacy policy are taken from where they live
 # (docs/user, PRIVACY.md), so the site, the PDFs and the in-app manual come from one text. Image links that point
-# into the app's Assets/ManualImages are rewritten to the site's images/ folder.
+# into the app's Assets/ManualImages are rewritten to the site's images/ folder. -Profiles is the catalog/ folder of the
+# branch profiles (the signed catalog and .ttmprofile files); it is served as is under profiles/, where the app's update
+# check looks.
 #
 # Usage: pwsh -File build/Build-Website.ps1 -OutDir out/website     (needs mkdocs-material: pip install mkdocs-material)
 param(
     [string]$OutDir = 'out/website',
-    [string]$MkDocs = 'mkdocs'
+    [string]$MkDocs = 'mkdocs',
+    [string]$Profiles
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,4 +71,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'mkdocs build failed' }
 }
 finally { Pop-Location }
+
+# After MkDocs, so nothing in it is rewritten; a catalog without its signature would only be refused by the app.
+if ($Profiles) {
+    foreach ($file in 'catalog.json', 'catalog.signature.json') {
+        if (-not (Test-Path (Join-Path $Profiles $file))) { throw "$Profiles has no $file" }
+    }
+    Copy-Item $Profiles (Join-Path $stage 'site/profiles') -Recurse
+}
 Write-Host "Site built: $(Join-Path $stage 'site')"
