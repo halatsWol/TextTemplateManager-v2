@@ -133,6 +133,7 @@ namespace TextTemplateManager
 
             _profileUpdater = new ProfileUpdater(_store.CurrentSettings, () => PasteService.Library, ReloadProfilesOnUiAsync,
                 (title, message) => ShowTrayBalloon(title, message));
+            PasteService.Updater = _profileUpdater;
             _profileUpdater.Start();
 
             _hotkeyListener = new HotkeyListener();

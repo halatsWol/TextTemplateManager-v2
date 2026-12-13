@@ -17,6 +17,8 @@
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="{x:Bind UpdateText}" Tag="{x:Bind}" Click="Update_Click" Style="{StaticResource AccentButtonStyle}"
+                            Visibility="{x:Bind UpdateVisibility}" AutomationProperties.Name="{x:Bind UpdateName}"/>
                     <Button Content="{x:Bind DuplicateText}" Tag="{x:Bind}" Click="Duplicate_Click"
                             Visibility="{x:Bind DuplicateVisibility}" AutomationProperties.Name="{x:Bind DuplicateName}"/>
                     <Button Content="{x:Bind ExportText}" Tag="{x:Bind}" Click="Export_Click"
@@ -46,7 +48,21 @@
             <InfoBar x:Name="Info" IsOpen="False" IsClosable="True"/>
 
             <TextBlock x:Uid="PasteProfilesPage_OfficialHeader" Style="{StaticResource SubtitleTextBlockStyle}"/>
+            <StackPanel Spacing="8">
+                <CheckBox x:Name="AutoCheckBox" x:Uid="PasteProfilesPage_AutoCheckBox" Checked="AutoCheck_Changed" Unchecked="AutoCheck_Changed"/>
+                <CheckBox x:Name="AutoInstallBox" x:Uid="PasteProfilesPage_AutoInstallBox" Margin="28,-6,0,0"
+                          Checked="AutoInstall_Changed" Unchecked="AutoInstall_Changed"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="CheckButton" x:Uid="PasteProfilesPage_CheckButton" Click="Check_Click"/>
+                    <ProgressRing x:Name="CheckRing" Width="20" Height="20" IsActive="False" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="CheckText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </StackPanel>
             <ListView x:Name="OfficialList" x:Uid="PasteProfilesPage_OfficialList" SelectionMode="None"
+                      ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>
+            <TextBlock x:Name="AvailableHeader" x:Uid="PasteProfilesPage_AvailableHeader" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            <ListView x:Name="AvailableList" x:Uid="PasteProfilesPage_AvailableList" SelectionMode="None"
                       ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>
 
             <TextBlock x:Uid="PasteProfilesPage_CustomHeader" Style="{StaticResource SubtitleTextBlockStyle}"/>

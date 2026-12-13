@@ -1859,6 +1859,78 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_UpdatesText" xml:space="preserve">
     <value>Newer versions of {0} are available. Install them in Settings ▸ Paste profiles.</value>
   </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>Check for newer versions of the official profiles once a day</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Install them automatically (new major versions only when you choose)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Available to download</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Official profiles available to download</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Last checked: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Updated: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Available: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
+    <value>The check failed: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>The official profiles are up to date.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>Version {0} needs TextTemplateManager {1} or later.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>Download {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Update to {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>Update {0} to version {1}</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>Downloading {0}…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>{0} couldn't be installed: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>Update {0} to {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>{0} is a new major version and may paste differently than {1}. You can switch back to {1} afterwards.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>What's new:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Update</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager data</value>
   </data>

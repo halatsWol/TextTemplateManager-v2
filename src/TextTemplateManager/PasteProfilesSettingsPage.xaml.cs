@@ -11,7 +11,9 @@ using Microsoft.UI.Xaml.Navigation;
 using TextTemplateManager.Common;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Helpers;
+using TextTemplateManager.Models;
 using TextTemplateManager.Services.Pasting;
+using TextTemplateManager.Services.Translation;
 using Microsoft.Windows.Storage.Pickers;
 
 namespace TextTemplateManager;
@@ -19,10 +21,11 @@ namespace TextTemplateManager;
 /// <summary>Opens Settings ▸ Paste profiles and imports <paramref name="Path"/> (a .ttmprofile opened in Explorer).</summary>
 public sealed record PasteProfileImportRequest(string Path);
 
-/// <summary>A profile in Settings ▸ Paste profiles: an installed one, or one that doesn't load with the reason.
-/// <paramref name="switchTo"/> is the kept previous version of an official one.</summary>
+/// <summary>A profile in Settings ▸ Paste profiles: an installed one, one that doesn't load with the reason, or one the
+/// catalog offers. <paramref name="switchTo"/> is the kept previous version of an official one, <paramref name="offer"/>
+/// what the catalog has for it.</summary>
 public sealed class PasteProfileRow(string id, string name, string detail, bool custom, bool canExport, bool canDuplicate = false,
-    bool canRemove = false, bool canReset = false, string? switchTo = null)
+    bool canRemove = false, bool canReset = false, string? switchTo = null, ProfileOffer? offer = null)
 {
     public string Id { get; } = id;
     public string Name { get; } = name;
@@ -36,6 +39,8 @@ public sealed class PasteProfileRow(string id, string name, string detail, bool 
     public Visibility ResetVisibility { get; } = canReset ? Visibility.Visible : Visibility.Collapsed;
     public Visibility SwitchVisibility { get; } = switchTo != null ? Visibility.Visible : Visibility.Collapsed;
     public string? SwitchTo { get; } = switchTo;
+    public ProfileOffer? Offer { get; } = offer;
+    public Visibility UpdateVisibility => Offer?.Installable is not null ? Visibility.Visible : Visibility.Collapsed;
 
     public string DuplicateText => Loc.Get("PasteProfiles_DuplicateButton");
     public string ExportText => Loc.Get("PasteProfiles_ExportButton");
@@ -49,30 +54,57 @@ public sealed class PasteProfileRow(string id, string name, string detail, bool 
     public string RemoveName => Loc.Format("PasteProfiles_RemoveName", Name);
     public string ResetName => Loc.Format("PasteProfiles_ResetName", Name);
     public string SwitchName => Loc.Format("PasteProfiles_SwitchName", Name, SwitchTo ?? "");
+    public string UpdateText => Offer?.Installed is null ? Loc.Get("PasteProfiles_DownloadButton")
+        : Loc.Format("PasteProfiles_UpdateButton", Offer.Installable?.Version.ToString() ?? "");
+    public string UpdateName => Offer?.Installed is null ? Loc.Format("PasteProfiles_DownloadName", Name)
+        : Loc.Format("PasteProfiles_UpdateName", Name, Offer.Installable?.Version.ToString() ?? "");
 }
 
-/// <summary>Settings ▸ Paste profiles: the official profiles and the user's own, with import, export, edit and
-/// removal. Every change reloads the profiles pastes use.</summary>
+/// <summary>Settings ▸ Paste profiles: the official profiles with their updates from the catalog, and the user's own,
+/// with import, export, edit and removal. Every change reloads the profiles pastes use.</summary>
 public sealed partial class PasteProfilesSettingsPage : Page
 {
+    /// <summary><paramref name="Offline"/>: the guided tour, Check now and downloads are off.</summary>
+    public sealed record Parameters(AppSettings Settings, PasteProfileImportRequest? Import, bool Offline);
+
     private ProfileLibrary? _library;
+    private ProfileUpdater? _updater;
+    private AppSettings? _settings;
+    private bool _offline;
 
     public PasteProfilesSettingsPage() => InitializeComponent();
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        var parameters = e.Parameter as Parameters;
         _library = PasteService.Library;
+        _updater = PasteService.Updater;
+        _settings = parameters?.Settings;
+        _offline = parameters?.Offline == true;
         ImportButton.IsEnabled = _library != null;
+        AutoCheckBox.IsChecked = _settings?.ProfileAutoCheck == true;
+        AutoInstallBox.IsChecked = _settings?.ProfileAutoInstall == true;
+        AutoCheckBox.IsEnabled = _settings != null;
+        AutoInstallBox.IsEnabled = AutoCheckBox.IsChecked == true;
+        CheckButton.IsEnabled = CanGoOnline;
+        ShowLastCheck();
         BuildRows();
-        if (e.Parameter is PasteProfileImportRequest request) _ = ImportAsync(request.Path);
+        if (parameters?.Import is { } request) _ = ImportAsync(request.Path);
     }
+
+    private bool CanGoOnline => _updater != null && _library != null && !_offline;
 
     private void BuildRows()
     {
         var set = PasteService.Profiles;
-        var official = set.All.Where(p => !set.IsCustom(p.Id)).Select(p => Row(set, p, custom: false))
+        var offers = _library is { } library ? ProfileUpdater.Offers(library, set) : [];
+        var official = set.All.Where(p => !set.IsCustom(p.Id)).Select(p => Row(set, p, custom: false, offers.FirstOrDefault(o => o.Id == p.Id)))
             .Concat((_library?.BrokenOfficial ?? []).Select(b => Broken(b, custom: false)));
+        var available = offers.Where(o => o.Installed is null).Select(Available)
+            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        AvailableList.ItemsSource = available;
+        AvailableHeader.Visibility = AvailableList.Visibility = available.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         var custom = set.All.Where(p => set.IsCustom(p.Id)).Select(p => Row(set, p, custom: true))
             .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
             .Concat((_library?.BrokenCustom ?? []).Select(b => Broken(b, custom: true)))
@@ -83,10 +115,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
         NoCustomText.Visibility = custom.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private PasteProfileRow Row(ProfileSet set, PasteProfile p, bool custom)
+    private PasteProfileRow Row(ProfileSet set, PasteProfile p, bool custom, ProfileOffer? offer = null)
     {
         string detail = Loc.Format("PasteProfiles_RowDetail", p.Id, p.Version);
         if (p.Targets.Count > 0) detail += "\n" + Loc.Format("PasteProfiles_RowTargets", string.Join(", ", p.Targets));
+        detail += OfferDetail(offer);
         if (custom && p.BasedOn is { } basis) detail += "\n" + BasedOn(set, basis);
         if (custom) return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canRemove: true);
 
@@ -97,7 +130,25 @@ public sealed partial class PasteProfilesSettingsPage : Page
         var previous = _library?.Official.PreviousVersion(p.Id)?.Version;
         string? switchTo = previous is { } v && (bundled is null || v >= bundled) ? v.ToString() : null;
         return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: true,
-            canRemove: installed && bundled is null, canReset: installed && bundled is { } b && p.Version > b, switchTo: switchTo);
+            canRemove: installed && bundled is null, canReset: installed && bundled is { } b && p.Version > b, switchTo: switchTo,
+            offer: CanGoOnline ? offer : null);
+    }
+
+    private PasteProfileRow Available(ProfileOffer offer)
+    {
+        string detail = Loc.Format("PasteProfiles_RowDetail", offer.Id, (offer.Installable ?? offer.TooNew)?.Version);
+        if (offer.Description is { Length: > 0 } description) detail = description + "\n" + detail;
+        if (offer.Targets.Count > 0) detail += "\n" + Loc.Format("PasteProfiles_RowTargets", string.Join(", ", offer.Targets));
+        detail += OfferDetail(offer with { Installable = null });
+        return new(offer.Id, offer.Name, detail, custom: false, canExport: false, offer: CanGoOnline ? offer : null);
+    }
+
+    private static string OfferDetail(ProfileOffer? offer)
+    {
+        string detail = "";
+        if (offer?.Installable is { } update) detail += "\n" + Loc.Format("PasteProfiles_RowUpdate", update.Version);
+        if (offer?.TooNew is { } tooNew) detail += "\n" + Loc.Format("PasteProfiles_RowRequires", tooNew.Version, tooNew.MinAppVersion);
+        return detail;
     }
 
     // Only a note: a copy never follows its original.
@@ -384,6 +435,76 @@ public sealed partial class PasteProfilesSettingsPage : Page
         else ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_SwitchFailed", row.Name, string.Join("; ", result.Errors)));
     }
 
+    private void AutoCheck_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_settings == null) return;
+        _settings.ProfileAutoCheck = AutoCheckBox.IsChecked == true;
+        AutoInstallBox.IsEnabled = _settings.ProfileAutoCheck;
+    }
+
+    private void AutoInstall_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_settings != null) _settings.ProfileAutoInstall = AutoInstallBox.IsChecked == true;
+    }
+
+    private void ShowLastCheck() =>
+        CheckText.Text = TranslationUpdater.ParseLastCheck(_settings?.ProfileLastCheck) is { } last
+            ? Loc.Format("PasteProfiles_LastCheck", last.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture))
+            : Loc.Get("PasteProfiles_NeverChecked");
+
+    // Check now installs what the daily check would, so both switches behave the same either way.
+    private async void Check_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CanGoOnline || _updater is not { } updater) return;
+        ProfileUpdateResult result;
+        try
+        {
+            Busy(Loc.Get("PasteProfiles_CheckingCatalog"), catalog: true);
+            result = await updater.CheckAsync(install: _settings is { ProfileAutoCheck: true, ProfileAutoInstall: true }, notify: false);
+        }
+        finally { Busy(null, catalog: true); }
+        if (result.Problem == null && _settings != null)
+        {
+            _settings.ProfileLastCheck = DateTime.UtcNow.ToString("o", System.Globalization.CultureInfo.InvariantCulture);
+            ShowLastCheck();
+        }
+        BuildRows();
+
+        var lines = new List<string>();
+        if (result.Installed.Count > 0) lines.Add(Loc.Format("PasteProfiles_CheckInstalled", Names(result.Installed)));
+        var left = result.Offered.Except(result.Installed).ToList();
+        if (left.Count > 0) lines.Add(Loc.Format("PasteProfiles_CheckFound", Names(left)));
+        if (result.Problem != null) lines.Add(Loc.Format("PasteProfiles_CheckFailed", result.Problem));
+        else if (lines.Count == 0) lines.Add(Loc.Get("PasteProfiles_UpToDate"));
+        ShowInfo(result.Problem != null ? InfoBarSeverity.Error : InfoBarSeverity.Success, string.Join("\n", lines));
+    }
+
+    private static string Names(IEnumerable<ProfileUpdate> updates) => string.Join(", ", updates.Select(u => $"{u.Name} {u.Offered.Version}"));
+
+    private async void Update_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not PasteProfileRow { Offer: { Installable: { } version } offer } row
+            || !CanGoOnline || _updater is not { } updater) return;
+        // A new major version may paste differently, so its release notes come first.
+        if (offer.Installed is { } installed && ProfileUpdater.IsMajorStep(installed, version.Version))
+        {
+            string text = Loc.Format("PasteProfiles_MajorText", version.Version, installed);
+            if (version.ReleaseNotes is { Length: > 0 } notes) text += "\n\n" + Loc.Get("PasteProfiles_ReleaseNotes") + "\n" + notes;
+            if (await AskAsync(Loc.Format("PasteProfiles_MajorTitle", row.Name, version.Version), text,
+                    Loc.Get("PasteProfiles_MajorButton")) != ContentDialogResult.Primary) return;
+        }
+        string? problem;
+        try
+        {
+            Busy(Loc.Format("PasteProfiles_Downloading", row.Name), catalog: true);
+            problem = await updater.InstallAsync(row.Id, version);
+            BuildRows();
+        }
+        finally { Busy(null, catalog: true); }
+        if (problem == null) ShowInfo(InfoBarSeverity.Success, Loc.Format("PasteProfiles_Imported", row.Name, version.Version));
+        else ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_DownloadFailed", row.Name, problem));
+    }
+
     private async void Reload_Click(object sender, RoutedEventArgs e)
     {
         try
@@ -396,14 +517,18 @@ public sealed partial class PasteProfilesSettingsPage : Page
         ShowInfo(InfoBarSeverity.Success, Loc.Get("PasteProfiles_Reloaded"));
     }
 
-    // While a status shows, the ring turns and nothing on the page that changes profiles can be clicked.
-    private void Busy(string? status)
+    // While a status shows, the ring turns and nothing on the page that changes profiles can be clicked. Catalog work
+    // shows by Check now, the rest by Import.
+    private void Busy(string? status, bool catalog = false)
     {
         bool busy = status != null;
-        BusyRing.IsActive = busy;
-        BusyRing.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
-        BusyText.Text = status ?? "";
-        ImportButton.IsEnabled = ReloadButton.IsEnabled = OfficialList.IsEnabled = CustomList.IsEnabled = !busy;
+        var (ring, text) = catalog ? (CheckRing, CheckText) : (BusyRing, BusyText);
+        ring.IsActive = busy;
+        ring.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        if (busy || !catalog) text.Text = status ?? "";
+        else ShowLastCheck();
+        ImportButton.IsEnabled = ReloadButton.IsEnabled = OfficialList.IsEnabled = AvailableList.IsEnabled = CustomList.IsEnabled = !busy;
+        CheckButton.IsEnabled = !busy && CanGoOnline;
     }
 
     private void ShowInfo(InfoBarSeverity severity, string message)

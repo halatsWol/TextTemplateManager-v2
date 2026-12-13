@@ -52,35 +52,44 @@ public sealed class ProfileUpdaterTests : IDisposable
         return server.TryGetValue(uri.ToString(), out var content) ? Task.FromResult(content) : throw new HttpRequestException("404");
     }
 
-    private static byte[] Package(string version, TestSigner? signer = null)
+    private static byte[] Package(string version, TestSigner? signer = null, string id = Id)
     {
         var json = JsonNode.Parse(OfficialProfiles.BundledJson(Id))!.AsObject();
+        json["id"] = id;
         json["version"] = version;
         using var zip = new MemoryStream();
         (signer ?? Main).Package(json.ToJsonString()).WriteZip(zip);
         return zip.ToArray();
     }
 
-    // Serves the packages and a catalog listing them, signed by signer.
-    private void Publish(string[] versions, DateTime? published = null, TestSigner? signer = null, string[]? revoked = null, string[]? revokedKeys = null)
+    // Serves the packages and a catalog listing them, signed by signer. The last version needs app requires; with
+    // otherId a second profile is listed with the same versions.
+    private void Publish(string[] versions, DateTime? published = null, TestSigner? signer = null, string[]? revoked = null, string[]? revokedKeys = null,
+        string requires = "2.10.0", string? otherId = null)
     {
-        var list = new JsonArray();
-        foreach (string version in versions)
+        JsonArray List(string id)
         {
-            byte[] package = Package(version);
-            string url = $"https://software.kmarflow.com/TextTemplateManager-v2/profiles/{Id}/{version}.ttmprofile";
-            server[url] = package;
-            list.Add(new JsonObject
+            var list = new JsonArray();
+            foreach (string version in versions)
             {
-                ["version"] = version, ["formatVersion"] = 1, ["minAppVersion"] = "2.10.0", ["size"] = package.Length,
-                ["sha256"] = Convert.ToHexStringLower(SHA256.HashData(package)), ["url"] = url,
-            });
+                byte[] package = Package(version, id: id);
+                string url = $"https://software.kmarflow.com/TextTemplateManager-v2/profiles/{id}/{version}.ttmprofile";
+                server[url] = package;
+                list.Add(new JsonObject
+                {
+                    ["version"] = version, ["formatVersion"] = 1, ["minAppVersion"] = version == versions[^1] ? requires : "2.10.0", ["size"] = package.Length,
+                    ["sha256"] = Convert.ToHexStringLower(SHA256.HashData(package)), ["url"] = url,
+                });
+            }
+            return list;
         }
+        var profiles = new JsonArray(new JsonObject { ["id"] = Id, ["name"] = "HTML (Atlassian)", ["versions"] = List(Id) });
+        if (otherId != null) profiles.Add(new JsonObject { ["id"] = otherId, ["name"] = "Other", ["description"] = "For tests", ["versions"] = List(otherId) });
         var catalog = new JsonObject
         {
             ["formatVersion"] = 1,
             ["published"] = (published ?? Now).ToString("o"),
-            ["profiles"] = new JsonArray(new JsonObject { ["id"] = Id, ["name"] = "HTML (Atlassian)", ["versions"] = list }),
+            ["profiles"] = profiles,
             ["revoked"] = new JsonArray([.. (revoked ?? []).Select(v => (JsonNode)new JsonObject { ["id"] = Id, ["version"] = v })]),
             ["keys"] = new JsonObject { ["revoked"] = new JsonArray([.. (revokedKeys ?? []).Select(k => (JsonNode)k)]) },
         };
@@ -222,6 +231,54 @@ public sealed class ProfileUpdaterTests : IDisposable
         Publish(["1.1.0"], Now.AddYears(6), Main, revokedKeys: ["backup"]);
         Assert.Contains(nameof(ProfileErrorCode.RevokedKey), (await Updater.CheckAsync(install: false, notify: false)).Problem);
     }
+
+    [Fact]
+    public async Task Settings_is_offered_updates_downloads_and_what_needs_a_newer_app()
+    {
+        const string other = "marflow.other";
+        Publish(["1.0.0", "1.1.0", "1.2.0"], requires: "2.11.0", otherId: other);
+        Assert.Null((await Updater.CheckAsync(install: false, notify: false)).Problem);
+
+        var offers = ProfileUpdater.Offers(Library, Library.Load());
+
+        var update = offers.Single(o => o.Id == Id);
+        Assert.Equal("1.0.0", update.Installed?.ToString());
+        Assert.Equal("1.1.0", update.Installable?.Version.ToString());
+        Assert.Equal("1.2.0", update.TooNew?.Version.ToString());
+        Assert.Equal("2.11.0", update.TooNew?.MinAppVersion.ToString());
+
+        var download = offers.Single(o => o.Id == other);
+        Assert.Null(download.Installed);
+        Assert.Equal("1.1.0", download.Installable?.Version.ToString());
+        Assert.Equal("For tests", download.Description);
+
+        Assert.Null(await Updater.InstallAsync(other, download.Installable!));
+        var after = ProfileUpdater.Offers(Library, Library.Load()).Single(o => o.Id == other);
+        Assert.Equal("1.1.0", after.Installed?.ToString());
+        Assert.Null(after.Installable);
+        Assert.Equal("1.2.0", after.TooNew?.Version.ToString());
+    }
+
+    [Fact]
+    public async Task Nothing_is_offered_without_a_catalog_or_when_all_is_current()
+    {
+        Assert.Empty(ProfileUpdater.Offers(Library, Library.Load()));
+
+        Publish(["1.0.0", "1.1.0"], revoked: ["1.1.0"]);
+        Assert.Null((await Updater.CheckAsync(install: false, notify: false)).Problem);
+        Assert.Empty(ProfileUpdater.Offers(Library, Library.Load()));
+    }
+
+    [Theory]
+    [InlineData("1.0.0", "1.9.3", false)]
+    [InlineData("1.4.0", "2.0.0", true)]
+    [InlineData("0.3.0", "0.3.5", false)]
+    [InlineData("0.3.0", "0.4.0", true)]
+    [InlineData("0.9.0", "1.0.0", true)]
+    public void A_new_major_version_or_a_minor_one_below_1_is_a_major_step(string from, string to, bool major) =>
+        Assert.Equal(major, ProfileUpdater.IsMajorStep(V(from), V(to)));
+
+    private static SemVersion V(string text) => SemVersion.TryParse(text, out var version) ? version : throw new FormatException(text);
 
     [Theory]
     [InlineData(true)]

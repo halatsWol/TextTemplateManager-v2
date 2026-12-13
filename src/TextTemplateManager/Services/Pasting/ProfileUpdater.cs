@@ -18,6 +18,12 @@ namespace TextTemplateManager.Services.Pasting;
 /// install on its own, not a major version and not one the user went back from.</summary>
 public sealed record ProfileUpdate(string Id, string Name, SemVersion Installed, CatalogVersion Offered, bool Automatic);
 
+/// <summary>What the catalog has for an official profile, for Settings: <see cref="Installable"/> is newer than
+/// <see cref="Installed"/> (null when it isn't installed), <see cref="TooNew"/> a newer one this app can't install
+/// yet.</summary>
+public sealed record ProfileOffer(string Id, string Name, string? Description, IReadOnlyList<string> Targets, SemVersion? Installed,
+    CatalogVersion? Installable, CatalogVersion? TooNew);
+
 /// <summary>What one check found and did.</summary>
 public sealed record ProfileUpdateResult(IReadOnlyList<ProfileUpdate> Offered, IReadOnlyList<ProfileUpdate> Installed, string? Problem);
 
@@ -96,12 +102,32 @@ public sealed class ProfileUpdater : IDisposable
         foreach (var profile in set.All.Where(p => !set.IsCustom(p.Id)))
         {
             if (catalog.Installable(profile.Id, library.AppVersion, library.Trust) is not { } offered || offered.Version <= profile.Version) continue;
-            var (from, to) = (profile.Version, offered.Version);
-            bool sameLine = from.Major == to.Major && (from.Major > 0 || from.Minor == to.Minor);
-            bool skipped = library.Skipped(profile.Id) is { } s && to <= s;
-            updates.Add(new(profile.Id, profile.Name, from, offered, sameLine && !skipped));
+            bool skipped = library.Skipped(profile.Id) is { } s && offered.Version <= s;
+            updates.Add(new(profile.Id, profile.Name, profile.Version, offered, !IsMajorStep(profile.Version, offered.Version) && !skipped));
         }
         return updates;
+    }
+
+    /// <summary>A new major version, or a new minor one below 1.0; neither is installed on its own.</summary>
+    public static bool IsMajorStep(SemVersion from, SemVersion to) => from.Major != to.Major || (from.Major == 0 && from.Minor != to.Minor);
+
+    /// <summary>Every catalog profile with something to offer against <paramref name="set"/>: an update or a download
+    /// this app can install, or a newer version that needs a newer app.</summary>
+    public static IReadOnlyList<ProfileOffer> Offers(ProfileLibrary library, ProfileSet set)
+    {
+        if (library.Catalog is not { } catalog) return [];
+        var offers = new List<ProfileOffer>();
+        foreach (var entry in catalog.Profiles)
+        {
+            var installed = set.All.FirstOrDefault(p => p.Id == entry.Id && !set.IsCustom(p.Id))?.Version;
+            var installable = catalog.Installable(entry.Id, library.AppVersion, library.Trust);
+            if (installable is not null && installed is { } i && installable.Version <= i) installable = null;
+            var newest = catalog.Newest(entry.Id, library.Trust);
+            var floor = installable?.Version ?? installed;
+            var tooNew = newest is not null && newest != installable && (floor is null || newest.Version > floor) ? newest : null;
+            if (installable is not null || tooNew is not null) offers.Add(new(entry.Id, entry.Name, entry.Description, entry.Targets, installed, installable, tooNew));
+        }
+        return offers;
     }
 
     public static bool IsDue(DateTime? lastUtc, DateTime nowUtc) => TranslationUpdater.IsDue(lastUtc, nowUtc);

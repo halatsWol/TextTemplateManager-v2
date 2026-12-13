@@ -1862,6 +1862,78 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_UpdatesText" xml:space="preserve">
     <value>Újabb verziók érhetők el: {0}. Telepítsd őket a Beállítások ▸ Beillesztési profilok részen.</value>
   </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>A hivatalos profilok újabb verzióinak keresése naponta egyszer</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Automatikus telepítés (új főverziók csak, ha te választod)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Keresés most</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Letölthető</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Letölthető hivatalos profilok</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Utolsó keresés: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Még nem volt keresés</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Frissítések keresése…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Frissítve: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Elérhető: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
+    <value>A keresés nem sikerült: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>A hivatalos profilok naprakészek.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>A(z) {0} verzió elérhető.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>A(z) {0} verzióhoz TextTemplateManager {1} vagy újabb kell.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Letöltés</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>{0} letöltése</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Frissítés erre: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>A(z) {0} frissítése a(z) {1} verzióra</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>A(z) {0} letöltése…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>A(z) {0} telepítése nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>Frissíted a(z) {0} profilt erre: {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>A(z) {0} új főverzió, és másképp illeszthet be, mint a(z) {1}. Utána visszaválthatsz a(z) {1} verzióra.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>Újdonságok:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager-adatok</value>
   </data>

@@ -25,6 +25,9 @@ namespace TextTemplateManager.Services.Pasting
         /// <summary>The installed profiles; set by the app at start. Null until then (and in tests).</summary>
         public static ProfileLibrary? Library { get; set; }
 
+        /// <summary>The catalog updates for Settings' Check now, Download and Update; set by the app at start.</summary>
+        public static ProfileUpdater? Updater { get; set; }
+
         /// <summary>Raised on the UI thread after <see cref="Profiles"/> was replaced (an import or a removal).</summary>
         public static event Action? ProfilesChanged;
 

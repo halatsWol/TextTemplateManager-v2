@@ -118,6 +118,8 @@ package "Services.Pasting" {
     +CheckAsync(install, notify)
     +InstallAsync(id, version)
     +{static} Plan(library, set) : ProfileUpdate[]
+    +{static} Offers(library, set) : ProfileOffer[]
+    +{static} IsMajorStep(from, to) : bool
   }
   class MissingProfileNotices {
     +FirstTime(profiles, paste) : bool
@@ -125,6 +127,7 @@ package "Services.Pasting" {
   class PasteService <<static>> {
     +Profiles : ProfileSet
     +Library : ProfileLibrary
+    +Updater : ProfileUpdater
     +ProfilesChanged : event
     +ReloadProfilesAsync()
     +AutoText : Func<AutoTextFormat>

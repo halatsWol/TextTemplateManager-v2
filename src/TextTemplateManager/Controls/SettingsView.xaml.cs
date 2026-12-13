@@ -16,7 +16,8 @@ public sealed partial class SettingsView : UserControl
     /// <summary>The store the pages edit. Set once by the page hosting this view.</summary>
     public DataNode? Store { get; set; }
 
-    /// <summary>The pages don't go online (the guided tour): Translation lists only what is installed.</summary>
+    /// <summary>The pages don't go online (the guided tour): Translation lists only what is installed, Paste profiles
+    /// offers no check or download.</summary>
     public bool Offline { get; set; }
 
     public bool IsOpen => Visibility == Visibility.Visible;
@@ -67,7 +68,8 @@ public sealed partial class SettingsView : UserControl
                 PageFrame.Navigate(typeof(GeneralSettingsPage), store.CurrentSettings);
                 break;
             case SettingsPage.PasteProfiles:
-                PageFrame.Navigate(typeof(PasteProfilesSettingsPage), parameter);
+                PageFrame.Navigate(typeof(PasteProfilesSettingsPage),
+                    new PasteProfilesSettingsPage.Parameters(store.CurrentSettings, parameter as PasteProfileImportRequest, Offline));
                 break;
             case SettingsPage.Integrations:
                 PageFrame.Navigate(typeof(IntegrationsSettingsPage), store.CurrentSettings);

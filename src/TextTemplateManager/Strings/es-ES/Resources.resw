@@ -1859,6 +1859,78 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_UpdatesText" xml:space="preserve">
     <value>Hay versiones más recientes de {0}. Instálalas en Configuración ▸ Perfiles de pegado.</value>
   </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>Buscar versiones más recientes de los perfiles oficiales una vez al día</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Instalarlas automáticamente (las nuevas versiones principales solo cuando lo elijas)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Buscar ahora</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Disponibles para descargar</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Perfiles oficiales disponibles para descargar</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Última búsqueda: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Aún no se ha buscado</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Actualizado: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Disponible: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
+    <value>La búsqueda falló: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>Los perfiles oficiales están al día.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>La versión {0} está disponible.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>La versión {0} requiere TextTemplateManager {1} o posterior.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Descargar</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>Descargar {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Actualizar a {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>Actualizar {0} a la versión {1}</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>Descargando {0}…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>No se pudo instalar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>¿Actualizar {0} a {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>{0} es una nueva versión principal y puede pegar de otra forma que {1}. Después puedes volver a {1}.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>Novedades:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>Datos de TextTemplateManager</value>
   </data>
