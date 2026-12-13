@@ -19,8 +19,8 @@ public sealed class ProfileUpdaterTests : IDisposable
 {
     private const string Id = ProfileIds.HtmlAtlassian;
     private static readonly DateTime Now = new(2026, 12, 12, 12, 0, 0, DateTimeKind.Utc);
-    private static readonly TestSigner Main = new("main"), Backup = new("backup", mayRevokeKeys: true);
-    private static readonly ProfileTrust Trust = new([Main.Key, Backup.Key]);
+    private static readonly TestSigner Main = new("main"), Backup = new("backup", mayRevokeKeys: true), NextMain = new("main-next");
+    private static readonly ProfileTrust Trust = new([Main.Key, Backup.Key, NextMain.Key]);
 
     private readonly string root = Path.Combine(Path.GetTempPath(), "ttm-tests", "updater-" + Guid.NewGuid().ToString("N"));
     private readonly Dictionary<string, byte[]> server = new();
@@ -256,6 +256,22 @@ public sealed class ProfileUpdaterTests : IDisposable
 
         // Main may not do the same to the backup key.
         Publish(["1.1.0"], Now.AddYears(6), Main, revokedKeys: ["backup"]);
+        Assert.Contains(nameof(ProfileErrorCode.RevokedKey), (await Updater.CheckAsync(install: false, notify: false)).Problem);
+    }
+
+    [Fact]
+    public async Task A_revoked_key_stays_revoked_after_a_catalog_signed_by_another_main_key()
+    {
+        Publish(["1.1.0"], Now, Backup, revokedKeys: ["main"]);
+        Assert.Null((await Updater.CheckAsync(install: false, notify: false)).Problem);
+
+        Publish(["1.1.0"], Now.AddDays(1), NextMain, revokedKeys: ["main"]);
+        Assert.Null((await Updater.CheckAsync(install: false, notify: false)).Problem);
+
+        Library = NewLibrary();
+        Assert.Equal("main-next", Library.Catalog?.SignedBy);
+        Assert.True(Library.Trust.IsRevokedKey("main"));
+        Publish(["1.2.0"], Now.AddDays(2), Main);
         Assert.Contains(nameof(ProfileErrorCode.RevokedKey), (await Updater.CheckAsync(install: false, notify: false)).Problem);
     }
 

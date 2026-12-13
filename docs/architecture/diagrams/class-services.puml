@@ -366,6 +366,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +{static} App
     +Verify(keyId, data, signature)
     +Revoke(signedBy, keyIds, versions)
+    +KeepRevokedKeys(keyIds)
   }
   class OfficialProfileStore {
     +InstallBundled(packages)

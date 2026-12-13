@@ -10,14 +10,15 @@ namespace TextTemplateManager.Services.Pasting;
 
 /// <summary>The paste profiles installed on this PC: the official and the custom store, the import into them, and
 /// what didn't load. <see cref="Load"/> gives the set pastes use. It keeps the last catalog it accepted, whose
-/// revocations count from the next start on even offline, and the versions the user went back from.</summary>
+/// revocations count from the next start on even offline, every key revoked so far, and the versions the user went
+/// back from.</summary>
 public sealed class ProfileLibrary
 {
     private const string SkippedFile = "skipped.json";
+    private const string RevokedKeysFile = "revoked-keys.json";
 
     private readonly string officialDirectory;
     private readonly string? catalogDirectory;
-    private readonly ProfileTrust appTrust;
 
     public ProfileLibrary(string officialDirectory, string customDirectory, SemVersion? appVersion, string? catalogDirectory = null)
         : this(officialDirectory, customDirectory, appVersion, catalogDirectory, ProfileTrust.App) { }
@@ -26,12 +27,12 @@ public sealed class ProfileLibrary
     {
         this.officialDirectory = officialDirectory;
         this.catalogDirectory = catalogDirectory;
-        appTrust = trust;
         AppVersion = appVersion;
         CustomDirectory = customDirectory;
         Custom = new CustomProfileStore(customDirectory, appVersion);
-        Catalog = ReadSavedCatalog();
-        Trust = Catalog?.Apply(trust) ?? trust;
+        var kept = trust.KeepRevokedKeys(ReadRevokedKeys());
+        Catalog = ReadSavedCatalog(kept);
+        Trust = Catalog?.Apply(kept) ?? kept;
         Official = new OfficialProfileStore(officialDirectory, Trust, appVersion);
         Importer = new ProfileImporter(Official, Custom, Trust, appVersion);
     }
@@ -91,7 +92,10 @@ public sealed class ProfileLibrary
             WriteFile(ProfileCatalog.FileName, json);
         }
         Catalog = catalog;
+        var revokedKeys = Trust.RevokedKeys;
         Trust = catalog.Apply(Trust);
+        if (catalogDirectory is not null && !Trust.RevokedKeys.SetEquals(revokedKeys))
+            WriteFile(RevokedKeysFile, JsonSerializer.SerializeToUtf8Bytes(Trust.RevokedKeys.Order(StringComparer.Ordinal)));
         Official = new OfficialProfileStore(officialDirectory, Trust, AppVersion);
         Importer = new ProfileImporter(Official, Custom, Trust, AppVersion);
         return null;
@@ -125,15 +129,26 @@ public sealed class ProfileLibrary
         return [];
     }
 
+    private string[] ReadRevokedKeys()
+    {
+        try
+        {
+            if (catalogDirectory is not null && File.Exists(Path.Combine(catalogDirectory, RevokedKeysFile)))
+                return JsonSerializer.Deserialize<string[]>(File.ReadAllBytes(Path.Combine(catalogDirectory, RevokedKeysFile))) ?? [];
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+        return [];
+    }
+
     // The saved catalog is checked again like a downloaded one; one that doesn't pass counts as none.
-    private ProfileCatalog? ReadSavedCatalog()
+    private ProfileCatalog? ReadSavedCatalog(ProfileTrust trust)
     {
         if (catalogDirectory is null) return null;
         try
         {
             string json = Path.Combine(catalogDirectory, ProfileCatalog.FileName), signature = Path.Combine(catalogDirectory, ProfileCatalog.SignatureFileName);
             if (!File.Exists(json) || !File.Exists(signature)) return null;
-            var result = ProfileCatalog.Read(File.ReadAllBytes(json), File.ReadAllBytes(signature), appTrust);
+            var result = ProfileCatalog.Read(File.ReadAllBytes(json), File.ReadAllBytes(signature), trust);
             if (result.Catalog is null) Debug.WriteLine($"[PROFILES] saved catalog: {result.Error}");
             return result.Catalog;
         }
