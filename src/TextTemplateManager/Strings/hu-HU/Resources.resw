@@ -1892,8 +1892,23 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_CheckFound" xml:space="preserve">
     <value>Elérhető: {0}</value>
   </data>
-  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
-    <value>A keresés nem sikerült: {0}</value>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>A frissítési katalógus jelenleg nem érhető el ({0}). Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>A fájl jelenleg nem érhető el ({0}). Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>A webhely nem érhető el. Ellenőrizd az internetkapcsolatot, és próbáld újra.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>A webhely nem válaszolt időben. Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>A letöltés a vártnál nagyobb volt, ezért leállt.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>A frissítési katalógust az alkalmazás elutasította: {0}</value>
   </data>
   <data name="PasteProfiles_UpToDate" xml:space="preserve">
     <value>A hivatalos profilok naprakészek.</value>

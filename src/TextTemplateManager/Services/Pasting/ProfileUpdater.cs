@@ -24,7 +24,7 @@ public sealed record ProfileUpdate(string Id, string Name, SemVersion Installed,
 public sealed record ProfileOffer(string Id, string Name, string? Description, IReadOnlyList<string> Targets, SemVersion? Installed,
     CatalogVersion? Installable, CatalogVersion? TooNew);
 
-/// <summary>What one check found and did.</summary>
+/// <summary>What one check found and did; <see cref="Problem"/> is a sentence for the user.</summary>
 public sealed record ProfileUpdateResult(IReadOnlyList<ProfileUpdate> Offered, IReadOnlyList<ProfileUpdate> Installed, string? Problem);
 
 /// <summary>Updates the official profiles from the signed catalog: once a day when the option is on (an hourly tick
@@ -171,9 +171,9 @@ public sealed class ProfileUpdater : IDisposable
             {
                 byte[] signature = await _fetch(new Uri(SignatureUrl), MaxSignatureSize, ct);
                 byte[] json = await _fetch(new Uri(CatalogUrl), MaxCatalogSize, ct);
-                if (library.AcceptCatalog(json, signature) is { } refused) return new([], [], refused.ToString());
+                if (library.AcceptCatalog(json, signature) is { } refused) return new([], [], Loc.Format("PasteProfiles_CatalogRefused", refused));
             }
-            catch (Exception ex) when (IsDownloadProblem(ex)) { return new([], [], ex.Message); }
+            catch (Exception ex) when (IsDownloadProblem(ex)) { return new([], [], Describe(ex, catalog: true)); }
 
             var offered = Plan(library, library.Load());
             var installed = new List<ProfileUpdate>();
@@ -181,7 +181,8 @@ public sealed class ProfileUpdater : IDisposable
             if (install)
                 foreach (var update in offered.Where(u => u.Automatic))
                 {
-                    if (await InstallCoreAsync(library, update.Id, update.Offered, ct) is { } error) problem = error;
+                    if (await InstallCoreAsync(library, update.Id, update.Offered, ct) is { } error)
+                        problem = Loc.Format("PasteProfiles_DownloadFailed", update.Name, error);
                     else installed.Add(update);
                 }
 
@@ -214,7 +215,7 @@ public sealed class ProfileUpdater : IDisposable
     {
         byte[] download;
         try { download = await _fetch(version.Url, version.Size, ct); }
-        catch (Exception ex) when (IsDownloadProblem(ex)) { return ex.Message; }
+        catch (Exception ex) when (IsDownloadProblem(ex)) { return Describe(ex, catalog: false); }
 
         var checkedDownload = ProfileCatalog.CheckDownload(id, version, download, library.Trust, library.AppVersion);
         if (checkedDownload.Package is not { } package) return checkedDownload.Error?.ToString();
@@ -224,6 +225,22 @@ public sealed class ProfileUpdater : IDisposable
 
     private static bool IsDownloadProblem(Exception ex) =>
         ex is HttpRequestException or TaskCanceledException or InvalidDataException or IOException or UnauthorizedAccessException;
+
+    /// <summary>A failed request as the user is told it: any answer from the server means the file isn't there for now,
+    /// no answer a connection problem. The raw message goes to the debug log.</summary>
+    internal static string Describe(Exception ex, bool catalog)
+    {
+        System.Diagnostics.Debug.WriteLine($"[PROFILES] {ex.GetType().Name}: {ex.Message}");
+        return ex switch
+        {
+            HttpRequestException { StatusCode: { } status } => catalog
+                ? Loc.Format("PasteProfiles_CatalogUnavailable", (int)status) : Loc.Format("PasteProfiles_FileUnavailable", (int)status),
+            HttpRequestException => Loc.Get("PasteProfiles_NoConnection"),
+            TaskCanceledException => Loc.Get("PasteProfiles_TimedOut"),
+            InvalidDataException => Loc.Get("PasteProfiles_TooLarge"),
+            _ => ex.Message,
+        };
+    }
 
     public void Dispose()
     {

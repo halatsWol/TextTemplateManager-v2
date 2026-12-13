@@ -1889,8 +1889,23 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_CheckFound" xml:space="preserve">
     <value>Disponible: {0}</value>
   </data>
-  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
-    <value>La búsqueda falló: {0}</value>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>El catálogo de actualizaciones no está disponible en este momento ({0}). Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>El archivo no está disponible en este momento ({0}). Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>No se puede acceder al sitio web. Comprueba la conexión a Internet y vuelve a intentarlo.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>El sitio web no respondió a tiempo. Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>La descarga era más grande de lo esperado y se detuvo.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>Se rechazó el catálogo de actualizaciones: {0}</value>
   </data>
   <data name="PasteProfiles_UpToDate" xml:space="preserve">
     <value>Los perfiles oficiales están al día.</value>

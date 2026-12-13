@@ -1889,8 +1889,23 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfiles_CheckFound" xml:space="preserve">
     <value>Verfügbar: {0}</value>
   </data>
-  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
-    <value>Die Suche ist fehlgeschlagen: {0}</value>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>Der Update-Katalog ist im Moment nicht verfügbar ({0}). Versuch es später noch einmal.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>Die Datei ist im Moment nicht verfügbar ({0}). Versuch es später noch einmal.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>Die Website ist nicht erreichbar. Prüf die Internetverbindung und versuch es noch einmal.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>Die Website hat nicht rechtzeitig geantwortet. Versuch es später noch einmal.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>Der Download war größer als erwartet und wurde abgebrochen.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>Der Update-Katalog wurde abgelehnt: {0}</value>
   </data>
   <data name="PasteProfiles_UpToDate" xml:space="preserve">
     <value>Die offiziellen Profile sind aktuell.</value>

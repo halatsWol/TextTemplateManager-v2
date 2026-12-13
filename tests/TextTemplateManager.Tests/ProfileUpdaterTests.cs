@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using TextTemplateManager.Engine.Profiles;
 using TextTemplateManager.Engine.Tests;
+using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
 using TextTemplateManager.Services.Pasting;
 using Xunit;
@@ -49,7 +50,7 @@ public sealed class ProfileUpdaterTests : IDisposable
     private Task<byte[]> Fetch(Uri uri, long max, CancellationToken ct)
     {
         fetched.Add(uri.ToString());
-        return server.TryGetValue(uri.ToString(), out var content) ? Task.FromResult(content) : throw new HttpRequestException("404");
+        return server.TryGetValue(uri.ToString(), out var content) ? Task.FromResult(content) : throw new HttpRequestException("404", null, HttpStatusCode.NotFound);
     }
 
     private static byte[] Package(string version, TestSigner? signer = null, string id = Id)
@@ -184,6 +185,32 @@ public sealed class ProfileUpdaterTests : IDisposable
         Assert.NotNull(result!.Problem);
         Assert.Null(Settings.ProfileLastCheck);
     }
+
+    [Fact]
+    public async Task A_missing_catalog_or_file_is_told_as_unavailable_for_now()
+    {
+        Assert.Equal(Loc.Format("PasteProfiles_CatalogUnavailable", 404), (await Updater.CheckAsync(install: false, notify: false)).Problem);
+
+        Publish(["1.1.0"]);
+        Assert.Null((await Updater.CheckAsync(install: false, notify: false)).Problem);
+        server.Remove(server.Keys.Single(k => k.EndsWith("1.1.0.ttmprofile")));
+        var offered = ProfileUpdater.Plan(Library, Library.Load()).Single().Offered;
+        Assert.Equal(Loc.Format("PasteProfiles_FileUnavailable", 404), await Updater.InstallAsync(Id, offered));
+    }
+
+    public static TheoryData<Exception, string> Failures => new()
+    {
+        { new HttpRequestException("x", null, HttpStatusCode.ServiceUnavailable), "PasteProfiles_CatalogUnavailable" },
+        { new HttpRequestException("x", null, HttpStatusCode.Forbidden), "PasteProfiles_CatalogUnavailable" },
+        { new HttpRequestException("No such host is known."), "PasteProfiles_NoConnection" },
+        { new TaskCanceledException(), "PasteProfiles_TimedOut" },
+        { new InvalidDataException("too large"), "PasteProfiles_TooLarge" },
+    };
+
+    [Theory]
+    [MemberData(nameof(Failures))]
+    public void A_failed_request_is_told_in_plain_words(Exception failure, string key) =>
+        Assert.Equal(Loc.Format(key, (int?)(failure as HttpRequestException)?.StatusCode), ProfileUpdater.Describe(failure, catalog: true));
 
     [Fact]
     public async Task A_download_that_does_not_match_the_catalog_is_not_installed()

@@ -474,9 +474,9 @@ public sealed partial class PasteProfilesSettingsPage : Page
         if (result.Installed.Count > 0) lines.Add(Loc.Format("PasteProfiles_CheckInstalled", Names(result.Installed)));
         var left = result.Offered.Except(result.Installed).ToList();
         if (left.Count > 0) lines.Add(Loc.Format("PasteProfiles_CheckFound", Names(left)));
-        if (result.Problem != null) lines.Add(Loc.Format("PasteProfiles_CheckFailed", result.Problem));
+        if (result.Problem != null) lines.Add(result.Problem);
         else if (lines.Count == 0) lines.Add(Loc.Get("PasteProfiles_UpToDate"));
-        ShowInfo(result.Problem != null ? InfoBarSeverity.Error : InfoBarSeverity.Success, string.Join("\n", lines));
+        ShowInfo(result.Problem != null ? InfoBarSeverity.Warning : InfoBarSeverity.Success, string.Join("\n", lines));
     }
 
     private static string Names(IEnumerable<ProfileUpdate> updates) => string.Join(", ", updates.Select(u => $"{u.Name} {u.Offered.Version}"));

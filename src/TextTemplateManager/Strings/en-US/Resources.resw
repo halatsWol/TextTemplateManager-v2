@@ -1889,8 +1889,23 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_CheckFound" xml:space="preserve">
     <value>Available: {0}</value>
   </data>
-  <data name="PasteProfiles_CheckFailed" xml:space="preserve">
-    <value>The check failed: {0}</value>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>The update catalog isn't available at the moment ({0}). Try again later.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>The file isn't available at the moment ({0}). Try again later.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>The website can't be reached. Check the internet connection and try again.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>The website didn't answer in time. Try again later.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>The download was larger than expected and was stopped.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>The update catalog was refused: {0}</value>
   </data>
   <data name="PasteProfiles_UpToDate" xml:space="preserve">
     <value>The official profiles are up to date.</value>
