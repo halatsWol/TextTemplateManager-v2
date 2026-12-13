@@ -162,7 +162,7 @@ If a web service or app doesn't take pasted templates well (blank lines disappea
 3. In the panel that opens, click your way up from the highlighted element to the one that holds the whole editor, toolbar included; the page highlights it while you point at it.
 4. Right-click that element and choose **Copy ▸ Copy outerHTML** (Firefox: **Copy ▸ Outer HTML**).
 
-The HTML contains what is on the page around the editor; remove names, addresses and other private text before you send it. By e-mail, attach it as a `.txt` file.
+The HTML contains what is on the page around the editor; remove names, addresses and other private text before you send it. By e-mail, attach it as a `.txt` file. To make a profile yourself, see the [paste profile guide](profile-guide.md).
 
 [:material-email-outline: Request by e-mail][mail-profile]{ .md-button .md-button--primary } [:fontawesome-brands-github: Request on GitHub](https://github.com/halatsWol/TextTemplateManager-v2/issues/new?template=paste_profile_request.yml){ .md-button }
 

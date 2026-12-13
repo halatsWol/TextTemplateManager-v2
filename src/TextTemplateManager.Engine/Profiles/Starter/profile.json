@@ -1,6 +1,7 @@
 // A starting point for your own paste profile: plain text with Markdown-like marks.
 // Change what your target needs and delete the rest. Comments like this one are allowed.
 // Editors that read "$schema" check the file and suggest every key as you type.
+// Every key, tests and sharing: https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/
 // tests/example.html is pasted as tests/example.expected.txt; an import runs it, so keep both in step.
 {
   "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",

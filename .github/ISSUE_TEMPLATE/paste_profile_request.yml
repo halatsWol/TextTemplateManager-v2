@@ -7,6 +7,7 @@ body:
       value: |
         A paste profile decides how a template is formatted when it is pasted, so that a service's editor keeps the lists, tables, blank lines and panels it can show. Describe where you paste and what goes wrong; the editor's HTML shows what the service expects.
         Issues are public: use a template without private text, and look through the HTML before you post it.
+        To make a profile yourself, see the [paste profile guide](https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/); if you have one, attach it as a .ttmprofile.
   - type: input
     id: service
     attributes:

@@ -3,7 +3,7 @@
 # (docs/user, PRIVACY.md), so the site, the PDFs and the in-app manual come from one text. Image links that point
 # into the app's Assets/ManualImages are rewritten to the site's images/ folder. -Profiles is the catalog/ folder of the
 # branch profiles (the signed catalog and .ttmprofile files); it is served as is under profiles/, where the app's update
-# check looks.
+# check looks. The profile schema is served there too, at the address profile.json files name in $schema.
 #
 # Usage: pwsh -File build/Build-Website.ps1 -OutDir out/website     (needs mkdocs-material: pip install mkdocs-material)
 param(
@@ -79,4 +79,7 @@ if ($Profiles) {
     }
     Copy-Item $Profiles (Join-Path $stage 'site/profiles') -Recurse
 }
+# After the catalog: copied into a site/profiles that already exists, it would land in a folder of its own.
+New-Item -ItemType Directory -Force -Path (Join-Path $stage 'site/profiles') | Out-Null
+Copy-Item (Join-Path $root 'src/TextTemplateManager.Engine/Profiles/profile.schema.json') (Join-Path $stage 'site/profiles')
 Write-Host "Site built: $(Join-Path $stage 'site')"

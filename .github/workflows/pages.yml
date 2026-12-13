@@ -15,6 +15,7 @@ on:
       - "src/TextTemplateManager/Assets/ManualImages/**"
       - "design/logo/logo.svg"
       - "design/store/slate/**"
+      - "src/TextTemplateManager.Engine/Profiles/profile.schema.json"
       - "build/Build-Website.ps1"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
