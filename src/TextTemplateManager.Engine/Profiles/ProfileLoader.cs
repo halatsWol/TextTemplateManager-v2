@@ -41,6 +41,7 @@ public static class ProfileLoader
     internal static readonly string[] BuiltinExcluded = ["blocks", "inline", "escapes", "textColors", "closedSlice"];
     internal static readonly string[] HtmlEngineExcluded = ["escapes", "blankLines"];
     internal static readonly string[] LinePrefixKeys = ["blockquote:line", "panel:line"];
+    internal static readonly string[] HtmlEngineOnlyKeys = ["panel:lead"];
     internal static readonly string[] EscapeContexts = ["text", "url", "attribute", "code"];
     internal static readonly string[] EscapeBases = ["none", "markdown", "html", "xml", "rtf"];
 
@@ -69,8 +70,9 @@ public static class ProfileLoader
         ["th"] = ["content"],
         ["hr"] = [],
         ["br"] = [],
-        ["panel"] = ["content", "type", "emoji"],
+        ["panel"] = ["content", "type", "emoji", "background", "accent"],
         ["panel:line"] = [],
+        ["panel:lead"] = ["type", "emoji", "background", "accent"],
     };
     internal static readonly Dictionary<string, string[]> InlinePlaceholders = new()
     {
@@ -246,6 +248,9 @@ public static class ProfileLoader
         if (engine == OutputEngine.Html)
             foreach (var key in LinePrefixKeys.Where(blocks.ContainsKey))
                 o.Error(ProfileErrorCode.NotAllowedHere, "blocks." + key, "not with the html engine");
+        if (engine == OutputEngine.Rules)
+            foreach (var key in HtmlEngineOnlyKeys.Where(blocks.ContainsKey))
+                o.Error(ProfileErrorCode.NotAllowedHere, "blocks." + key, "only with the html engine");
         var blankLines = o.Enum("blankLines", BlankLineModes);
         string? header = o.String("header", emptyOk: true);
         string? footer = o.String("footer", emptyOk: true);

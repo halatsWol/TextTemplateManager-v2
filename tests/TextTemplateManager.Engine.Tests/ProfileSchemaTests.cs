@@ -202,6 +202,7 @@ public class ProfileSchemaTests
         { "blank lines on the html engine", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); }) },
         { "line prefix on the html engine", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); Output(j)["blocks"]!["panel:line"] = "| "; }) },
         { "closed slice on rules", Edit(Xurrent, j => Output(j)["closedSlice"] = "always") },
+        { "panel lead on rules", Edit(Xurrent, j => Output(j)["blocks"]!["panel:lead"] = "{emoji} ") },
         { "closed slice on a builtin", Edit(Core, j => Output(j)["closedSlice"] = "always") },
         { "unknown closed slice mode", Edit(Xurrent, j => { Output(j)["engine"] = "html"; Output(j)["slot"] = "html"; Output(j).Remove("escapes"); Output(j).Remove("blankLines"); Output(j)["closedSlice"] = "sometimes"; }) },
         { "text colours without palette", Edit(Xurrent, j => Output(j)["textColors"] = new JsonObject()) },

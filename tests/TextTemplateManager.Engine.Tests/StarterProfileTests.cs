@@ -31,14 +31,14 @@ public class StarterProfileTests
     public void It_uses_every_block_inline_and_escape_key()
     {
         var output = Starter.LoadCustom().Profile!.Output!;
-        Assert.Equal(ProfileLoader.BlockPlaceholders.Keys.Order(), output.Blocks.Keys.Order());
+        Assert.Equal(ProfileLoader.BlockPlaceholders.Keys.Except(ProfileLoader.HtmlEngineOnlyKeys).Order(), output.Blocks.Keys.Order());
         Assert.Equal(ProfileLoader.InlinePlaceholders.Keys.Order(), output.Inline.Keys.Order());
         var escapes = output.Escapes!;
         Assert.All(new[] { escapes.Remove.Count, escapes.Text.Count, escapes.Url.Count, escapes.Code.Count, escapes.Codepoints.Count }, n => Assert.True(n > 0));
         Assert.Contains(escapes.Text, r => r.AtLineStart);
 
         string json = Encoding.UTF8.GetString(Starter.Files[ProfilePackage.ProfileFile]);
-        foreach (var key in ProfileLoader.EscapeFields.Concat(["blankLines", "header", "footer", "textColors", "targets", "description", "$schema"]))
+        foreach (var key in ProfileLoader.EscapeFields.Concat(ProfileLoader.HtmlEngineOnlyKeys).Concat(["blankLines", "header", "footer", "textColors", "targets", "description", "$schema"]))
             Assert.Contains($"\"{key}\"", json);
     }
 

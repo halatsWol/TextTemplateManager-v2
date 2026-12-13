@@ -48,10 +48,13 @@
       "th": " **{content}** |",
       "hr": "\n---\n",
       "br": "\n",
-      // A panel from the editor. {type} is info, note, success, warning or error, {emoji} its symbol.
+      // A panel from the editor. {type} is info, note, success, warning or error, {emoji} its symbol, {background}
+      // and {accent} the colours HTML mode gives it.
       "panel": "\n{emoji} {type}{content}\n",
       // Written at the start of every line inside the panel.
       "panel:line": "    "
+      // Only with the html engine: "panel:lead" is written at the start of the panel's first paragraph, for
+      // example "{emoji}&nbsp;" where HTML mode puts the symbol.
     },
 
     // A template per inline mark. {content} is the marked text.

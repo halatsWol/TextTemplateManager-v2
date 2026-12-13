@@ -80,9 +80,18 @@ public static class HtmlEngine
                 case "div" when node.GetAttributeValue("data-panel-type", "") is { Length: > 0 } panelType:
                     SawPanel = true;
                     string type = RulesEngine.PanelTypes.Contains(panelType.ToLowerInvariant()) ? panelType.ToLowerInvariant() : "info";
+                    var style = PanelHtml.StyleFor(type);
+                    (string, string)[] values = [("type", type), ("emoji", style.Emoji), ("background", style.Bg), ("accent", style.Accent)];
+                    // The lead goes where HTML mode puts the panel's icon: at the start of its first paragraph.
+                    if (output.Blocks.TryGetValue("panel:lead", out var lead) && output.Blocks.ContainsKey("panel"))
+                    {
+                        string text = Expand(lead, "", values);
+                        if (node.SelectSingleNode(".//p") is { } first) first.InnerHtml = text + first.InnerHtml;
+                        else node.InnerHtml = text + node.InnerHtml;
+                    }
                     // A panel holds blocks; bare inline content gets a paragraph.
                     string inner = node.ChildNodes.Any(n => n.NodeType == HtmlNodeType.Element) ? node.InnerHtml : "<p>" + node.InnerHtml + "</p>";
-                    return Block("panel", inner, ("type", type), ("emoji", PanelHtml.StyleFor(type).Emoji));
+                    return Block("panel", inner, values);
 
                 case "strong" or "b": return Mark("strong", node.InnerHtml);
                 case "em" or "i": return Mark("em", node.InnerHtml);
