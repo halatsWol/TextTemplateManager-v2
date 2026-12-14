@@ -192,7 +192,7 @@ namespace TextTemplateManager.Engine
                     "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;margin:8px 0;\"><tr>" +
                     $"<td style=\"background-color:{bg};border-left:4px solid {accent};padding:8px 12px;\">{panel.InnerHtml}</td>" +
                     "</tr></table>";
-                panel.ParentNode.ReplaceChild(HtmlNode.CreateNode(table), panel);
+                panel.ParentNode?.ReplaceChild(HtmlNode.CreateNode(table), panel);
                 converted = true;
             }
             string outHtml = doc.DocumentNode.OuterHtml;

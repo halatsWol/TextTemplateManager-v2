@@ -219,8 +219,9 @@ namespace TextTemplateManager.Engine
 
         private static int ListIndex(HtmlNode li)
         {
+            if (li.ParentNode is not { } list) return 1;
             int i = 0;
-            foreach (var sibling in li.ParentNode.ChildNodes)
+            foreach (var sibling in list.ChildNodes)
             {
                 if (sibling.Name.ToLowerInvariant() == "li")
                 {
