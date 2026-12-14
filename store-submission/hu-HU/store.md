@@ -29,7 +29,10 @@ Csapatoknak készült
 Oszd meg a sablonokat egy .ttmdata fájlon keresztül egy felhőmappában, például a OneDrive-on, vagy egy hálózati megosztáson. Minden megosztott fájl rögzített mappaként jelenik meg; egyesek számára lehet csak olvasható, és egy parancs-előtag elválasztja egymástól mindenki billentyűparancsait. Mindenki csak azokat a megosztott mappákat használja, amelyekre szüksége van, a saját sablonjai mellett.
 
 Gazdag sablonok
-Írj címsorokkal, listákkal, táblázatokkal, színekkel, szintaxiskiemeléses kódblokkokkal és kiemelt panelekkel. A beillesztési módok döntik el a formátumot: az Automatikus a célalkalmazáshoz legjobbat választja; a HTML/Jira megtartja a paneleket a Jirához; a HTML, RTF, Markdown és a Csak szöveg pontosan azt illeszti be.
+Írj címsorokkal, listákkal, táblázatokkal, színekkel, szintaxiskiemeléses kódblokkokkal és kiemelt panelekkel. A beillesztési módok döntik el a formátumot: az Automatikus a célalkalmazáshoz legjobbat választja; a HTML/Atlassian megtartja a paneleket és a szövegszíneket a Jirához; a HTML, RTF, Markdown és a Csak szöveg pontosan azt illeszti be.
+
+Beillesztési profilok
+Minden beillesztési mód egy beillesztési profil, és lehet több is: az új hivatalos profilok és frissítéseik a weboldalról érkeznek, ha a Beállításokban bekapcsolod a napi ellenőrzést. Ha egy szerkesztőhöz még egyik sem illik, készíts sajátot a kezdőprofilból, vagy kérj egyet.
 
 Több nyelven
 Egy sablont több nyelven is tárolhatsz, nyelvenként egy lapon, egy címmel és egy rövidítéskészlettel. Alapértelmezetten az első nyelv illesztődik be; a Quick Paste és a jobb gombos menü bármelyik másikat beilleszti vagy másolja, az offline fordítás pedig kitölthet neked egy új nyelvet.
@@ -41,7 +44,7 @@ Fordítás, offline (kísérleti)
 Fordíts le egy sablont vagy egy kijelölést több mint 50 nyelvre, helyben vagy lefordított másolatként, németül magázó vagy tegező formában. Egy nyelvet egyszer kell letölteni a Beállításokban; utána a fordítás a gépeden fut, és a szöveged sosem hagyja el.
 
 Biztonságban az adataid
-A változtatások akkor mentődnek, amikor a Mentés gombra kattintasz, vagy gépelés közben az Automatikus mentéssel. Automatikus biztonsági másolatok készülnek a változtatásaid után, kétóránként és naponta, a Dokumentumok mappádban; állíts vissza egyet egészben vagy részben, vagy exportálj egy másolatot egy másik gépre. Minden a gépeden marad és a választott megosztott fájlokban; semmi sem kerül el sehová. Csak a fordításhoz szükséges nyelvletöltések érkeznek a Mozilla szervereiről.
+A változtatások akkor mentődnek, amikor a Mentés gombra kattintasz, vagy gépelés közben az Automatikus mentéssel. Automatikus biztonsági másolatok készülnek a változtatásaid után, kétóránként és naponta, a Dokumentumok mappádban; állíts vissza egyet egészben vagy részben, vagy exportálj egy másolatot egy másik gépre. Minden a gépeden marad és a választott megosztott fájlokban; semmi sem kerül el sehová. Csak a fordításhoz szükséges nyelvletöltések érkeznek a Mozilla szervereiről, és ha bekapcsolod az ellenőrzést, a beillesztési profilok listája a software.kmarflow.com-ról.
 
 Továbbá
 - Ha szeretnéd, a Windows-szal indul, rejtve az értesítési területen.
@@ -61,7 +64,8 @@ One per field in Partner Center (no bullets).
 Quick Paste bármely alkalmazásból egy globális billentyűparanccsal
 Beillesztés egy billentyűvel, vagy az Alt lenyomva tartásával és egy billentyűsor begépelésével
 Formázott szöveg: címsorok, listák, táblázatok, színek, kódblokkok és kiemelt panelek
-Beillesztési módok: Automatikus, HTML/Jira, HTML, RTF, Markdown és Csak szöveg
+Beillesztési módok: Automatikus, HTML/Atlassian, HTML, RTF, Markdown és Csak szöveg
+Beillesztési profilok: hivatalosak frissítésekkel, vagy sajátok
 Sablonok több nyelven, nyelvenként egy lapon; bármelyik beilleszthető
 Sablonok megosztása a csapattal egy szinkronizált fájlon keresztül OneDrive-on vagy hálózati megosztáson
 Csak olvasható megosztott mappák és parancs-előtagok megosztott fájlonként
@@ -98,7 +102,7 @@ szövegblokkok
 01  Szövegsablonjaid egy helyen: mappák, formázott szöveg, címkék és billentyűparancsok minden válaszhoz, amelyet újra és újra leírsz.
 02  Bármely sablon beillesztése egyetlen billentyűvel: a Shift+Alt+Y bármely alkalmazásban megnyitja a Quick Paste ablakot.
 03  Vagy tartsd lenyomva az Alt billentyűt és gépelj be egy rövid kódot: a billentyűsorok gépelés közben szűkítik a listát.
-04  Abban a formátumban illeszti be, amelyre az alkalmazásnak szüksége van: Automatikus, HTML/Jira, HTML, RTF, Markdown vagy Csak szöveg.
+04  Abban a formátumban illeszti be, amelyre az alkalmazásnak szüksége van: Automatikus, HTML/Atlassian, HTML, RTF, Markdown vagy Csak szöveg.
 05  Bármely sablont megtalálsz gépelés közben, cím, címkék vagy maga a szöveg alapján, közelítően vagy pontosan.
 06  Oszd meg a sablonokat a csapatoddal egy szinkronizált fájlon keresztül OneDrive-on vagy hálózati megosztáson.
 07  Visszaállítható automatikus biztonsági másolatok: a változtatásaid után, kétóránként és naponta.
@@ -115,7 +119,7 @@ The text in each screenshot, one line per image: file name | capture | caption |
 01-main|store-main | Szövegsablonjaid egy helyen | Mappák, formázott szöveg, címkék és billentyűparancsok minden visszatérő válaszhoz
 02-quick-paste|store-qp-single | Bármely sablon egyetlen billentyűvel | A Shift+Alt+Y bármely alkalmazásban megnyitja a Quick Paste ablakot
 03-multi-key|store-qp-multi | Vagy tartsd lenyomva az Alt billentyűt | A billentyűsorok gépelés közben szűkítik a listát
-04-paste-modes|store-pastemode | Az alkalmazásnak megfelelő formátumban | Automatikus, HTML/Jira, HTML, RTF, Markdown vagy Csak szöveg
+04-paste-modes|store-pastemode | Az alkalmazásnak megfelelő formátumban | Automatikus, HTML/Atlassian, HTML, RTF, Markdown vagy Csak szöveg
 05-search|store-search | Bármely sablon gépelés közben | Cím, címkék vagy szöveg alapján, közelítően vagy pontosan
 06-sync|store-sync | Sablonok megosztása a csapattal | Szinkronizált fájl OneDrive-on vagy hálózati megosztáson
 07-backups|store-backups | Visszaállítható biztonsági másolatok | A változtatások után, kétóránként és naponta
