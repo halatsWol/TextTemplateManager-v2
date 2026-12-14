@@ -1,4 +1,5 @@
 using HtmlAgilityPack;
+using System.Linq;
 using System.Text;
 
 namespace TextTemplateManager.Engine
@@ -82,7 +83,9 @@ namespace TextTemplateManager.Engine
                 case "u": rtf.Append(@"\ul "); break;
                 case "s": case "strike": case "del": rtf.Append(@"\strike "); break;
                 case "br": rtf.Append(@"\line "); break;
-                case "p": case "div": rtf.Append(@"\par "); break;
+                case "p": case "div":
+                    if (!IsFirstBlockOfListItem(node)) rtf.Append(@"\par "); // else it stays on the bullet's line
+                    break;
                 case "h1": rtf.Append(@"\par \b\fs36 "); break;
                 case "h2": rtf.Append(@"\par \b\fs32 "); break;
                 case "h3": rtf.Append(@"\par \b\fs28 "); break;
@@ -208,6 +211,11 @@ namespace TextTemplateManager.Engine
             "error" => (9, 10, "Error"),
             _ => (1, 2, "Info"),
         };
+
+        private static bool IsFirstBlockOfListItem(HtmlNode node) =>
+            node.ParentNode?.Name.ToLowerInvariant() == "li"
+            && node.ParentNode.ChildNodes.FirstOrDefault(c => c.NodeType == HtmlNodeType.Element
+                || !string.IsNullOrWhiteSpace(c.InnerText)) == node;
 
         private static int ListIndex(HtmlNode li)
         {
