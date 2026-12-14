@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "published": "2026-12-14T06:34:20Z",
+  "published": "2026-12-14T06:44:38Z",
   "profiles": [
     {
       "id": "marflow.html",
@@ -33,6 +33,25 @@
           "size": 1966,
           "sha256": "02a04d3a053dbbd88113c07a207a10ef8be0d87cb800d8968c9b2940a4e6375c",
           "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-atlassian/1.0.0.ttmprofile"
+        }
+      ]
+    },
+    {
+      "id": "marflow.html-xurrent",
+      "name": "HTML/Xurrent",
+      "description": "HTML for the Xurrent editor: blank lines stay, panels as coloured boxes.",
+      "targets": [
+        "Xurrent"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.10.0",
+          "size": 1915,
+          "sha256": "97d8af607a7ff2db347d843e5c6afa8d2cf53c468d659eae9f56e6328eef31dc",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-xurrent/0.1.0.ttmprofile",
+          "releaseNotes": "Blank lines as empty paragraphs, panels as coloured boxes."
         }
       ]
     },

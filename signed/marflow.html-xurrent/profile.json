@@ -1,0 +1,22 @@
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+  "id": "marflow.html-xurrent",
+  "kind": "single",
+  "name": "HTML/Xurrent",
+  "description": "HTML for the Xurrent editor: blank lines stay, panels as coloured boxes.",
+  "targets": ["Xurrent"],
+  "version": "0.1.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  "fallback": "marflow.html",
+  "output": {
+    "slot": "html",
+    "engine": "html",
+    "closedSlice": "withPanels",
+    "blocks": {
+      "p:empty": "<p><br></p>",
+      "panel": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;margin:8px 0;\"><tr><td style=\"background-color:{background};border-left:4px solid {accent};padding:8px 12px;\">{content}</td></tr></table>",
+      "panel:lead": "{emoji}&nbsp;"
+    }
+  }
+}
