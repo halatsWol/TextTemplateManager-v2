@@ -136,7 +136,7 @@ Found a vulnerability? Please report it privately as described in [SECURITY.md](
 
 ## Tech stack
 
-- **UI**: WinUI 3 / Windows App SDK 1.8, MVVM (CommunityToolkit.Mvvm)
+- **UI**: WinUI 3 / Windows App SDK 2.7, MVVM (CommunityToolkit.Mvvm)
 - **Editor**: TipTap / ProseMirror, bundled with esbuild, hosted in WebView2
 - **Translation**: Bergamot (WebAssembly, in a worker in the editor), Firefox Translations models, ZstdSharp
 - **Storage**: `System.Text.Json` (`.ttmdata` files), zip backups with checksums

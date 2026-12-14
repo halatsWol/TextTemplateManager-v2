@@ -292,8 +292,8 @@ SOFTWARE.
 Windows App SDK and Microsoft Edge WebView2
 -------------------------------------------
 Microsoft.WindowsAppSDK (WinUI 3) and Microsoft.Web.WebView2, (c) Microsoft Corporation, used under their Microsoft software license terms:
-https://www.nuget.org/packages/Microsoft.WindowsAppSDK/1.8.260921001/License
-https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3179.45/License
+https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.0/License
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3719.77/License
 
 
 Bergamot translation engine (Firefox Translations)

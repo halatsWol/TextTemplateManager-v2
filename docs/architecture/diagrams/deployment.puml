@@ -11,7 +11,7 @@ node "Windows PC" {
     artifact "Assets\\translator\n(Bergamot engine, worker)" as TranslatorAssets
     artifact "Manual.pdf, release.md, LICENSE" as Docs
   }
-  node "Framework package\nMicrosoft.WindowsAppRuntime.1.8" as WinAppSdk
+  node "Framework package\nMicrosoft.WindowsAppRuntime.2" as WinAppSdk
   node "Microsoft Edge WebView2 Runtime" as WebView2
   folder "%LocalAppData%\\Packages\\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\\LocalState" as LocalState {
     file "data.ttmdata"
