@@ -220,20 +220,23 @@ A word in braces, like `{content}`, is always read as a placeholder, and one the
 
 The `html` engine keeps the template's HTML and replaces only the elements that have a template. `{content}` is the element's inner HTML, already written through; the other placeholders are written HTML-safe (`&`, `<`, `>` and `"` encoded), so they can go into attributes. There are no escapes: the HTML is already escaped. `blankLines`, `blockquote:line` and `panel:line` mean nothing here and are refused.
 
-The official HTML/Xurrent profile is an example: blank lines as `<p><br></p>`, which the Xurrent editor keeps, and panels as the HTML paste mode's coloured boxes, built from `{background}`, `{accent}` and `panel:lead`:
+The official HTML/Xurrent profile is an example: blank lines as `<p><br></p>`, which the Xurrent editor keeps, panels as a one-row table with the panel's symbol in a narrow header cell (Xurrent has no panels, and its tables keep no colours), and highlights as the `<span>` the Xurrent editor writes itself:
 
 ```json
 "output": {
   "slot": "html",
   "engine": "html",
-  "closedSlice": "withPanels",
   "blocks": {
     "p:empty": "<p><br></p>",
-    "panel": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;margin:8px 0;\"><tr><td style=\"background-color:{background};border-left:4px solid {accent};padding:8px 12px;\">{content}</td></tr></table>",
-    "panel:lead": "{emoji}&nbsp;"
+    "panel": "<table><tr><th data-colwidth=\"32\"><p>{emoji}</p></th><td>{content}</td></tr></table>"
+  },
+  "inline": {
+    "background": "<span style=\"background-color: {color}\">{content}</span>"
   }
 }
 ```
+
+For an editor that keeps colours, a panel can stay a coloured box like in the HTML paste mode: build it from `{background}` and `{accent}`, and put the symbol at the start of its first paragraph with `"panel:lead": "{emoji}&nbsp;"`.
 
 `closedSlice` is for editors built on ProseMirror (Jira, Confluence and others): they unwrap a block at the very start of a paste, so a leading panel loses its frame. `withPanels` wraps the output in `<div data-pm-slice="0 0 []">` when it has a panel, `always` every time, `never` (the default) not at all.
 
