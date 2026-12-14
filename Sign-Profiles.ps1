@@ -20,13 +20,15 @@
 #
 #   -Since      the commands of the commits after this one count (default: what isn't pushed yet); if it doesn't exist,
 #               those of the last commit
+#   -Until      and up to this one (default: HEAD). The workflow signs on the branch's newest commit with the commands of
+#               its own push; a named profile that a later push changed stops it, since its check saw the older files.
 #   -ResignAll  no commands: every profile in signed/ as it is there, with the next minor version and a new signature
 #   -Check      only lists what would be done (for the workflow: outputs "sign" and "build", and the run's summary)
 #   -BuildTo    with -Check: writes the built profiles there, unsigned, to check them
 #   -KeyFile    sign with this .pfx; without it the key comes from PROFILE_SIGNING_KEY (base64 PKCS#8)
 #
 # Usage: pwsh -File Sign-Profiles.ps1 -Check
-param([string]$Since = '@{upstream}', [switch]$ResignAll, [switch]$Check, [string]$BuildTo, [string]$KeyFile, [securestring]$Password)
+param([string]$Since = '@{upstream}', [string]$Until = 'HEAD', [switch]$ResignAll, [switch]$Check, [string]$BuildTo, [string]$KeyFile, [securestring]$Password)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -49,7 +51,7 @@ function Test-Signature([byte[]]$Data, [string]$KeyId, [byte[]]$Signature) {
 # The messages of the commits that count, newest first.
 function Get-Messages {
     $null = git -C $PSScriptRoot rev-parse --verify --quiet "$Since^{commit}" 2>$null
-    $range = $LASTEXITCODE -eq 0 ? @("$Since..HEAD") : @('-1', 'HEAD')
+    $range = $LASTEXITCODE -eq 0 ? @("$Since..$Until") : @('-1', $Until)
     $log = git -C $PSScriptRoot log -z --format=%B @range
     if ($LASTEXITCODE -ne 0) { throw 'git log failed; the changes must be committed first.' }
     ($log -join "`n") -split "`0" | Where-Object { $_.Trim() }
@@ -279,6 +281,11 @@ $releaseNotes = @{}
 if (-not $ResignAll) {
     foreach ($message in Get-Messages) {
         foreach ($c in Get-Commands $message) { if (-not $commands.Contains($c.Id)) { $commands[$c.Id] = $c.Verb; $releaseNotes[$c.Id] = $c.Notes } }
+    }
+    # Only what the commands' own push checked gets signed.
+    foreach ($id in $commands.Keys) {
+        git -C $PSScriptRoot diff --quiet $Until HEAD -- "profiles/$id"
+        if ($LASTEXITCODE -ne 0) { throw "${id}: profiles/$id was changed by a later push. Push the command again, so the new files are checked before they are signed." }
     }
 }
 

@@ -66,8 +66,11 @@ jobs:
       contents: write
       actions: write   # starts the Website workflow
     steps:
+      # The branch as it is now, not this push's commit: runs that waited for approval together build on each other's
+      # signed/ and catalog/ instead of conflicting. Sign-Profiles.ps1 still takes only this push's commands (-Until).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: profiles
           fetch-depth: 0
           persist-credentials: false
 
@@ -77,11 +80,10 @@ jobs:
           BEFORE: ${{ github.event.before }}
           PROFILE_SIGNING_KEY: ${{ secrets.PROFILE_SIGNING_KEY }}
         run: |
-          $what = $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' ? @{ ResignAll = $true } : @{ Since = $env:BEFORE }
+          $what = $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' ? @{ ResignAll = $true } : @{ Since = $env:BEFORE; Until = $env:GITHUB_SHA }
           ./Sign-Profiles.ps1 @what
 
-      # Pushes made while this run waited stay. If one of them changed the same signed profile, the rebase fails and
-      # nothing is pushed: push the command again.
+      # A run that signed while this one was signing makes the rebase fail; nothing is pushed: push the command again.
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}

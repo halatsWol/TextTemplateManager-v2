@@ -37,6 +37,7 @@ Approve only commits you know: the approval is what makes a profile official.
 - Commands and comments are both optional. Without commands nothing is built or signed; the changes wait in `profiles/` until a later commit names the profile.
 - A profile that isn't named stays as it is in `signed/`, changed or not.
 - The commands of all commits in a push count, the newest one for a profile. A failed push has built nothing: fix it and push a commit with the commands again (`git commit --allow-empty` if there is nothing to fix in the files).
+- Pushes can wait for approval side by side and be approved in any order: each signs on top of what the others signed, with only its own commands. A profile that a later push changed isn't signed by the earlier one, whose check saw the older files: push its command again.
 - `pwsh -File Sign-Profiles.ps1 -Check` shows the result before the push.
 - Tests go in `profiles/<id>/tests/`: `NAME.html` is the template, `NAME.expected.html` (`.txt` or `.rtf` for a profile that fills that slot) what the profile must make of it.
 
