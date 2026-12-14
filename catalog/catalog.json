@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "published": "2026-12-14T06:44:38Z",
+  "published": "2026-12-14T06:56:56Z",
   "profiles": [
     {
       "id": "marflow.html",
@@ -14,7 +14,7 @@
           "minAppVersion": "2.9.0",
           "size": 1625,
           "sha256": "93de1c82ea656db1130120dc71a887a18074210caf2a93a8e02bd36ad551d3d0",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html/1.0.0.ttmprofile"
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html/marflow.html_1.0.0.ttmprofile"
         }
       ]
     },
@@ -32,7 +32,7 @@
           "minAppVersion": "2.9.0",
           "size": 1966,
           "sha256": "02a04d3a053dbbd88113c07a207a10ef8be0d87cb800d8968c9b2940a4e6375c",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-atlassian/1.0.0.ttmprofile"
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-atlassian/marflow.html-atlassian_1.0.0.ttmprofile"
         }
       ]
     },
@@ -50,7 +50,7 @@
           "minAppVersion": "2.10.0",
           "size": 1915,
           "sha256": "97d8af607a7ff2db347d843e5c6afa8d2cf53c468d659eae9f56e6328eef31dc",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-xurrent/0.1.0.ttmprofile",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-xurrent/marflow.html-xurrent_0.1.0.ttmprofile",
           "releaseNotes": "Blank lines as empty paragraphs, panels as coloured boxes."
         }
       ]
@@ -67,7 +67,7 @@
           "minAppVersion": "2.9.0",
           "size": 1434,
           "sha256": "30a089cc2cde24a21bb52789c091bee7a117b59d2406ebd99acd40c09b8b5f37",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.markdown/1.0.0.ttmprofile"
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.markdown/marflow.markdown_1.0.0.ttmprofile"
         }
       ]
     },
@@ -83,7 +83,7 @@
           "minAppVersion": "2.9.0",
           "size": 1388,
           "sha256": "d8b2c56f20c3e34ef690d58ac47d6bdc6c148aa33916a73c32f70cd902455abb",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.plaintext/1.0.0.ttmprofile"
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.plaintext/marflow.plaintext_1.0.0.ttmprofile"
         }
       ]
     },
@@ -99,7 +99,7 @@
           "minAppVersion": "2.9.0",
           "size": 1599,
           "sha256": "c424b96d9ed3a05b0875f25b7903b190392f890cba1657b5f033c66d829e3ccf",
-          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.rtf/1.0.0.ttmprofile"
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.rtf/marflow.rtf_1.0.0.ttmprofile"
         }
       ]
     }
