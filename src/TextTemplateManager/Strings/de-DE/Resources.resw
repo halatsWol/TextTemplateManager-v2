@@ -2102,6 +2102,9 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>Ein Einfügeprofil legt fest, wie eine Vorlage beim Einfügen formatiert wird. Offizielle Profile kommen mit der App. Eigene Profile werden als .ttmprofile-Dateien importiert, zum Beispiel von einem Kollegen.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Downloads, eigene Profile erstellen und Profile anfragen: Einfügeprofile auf der Website</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Offizielle Profile</value>
   </data>

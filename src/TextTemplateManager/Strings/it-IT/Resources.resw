@@ -2102,6 +2102,9 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>Un profilo Incolla stabilisce come viene formattato un modello quando viene incollato. I profili ufficiali sono inclusi nell'app. I profili personali si importano come file .ttmprofile, ad esempio da un collega.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Download, creare un profilo personale e richiederne uno: profili Incolla sul sito web</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Profili ufficiali</value>
   </data>

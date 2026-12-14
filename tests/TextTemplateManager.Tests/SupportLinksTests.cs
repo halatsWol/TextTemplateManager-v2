@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using TextTemplateManager.Common;
 using Xunit;
 
@@ -56,6 +58,29 @@ public class SupportLinksTests
     [InlineData("", "2026-12-03", "https://github.com/halatsWol/TextTemplateManager-v2/releases")]
     public void Release_notes_link_to_the_running_version_and_a_dev_build_to_the_list(string version, string date, string expected) =>
         Assert.Equal(expected, SupportLinks.ReleaseNotesUrl(version, date));
+
+    private static string WebsitePages([CallerFilePath] string here = "") =>
+        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", "..", "website", "pages"));
+
+    // The site's MkDocs pages (help.md -> help/) and their headings' anchors, so a renamed page or section shows here.
+    [Theory]
+    [InlineData(SupportLinks.HelpUrl)]
+    [InlineData(SupportLinks.LogCollectorUrl)]
+    [InlineData(SupportLinks.MailSetupUrl)]
+    [InlineData(SupportLinks.PasteProfilesUrl)]
+    public void Website_links_point_at_a_page_and_section_of_the_site(string url)
+    {
+        Assert.StartsWith(SupportLinks.WebsiteUrl, url);
+        var parts = url[SupportLinks.WebsiteUrl.Length..].Split('#', 2);
+        string page = Path.Combine(WebsitePages(), parts[0].TrimEnd('/') + ".md");
+        Assert.True(File.Exists(page), $"no page {page}");
+        if (parts.Length == 2)
+        {
+            var anchors = Regex.Matches(File.ReadAllText(page), @"^#+ (.+?)\r?$", RegexOptions.Multiline)
+                .Select(m => Regex.Replace(Regex.Replace(m.Groups[1].Value.ToLowerInvariant(), @"[^\w\s-]", ""), @"\s+", "-"));
+            Assert.Contains(parts[1], anchors);
+        }
+    }
 
     [Fact]
     public void The_running_Windows_version_is_readable() =>

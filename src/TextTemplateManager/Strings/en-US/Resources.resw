@@ -2102,6 +2102,9 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>A paste profile decides how a template is formatted when it is pasted. Official profiles come with the app. Profiles of your own are imported as .ttmprofile files, for example from a colleague.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Downloads, making your own profile and requesting one: paste profiles on the website</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Official profiles</value>
   </data>

@@ -1,0 +1,35 @@
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "ItemType": 0,
+  "LastChange": "20261215120000",
+  "Title": "Root",
+  "Children": [
+    {
+      "$type": "folder",
+      "Id": "7e6d2c1a-5b3f-4c8e-9a41-2f0d6b8c3e15",
+      "ParentId": "00000000-0000-0000-0000-000000000000",
+      "ItemType": 0,
+      "LastChange": "20261215120000",
+      "Title": "Paste test",
+      "Children": [
+        {
+          "$type": "template",
+          "Content": "<h1>All formatting</h1><p>Pasted $[DATE] at $[TIME], ISO $[DATE(YYYY-MM-DD)]</p><h2>Text styles</h2><p><strong>bold</strong>, <em>italic</em>, <u>underline</u>, <s>strike</s>, <code>inline code</code>, H<sub>2</sub>O, x<sup>2</sup>, <strong><em>bold italic</em></strong> and <strong>bold with <em>nested italic</em> inside</strong>.</p><h2>Colours and highlights</h2><p><span style=\"color: rgb(232, 17, 35);\">Red text</span>, <span style=\"color: rgb(0, 120, 212);\">blue text</span>, <span style=\"color: rgb(0, 0, 0);\">black text</span> and <mark data-color=\"#fff100\" style=\"background-color: rgb(255, 241, 0); color: inherit;\">highlighted</mark> plus <mark data-color=\"#00ff00\" style=\"background-color: rgb(0, 255, 0); color: inherit;\"><span style=\"color: rgb(232, 17, 35);\">both</span></mark>.</p><h2>Links</h2><p>Visit <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://example.com/path?a=1&amp;b=two words\">the example site</a>, mail <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:support@example.com\">support</a> or open <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://example.com/page_(1)\">a page</a>.</p><h2>Paragraphs and blank lines</h2><p>First paragraph.</p><p>Second paragraph with a<br>line break.</p><p></p><p>After one blank line.</p><p></p><p></p><p></p><p>After three blank lines.</p><h2>Headings 1 to 6</h2><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6><p>Body text.</p><h2>Alignment</h2><h2 style=\"text-align: center;\">Centered heading</h2><p style=\"text-align: center;\">Centered paragraph.</p><p style=\"text-align: right;\">Right aligned.</p><p style=\"text-align: justify;\">Justified paragraph text.</p><p>Default left.</p><h2>Lists</h2><ul><li><p>Bullet one</p></li><li><p>Bullet two</p><ul><li><p>Nested bullet</p></li></ul></li></ul><ol><li><p>Step one</p></li><li><p>Step two</p><p>Second paragraph of step two</p></li><li><p>Step three</p><ol><li><p>Sub-step</p></li></ol></li></ol><h2>Panels</h2><p>Intro line.</p><div data-panel-type=\"info\" class=\"ttm-panel ak-editor-panel\"><p>Info panel</p></div><div data-panel-type=\"note\" class=\"ttm-panel ak-editor-panel\"><p>Note panel</p></div><div data-panel-type=\"success\" class=\"ttm-panel ak-editor-panel\"><p>Success panel</p></div><div data-panel-type=\"warning\" class=\"ttm-panel ak-editor-panel\"><p>Warning panel</p></div><div data-panel-type=\"error\" class=\"ttm-panel ak-editor-panel\"><p>Error panel</p></div><p>Outro line.</p><h2>Panel with content</h2><div data-panel-type=\"warning\" class=\"ttm-panel ak-editor-panel\"><p><strong>Attention:</strong> <span style=\"color: rgb(232, 17, 35);\">red inside</span> a panel.</p><ul><li><p>List in a panel</p></li><li><p>Second item</p></li></ul></div><p>Coloured <span style=\"color: rgb(54, 179, 126);\">green</span> text outside.</p><h2>Table</h2><table style=\"min-width: 75px;\"><colgroup><col style=\"min-width: 25px;\"><col style=\"min-width: 25px;\"><col style=\"min-width: 25px;\"></colgroup><tbody><tr><th colspan=\"1\" rowspan=\"1\"><p>Name</p></th><th colspan=\"1\" rowspan=\"1\"><p>Value</p></th><th colspan=\"1\" rowspan=\"1\"><p>Note</p></th></tr><tr><td colspan=\"1\" rowspan=\"1\"><p>Alpha</p></td><td colspan=\"1\" rowspan=\"1\"><p><strong>1</strong></p></td><td colspan=\"1\" rowspan=\"1\"><p></p></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><p>Beta</p></td><td colspan=\"1\" rowspan=\"1\"><p>2</p></td><td colspan=\"1\" rowspan=\"1\"><p>a | pipe</p></td></tr></tbody></table><p>After the table.</p><h2>Quote, line, code blocks</h2><blockquote><p>Quoted first line.</p><p>Quoted second line.</p></blockquote><hr><pre><code>Get-Item C:\\Temp | Where-Object { $_.Length -gt 0 }\nif (a &lt; b &amp;&amp; c &gt; d) { }</code></pre><pre data-line-numbers=\"true\"><code class=\"language-powershell\">Write-Host \"hello\"</code></pre><p>After the code.</p><h2>Special characters</h2><p>Umlaute: Grüße, Straße, Ärger</p><p>Emoji: ✅ ⚠️ ℹ️ 👍</p><p>Accents: café, naïve, Łódź, Ελληνικά</p><p>CJK: 日本語テキスト</p><p>Symbols: € © ® ™ — – … „quotes“ «guillemets»</p><h2>Markdown and HTML characters</h2><p># not a heading</p><p>1. not a list</p><p>- not a bullet</p><p>+ plus at line start, a+b, C++</p><p>&gt; not a quote</p><p>Stars *a* and _underscores_ and `ticks` and [brackets](x) and back\\slash</p><p>Angle &lt;tag&gt; and ampersand &amp; and non-breaking&nbsp;space</p><p>Pipe | and tilde ~~ and hash # mid-line</p>",
+          "SingleKeyShortcut": "",
+          "MultiKeyShortcut": "",
+          "TagsCsv": "paste test",
+          "DefaultPasteMode": 3,
+          "HasSingleKeyConflict": false,
+          "HasMultiKeyConflict": false,
+          "Id": "3c9a8f42-1d7e-4b6a-8e25-9f1c0a7d4b63",
+          "ParentId": "7e6d2c1a-5b3f-4c8e-9a41-2f0d6b8c3e15",
+          "ItemType": 1,
+          "LastChange": "20261215120000",
+          "Children": [],
+          "Title": "All formatting (paste test)",
+          "PasteProfile": "marflow.html"
+        }
+      ]
+    }
+  ]
+}

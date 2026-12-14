@@ -2,7 +2,7 @@
 
 A paste profile decides how TextTemplateManager formats a template when it pastes it: which clipboard format it fills and how every heading, list, table, link and panel is written. The paste modes Plaintext, Markdown, RTF and HTML are profiles too. This guide explains how a profile is built and how to make your own, for an editor that none of the official profiles fits.
 
-If you'd rather have an official profile for a service, [request one](help.md#requesting-a-paste-profile): the request asks for what's needed to build it.
+The official profiles can also be downloaded as files on the [paste profiles](paste-profiles.md) page. If you'd rather have an official profile for a service, [request one](paste-profiles.md#requesting-a-profile): the request asks for what's needed to build it.
 
 ## Getting started
 
@@ -362,4 +362,4 @@ A `.ttmprofile` is a zip of the profile's folder: `profile.json` at the top and 
 
 Your own profiles live in the app's `PasteProfiles\Custom` folder and aren't part of the app's backups, so keep an exported copy.
 
-A profile that would help others too can become an official one, with updates through the app: [request it](help.md#requesting-a-paste-profile) and attach yours.
+A profile that would help others too can become an official one, with updates through the app: [request it](paste-profiles.md#requesting-a-profile) and attach yours.

@@ -72,7 +72,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
     private AppSettings? _settings;
     private bool _offline;
 
-    public PasteProfilesSettingsPage() => InitializeComponent();
+    public PasteProfilesSettingsPage()
+    {
+        InitializeComponent();
+        WebsiteLink.NavigateUri = new Uri(SupportLinks.PasteProfilesUrl);
+    }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {

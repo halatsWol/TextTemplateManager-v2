@@ -2102,6 +2102,9 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>Un perfil de pegado decide cómo se da formato a una plantilla al pegarla. Los perfiles oficiales vienen con la aplicación. Los perfiles propios se importan como archivos .ttmprofile, por ejemplo de un compañero.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Descargas, crear tu propio perfil y solicitar uno: perfiles de pegado en el sitio web</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Perfiles oficiales</value>
   </data>

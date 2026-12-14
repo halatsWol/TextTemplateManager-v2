@@ -2105,6 +2105,9 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>A beillesztési profil határozza meg, milyen formázással kerül beillesztésre egy sablon. A hivatalos profilok az alkalmazással érkeznek. A saját profilokat .ttmprofile fájlként lehet importálni, például egy kollégától.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Letöltések, saját profil készítése és profil kérése: beillesztési profilok a webhelyen</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Hivatalos profilok</value>
   </data>

@@ -5,9 +5,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        A paste profile decides how a template is formatted when it is pasted, so that a service's editor keeps the lists, tables, blank lines and panels it can show. Describe where you paste and what goes wrong; the editor's HTML shows what the service expects.
-        Issues are public: use a template without private text, and look through the HTML before you post it.
+        A paste profile decides how a template is formatted when it is pasted, so that a service's editor keeps the lists, tables, blank lines and panels it can show. A profile is built from what the editor shows after pasting the [test template](https://software.kmarflow.com/TextTemplateManager-v2/downloads/TTM-paste-test.ttmdata) and from what it writes itself. The [paste profiles page](https://software.kmarflow.com/TextTemplateManager-v2/paste-profiles/#requesting-a-profile) explains each step.
+        Issues are public: look through the HTML and the console messages before you post them.
         To make a profile yourself, see the [paste profile guide](https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/); if you have one, attach it as a .ttmprofile.
+  - type: checkboxes
+    id: tests
+    attributes:
+      label: Tests
+      description: Marflow Software usually has no access to the service. Without someone to test preview versions, a request can't become an officially supported profile.
+      options:
+        - label: I can paste preview versions of the profile and report back, more than once if needed.
+          required: true
   - type: input
     id: service
     attributes:
@@ -21,6 +29,12 @@ body:
     attributes:
       label: Version or edition
       description: If you know it, for example Cloud or Data Center 9.12, or the version in the app's About window.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: For a web service. Help > About in the browser shows the version.
+      placeholder: "Edge 143, Firefox 146"
   - type: textarea
     id: problem
     attributes:
@@ -29,22 +43,35 @@ body:
     validations:
       required: true
   - type: textarea
-    id: html
+    id: pasted
     attributes:
-      label: HTML of the editor
+      label: HTML after pasting the test template
       description: |
-        For a web service, copy the HTML of the whole editor from your browser:
-        1. Open the editor where you paste, for example a new comment or note, and paste the template from above into it.
-        2. Right-click into the editor and choose **Inspect**.
-        3. In the panel that opens, click your way up from the highlighted element to the one that holds the whole editor, toolbar included; the page highlights it while you point at it.
-        4. Right-click that element and choose **Copy ▸ Copy outerHTML** (Firefox: **Copy ▸ Outer HTML**), then paste it here.
-
-        It contains what is on the page around the editor; remove names, addresses and other private text. For a Windows app, write "Windows app" here.
+        Import the test template with File > Import…, paste "All formatting (paste test)" into the editor (in a private window, where extensions are off), then copy the editor's HTML as the paste profiles page shows. Attach it as pasted.txt or paste it here. For a Windows app, write "Windows app" here.
       render: html
     validations:
       required: true
   - type: textarea
+    id: wanted
+    attributes:
+      label: HTML of the same text made with the editor's toolbar
+      description: Format the same text by hand with the editor's own toolbar, or fix the pasted text until it looks right, and copy the HTML the same way. Attach it as wanted.txt or paste it here.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: cannot
+    attributes:
+      label: What the editor can't do
+      description: Formatting from the test template the editor has no way to show, for example panels, sub- and superscript or text colours.
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages
+      description: Red and yellow lines in the browser console (F12) while pasting. Attach the saved file or paste them here.
+      render: text
+  - type: textarea
     id: screenshots
     attributes:
       label: Screenshots
-      description: The pasted template in the editor, and how it looks after saving. Drag them in here.
+      description: The pasted test template in the editor, the version made by hand, and how both look after saving. Drag them in here.

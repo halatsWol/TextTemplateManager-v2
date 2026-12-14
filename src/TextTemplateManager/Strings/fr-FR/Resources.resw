@@ -2102,6 +2102,9 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
     <value>Un profil de collage détermine la mise en forme d'un modèle lorsqu'il est collé. Les profils officiels sont fournis avec l'application. Les profils personnels s'importent sous forme de fichiers .ttmprofile, par exemple depuis un collègue.</value>
   </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Téléchargements, créer son propre profil et en demander un : profils de collage sur le site web</value>
+  </data>
   <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
     <value>Profils officiels</value>
   </data>

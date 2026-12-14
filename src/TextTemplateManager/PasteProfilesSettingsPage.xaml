@@ -44,6 +44,7 @@
             <TextBlock x:Uid="PasteProfilesPage_Title" Style="{StaticResource TitleTextBlockStyle}"/>
             <TextBlock x:Uid="PasteProfilesPage_IntroText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <HyperlinkButton x:Name="WebsiteLink" x:Uid="PasteProfilesPage_WebsiteLink" Padding="0" Margin="0,-8,0,0"/>
 
             <InfoBar x:Name="Info" IsOpen="False" IsClosable="True"/>
 
