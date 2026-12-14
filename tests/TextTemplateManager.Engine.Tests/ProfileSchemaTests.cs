@@ -108,7 +108,7 @@ public class ProfileSchemaTests
         CoreProfiles.BundledJson(ProfileIds.Rtf),
         CoreProfiles.BundledJson(ProfileIds.Html),
         OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian),
-        Encoding.UTF8.GetString(StarterProfile.Package().Files[ProfilePackage.ProfileFile]),
+        .. Enum.GetValues<StarterKind>().Select(k => Encoding.UTF8.GetString(StarterProfile.Package(k).Files[ProfilePackage.ProfileFile])),
         Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#abc", "#A0B1C2"], "neutral": ["#000000"] }""")),
         Edit(Core, j => { j["id"] = ProfileIds.HtmlAtlassian; j["name"] = "HTML/Atlassian"; j["fallback"] = "marflow.html"; Output(j)["slot"] = "html"; Output(j)["engine"] = "builtin:html"; Output(j).Remove("blankLines"); }),
         Edit(Core, j => Output(j)["blankLines"] = "keep"),

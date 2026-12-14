@@ -6,8 +6,13 @@ The official profiles can also be downloaded as files on the [paste profiles](pa
 
 ## Getting started
 
-1. In the app, open **Settings ▸ Paste profiles** and choose **Export starter profile…**. It saves a `.ttmprofile` with every setting, an example and a comment for each, and one test.
-2. Choose **Import…** and pick that file. The profile appears under **My profiles** as *Starter (custom)*.
+1. In the app, open **Settings ▸ Paste profiles**, choose **Export starter profile** and the kind you need. It saves a `.ttmprofile` with the settings of that kind, an example and a comment for each, and one test.
+    - **Plaintext**: text without marks, the `rules` engine.
+    - **Markdown**: text with marks, the `rules` engine with every key it has.
+    - **HTML**: the `html` engine, which changes only the elements you give a template.
+    - **RTF**: Rich Text Format written by the `rules` engine.
+    - **Composite**: each clipboard format from another profile, like Auto (see [Composites](#composites)).
+2. Choose **Import…** and pick that file. The profile appears under **My profiles**, for example as *Starter Markdown (custom)*.
 3. Choose **Edit**. Its `profile.json` opens in the app Windows uses for `.json` files. Change the `id` and `name` first, then what your target needs, and delete the rest.
 4. Save the file and choose **Reload**. The profile is now in the paste menus and in each template's paste mode list; paste a template to see the result.
 

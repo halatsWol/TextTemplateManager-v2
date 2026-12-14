@@ -105,7 +105,7 @@ class GeneralSettingsPage
 class PasteProfilesSettingsPage {
   Import / Export / Duplicate / Edit / Remove / Reload
   Use previous version / Reset (official)
-  Export starter profile
+  Export starter profile (StarterKind)
   Daily check / automatic install / Check now
   Update / Download (PasteService.Updater)
   OnNavigatedTo(Parameters: settings, import, offline)

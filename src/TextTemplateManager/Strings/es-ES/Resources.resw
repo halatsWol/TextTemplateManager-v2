@@ -2118,10 +2118,16 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
     <value>Recargar</value>
   </data>
   <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
-    <value>Exportar perfil inicial…</value>
+    <value>Exportar perfil inicial</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Texto sin formato</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Compuesto (varios formatos)</value>
   </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Para crear tu propio perfil, exporta el perfil inicial, impórtalo y elige Editar. Después de editar el archivo de un perfil, elige Recargar para usar los cambios.</value>
+    <value>Para crear tu propio perfil, exporta un perfil inicial del tipo que necesites, impórtalo y elige Editar. Después de editar el archivo de un perfil, elige Recargar para usar los cambios.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Perfiles oficiales</value>

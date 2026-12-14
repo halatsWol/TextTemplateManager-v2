@@ -1,0 +1,68 @@
+// A starting point for your own paste profile: Rich Text Format, for desktop apps that need their own layout.
+// Change what your target needs and delete the rest. Comments like this one are allowed.
+// Editors that read "$schema" check the file and suggest every key as you type.
+// Every key, tests and sharing: https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/
+// tests/example.html is pasted as tests/example.expected.rtf; an import runs it, so keep both in step.
+// In JSON a backslash is written \\: "\\par" writes \par.
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+
+  // Your own prefix and a name, lowercase a-z, 0-9 and -, joined by a dot. The prefix marflow is reserved.
+  "id": "my.starter-rtf",
+  "kind": "single",
+  // Shown in the paste menus, with "(custom)" after it. Never "Auto".
+  "name": "Starter RTF",
+  "description": "Rich Text Format written element by element, a start for your own profile.",
+  // The apps this is for, by their official names, for example ["Example Desktop Client"].
+  "targets": [],
+  // Raise it with every change you pass on: an import tells newer from older by it.
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  // Pasted instead on a PC that doesn't have this profile.
+  "fallback": "marflow.rtf",
+
+  "output": {
+    "slot": "rtf",
+    // rules writes every element through the templates below. builtin:rtf is the app's own RTF, without templates.
+    "engine": "rules",
+
+    // Line breaks in the templates only make the RTF readable; \par ends a paragraph, \line breaks a line.
+    "blocks": {
+      "p": "{content}\\par\n",
+      "p:empty": "\\par\n",
+      // {level} is 1 to 6.
+      "h": "{\\b\\fs28 {content}}\\par\n",
+      // {indent} is two spaces per nesting level, {n} the item's number.
+      "li:ul": "{indent}\\bullet\\tab {content}\\par\n",
+      "li:ol": "{indent}{n}.\\tab {content}\\par\n",
+      "blockquote": "{\\i {content}}",
+      "pre": "{\\f1 {content}}\\par\n",
+      "table": "{content}",
+      "tr": "{content}\\par\n",
+      "td": "{content}\\tab ",
+      "th": "{\\b {content}}\\tab ",
+      "hr": "{\\pard\\brdrb\\brdrs\\brdrw10\\brsp20 \\par}\\pard\n",
+      "br": "\\line ",
+      // {type} is info, note, success, warning or error.
+      "panel": "{\\b {type}:}\\par\n{content}"
+    },
+
+    "inline": {
+      "strong": "{\\b {content}}",
+      "em": "{\\i {content}}",
+      "u": "{\\ul {content}}",
+      "s": "{\\strike {content}}",
+      "code": "{\\f1 {content}}",
+      // A link the app can follow: {href} is the target.
+      "a": "{\\field{\\*\\fldinst HYPERLINK \"{href}\"}{\\fldrslt {\\ul {content}}}}"
+    },
+
+    // Without escapes an RTF profile uses the rtf set: \, {, }, line breaks, tabs and every character above U+007F.
+    // keep or merge: RTF ignores the line breaks, so keep leaves the output as the templates write it.
+    "blankLines": "keep",
+    // The whole output must be one RTF document: the header opens it, with the fonts \f0 and \f1, the footer closes it.
+    "header": "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Segoe UI;}{\\f1\\fmodern Consolas;}}\\f0\\fs22\n",
+    "footer": "}"
+  }
+}

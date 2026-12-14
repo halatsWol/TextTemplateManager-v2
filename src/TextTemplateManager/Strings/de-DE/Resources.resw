@@ -2118,10 +2118,16 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
     <value>Neu laden</value>
   </data>
   <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
-    <value>Startprofil exportieren…</value>
+    <value>Startprofil exportieren</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Nur Text</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Zusammengesetzt (mehrere Formate)</value>
   </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Für ein eigenes Profil das Startprofil exportieren, importieren und „Bearbeiten“ wählen. Nach dem Bearbeiten der Datei eines Profils „Neu laden“ wählen, damit die Änderungen gelten.</value>
+    <value>Für ein eigenes Profil ein Startprofil der passenden Art exportieren, importieren und „Bearbeiten“ wählen. Nach dem Bearbeiten der Datei eines Profils „Neu laden“ wählen, damit die Änderungen gelten.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Offizielle Profile</value>

@@ -382,7 +382,8 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +{static} CheckDownload(id, version, download, trust)
   }
   class StarterProfile <<static>> {
-    +{static} Package()  (my.starter, unsigned)
+    +{static} Package(StarterKind)  (unsigned)
+    +{static} Id(StarterKind)
   }
   class CustomProfileStore {
     +Install(package) / Remove(id)

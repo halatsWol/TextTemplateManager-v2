@@ -343,7 +343,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
         if ((sender as FrameworkElement)?.Tag is PasteProfileRow row && PackageOf(row) is { } package) await ExportAsync(package, row.Id);
     }
 
-    private async void ExportStarter_Click(object sender, RoutedEventArgs e) => await ExportAsync(StarterProfile.Package(), StarterProfile.Id);
+    private async void ExportStarter_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is string tag && Enum.TryParse<StarterKind>(tag, out var kind))
+            await ExportAsync(StarterProfile.Package(kind), StarterProfile.Id(kind));
+    }
 
     private async Task ExportAsync(ProfilePackage package, string suggestedName)
     {

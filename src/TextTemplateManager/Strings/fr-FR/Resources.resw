@@ -2118,10 +2118,16 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>Recharger</value>
   </data>
   <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
-    <value>Exporter le profil de départ…</value>
+    <value>Exporter le profil de départ</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Texte brut</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Composé (plusieurs formats)</value>
   </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>Pour créer votre propre profil, exportez le profil de départ, importez-le et choisissez Modifier. Après avoir modifié le fichier d'un profil, choisissez Recharger pour appliquer les modifications.</value>
+    <value>Pour créer votre propre profil, exportez un profil de départ du type voulu, importez-le et choisissez Modifier. Après avoir modifié le fichier d'un profil, choisissez Recharger pour appliquer les modifications.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Profils officiels</value>

@@ -1,0 +1,58 @@
+// A starting point for your own paste profile: HTML for a web editor that needs a few things done its way.
+// Change what your target needs and delete the rest. Comments like this one are allowed.
+// Editors that read "$schema" check the file and suggest every key as you type.
+// Every key, tests and sharing: https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/
+// tests/example.html is pasted as tests/example.expected.html; an import runs it, so keep both in step.
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+
+  // Your own prefix and a name, lowercase a-z, 0-9 and -, joined by a dot. The prefix marflow is reserved.
+  "id": "my.starter-html",
+  "kind": "single",
+  // Shown in the paste menus, with "(custom)" after it. Never "Auto".
+  "name": "Starter HTML",
+  "description": "HTML with blank lines kept and panels as coloured boxes, a start for your own profile.",
+  // The systems whose editors this is for, by their official names, for example ["Example Wiki"].
+  "targets": [],
+  // Raise it with every change you pass on: an import tells newer from older by it.
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  // Pasted instead on a PC that doesn't have this profile.
+  "fallback": "marflow.html",
+
+  "output": {
+    "slot": "html",
+    // html keeps the template's HTML and replaces only the elements that have a template below. To write every
+    // element yourself, use rules (see the Markdown starter for every key).
+    "engine": "html",
+    // ProseMirror editors (Jira, Confluence and others) unwrap a block at the very start of a paste:
+    // withPanels keeps a leading panel framed, always wraps every paste, never (the default) leaves it.
+    "closedSlice": "never",
+
+    // {content} is the element's inner HTML, already written through; other placeholders are written HTML-safe.
+    "blocks": {
+      // Many editors drop an empty paragraph; <p><br></p> keeps the blank line.
+      "p:empty": "<p><br></p>",
+      // {type} is info, note, success, warning or error, {emoji} its symbol, {background} and {accent} its colours.
+      "panel": "<div style=\"background-color: {background}; border-left: 4px solid {accent}; padding: 8px 12px; margin: 8px 0;\">{content}</div>",
+      // Written at the start of the panel's first paragraph.
+      "panel:lead": "{emoji}&nbsp;"
+      // Every other element too, for example "h": "<h{level}>{content}</h{level}>" or
+      // "li:ul": "<li>{content}</li>".
+    },
+
+    // {content} is the marked text, {href} the link target, {color} the colour as #rrggbb.
+    "inline": {
+      "background": "<span style=\"background-color: {color}\">{content}</span>"
+      // ,"a": "<a href=\"{href}\" target=\"_blank\">{content}</a>"
+    },
+
+    // Written before and after the whole output.
+    "header": "",
+    "footer": ""
+
+    // Only these colours reach {color}: each one becomes the nearest of "palette", none when a "neutral" one is nearer.
+    // ,"textColors": { "palette": ["#bf2600", "#006644"], "neutral": ["#000000"] }
+  }
+}

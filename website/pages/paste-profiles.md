@@ -10,7 +10,7 @@ The official paste profiles of TextTemplateManager, signed by Marflow Software. 
 
 If none of these fits an editor, make a profile of your own:
 
-1. In **Settings ▸ Paste profiles**, choose **Export starter profile…** to save a `.ttmprofile` with every setting, an example and a comment for each, or **Duplicate…** next to an official profile to start from that one.
+1. In **Settings ▸ Paste profiles**, choose **Export starter profile** and the kind you need (Plaintext, Markdown, HTML, RTF or Composite) to save a `.ttmprofile` with its settings, an example and a comment for each, or **Duplicate…** next to an official profile to start from that one.
 2. Choose **Import…** and pick the starter file (a duplicate is already there). It appears under **My profiles**.
 3. Choose **Edit**: its `profile.json` opens in your editor for `.json` files. Change the `id` and `name` first, then what your target needs.
 4. Save the file and choose **Reload**, then paste a template to see the result.

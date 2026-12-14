@@ -2118,10 +2118,16 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
     <value>Reload</value>
   </data>
   <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
-    <value>Export starter profile…</value>
+    <value>Export starter profile</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Plaintext</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Composite (several formats)</value>
   </data>
   <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
-    <value>To start your own profile, export the starter profile, import it and choose Edit. After editing a profile's file, choose Reload to use the changes.</value>
+    <value>To start your own profile, export a starter profile of the kind you need, import it and choose Edit. After editing a profile's file, choose Reload to use the changes.</value>
   </data>
   <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Official profiles</value>
