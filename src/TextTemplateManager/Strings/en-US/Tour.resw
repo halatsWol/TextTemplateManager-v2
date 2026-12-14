@@ -87,11 +87,17 @@
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
     <value>File ▸ Settings: the app's language, the global shortcut that opens Quick Paste, the paste mode for new templates, what Auto pastes into apps that take only text, starting with Windows (hidden in the tray if you like), Autosave and updates.</value>
   </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Settings ▸ Paste profiles</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>Paste profiles decide how a template is formatted when it is pasted. The official ones come with the app; profiles of your own, for example from a colleague, are imported as .ttmprofile files. Any profile can be exported to pass it on, and an official one duplicated to change it; Export starter profile gives you one to build your own from. Newer versions of the official profiles can be checked for once a day; that is off until you turn it on.</value>
+  </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Settings ▸ Integrations</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>The browser connector lets the TTM-Connect browser extension paste your templates on web pages and save selected text as a new template. Opening a .ttmdata file (a double-click in Explorer) starts TextTemplateManager and adds the file as a synced folder; if another app took .ttmdata files over, set TextTemplateManager again in Default apps.</value>
+    <value>The browser connector lets the TTM-Connect browser extension paste your templates on web pages and save selected text as a new template. Opening a .ttmdata file (a double-click in Explorer) starts TextTemplateManager and adds the file as a synced folder, and opening a .ttmprofile file imports the paste profile; if another app took these files over, Set as default app gets them back.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Settings ▸ Sync</value>

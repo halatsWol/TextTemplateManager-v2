@@ -11,6 +11,7 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Data;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
+using TextTemplateManager.Services.Pasting;
 using TextTemplateManager.Services.Translation;
 
 
@@ -247,6 +248,7 @@ public partial class MainViewModel : ObservableObject
     {
         _dataNode = store;
         _ui = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        PasteService.ProfilesChanged += () => { foreach (var node in _nodes.Values) node.RefreshMissingProfile(); };
 
         // Re-project on sync re-apply; re-select if the refresh dropped the selection.
         _dataNode.TreeChanged += () => _ui?.TryEnqueue(() =>

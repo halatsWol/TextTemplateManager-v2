@@ -231,13 +231,13 @@
     <value>API-dokumentáció megtekintése</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Fájltársítás</value>
+    <value>Fájltársítások</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>A .ttmdata fájlok a TextTemplateManagerrel nyílnak meg (a megnyitás szinkronizálási forrásként hozzáadja a fájlt). Ha egy másik alkalmazás átvette őket, a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen válaszd újra a TextTemplateManagert a .ttmdata fájlokhoz.</value>
+    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása szinkronizálási forrásként adja hozzá a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Alapértelmezett alkalmazások megnyitása</value>
+    <value>Beállítás alapértelmezettként…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Verzió: {0}</value>
@@ -958,6 +958,12 @@
   </data>
   <data name="PasteProfile_MissingText" xml:space="preserve">
     <value>A(z) {0} beillesztési profil nincs telepítve ezen a gépen, ezért helyette {1} kerül beillesztésre.</value>
+  </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>A(z) {0} beillesztési profil egyes részei nem használhatók ezen a gépen: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (helyette: {1})</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Sablonok</value>
@@ -1850,6 +1856,99 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Újabb verziók érhetők el: {0}. Telepítsd őket a Beállítások ▸ Fordítás részen.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Beillesztési profilok frissítései</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Újabb verziók érhetők el: {0}. Telepítsd őket a Beállítások ▸ Beillesztési profilok részen.</value>
+  </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>A hivatalos profilok újabb verzióinak keresése naponta egyszer</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Automatikus telepítés (új főverziók csak, ha te választod)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Keresés most</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Letölthető</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Letölthető hivatalos profilok</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Utolsó keresés: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Még nem volt keresés</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Frissítések keresése…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Frissítve: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Elérhető: {0}</value>
+  </data>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>A frissítési katalógus jelenleg nem érhető el ({0}). Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>A fájl jelenleg nem érhető el ({0}). Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>A webhely nem érhető el. Ellenőrizd az internetkapcsolatot, és próbáld újra.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>A webhely nem válaszolt időben. Próbáld újra később.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>A letöltés a vártnál nagyobb volt, ezért leállt.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>A frissítési katalógust az alkalmazás elutasította: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>A hivatalos profilok naprakészek.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>A(z) {0} verzió elérhető.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>A(z) {0} verzióhoz TextTemplateManager {1} vagy újabb kell.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Letöltés</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>{0} letöltése</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Frissítés erre: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>A(z) {0} frissítése a(z) {1} verzióra</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>A(z) {0} letöltése…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>A(z) {0} telepítése nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>Frissíted a(z) {0} profilt erre: {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>A(z) {0} új főverzió, és másképp illeszthet be, mint a(z) {1}. Utána visszaválthatsz a(z) {1} verzióra.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>Újdonságok:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>TextTemplateManager-adatok</value>
   </data>
@@ -1996,5 +2095,206 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   </data>
   <data name="LanguagePicker_ChangeTitle" xml:space="preserve">
     <value>Nyelv módosítása</value>
+  </data>
+  <data name="SettingsView_PasteProfiles.Content" xml:space="preserve">
+    <value>Beillesztési profilok</value>
+  </data>
+  <data name="PasteProfilesPage_Title.Text" xml:space="preserve">
+    <value>Beillesztési profilok</value>
+  </data>
+  <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
+    <value>A beillesztési profil határozza meg, milyen formázással kerül beillesztésre egy sablon. A hivatalos profilok az alkalmazással érkeznek. A saját profilokat .ttmprofile fájlként lehet importálni, például egy kollégától.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
+    <value>Hivatalos profilok</value>
+  </data>
+  <data name="PasteProfilesPage_CustomHeader.Text" xml:space="preserve">
+    <value>Saját profilok</value>
+  </data>
+  <data name="PasteProfilesPage_ImportButton.Content" xml:space="preserve">
+    <value>Importálás…</value>
+  </data>
+  <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
+    <value>Újratöltés</value>
+  </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Kezdőprofil exportálása…</value>
+  </data>
+  <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
+    <value>Saját profilhoz exportáld a kezdőprofilt, importáld, majd válaszd a Szerkesztés lehetőséget. Egy profil fájljának szerkesztése után válaszd az Újratöltés lehetőséget, hogy a módosítások érvénybe lépjenek.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hivatalos profilok</value>
+  </data>
+  <data name="PasteProfilesPage_CustomList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Saját profilok</value>
+  </data>
+  <data name="PasteProfiles_ExportButton" xml:space="preserve">
+    <value>Exportálás…</value>
+  </data>
+  <data name="PasteProfiles_EditButton" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="PasteProfiles_RemoveButton" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="PasteProfiles_ExportName" xml:space="preserve">
+    <value>{0} exportálása</value>
+  </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplikálás…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>A(z) {0} duplikálása saját profilként</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>A másolat egy saját profil, amelyet szerkeszthetsz. Az eredeti frissítései nem változtatják meg; a lista jelzi, ha az eredetinek újabb verziója érhető el.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplikálás</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>A(z) {0} másolata elkészült: {1}. A módosításhoz válaszd a Szerkesztés lehetőséget.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>A(z) {0} duplikálása nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Alapja: {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Alapja: {0} {1}; az eredeti {2} verziója elérhető</value>
+  </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>A(z) {0} visszaállítása az alkalmazással érkező verzióra</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Visszaállítod: {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>A telepített {0} verzió törlődik; ismét az alkalmazás saját {1} verziója lesz használatban.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>{0} használata</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>A(z) {0} {1} verziójának használata</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>A(z) {0} {1} van használatban; a(z) {2} megmarad a visszaváltáshoz.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>A(z) {0} váltása nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_EditName" xml:space="preserve">
+    <value>{0} szerkesztése</value>
+  </data>
+  <data name="PasteProfiles_RemoveName" xml:space="preserve">
+    <value>{0} eltávolítása</value>
+  </data>
+  <data name="PasteProfile_CustomName" xml:space="preserve">
+    <value>{0} (saját)</value>
+  </data>
+  <data name="PasteProfiles_RowDetail" xml:space="preserve">
+    <value>{0} · {1} verzió</value>
+  </data>
+  <data name="PasteProfiles_RowTargets" xml:space="preserve">
+    <value>Használja: {0}</value>
+  </data>
+  <data name="PasteProfiles_RowBroken" xml:space="preserve">
+    <value>Nem töltődik be: {0}</value>
+  </data>
+  <data name="PasteProfiles_NoCustom" xml:space="preserve">
+    <value>Még nincs ilyen. Egy .ttmprofile fájl importálásával adhatsz hozzá.</value>
+  </data>
+  <data name="PasteProfiles_FileType" xml:space="preserve">
+    <value>Beillesztési profil</value>
+  </data>
+  <data name="PasteProfiles_ImportFailed" xml:space="preserve">
+    <value>A(z) {0} importálása nem sikerült: {1}</value>
+  </data>
+  <data name="PasteProfiles_Imported" xml:space="preserve">
+    <value>A(z) {0} {1} telepítve van.</value>
+  </data>
+  <data name="PasteProfiles_ImportedTests" xml:space="preserve">
+    <value>A(z) {0} {1} telepítve van, és a tesztjei sikeresek ({2}).</value>
+  </data>
+  <data name="PasteProfiles_ImportedTestsFailed" xml:space="preserve">
+    <value>A(z) {0} {1} telepítve van, de a tesztjei hibásak: {2}</value>
+  </data>
+  <data name="PasteProfiles_AlreadyInstalled" xml:space="preserve">
+    <value>A(z) {0} {1} már telepítve van.</value>
+  </data>
+  <data name="PasteProfiles_ConflictTitle" xml:space="preserve">
+    <value>A(z) {0} {1} már telepítve van</value>
+  </data>
+  <data name="PasteProfiles_ConflictText" xml:space="preserve">
+    <value>A telepített profil verziója ugyanaz, de a tartalma más. Megtarthatod a sajátodat, lecserélheted az importált fájlra, vagy importálhatod a fájlt másolatként új azonosítóval.</value>
+  </data>
+  <data name="PasteProfiles_ReplaceButton" xml:space="preserve">
+    <value>Csere</value>
+  </data>
+  <data name="PasteProfiles_CopyButton" xml:space="preserve">
+    <value>Importálás másolatként</value>
+  </data>
+  <data name="PasteProfiles_KeepButton" xml:space="preserve">
+    <value>Saját megtartása</value>
+  </data>
+  <data name="PasteProfiles_CopyTitle" xml:space="preserve">
+    <value>A másolat azonosítója</value>
+  </data>
+  <data name="PasteProfiles_CopyText" xml:space="preserve">
+    <value>Kisbetűk, számjegyek és kötőjelek legalább két, pontokkal elválasztott részben, például my.xurrent-2. Összetett profilnál a második rész composite.</value>
+  </data>
+  <data name="PasteProfiles_CopyImportButton" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="PasteProfiles_DowngradeTitle" xml:space="preserve">
+    <value>Telepíted a régebbi verziót?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeText" xml:space="preserve">
+    <value>A(z) {0} {1} telepítve van. Lecseréled a régebbi {2} verzióra?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeButton" xml:space="preserve">
+    <value>Régebbi verzió telepítése</value>
+  </data>
+  <data name="PasteProfiles_RemoveTitle" xml:space="preserve">
+    <value>Eltávolítod: {0}?</value>
+  </data>
+  <data name="PasteProfiles_RemoveText" xml:space="preserve">
+    <value>Az ezt használó sablonok a tartalék formázásukat illesztik be, amíg újra nem importálod.</value>
+  </data>
+  <data name="PasteProfiles_RemoveFailed" xml:space="preserve">
+    <value>A(z) {0} eltávolítása nem sikerült. Lehet, hogy valamelyik fájlja meg van nyitva egy másik alkalmazásban.</value>
+  </data>
+  <data name="PasteProfiles_Exported" xml:space="preserve">
+    <value>Mentve ide: {0}.</value>
+  </data>
+  <data name="PasteProfiles_ExportFailed" xml:space="preserve">
+    <value>Nem sikerült menteni a profilt: {0}</value>
+  </data>
+  <data name="PasteProfiles_EditFailed" xml:space="preserve">
+    <value>Nem sikerült megnyitni a fájlt: {0}</value>
+  </data>
+  <data name="PasteProfiles_Reloaded" xml:space="preserve">
+    <value>A profilok újratöltve.</value>
+  </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Nem sikerült megnyitni a fájlablakot: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>{0} ellenőrzése…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>{0} telepítése…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Profilok betöltése…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Tesztek futtatása ({0})…</value>
   </data>
 </root>

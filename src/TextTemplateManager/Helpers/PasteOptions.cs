@@ -18,7 +18,7 @@ public static class PasteOptions
     /// <summary>Auto, the installed profiles by name, then the core ones.</summary>
     public static List<PasteOption> All(ProfileSet profiles)
     {
-        var installed = profiles.All.Where(p => !ProfileIds.IsCore(p.Id)).OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase);
+        var installed = profiles.All.Where(p => !ProfileIds.IsCore(p.Id)).OrderBy(p => DisplayName(profiles, p), StringComparer.CurrentCultureIgnoreCase);
         var options = new List<PasteOption> { Option(profiles, ProfileIds.Auto, null) };
         options.AddRange(installed.Select(p => Option(profiles, p.Id, p.Fallback)));
         options.AddRange(CoreOrder.Select(id => Option(profiles, id, null)));
@@ -44,21 +44,43 @@ public static class PasteOptions
         return missing ? Loc.Format("PasteMode_Missing", paste.ProfileId, Name(profiles, used)) : Name(profiles, used);
     }
 
-    /// <summary>Why a template pastes something other than its profile (the badge in the tree, the paste notice);
-    /// null when the profile is installed.</summary>
-    public static string? MissingText(ProfileSet profiles, PasteChoice paste)
+    /// <summary>Why a template pastes something other than its profile (the badge in the tree, the paste notice): the
+    /// profile isn't installed, or parts of its composite aren't. Null when it pastes as defined.</summary>
+    public static string? MissingText(ProfileSet profiles, PasteChoice paste, AutoTextFormat textFormat = AutoTextFormat.Plaintext)
     {
         var (used, missing) = profiles.Resolve(paste.ProfileId, paste.FallbackId);
-        return missing ? Loc.Format("PasteProfile_MissingText", paste.ProfileId, Name(profiles, used)) : null;
+        if (missing) return Loc.Format("PasteProfile_MissingText", paste.ProfileId, Name(profiles, used));
+
+        var parts = profiles.MissingParts(paste.ProfileId);
+        if (parts.Count == 0) return null;
+        var list = parts.Select(p => Loc.Format("PasteProfile_MissingPart", NameOrId(profiles, p.From), Name(profiles, ProfileSet.Replacement(p, textFormat))));
+        return Loc.Format("PasteProfile_MissingPartsText", Name(profiles, paste.ProfileId), string.Join(", ", list));
     }
 
     private static PasteOption Option(ProfileSet profiles, string id, string? fallback) =>
         new(Name(profiles, id), PasteChoice.For(id, fallback));
 
-    private static string Name(ProfileSet profiles, string id) => id switch
+    /// <summary>An available profile's name as the app shows it; a custom one named like an official one gets
+    /// " (custom)". Worked out on every call, never stored.</summary>
+    public static string Name(ProfileSet profiles, string id) => id switch
     {
         ProfileIds.Auto => Loc.Get("PasteMode_Auto"),
         ProfileIds.Plaintext => Loc.Get("PasteMode_Plaintext"),
-        _ => profiles.All.First(p => p.Id == id).Name,
+        _ => DisplayName(profiles, profiles.All.First(p => p.Id == id)),
     };
+
+    /// <summary>A profile's name, with " (custom)" for a custom one that has the name of a profile that isn't.</summary>
+    public static string DisplayName(ProfileSet profiles, PasteProfile profile)
+    {
+        if (!profiles.IsCustom(profile.Id)) return profile.Name;
+        string name = profile.Name.Trim();
+        bool clash = profiles.All.Any(p => !profiles.IsCustom(p.Id) && Same(p.Name, name))
+            || Same(Loc.Get("PasteMode_Plaintext"), name) || Same(Loc.Get("PasteMode_Auto"), name);
+        return clash ? Loc.Format("PasteProfile_CustomName", profile.Name) : profile.Name;
+    }
+
+    private static bool Same(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.CurrentCultureIgnoreCase);
+
+    // A part that fills another slot is installed and has a name; a missing one only its id.
+    private static string NameOrId(ProfileSet profiles, string id) => profiles.Contains(id) ? Name(profiles, id) : id;
 }

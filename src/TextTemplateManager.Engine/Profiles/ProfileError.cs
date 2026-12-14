@@ -29,6 +29,11 @@ public enum ProfileErrorCode
     FileMismatch,
     RevokedVersion,
     FileAccess,
+    InvalidPackage,
+    IdTaken,
+    InvalidCatalog,
+    OutdatedCatalog,
+    DownloadMismatch,
 }
 
 /// <summary>Why a profile file was refused. <see cref="Path"/> points at the field ("output.blocks.h"), empty for the

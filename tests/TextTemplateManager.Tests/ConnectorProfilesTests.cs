@@ -39,6 +39,26 @@ public class ConnectorProfilesTests
         Assert.DoesNotContain(ConnectorProfiles.List(CoreOnly), p => p.Id == ProfileIds.HtmlAtlassian);
     }
 
+    private static PasteProfile Load(string json) => ProfileLoader.Parse(json).Profile!;
+
+    private static PasteProfile Composite(string id, string compose) => Load($$"""
+        { "formatVersion": 1, "minAppVersion": "2.9.0", "id": "{{id}}", "kind": "composite", "name": "{{id}}", "version": "1.0.0",
+          "fallback": "marflow.auto", "compose": [ {{compose}} ] }
+        """);
+
+    [Fact]
+    public void The_list_has_composites_by_what_they_send_and_custom_names_with_their_suffix()
+    {
+        var set = new ProfileSet(CoreProfiles.Bundled, [], [
+            Composite("my.composite.web", """{ "slot": "html", "from": "marflow.html" }, { "slot": "text", "from": "marflow.markdown" }"""),
+            Composite("my.composite.md", """{ "slot": "text", "from": "marflow.markdown" }"""),
+            Load("""{ "formatVersion": 1, "minAppVersion": "2.9.0", "id": "my.md", "kind": "single", "name": "Markdown", "version": "1.0.0", "fallback": "marflow.markdown", "output": { "slot": "text", "engine": "builtin:markdown" } }""")]);
+        var list = ConnectorProfiles.List(set);
+        Assert.Contains(new ProfileDto("my.composite.web", "my.composite.web", "text/html"), list);
+        Assert.Contains(new ProfileDto("my.composite.md", "my.composite.md", "text/markdown"), list);
+        Assert.Contains(new ProfileDto("my.md", "Markdown (custom)", "text/markdown"), list);
+    }
+
     [Theory]
     [InlineData("Plaintext", ProfileIds.Plaintext)]
     [InlineData("markdown", ProfileIds.Markdown)]

@@ -179,7 +179,7 @@ Codes you may meet there:
 ## Security
 
 - **Package:** the Microsoft Store certifies every release and signs the package; Windows installs it per user in its own package folder, without administrator rights. The app collects and sends no data (see the privacy policy, `PRIVACY.md` in the repository).
-- **Network:** the app listens only when a user turns on the browser connector, and then only on the local loopback address, with pairing (see *Browser connector*). It connects out only to the Microsoft Store (updates, through Windows) and, from **Settings ▸ Translation**, to Mozilla's servers for the translation languages (see *Translation*).
+- **Network:** the app listens only when a user turns on the browser connector, and then only on the local loopback address, with pairing (see *Browser connector*). It connects out only to the Microsoft Store (updates, through Windows), from **Settings ▸ Translation** to Mozilla's servers for the translation languages (see *Translation*), and, when a user turns on the daily profile check or chooses **Check now**, **Download** or **Update** in **Settings ▸ Paste profiles**, to `software.kmarflow.com/TextTemplateManager-v2/profiles/` for the signed list of official paste profiles and their files. The profile check is off by default; profiles can also be installed from `.ttmprofile` files without it.
 - **Source checks:** the public source code is scanned with GitHub CodeQL on every change and weekly, the test suite runs on every change, and Dependabot reports dependencies (NuGet, npm, GitHub Actions) with known vulnerabilities and proposes the fixes. Secret scanning keeps credentials out of the repository.
 - **Fixes** ship as a regular Store update (see *Updates*); a published security advisory names the fixed version. Only the current version gets fixes.
 - **Reporting a vulnerability:** privately, not as a public issue: by e-mail to [contact@kmarflow.com](mailto:contact@kmarflow.com), or with a GitHub account through **Report a vulnerability** on the repository's **Security** tab ([github.com/halatsWol/TextTemplateManager-v2](https://github.com/halatsWol/TextTemplateManager-v2)). See also [Reporting a security vulnerability](https://software.kmarflow.com/TextTemplateManager-v2/help/#reporting-a-security-vulnerability) on the website.
@@ -194,9 +194,9 @@ The startup task is the same switch as the app's entry in Windows **Settings ▸
 
 ---
 
-## File association
+## File associations
 
-The package registers the `.ttmdata` file type; Windows adds and removes the association with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and adds the file as a sync source. If another program took the file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**.
+The package registers the `.ttmdata` and `.ttmprofile` file types; Windows adds and removes the associations with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and adds the file as a sync source; opening a `.ttmprofile` file imports the paste profile, with the same checks and questions as the app's Import button. If another program took a file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**; **Set as default app…** in the app's Settings ▸ Integrations opens its page there.
 
 ---
 
@@ -247,6 +247,7 @@ None of these remove the backups (`Documents\TextTemplateManager\Backups`) or sh
 | --- | --- |
 | `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalState` | User data: `data.ttmdata` (templates), `settings.ttmsettings`, `sync.ttmsettings`, `crash.log`, `update.log` (the in-app updater's steps), `update-checks.txt` (when the app last checked the Store, for its check limits), `update-attempt.json` (a switch in progress), `update-watchdog.ps1` / `.xml` (the watchdog task's script and definition), `ui-language.txt` (the language chosen in Settings ▸ General, e.g. `de-DE`; absent: the Windows display language), a `SyncState` folder (per sync file, its content as last read or written on this PC, which sync merges compare both sides with; not backed up), and any `*.broken-<date-time>` copy of a file that couldn't be read at startup. Removed by Reset and Uninstall. |
 | `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalState\PasteProfiles\Official` | Installed official paste profiles, one folder per profile. Signed: a changed file is refused, so don't edit them. Not backed up; copied from the package again at the next start. |
+| `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalState\PasteProfiles\Catalog` | The last signed list of official paste profiles (`catalog.json`, `catalog.signature.json`), checked again at each start, and `skipped.json` (per profile, a version the user went back from). Not backed up. |
 | `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalCache\TranslationModels` | Downloaded translation languages, one folder per direction (`en-de`) with the model files and a `model.json` (file names and checksums). Not backed up; removed by Reset and Uninstall. |
 | `Documents\TextTemplateManager\Backups` | Automatic backups (follows a redirected Documents folder, e.g. OneDrive folder backup). Kept on Reset and Uninstall. |
 | Wherever the user puts them | Shared sync files (`.ttmdata`), typically in OneDrive or on a share. |

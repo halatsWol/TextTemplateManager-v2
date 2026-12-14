@@ -123,7 +123,9 @@ public static class RulesEngine
 
                 case "div" when node.GetAttributeValue("data-panel-type", "") is { Length: > 0 } panelType:
                     string type = PanelTypes.Contains(panelType.ToLowerInvariant()) ? panelType.ToLowerInvariant() : "info";
-                    Block(into, "panel", PrefixLines(Inner(node, depth, text), "panel:line"),("type", Literal(type)), ("emoji", Literal(PanelHtml.StyleFor(type).Emoji)));
+                    var style = PanelHtml.StyleFor(type);
+                    Block(into, "panel", PrefixLines(Inner(node, depth, text), "panel:line"), ("type", Literal(type)), ("emoji", Literal(style.Emoji)),
+                        ("background", Literal(style.Bg)), ("accent", Literal(style.Accent)));
                     break;
 
                 case "strong" or "b": Mark(into, "strong", Inner(node, depth, text)); break;

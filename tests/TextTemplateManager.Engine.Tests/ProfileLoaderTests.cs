@@ -321,6 +321,14 @@ public class ProfileLoaderTests
     }
 
     [Fact]
+    public void A_panel_lead_is_only_for_the_html_engine()
+    {
+        AssertLoads(HtmlOutput(o => { o["blocks"]!["panel"] = "<div>{content}</div>"; o["blocks"]!["panel:lead"] = "{emoji} {type} {background} {accent}"; }));
+        AssertRefused(Edit(Xurrent, j => Output(j)["blocks"]!["panel:lead"] = "{emoji} "), ProfileErrorCode.NotAllowedHere, "output.blocks.panel:lead");
+        AssertRefused(HtmlOutput(o => o["blocks"]!["panel:lead"] = "{content}"), ProfileErrorCode.UnknownPlaceholder, "output.blocks.panel:lead");
+    }
+
+    [Fact]
     public void Text_colours_need_a_palette_of_hex_colours()
     {
         var colors = AssertLoads(Edit(Xurrent, j => Output(j)["textColors"] = JsonNode.Parse("""{ "palette": ["#abc", "#A0B1C2"], "neutral": ["#000000"] }"""))).Output!.TextColors!;

@@ -94,6 +94,87 @@ public class PasteOptionsTests
         Assert.Null(PasteOptions.MissingText(new ProfileSet(CoreProfiles.Bundled, [Custom("my.notes", "Notes")]), Missing));
     }
 
+    private static readonly PasteChoice Composite = PasteChoice.For("my.composite.mix", ProfileIds.Auto);
+
+    private static readonly PasteProfile Rtf = ProfileLoader.Parse("""
+        {
+          "formatVersion": 1, "minAppVersion": "2.9.0", "id": "my.rtf", "kind": "single", "name": "Rich", "version": "1.0.0",
+          "fallback": "marflow.rtf", "output": { "slot": "rtf", "engine": "builtin:rtf" }
+        }
+        """).Profile!;
+
+    // HTML from a core profile, text from a custom one with a fallback, RTF from a custom one without.
+    private static ProfileSet WithComposite(params PasteProfile[] parts) => new(CoreProfiles.Bundled, [.. parts, ProfileLoader.Parse("""
+        {
+          "formatVersion": 1, "minAppVersion": "2.9.0", "id": "my.composite.mix", "kind": "composite", "name": "Mix", "version": "1.0.0",
+          "fallback": "marflow.auto", "compose": [
+            { "slot": "html", "from": "marflow.html" },
+            { "slot": "text", "from": "my.notes", "fallback": "marflow.markdown" },
+            { "slot": "rtf", "from": "my.rtf" } ]
+        }
+        """).Profile!]);
+
+    [Fact]
+    public void A_composite_names_its_missing_parts_and_what_pastes_in_their_place()
+    {
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
+            PasteOptions.MissingText(WithComposite(), Composite));
+        // An installed part that fills another slot counts as missing, under its name.
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: Rich (using RTF instead).",
+            PasteOptions.MissingText(WithComposite(Custom("my.notes", "Notes"), Custom("my.rtf", "Rich")), Composite));
+        Assert.Null(PasteOptions.MissingText(WithComposite(Custom("my.notes", "Notes"), Rtf), Composite));
+    }
+
+    [Fact]
+    public void A_missing_text_part_without_fallback_names_the_auto_text_format()
+    {
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
+            PasteOptions.MissingText(WithComposite(), Composite, AutoTextFormat.Markdown));
+        var noTextFallback = new ProfileSet(CoreProfiles.Bundled, [ProfileLoader.Parse("""
+            {
+              "formatVersion": 1, "minAppVersion": "2.9.0", "id": "my.composite.text", "kind": "composite", "name": "Text", "version": "1.0.0",
+              "fallback": "marflow.auto", "compose": [ { "slot": "text", "from": "my.notes" } ]
+            }
+            """).Profile!]);
+        var text = PasteChoice.For("my.composite.text", ProfileIds.Auto);
+        Assert.EndsWith("my.notes (using Markdown instead).", PasteOptions.MissingText(noTextFallback, text, AutoTextFormat.Markdown));
+        Assert.EndsWith($"my.notes (using {Loc.Get("PasteMode_Plaintext")} instead).", PasteOptions.MissingText(noTextFallback, text, AutoTextFormat.Plaintext));
+    }
+
+    [Fact]
+    public void A_composite_with_missing_parts_gets_its_notice_once_and_a_complete_one_none()
+    {
+        var notices = new MissingProfileNotices();
+        Assert.False(notices.FirstTime(WithComposite(Custom("my.notes", "Notes"), Rtf), Composite));
+        Assert.True(notices.FirstTime(WithComposite(), Composite));
+        Assert.False(notices.FirstTime(WithComposite(), Composite));
+    }
+
+    [Fact]
+    public void A_custom_profile_named_like_another_gets_the_custom_suffix_where_names_show()
+    {
+        var set = new ProfileSet(CoreProfiles.Bundled, ProfileSet.Bundled.All.Where(p => !ProfileIds.IsCore(p.Id)),
+            [Custom("my.atlassian", "html/atlassian"), Custom("my.plain", " Plaintext "), Custom("my.notes", "Notes")]);
+
+        Assert.Equal("html/atlassian (custom)", PasteOptions.Name(set, "my.atlassian"));
+        Assert.Equal(" Plaintext  (custom)", PasteOptions.Name(set, "my.plain"));
+        Assert.Equal("Notes", PasteOptions.Name(set, "my.notes"));
+        Assert.Equal("HTML/Atlassian", PasteOptions.Name(set, ProfileIds.HtmlAtlassian));
+        Assert.Contains("html/atlassian (custom)", PasteOptions.All(set).Select(o => o.Label));
+        // Without the official profile there is nothing to tell it apart from.
+        Assert.Equal("html/atlassian", PasteOptions.Name(new ProfileSet(CoreProfiles.Bundled, [], [Custom("my.atlassian", "html/atlassian")]), "my.atlassian"));
+    }
+
+    [Fact]
+    public void A_badge_is_worked_out_again_when_the_profiles_change()
+    {
+        var node = new TreeNode(new Template { Title = "T", Paste = Missing });
+        var changed = new List<string?>();
+        node.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        node.RefreshMissingProfile();
+        Assert.Equal([nameof(TreeNode.MissingProfile), nameof(TreeNode.HasMissingProfile)], changed);
+    }
+
     [Fact]
     public void Each_missing_profile_gets_its_notice_once_a_session()
     {

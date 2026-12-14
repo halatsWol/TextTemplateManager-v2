@@ -21,14 +21,17 @@ public static class ConnectorProfiles
     {
         var list = new List<ProfileDto> { new(ProfileIds.Auto, PasteModeLabel.Invariant(PasteMode.Auto), "text/html") };
         list.AddRange(profiles.All
-            .Where(p => !ProfileIds.IsCore(p.Id) && p.Output is { Slot: not ProfileSlot.Rtf })
-            .OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
-            .Select(Dto));
-        list.AddRange(CoreOrder.Select(id => Dto(profiles.Core[id])));
+            .Where(p => !ProfileIds.IsCore(p.Id) && p.Output is not { Slot: ProfileSlot.Rtf })
+            .Select(p => Dto(profiles, p))
+            .OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase));
+        list.AddRange(CoreOrder.Select(id => Dto(profiles, profiles.Core[id])));
         return list;
     }
 
-    private static ProfileDto Dto(PasteProfile p) => new(p.Id, p.Name, ProfileRenderer.ContentType(p.Output!));
+    // A composite sends its HTML slot if it has one, else its text.
+    private static ProfileDto Dto(ProfileSet profiles, PasteProfile p) => new(p.Id, PasteOptions.DisplayName(profiles, p),
+        p.Output is { } output ? ProfileRenderer.ContentType(output)
+        : profiles.Render(p.Id, "", AutoTextFormat.Plaintext).ForConnector.ContentType);
 
     /// <summary>A template's own profile, and whether it is missing here.</summary>
     public static (string Profile, bool? Missing) Describe(ProfileSet profiles, PasteChoice paste) =>

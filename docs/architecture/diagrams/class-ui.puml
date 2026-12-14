@@ -23,7 +23,7 @@ class MainPage <<Page>> {
   +ResolveUnsavedEditsAsync() : bool
   +OfferFirstStart() / OfferLegacyRemoval()
   +OfferTour() / ShowWhatsNew()
-  +HandleOpenTtmDataFile(path)
+  +HandleOpenFile(path)  (.ttmprofile: import, .ttmdata: sync source)
   -ShowDialogAsync(dialog)  (the one place dialogs open)
 }
 note right of MainPage
@@ -102,6 +102,14 @@ class SettingsView <<UserControl>> {
   +PageArea
 }
 class GeneralSettingsPage
+class PasteProfilesSettingsPage {
+  Import / Export / Duplicate / Edit / Remove / Reload
+  Use previous version / Reset (official)
+  Export starter profile
+  Daily check / automatic install / Check now
+  Update / Download (PasteService.Updater)
+  OnNavigatedTo(Parameters: settings, import, offline)
+}
 class IntegrationsSettingsPage
 class SyncSettingsPage
 class BackupsSettingsPage
@@ -163,6 +171,7 @@ FirstLanguageDetection ..> TemplateEditor : Detect = DetectLanguageAsync
 MainViewModel ..> ConflictReport
 ConflictPanel ..> ConflictReport
 SettingsView o-- GeneralSettingsPage
+SettingsView o-- PasteProfilesSettingsPage
 SettingsView o-- IntegrationsSettingsPage
 SettingsView o-- SyncSettingsPage
 SettingsView o-- BackupsSettingsPage

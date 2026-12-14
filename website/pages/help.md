@@ -153,6 +153,19 @@ Ideas are welcome, by e-mail or, with a GitHub account, on GitHub. Both buttons 
 
 [:material-email-outline: Suggest by e-mail][mail-feature]{ .md-button .md-button--primary } [:fontawesome-brands-github: Suggest on GitHub](https://github.com/halatsWol/TextTemplateManager-v2/issues/new?template=feature_request.yml){ .md-button }
 
+## Requesting a paste profile
+
+If a web service or app doesn't take pasted templates well (blank lines disappear, a table loses its borders, panels arrive as plain text), it may need its own paste profile (see *Paste profiles* in the [user manual](manual.md)). Request one by e-mail or, with a GitHub account, on GitHub. Both ask for the service's official name, what goes wrong today and, for a web service, the HTML of its editor:
+
+1. Open the editor where you paste, for example a new comment or note, and paste a template that shows the problem into it.
+2. Right-click into the editor and choose **Inspect**.
+3. In the panel that opens, click your way up from the highlighted element to the one that holds the whole editor, toolbar included; the page highlights it while you point at it.
+4. Right-click that element and choose **Copy ▸ Copy outerHTML** (Firefox: **Copy ▸ Outer HTML**).
+
+The HTML contains what is on the page around the editor; remove names, addresses and other private text before you send it. By e-mail, attach it as a `.txt` file. To make a profile yourself, see the [paste profile guide](profile-guide.md).
+
+[:material-email-outline: Request by e-mail][mail-profile]{ .md-button .md-button--primary } [:fontawesome-brands-github: Request on GitHub](https://github.com/halatsWol/TextTemplateManager-v2/issues/new?template=paste_profile_request.yml){ .md-button }
+
 ## Reporting a security vulnerability
 
 Report a vulnerability privately, never as a public issue: by e-mail (no account needed), or on GitHub with a GitHub account through the repository's private vulnerability reporting. Include the app version, what is affected and how to reproduce it. A fix ships as a Microsoft Store update; details are in the [security policy](https://github.com/halatsWol/TextTemplateManager-v2/security/policy).
@@ -161,4 +174,5 @@ Report a vulnerability privately, never as a public issue: by e-mail (no account
 
 [mail-problem]: mailto:contact@kmarflow.com?subject=TextTemplateManager%3A%20problem%20report&body=App%20version%20%28Help%20%3E%20About%29%3A%0D%0AWindows%20version%3A%0D%0ACompany%20PC%20that%20manages%20updates%20or%20the%20Microsoft%20Store%20%28yes%20%2F%20no%20%2F%20don%27t%20know%29%3A%0D%0A%0D%0AWhen%20did%20it%20happen%20%28date%2C%20time%2C%20time%20zone%29%3F%0D%0A%0D%0AHow%20often%20%28every%20time%20%2F%20sometimes%20%2F%20once%29%3F%0D%0A%0D%0AWhat%20did%20you%20do%20right%20before%2C%20step%20by%20step%3F%0D%0A1.%0D%0A2.%0D%0A3.%0D%0A%0D%0AWhat%20did%20you%20expect%3F%0D%0A%0D%0AWhat%20happened%20instead%20%28exact%20message%20text%2C%20error%20code%29%3F%0D%0A%0D%0APlease%20attach%20screenshots%20and%2C%20for%20install%2C%20update%20or%20start%20problems%2C%20the%20logs%3A%20Settings%20%3E%20Support%20%3E%20Export%20logs%0D%0A%28if%20the%20app%20doesn%27t%20start%3A%20https%3A%2F%2Fsoftware.kmarflow.com%2FTextTemplateManager-v2%2Fhelp%2F%23collecting-the-logs%29.%0D%0A
 [mail-feature]: mailto:contact@kmarflow.com?subject=TextTemplateManager%3A%20feature%20request&body=What%20would%20you%20like%20to%20do%20that%20the%20app%20doesn%27t%20support%20today%2C%20or%20makes%20hard%3F%0D%0A%0D%0AHow%20do%20you%20do%20it%20today%20%28workaround%29%3F%0D%0A%0D%0AHow%20could%20it%20work%20%28idea%2C%20example%2C%20how%20another%20app%20does%20it%29%3F%0D%0A%0D%0AHow%20often%20would%20you%20use%20it%20%28several%20times%20a%20day%20%2F%20daily%20%2F%20weekly%20%2F%20rarely%29%3F%0D%0A%0D%0AApp%20version%20%28Help%20%3E%20About%29%3A%0D%0A
+[mail-profile]: mailto:contact@kmarflow.com?subject=TextTemplateManager%3A%20paste%20profile%20request&body=Service%20or%20app%20%28official%20name%29%3A%0D%0AVersion%20or%20edition%20%28if%20you%20know%20it%29%3A%0D%0A%0D%0AWhat%20goes%20wrong%20when%20you%20paste%20today%20%28paste%20mode%20or%20profile%2C%20what%20you%20pasted%2C%20what%20the%20editor%20shows%29%3F%0D%0A%0D%0AFor%20a%20web%20service%2C%20please%20attach%20the%20HTML%20of%20the%20whole%20editor%20as%20a%20.txt%20file%3A%20https%3A%2F%2Fsoftware.kmarflow.com%2FTextTemplateManager-v2%2Fhelp%2F%23requesting-a-paste-profile%0D%0AScreenshots%20help%20too.%0D%0A
 [mail-security]: mailto:contact@kmarflow.com?subject=TextTemplateManager%3A%20security%20vulnerability&body=App%20version%20%28Help%20%3E%20About%29%3A%0D%0AWindows%20version%3A%0D%0A%0D%0AWhat%20is%20affected%3F%0D%0A%0D%0AHow%20to%20reproduce%20it%2C%20step%20by%20step%3A%0D%0A1.%0D%0A2.%0D%0A3.%0D%0A%0D%0AWhat%20can%20an%20attacker%20do%20with%20it%3F%0D%0A

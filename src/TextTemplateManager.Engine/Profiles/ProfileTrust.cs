@@ -38,6 +38,15 @@ public sealed class ProfileTrust
 
     public bool IsRevoked(string id, SemVersion version) => revokedVersions.Contains(new(id, version));
 
+    public bool IsRevokedKey(string keyId) => revokedKeys.Contains(keyId);
+
+    public IReadOnlySet<string> RevokedKeys => revokedKeys;
+
+    /// <summary>Adds key revocations the app kept from earlier catalogs: a later catalog signed by a key that may not
+    /// revoke keys can't list them with effect, so they would otherwise be lost.</summary>
+    public ProfileTrust KeepRevokedKeys(IEnumerable<string> keyIds) =>
+        new(keys, revokedKeys.Concat(keyIds).ToHashSet(StringComparer.Ordinal), revokedVersions);
+
     /// <summary>Checks a signature (r and s, 64 bytes) over the exact bytes; null when it is good.</summary>
     public ProfileErrorCode? Verify(string keyId, ReadOnlySpan<byte> data, ReadOnlySpan<byte> signature)
     {

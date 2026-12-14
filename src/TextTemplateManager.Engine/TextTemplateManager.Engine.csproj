@@ -20,6 +20,8 @@
     <!-- Whole signed packages, one folder per id, copied from the profiles branch by build/Update-Profiles.ps1. -->
     <EmbeddedResource Include="Profiles\Core\**" LogicalName="Profiles.Core/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
     <EmbeddedResource Include="Profiles\Official\**" LogicalName="Profiles.Official/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+    <!-- The annotated profile Settings exports as a start for an own one; not signed. -->
+    <EmbeddedResource Include="Profiles\Starter\**" LogicalName="Profiles.Starter/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

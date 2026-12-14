@@ -149,6 +149,8 @@ public class RulesEngineTests
         const string output = """{ "slot": "text", "engine": "rules", "blocks": { "p": "{content}", "panel": "[{type} {emoji}] {content}\n" } }""";
         Assert.Equal("[warning ⚠️] careful\n[info ℹ️] odd",
             Render("<div data-panel-type=\"Warning\" class=\"ttm-panel\"><p>careful</p></div><div data-panel-type=\"bogus\"><p>odd</p></div>", output));
+        Assert.Equal("#fffae6 #ffab00 careful",
+            Render("<div data-panel-type=\"warning\"><p>careful</p></div>", """{ "slot": "text", "engine": "rules", "blocks": { "p": "{content}", "panel": "{background} {accent} {content}" } }"""));
     }
 
     private const string QuoteOutput = """

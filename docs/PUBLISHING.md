@@ -81,6 +81,7 @@ The manuals, a help page and the privacy policy are published at <https://softwa
 
 - **Sources:** the site's own pages are in `website/pages` (home, help & troubleshooting), its settings in `website/mkdocs.yml`. The manuals (`docs/user`), `PRIVACY.md` and the manual's screenshots are taken as they are, so the site, the PDFs and the in-app manual can't drift apart.
 - **Local build:** `pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"`, then `pwsh -File build/Build-Website.ps1`; the site is in `out/website/site`. The build fails on a broken page or section link.
+- **Paste profile catalog:** the workflow also checks out the folder `catalog/` of the branch `profiles` (the signed `catalog.json`, `catalog.signature.json` and the `.ttmprofile` files) and the build serves it as is under `profiles/`, where the app's profile update check looks. Without that folder the site is built without it; a folder without both catalog files stops the build. Locally: `-Profiles <path to catalog/>`.
 - **Domain:** the account's Pages site (repository `halatsWol.github.io`) has the custom domain `software.kmarflow.com` (DNS: `CNAME software → halatswol.github.io`). Every project site of the account appears under it at `/<repository>/`, so this repository has no domain of its own. **Settings ▸ Pages** of this repository: source **GitHub Actions**.
 
 ## Official paste profiles

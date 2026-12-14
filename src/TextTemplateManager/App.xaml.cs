@@ -34,6 +34,7 @@ namespace TextTemplateManager
         private AppConnectorData? _connectorData;
         private BackupScheduler? _backupScheduler;
         private Services.Translation.TranslationUpdater? _translationUpdater;
+        private ProfileUpdater? _profileUpdater;
         private UpdateService? _updates;
         private DispatcherQueueTimer? _idleInstallTimer;
         // The tray notice comes once per run: the Store doesn't name the version, so "once per version" can't be told apart.
@@ -72,7 +73,7 @@ namespace TextTemplateManager
 
         protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            // Single instance: a later launch (a .ttmdata opened from Explorer, the Start menu) hands its
+            // Single instance: a later launch (a file opened from Explorer, the Start menu) hands its
             // activation to the running instance and exits rather than run twice.
             _uiDispatcher = DispatcherQueue.GetForCurrentThread();
             string? fileArg = _environment.OpenedFile;
@@ -121,7 +122,7 @@ namespace TextTemplateManager
 
             PasteService.AutoText = () => _store.CurrentSettings.AutoTextFormat;
             PasteService.ProfileMissing = paste =>
-                ShowTrayBalloon(Loc.Get("PasteProfile_MissingTitle"), PasteOptions.MissingText(PasteService.Profiles, paste) ?? "");
+                ShowTrayBalloon(Loc.Get("PasteProfile_MissingTitle"), PasteOptions.MissingText(PasteService.Profiles, paste, PasteService.AutoText()) ?? "");
             try { PasteService.Profiles = await Task.Run(LoadProfiles); }
             catch (Exception ex) { LogCrash("PasteProfiles", ex); }
 
@@ -129,6 +130,11 @@ namespace TextTemplateManager
                 new Services.Translation.ModelStore(_store.Storage.TranslationModelDirectory), Services.Translation.ModelStore.Http,
                 (title, message) => ShowTrayBalloon(title, message));
             _translationUpdater.Start();
+
+            _profileUpdater = new ProfileUpdater(_store.CurrentSettings, () => PasteService.Library, ReloadProfilesOnUiAsync,
+                (title, message) => ShowTrayBalloon(title, message));
+            PasteService.Updater = _profileUpdater;
+            _profileUpdater.Start();
 
             _hotkeyListener = new HotkeyListener();
             _hotkeyListener.HotkeyPressed += OnGlobalHotkeyPressed;
@@ -174,7 +180,7 @@ namespace TextTemplateManager
             };
 
             // Started by Windows at sign-in with "start hidden" on: stay in the tray, never show the window.
-            // A .ttmdata to open, or a data file that couldn't be read, overrides this.
+            // A file to open, or a data file that couldn't be read, overrides this.
             bool startHidden = _environment.IsAutostartLaunch && _store.CurrentSettings.StartHidden
                 && fileArg == null && unreadableFiles.Count == 0;
             if (!startHidden)
@@ -209,9 +215,9 @@ namespace TextTemplateManager
                 ReportStartupProblem(Loc.Get("App_ConnectorUnavailableTitle"),
                     Loc.Format("App_ConnectorUnavailableText", _store.CurrentSettings.BrowserConnectorPort), startHidden);
 
-            // A .ttmdata passed to this (first) launch: add it as a sync source once the UI is up.
+            // A file passed to this (first) launch: opened once the UI is up.
             if (fileArg != null)
-                (MainWindow.Content as MainPage)?.HandleOpenTtmDataFile(fileArg);
+                (MainWindow.Content as MainPage)?.HandleOpenFile(fileArg);
 
             // Last of the startup questions; the first-start choice offers the tour itself when starting fresh. What's
             // new waits for the window when the app started hidden.
@@ -248,7 +254,7 @@ namespace TextTemplateManager
         {
             ShowMainWindow();
             if (request.File != null)
-                (MainWindow.Content as MainPage)?.HandleOpenTtmDataFile(request.File);
+                (MainWindow.Content as MainPage)?.HandleOpenFile(request.File);
         }
 
         // Redirects that arrive while OnLaunched is still loading (before the window exists) wait for its end.
@@ -418,13 +424,25 @@ namespace TextTemplateManager
         private ProfileSet LoadProfiles()
         {
             // A dev build's version isn't a plain one, which skips the minAppVersion check.
-            var store = new OfficialProfileStore(_store.Storage.OfficialProfileDirectory, ProfileTrust.App,
-                SemVersion.TryParse(AppInfo.Version, out var version) ? version : null);
-            var refused = store.InstallBundled(OfficialProfiles.Packages());
-            var installed = store.LoadAll();
-            foreach (var problem in refused.Concat(installed.Broken))
-                System.Diagnostics.Debug.WriteLine($"[PROFILES] {problem.Id}: {string.Join("; ", problem.Errors)}");
-            return ProfileSet.From(installed);
+            var library = new ProfileLibrary(_store.Storage.OfficialProfileDirectory, _store.Storage.CustomProfileDirectory,
+                SemVersion.TryParse(AppInfo.Version, out var version) ? version : null, _store.Storage.ProfileCatalogDirectory);
+            var set = library.Load(installBundled: true);
+            PasteService.Library = library;
+            return set;
+        }
+
+        // The updater runs off the UI thread; ProfilesChanged must be raised on it.
+        private Task ReloadProfilesOnUiAsync()
+        {
+            var done = new TaskCompletionSource();
+            if (!_uiDispatcher.TryEnqueue(async () =>
+                {
+                    try { await PasteService.ReloadProfilesAsync(); }
+                    catch (Exception ex) { LogCrash("PasteProfiles", ex); }
+                    done.SetResult();
+                }))
+                done.SetResult();
+            return done.Task;
         }
 
         private void LogCrash(string source, Exception? ex)
@@ -829,6 +847,7 @@ namespace TextTemplateManager
             try { _connector?.Stop(); } catch { }
             try { _backupScheduler?.Dispose(); } catch { }
             try { _translationUpdater?.Dispose(); } catch { }
+            try { _profileUpdater?.Dispose(); } catch { }
             // From here a new launch starts fresh instead of redirecting to this exiting instance.
             try { AppInstance.GetCurrent().UnregisterKey(); } catch { }
             try { _trayService?.Dispose(); } catch { }

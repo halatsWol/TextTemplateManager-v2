@@ -1,0 +1,28 @@
+## Release notes
+
+Hello **team**, the build is *green* © Example -> ~~draft~~ final.
+
+- Restart the `service`
+  - then check [the log](https://example.com/a%20page)
+- 1. not a number, \*not bold\*
+1. first
+2. second
+line two
+
+> A quote
+>
+> \= in two lines
+
+```
+if (a < b)    return;
+```
+
+| **Name** | **Value** |
+| colour | red |
+
+---
+
+⚠️ warning
+    Back up first.
+
+    Then update.

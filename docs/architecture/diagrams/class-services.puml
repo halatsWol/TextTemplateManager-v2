@@ -104,11 +104,32 @@ package "Services.Platform" {
 }
 
 package "Services.Pasting" {
+  class ProfileLibrary {
+    +Official / Custom / Importer
+    +BrokenOfficial / BrokenCustom
+    +Load(installBundled) : ProfileSet
+    +Catalog / Trust  (kept catalog, revocations)
+    +AcceptCatalog(json, signature)
+    +Skipped(id) / Skip(id, version)
+  }
+  class ProfileUpdater {
+    +Start()
+    +TickAsync() : once a day, if on
+    +CheckAsync(install, notify)
+    +InstallAsync(id, version)
+    +{static} Plan(library, set) : ProfileUpdate[]
+    +{static} Offers(library, set) : ProfileOffer[]
+    +{static} IsMajorStep(from, to) : bool
+  }
   class MissingProfileNotices {
     +FirstTime(profiles, paste) : bool
   }
   class PasteService <<static>> {
     +Profiles : ProfileSet
+    +Library : ProfileLibrary
+    +Updater : ProfileUpdater
+    +ProfilesChanged : event
+    +ReloadProfilesAsync()
     +AutoText : Func<AutoTextFormat>
     +ProfileMissing : Action<PasteChoice>
     +HandlePaste(content, paste)
@@ -274,7 +295,7 @@ package "Helpers" {
   class PasteOptions <<static>> {
     +All(profiles) / For(profiles, current, appDefault)
     +Label(profiles, paste)
-    +MissingText(profiles, paste)
+    +MissingText(profiles, paste, textFormat)
   }
   class PastePicker {
     +Show(current, appDefault)
@@ -322,32 +343,68 @@ package "Engine (TextTemplateManager.Engine.dll)" {
   class ProfileSet {
     +Bundled : ProfileSet  (core + bundled official)
     +From(store) : ProfileSet
+    +With(profile) : ProfileSet
+    +IsCustom(id)
     +Contains(id) / Resolve(profile, fallback)
-    +Render(id, html, textFormat) : PasteOutput
+    +Render(id, html, textFormat) : PasteOutput  (composites per slot)
+    +MissingParts(id) : ComposePart[]
+    +{static} Replacement(part, textFormat)
   }
   class PasteOutput <<record>> {
     +ForConnector  (RTF -> text)
   }
   class ProfilePackage {
     +{static} Read(folder)
+    +{static} ReadZip(stream) / WriteZip(stream)  (.ttmprofile)
     +LoadOfficial(trust, appVersion)
+    +LoadCustom(appVersion)  (unsigned, no marflow id)
+    +WithId(id)  (copy, file text kept)
+    +AsCustomCopy(id, basis, fallback)  (unsigned)
     +CheckContent(id)
   }
   class ProfileTrust {
     +{static} App
     +Verify(keyId, data, signature)
     +Revoke(signedBy, keyIds, versions)
+    +KeepRevokedKeys(keyIds)
   }
   class OfficialProfileStore {
     +InstallBundled(packages)
     +Install(package)
-    +LoadAll() / Load(id)
+    +LoadAll() / Load(id) / Package(id)
+    +PreviousVersion(id) / SwapPrevious(id)
+    +Remove(id)
   }
+  class ProfileCatalog {
+    +{static} Read(json, signature, trust, notBefore)
+    +Apply(trust)  (revocations)
+    +Installable(id, appVersion, trust) / Newest(id, trust)
+    +{static} CheckDownload(id, version, download, trust)
+  }
+  class StarterProfile <<static>> {
+    +{static} Package()  (my.starter, unsigned)
+  }
+  class CustomProfileStore {
+    +Install(package) / Remove(id)
+    +LoadAll() / Load(id) / Package(id)
+  }
+  class ProfileImporter {
+    +Check(file, installed) : ImportPlan
+    +Apply(plan, installed, newId)
+    +Duplicate(original, newId, installed)  (basedOn)
+  }
+  ProfileImporter ..> OfficialProfileStore : signed
+  ProfileImporter ..> CustomProfileStore : unsigned
+  CustomProfileStore ..> ProfilePackage : every install and load
   OfficialProfileStore ..> ProfilePackage : every install and load
   ProfilePackage ..> ProfileTrust
+  ProfileCatalog ..> ProfileTrust : signed, revocations
+  ProfileCatalog ..> ProfilePackage : downloads
   ProfilePackage ..> ProfileLoader
   OfficialProfiles ..> ProfilePackage : signed bundled
+  StarterProfile ..> ProfilePackage : annotated custom
   ProfileSet ..> OfficialProfileStore : LoadAll
+  ProfileSet ..> CustomProfileStore : LoadAll
   ProfileSet ..> ProfileRenderer
   ProfileSet ..> OfficialProfiles
   ProfileLoader ..> PasteProfile : validated file
@@ -371,6 +428,12 @@ package "Engine (TextTemplateManager.Engine.dll)" {
 
 PasteService ..> WindowHelper
 PasteService ..> MissingProfileNotices : once per profile
+PasteService o-- ProfileLibrary : Library
+ProfileLibrary ..> ProfileImporter
+ProfileLibrary ..> ProfileSet : Load
+ProfileLibrary ..> ProfileCatalog : kept, AcceptCatalog
+ProfileUpdater ..> ProfileLibrary : catalog, installs
+ProfileUpdater ..> ProfileCatalog : CheckDownload
 PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines

@@ -90,6 +90,29 @@ public class HtmlEngineTests
             Render("<p><span style=\"background-color: #00ff00; color: #e81123;\">both</span></p>", output));
     }
 
+    // The panel boxes of HTML mode, rebuilt from templates.
+    private const string StyledPanels = """
+        { "slot": "html", "engine": "html", "closedSlice": "withPanels",
+          "blocks": { "panel": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;margin:8px 0;\"><tr><td style=\"background-color:{background};border-left:4px solid {accent};padding:8px 12px;\">{content}</td></tr></table>",
+                      "panel:lead": "{emoji}&nbsp;" } }
+        """;
+
+    [Theory]
+    [InlineData("<p>Intro.</p><div data-panel-type=\"note\"><p>n</p><p>second</p></div><div data-panel-type=\"success\"><p>s</p></div>"
+        + "<div data-panel-type=\"warning\"><ul><li><p>w</p></li></ul></div><div data-panel-type=\"error\" class=\"ttm-panel\"><p><strong>e</strong></p></div>")]
+    [InlineData("<div data-panel-type=\"Tip\"><p>Unknown type</p></div><p>After.</p>")]
+    public void Panel_colours_and_lead_rebuild_the_panels_of_html_mode(string html) =>
+        Assert.Equal(PanelHtml.ToStyledHtml(html), Render(html, StyledPanels));
+
+    [Fact]
+    public void The_lead_of_a_panel_without_a_paragraph_starts_its_content()
+    {
+        Assert.Equal("<section><p>ℹ️ Bare</p></section>",
+            Render("<div data-panel-type=\"info\">Bare</div>", """{ "slot": "html", "engine": "html", "blocks": { "panel": "<section>{content}</section>", "panel:lead": "{emoji} " } }"""));
+        Assert.Equal("<div data-panel-type=\"info\"><p>x</p></div>",
+            Render("<div data-panel-type=\"info\"><p>x</p></div>", """{ "slot": "html", "engine": "html", "blocks": { "panel:lead": "{emoji} " } }"""));
+    }
+
     public static TheoryData<string> PrepareCases() => new()
     {
         "",
