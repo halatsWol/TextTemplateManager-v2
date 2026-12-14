@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "published": "2026-12-14T06:34:20Z",
+  "profiles": [
+    {
+      "id": "marflow.html",
+      "name": "HTML",
+      "description": "HTML with panels as styled boxes, for web editors and email.",
+      "targets": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.9.0",
+          "size": 1625,
+          "sha256": "93de1c82ea656db1130120dc71a887a18074210caf2a93a8e02bd36ad551d3d0",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html/1.0.0.ttmprofile"
+        }
+      ]
+    },
+    {
+      "id": "marflow.html-atlassian",
+      "name": "HTML/Atlassian",
+      "description": "HTML with native Atlassian panels and text colours.",
+      "targets": [
+        "Atlassian Jira Cloud"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.9.0",
+          "size": 1966,
+          "sha256": "02a04d3a053dbbd88113c07a207a10ef8be0d87cb800d8968c9b2940a4e6375c",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-atlassian/1.0.0.ttmprofile"
+        }
+      ]
+    },
+    {
+      "id": "marflow.markdown",
+      "name": "Markdown",
+      "description": "Markdown source text.",
+      "targets": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.9.0",
+          "size": 1434,
+          "sha256": "30a089cc2cde24a21bb52789c091bee7a117b59d2406ebd99acd40c09b8b5f37",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.markdown/1.0.0.ttmprofile"
+        }
+      ]
+    },
+    {
+      "id": "marflow.plaintext",
+      "name": "Plaintext",
+      "description": "Plain text, no formatting.",
+      "targets": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.9.0",
+          "size": 1388,
+          "sha256": "d8b2c56f20c3e34ef690d58ac47d6bdc6c148aa33916a73c32f70cd902455abb",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.plaintext/1.0.0.ttmprofile"
+        }
+      ]
+    },
+    {
+      "id": "marflow.rtf",
+      "name": "RTF",
+      "description": "Rich Text Format, for Word and other desktop apps.",
+      "targets": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.9.0",
+          "size": 1599,
+          "sha256": "c424b96d9ed3a05b0875f25b7903b190392f890cba1657b5f033c66d829e3ccf",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.rtf/1.0.0.ttmprofile"
+        }
+      ]
+    }
+  ],
+  "revoked": [],
+  "keys": {
+    "revoked": []
+  }
+}
