@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "published": "2026-12-14T06:56:56Z",
+  "published": "2026-12-14T22:17:55Z",
   "profiles": [
     {
       "id": "marflow.html",
@@ -39,11 +39,20 @@
     {
       "id": "marflow.html-xurrent",
       "name": "HTML/Xurrent",
-      "description": "HTML for the Xurrent editor: blank lines stay, panels as coloured boxes.",
+      "description": "HTML for the Xurrent editor: blank lines stay, panels as tables with their symbol.",
       "targets": [
         "Xurrent"
       ],
       "versions": [
+        {
+          "version": "1.0.0",
+          "formatVersion": 1,
+          "minAppVersion": "2.10.0",
+          "size": 1857,
+          "sha256": "dd5d52ceff624071e377137dcab80ceabbc192d456919f24d3ddffb36608e575",
+          "url": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/marflow.html-xurrent/marflow.html-xurrent_1.0.0.ttmprofile",
+          "releaseNotes": "Blank lines stay, panels as tables with their symbol, highlights and colours kept."
+        },
         {
           "version": "0.1.0",
           "formatVersion": 1,

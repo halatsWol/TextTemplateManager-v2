@@ -1,9 +1,9 @@
 {
   "id": "marflow.html-xurrent",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": {
-    "profile.json": "f14c0531b0bda21055ec5d8136c6a8a02046bbaa1208d043e980a2a7dcdcd2d5",
-    "tests/basic.expected.html": "19c8f3703cfe710c63f295b12c8e3661574d4e499aa6bc819c5ef0eaf5dee4b4",
-    "tests/basic.html": "eae4d7fa33f64d5afd501069761157497e85d4d40bb62fb5e1a74cb43cd8f472"
+    "profile.json": "ebaad1ca4258c8b859ac9ee1a7cdabda3af4e200d44da8230add91112255d917",
+    "tests/basic.expected.html": "00582905bc55f8b714eed727d66ac02a8cb72352f932b2f4a223cd74563dd74c",
+    "tests/basic.html": "fd69d7d5950cc3aeb3cd3197cceb1e861e9792fbb692980337afd58c3e6eb39f"
   }
 }
