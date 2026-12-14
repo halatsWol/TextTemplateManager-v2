@@ -25,6 +25,8 @@ if (!File.Exists(input))
 }
 
 QuestPDF.Settings.License = LicenseType.Community;
+// Code blocks use Consolas from the installed Windows fonts.
+QuestPDF.Settings.UseSystemFonts = true;
 
 // Lato (QuestPDF's bundled font) has no U+25B8 glyph — use a plain '>' for menu paths.
 string raw = File.ReadAllText(input).Replace("▸", ">");

@@ -9,6 +9,6 @@
     <!-- Markdig parses the markdown; QuestPDF renders it. We render blocks ourselves (rather than
          using QuestPDF.Markdown) to control table-header repetition and heading page breaks. -->
     <PackageReference Include="Markdig" Version="1.6.0" />
-    <PackageReference Include="QuestPDF" Version="2024.12.3" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 </Project>
