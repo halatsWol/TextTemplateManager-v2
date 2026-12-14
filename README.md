@@ -46,7 +46,7 @@ Approve only commits you know: the approval is what makes a profile official.
 `catalog/` is served at `https://software.kmarflow.com/TextTemplateManager-v2/profiles/`. The app loads it when the update check is on or on **Check now**.
 
 - `catalog.json` lists every profile in `signed/` with all versions signed since, newest first, each with its `formatVersion`, `minAppVersion`, size, SHA-256 and release notes; `catalog.signature.json` signs its exact bytes.
-- `<id>/<version>.ttmprofile` is the download of each version, made once when it is signed and never changed again: apps check it by the SHA-256 listed.
+- `<id>/<id>_<version>.ttmprofile` is the download of each version, made once when it is signed and never changed again: apps check it by the SHA-256 listed.
 - `Sign-Profiles.ps1` keeps it up to date; never edit it by hand. A push whose catalog doesn't match `signed/` and `revoked.json` gets it signed again, also without commands.
 
 ### Revoking

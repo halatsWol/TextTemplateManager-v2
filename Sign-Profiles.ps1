@@ -228,26 +228,31 @@ function Get-Catalog {
         $files = Read-Folder "$PSScriptRoot/signed/$id"
         $current = ($utf8.GetString($files['manifest.json']) | ConvertFrom-Json -AsHashtable)['version']
         $packages = @{}
-        foreach ($file in Get-ChildItem "$catalogDir/$id" -Filter *.ttmprofile -ErrorAction Ignore) { $packages[$file.BaseName] = [IO.File]::ReadAllBytes($file.FullName) }
-        if (-not $packages.ContainsKey($current)) { $packages[$current] = $write["$id/$current.ttmprofile"] = Get-Package $files }
+        # ID_VERSION.ttmprofile, so a download says what it is; any other file there goes.
+        foreach ($file in Get-ChildItem "$catalogDir/$id" -File -ErrorAction Ignore) {
+            if ($file.Name -clike "${id}_*.ttmprofile") { $packages[$file.BaseName.Substring($id.Length + 1)] = [IO.File]::ReadAllBytes($file.FullName) }
+            else { $remove.Add("$id/$($file.Name)") }
+        }
+        if (-not $packages.ContainsKey($current)) { $packages[$current] = $write["$id/${id}_$current.ttmprofile"] = Get-Package $files }
 
         $newest = $null
         $versions = @(foreach ($version in $packages.Keys | Sort-Object { [version]$_ } -Descending) {
             $package = Read-Package $packages[$version]
             if ("$id $version" -cin @($revocations.Versions | ForEach-Object { "$($_.id) $($_.version)" }) -or $package.KeyId -cin $revocations.Keys) {
-                if (-not $write.Contains("$id/$version.ttmprofile")) { $remove.Add("$id/$version.ttmprofile") }
-                $write.Remove("$id/$version.ttmprofile")
+                if (-not $write.Contains("$id/${id}_$version.ttmprofile")) { $remove.Add("$id/${id}_$version.ttmprofile") }
+                $write.Remove("$id/${id}_$version.ttmprofile")
                 continue
             }
             $newest ??= $package.Profile
-            $notes = $write.Contains("$id/$version.ttmprofile") ? $releaseNotes[$id] : $oldNotes["$id/$version"]
+            # A version made again under its new file name keeps its notes.
+            $notes = ($write.Contains("$id/${id}_$version.ttmprofile") -and $releaseNotes[$id]) ? $releaseNotes[$id] : $oldNotes["$id/$version"]
             $entry = [ordered]@{
                 version = $version
                 formatVersion = $package.Profile['formatVersion']
                 minAppVersion = $package.Profile['minAppVersion']
                 size = $packages[$version].Length
                 sha256 = [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData($packages[$version])).ToLowerInvariant()
-                url = "$catalogUrl$id/$version.ttmprofile"
+                url = "$catalogUrl$id/${id}_$version.ttmprofile"
             }
             if ($notes) { $entry.releaseNotes = $notes }
             $entry
