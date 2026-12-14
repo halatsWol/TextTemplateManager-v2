@@ -117,10 +117,10 @@ public class PasteOptionsTests
     [Fact]
     public void A_composite_names_its_missing_parts_and_what_pastes_in_their_place()
     {
-        Assert.Equal("Parts of the paste profile Mix aren't installed on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
             PasteOptions.MissingText(WithComposite(), Composite));
         // An installed part that fills another slot counts as missing, under its name.
-        Assert.Equal("Parts of the paste profile Mix aren't installed on this PC: Rich (using RTF instead).",
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: Rich (using RTF instead).",
             PasteOptions.MissingText(WithComposite(Custom("my.notes", "Notes"), Custom("my.rtf", "Rich")), Composite));
         Assert.Null(PasteOptions.MissingText(WithComposite(Custom("my.notes", "Notes"), Rtf), Composite));
     }
@@ -128,7 +128,7 @@ public class PasteOptionsTests
     [Fact]
     public void A_missing_text_part_without_fallback_names_the_auto_text_format()
     {
-        Assert.Equal("Parts of the paste profile Mix aren't installed on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
+        Assert.Equal("Parts of the paste profile Mix can't be used on this PC: my.notes (using Markdown instead), my.rtf (using RTF instead).",
             PasteOptions.MissingText(WithComposite(), Composite, AutoTextFormat.Markdown));
         var noTextFallback = new ProfileSet(CoreProfiles.Bundled, [ProfileLoader.Parse("""
             {

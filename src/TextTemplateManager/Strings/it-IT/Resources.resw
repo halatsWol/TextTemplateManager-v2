@@ -960,7 +960,7 @@
     <value>Il profilo Incolla {0} non è installato su questo PC, quindi viene incollato {1}.</value>
   </data>
   <data name="PasteProfile_MissingPartsText" xml:space="preserve">
-    <value>Alcune parti del profilo Incolla {0} non sono installate su questo PC: {1}.</value>
+    <value>Alcune parti del profilo Incolla {0} non possono essere usate su questo PC: {1}.</value>
   </data>
   <data name="PasteProfile_MissingPart" xml:space="preserve">
     <value>{0} (si usa {1})</value>

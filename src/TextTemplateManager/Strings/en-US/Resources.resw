@@ -960,7 +960,7 @@
     <value>The paste profile {0} isn't installed on this PC, so {1} is pasted instead.</value>
   </data>
   <data name="PasteProfile_MissingPartsText" xml:space="preserve">
-    <value>Parts of the paste profile {0} aren't installed on this PC: {1}.</value>
+    <value>Parts of the paste profile {0} can't be used on this PC: {1}.</value>
   </data>
   <data name="PasteProfile_MissingPart" xml:space="preserve">
     <value>{0} (using {1} instead)</value>

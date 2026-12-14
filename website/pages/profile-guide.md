@@ -297,7 +297,7 @@ Some apps read more than one clipboard format, for example HTML in a rich editor
 - The part's profile must fill that slot. A core profile used as a part (`marflow.plaintext`, `marflow.markdown`, `marflow.html`, `marflow.rtf`) is checked right away; any other when the composite is used.
 - A part's `fallback` fills its slot while its profile is missing or fills another slot: `marflow.plaintext` or `marflow.markdown` for text, `marflow.html` for HTML, `marflow.rtf` for RTF. Without it, the slot gets what Auto puts there.
 - Text is always on the clipboard: from the text part, else from Plaintext. A slot the composite doesn't name stays empty. The browser extension gets the HTML part if there is one, else the text.
-- A template with a composite whose parts aren't all there gets a warning icon in the tree, and a notification names the missing parts the first time it is pasted in a session.
+- A template with a composite whose parts can't all be used (not installed, or filling another slot) gets a warning icon in the tree, and a notification names those parts the first time it is pasted in a session.
 
 ## Fallbacks
 

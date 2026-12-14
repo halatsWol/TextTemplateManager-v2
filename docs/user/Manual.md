@@ -206,7 +206,7 @@ The modes are listed below in the order they appear in the app.
 
 Paste profiles you add in *Settings ▸ Paste profiles* appear in the same list, by their name. One of your own named like an official one reads *name (custom)*.
 
-A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead. A profile that combines other profiles, one for each kind of content an app can take, gets the same warning when some of those profiles aren't installed; it names each one and what is pasted in its place.
+A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead. A profile that combines other profiles, one for each kind of content an app can take, gets the same warning when some of those profiles aren't installed, or make another kind of content than the one they're used for; it names each one and what is pasted in its place.
 
 ---
 
