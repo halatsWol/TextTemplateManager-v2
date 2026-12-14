@@ -127,18 +127,20 @@ namespace TextTemplateManager.Engine
                     break;
 
                 case "ul":
-                    WriteList(node, sb, ordered: false, depth);
+                    WriteList(node, sb, ordered: false, new string(' ', depth * 2));
                     sb.Append('\n');
                     break;
 
                 case "ol":
-                    WriteList(node, sb, ordered: true, depth);
+                    WriteList(node, sb, ordered: true, new string(' ', depth * 2));
                     sb.Append('\n');
                     break;
 
                 case "li": // fallback; lists are normally rendered via WriteList
-                    sb.Append(new string(' ', depth * 2)).Append(listOrdered ? "1. " : "- ");
-                    WriteListItem(node, sb, depth);
+                    string fallbackIndent = new string(' ', depth * 2);
+                    string fallbackMarker = listOrdered ? "1. " : "- ";
+                    sb.Append(fallbackIndent).Append(fallbackMarker);
+                    WriteListItem(node, sb, fallbackIndent + new string(' ', fallbackMarker.Length));
                     sb.Append('\n');
                     break;
 
@@ -223,39 +225,49 @@ namespace TextTemplateManager.Engine
 
         /// <summary>Writes an ordered/bullet list: ordered items are numbered sequentially and
         /// items stay on consecutive lines (no blank line between them).</summary>
-        private static void WriteList(HtmlNode list, StringBuilder sb, bool ordered, int depth)
+        private static void WriteList(HtmlNode list, StringBuilder sb, bool ordered, string indent)
         {
             int number = 1;
             foreach (var li in list.ChildNodes)
             {
                 if (li.Name != "li") continue;
-                sb.Append(new string(' ', depth * 2));
-                sb.Append(ordered ? $"{number}. " : "- ");
+                string marker = ordered ? $"{number}. " : "- ";
                 number++;
-                WriteListItem(li, sb, depth);
+                sb.Append(indent).Append(marker);
+                WriteListItem(li, sb, indent + new string(' ', marker.Length));
                 sb.Append('\n');
             }
         }
 
-        /// <summary>Writes the inline content of a single list item. A wrapping &lt;p&gt; is
-        /// rendered inline (no blank line), and a nested list is emitted indented on new lines.</summary>
-        private static void WriteListItem(HtmlNode li, StringBuilder sb, int depth)
+        /// <summary>Writes a single list item. Its first paragraph goes on the marker line; later
+        /// blocks follow after a blank line and nested lists on the next line, both indented to the
+        /// item's content column (the marker's width), or Markdown would join or detach them.</summary>
+        private static void WriteListItem(HtmlNode li, StringBuilder sb, string contentIndent)
         {
+            bool first = true;
             foreach (var child in li.ChildNodes)
             {
                 if (child.Name is "ul" or "ol")
                 {
                     sb.Append('\n');
-                    WriteList(child, sb, ordered: child.Name == "ol", depth + 1);
+                    WriteList(child, sb, ordered: child.Name == "ol", contentIndent);
+                    sb.Length--; // the item's own line break follows; a blank line would make the list loose
+                    first = false;
+                    continue;
                 }
-                else if (child.Name == "p")
-                {
-                    WriteChildren(child, sb, listOrdered: false, depth); // inline, no trailing blank line
-                }
-                else
-                {
-                    WriteNode(child, sb, listOrdered: false, depth);
-                }
+
+                var part = new StringBuilder();
+                bool block = child.NodeType == HtmlNodeType.Element && child.Name is "p" or "pre" or "blockquote"
+                    or "div" or "table" or "hr" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6";
+                if (child.Name == "p") WriteChildren(child, part, listOrdered: false, depth: 0);
+                else WriteNode(child, part, listOrdered: false, depth: 0);
+
+                string text = part.ToString().Replace("\r\n", "\n");
+                if (block) text = text.Trim('\n');
+                if (block && text.Length == 0) continue;
+                if (block && !first) sb.Append("\n\n").Append(contentIndent);
+                sb.Append(Regex.Replace(text, "\n(?=.)", "\n" + contentIndent));
+                if (block) first = false;
             }
         }
 
