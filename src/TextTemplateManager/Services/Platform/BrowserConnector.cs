@@ -14,11 +14,12 @@ namespace TextTemplateManager.Services.Platform;
 
 // ---- Wire DTOs (serialized as camelCase JSON) ----
 public sealed record PasteModeDto(string Id, string Label);
+public sealed record ProfileDto(string Id, string Name, string ContentType);
 public sealed record LanguageDto(string Id, string Language);
 public sealed record ConnectorNodeDto(string Id, string Name, string Type, string? DefaultMode, string? Source, List<ConnectorNodeDto>? Children,
-    string? Language = null, List<LanguageDto>? Languages = null);
+    string? Language = null, List<LanguageDto>? Languages = null, string? Profile = null, bool? Missing = null);
 public sealed record TemplateContentDto(string Id, string Name, string Mode, string ContentType, string Content,
-    string? Language = null, string? LanguageId = null);
+    string? Language = null, string? LanguageId = null, string? Profile = null, bool? Missing = null);
 public sealed record CreatedTemplateDto(string Id, string Name, List<LanguageDto>? Languages = null);
 public sealed record NewLanguageDto(string? Language, string? Content);
 public sealed record NewTemplateDto(string Content, string? Name, string? Language = null, IReadOnlyList<NewLanguageDto>? Languages = null);
@@ -33,14 +34,17 @@ public sealed class ConnectorRefusal(int status, string error) : Exception(error
 /// <summary>Data the connector serves. The app implements this over its live templates; a test
 /// harness can implement it with fixtures. Read methods run on the connector's background threads
 /// (implementations read an immutable snapshot); the writes marshal to the UI thread themselves.
-/// Replies carry the protocol 3 fields (languages); the connector drops them for older clients.</summary>
+/// Replies carry the protocol 3 fields (languages) and the protocol 4 ones (profiles); the connector drops them for
+/// older clients.</summary>
 public interface IConnectorDataSource
 {
     string AppVersion { get; }
     IReadOnlyList<PasteModeDto> PasteModes();
+    IReadOnlyList<ProfileDto> Profiles();
     IReadOnlyList<ConnectorNodeDto> Tree();
-    /// <summary>Null when the id is unknown; a refusal (404) for a language the template doesn't paste.</summary>
-    TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null);
+    /// <summary>Null when the id is unknown; a refusal (404) for a language the template doesn't paste. A profile id
+    /// (protocol 4) wins over a mode name.</summary>
+    TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null, string? profile = null);
     Task<CreatedTemplateDto> CreateTemplateAsync(NewTemplateDto template);   // adds a template to the local area
     /// <summary>Adds a language to a template or replaces the text of one of its other languages, never the default's.</summary>
     Task<LanguageWriteDto> SetLanguageAsync(string id, string? language, string? languageId, string content);
@@ -54,10 +58,10 @@ public interface IConnectorDataSource
 /// </summary>
 public sealed class BrowserConnector : IDisposable
 {
-    // v2 adds POST /template (create), v3 a template's languages. A client asks for v3 with ProtocolHeader; any
-    // other gets exactly the v2 replies, which the extensions released so far check for.
+    // v2 adds POST /template (create), v3 a template's languages, v4 paste profiles. A client asks for v3 or v4 with
+    // ProtocolHeader; any other gets the v2 replies, which the extensions released so far check for.
     public const int ProtocolVersion = 2;
-    public const int MaxProtocolVersion = 3;
+    public const int MaxProtocolVersion = 4;
     public const string TokenHeader = "x-ttm-token";
     public const string ProtocolHeader = "x-ttm-protocol";
 
@@ -283,17 +287,20 @@ public sealed class BrowserConnector : IDisposable
             return new Response(401, "{\"error\":\"unauthorized\"}", corsOrigin);
         if (Busy) return new Response(503, "{\"error\":\"busy\"}", corsOrigin);
 
-        bool v3 = Protocol(req) >= 3;
+        int protocol = Protocol(req);
+        bool v3 = protocol >= 3, v4 = protocol >= 4;
         try
         {
             switch (req.Path)
             {
                 case "/ping":
-                    return Ok(new { app = "TextTemplateManager", version = _data.AppVersion, protocol = Protocol(req) }, corsOrigin);
+                    return Ok(new { app = "TextTemplateManager", version = _data.AppVersion, protocol }, corsOrigin);
                 case "/pastemodes":
                     return Ok(_data.PasteModes(), corsOrigin);
+                case "/profiles" when v4:
+                    return Ok(_data.Profiles(), corsOrigin);
                 case "/tree":
-                    return Ok(v3 ? _data.Tree() : WithoutLanguages(_data.Tree()), corsOrigin);
+                    return Ok(v4 ? _data.Tree() : Older(_data.Tree(), v3), corsOrigin);
                 case "/template" when req.Method == "POST":
                     return await CreateTemplateAsync(req, v3, corsOrigin);
                 case "/template/language" when req.Method == "POST" && v3:
@@ -302,14 +309,18 @@ public sealed class BrowserConnector : IDisposable
                     if (!req.Query.TryGetValue("id", out string? id) || string.IsNullOrWhiteSpace(id))
                         return new Response(400, "{\"error\":\"missing id\"}", corsOrigin);
                     req.Query.TryGetValue("mode", out string? mode);
+                    string? profile = null;
+                    if (v4 && req.Query.TryGetValue("profile", out profile) && !ConnectorProfiles.IsValidRequest(profile))
+                        return Error(400, "invalid profile", corsOrigin);
                     TemplateContentDto? tpl;
                     if (v3)
                     {
                         req.Query.TryGetValue("lang", out string? lang);
                         req.Query.TryGetValue("langId", out string? langId);
-                        tpl = _data.Template(id, mode, NullIfBlank(lang), NullIfBlank(langId));
+                        tpl = _data.Template(id, mode, NullIfBlank(lang), NullIfBlank(langId), NullIfBlank(profile));
                     }
                     else tpl = _data.Template(id, mode) is { } full ? full with { Language = null, LanguageId = null } : null;
+                    if (!v4 && tpl != null) tpl = tpl with { Profile = null, Missing = null };
                     return tpl == null
                         ? new Response(404, "{\"error\":\"not found\"}", corsOrigin)
                         : Ok(tpl, corsOrigin);
@@ -332,8 +343,16 @@ public sealed class BrowserConnector : IDisposable
         req.Headers.TryGetValue(ProtocolHeader, out var asked) && int.TryParse(asked, out int v) && v > ProtocolVersion
             ? Math.Min(v, MaxProtocolVersion) : ProtocolVersion;
 
-    private static List<ConnectorNodeDto> WithoutLanguages(IEnumerable<ConnectorNodeDto> nodes) =>
-        nodes.Select(n => n with { Language = null, Languages = null, Children = n.Children == null ? null : WithoutLanguages(n.Children) }).ToList();
+    // The tree without the fields of later protocols: profiles always, languages unless v3.
+    private static List<ConnectorNodeDto> Older(IEnumerable<ConnectorNodeDto> nodes, bool v3) =>
+        nodes.Select(n => n with
+        {
+            Language = v3 ? n.Language : null,
+            Languages = v3 ? n.Languages : null,
+            Profile = null,
+            Missing = null,
+            Children = n.Children == null ? null : Older(n.Children, v3),
+        }).ToList();
 
     private static string? NullIfBlank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s;
 

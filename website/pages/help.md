@@ -153,6 +153,10 @@ Ideas are welcome, by e-mail or, with a GitHub account, on GitHub. Both buttons 
 
 [:material-email-outline: Suggest by e-mail][mail-feature]{ .md-button .md-button--primary } [:fontawesome-brands-github: Suggest on GitHub](https://github.com/halatsWol/TextTemplateManager-v2/issues/new?template=feature_request.yml){ .md-button }
 
+## Requesting a paste profile
+
+If a web service or app doesn't take pasted templates well (blank lines disappear, a table loses its borders, panels arrive as plain text), it may need its own paste profile (see *Paste profiles* in the [user manual](manual.md)). Check the [official ones](paste-profiles.md) first; the same page explains [how to request one](paste-profiles.md#requesting-a-profile), with a test template to paste and what to send, and how to make one yourself.
+
 ## Reporting a security vulnerability
 
 Report a vulnerability privately, never as a public issue: by e-mail (no account needed), or on GitHub with a GitHub account through the repository's private vulnerability reporting. Include the app version, what is affected and how to reproduce it. A fix ships as a Microsoft Store update; details are in the [security policy](https://github.com/halatsWol/TextTemplateManager-v2/security/policy).

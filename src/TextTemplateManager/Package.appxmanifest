@@ -56,6 +56,14 @@
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="ttmprofile">
+            <uap:DisplayName>TextTemplateManager paste profile</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.ttmprofile</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
         <!-- 1.x shipped as ttm.exe, so Start search found the app by "ttm"; the aliases bring that back
              (Start matches them whole, not by prefix). With web search on, Start didn't offer the one with
              spaces (Win 11 24H2); kept for setups without web search. -->

@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using TextTemplateManager.Data;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
+using TextTemplateManager.Services.Pasting;
 
 namespace TextTemplateManager
 {
@@ -198,28 +199,18 @@ namespace TextTemplateManager
         private static System.Collections.Generic.IEnumerable<string> PasteModeOptions()
         {
             yield return Loc.Get("Sync_PasteModeAppDefault");
-            foreach (var mode in PasteModeLabel.DisplayOrder) yield return PasteModeLabel.For(mode);
+            foreach (var option in PasteOptions.All(PasteService.Profiles)) yield return option.Label;
         }
 
-        // A row's paste-mode box: index 0 is "App default" (null), then the modes in display order. Filled when the
-        // row gets its source (rows are recycled), without that write counting as a choice.
-        private bool _fillingPasteMode;
+        // A row's paste-mode box is filled when the row gets its source (rows are recycled); the picker stays with the box.
 
         private void PasteModeBox_DataContextChanged(Microsoft.UI.Xaml.FrameworkElement sender, Microsoft.UI.Xaml.DataContextChangedEventArgs args)
         {
             if (sender is not ComboBox box || args.NewValue is not SyncSource source) return;
-            _fillingPasteMode = true;
             box.Width = _pasteModeBoxWidth;
-            if (box.Items.Count == 0)
-                foreach (string option in PasteModeOptions()) box.Items.Add(option);
-            box.SelectedIndex = source.DefaultPasteMode is { } chosen ? Array.IndexOf(PasteModeLabel.DisplayOrder, chosen) + 1 : 0;
-            _fillingPasteMode = false;
-        }
-
-        private void PasteModeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (_fillingPasteMode || sender is not ComboBox { DataContext: SyncSource source } box || box.SelectedIndex < 0) return;
-            source.DefaultPasteMode = box.SelectedIndex == 0 ? null : PasteModeLabel.DisplayOrder[box.SelectedIndex - 1];
+            if (box.Tag is not PastePicker picker)
+                box.Tag = picker = new(box, paste => { if (box.DataContext is SyncSource row) row.DefaultPaste = paste; });
+            picker.Show(source.DefaultPaste, Loc.Get("Sync_PasteModeAppDefault"));
         }
 
         // Prefixes are always uppercase (matches how the multi-key buffer is shown). The x:Bind

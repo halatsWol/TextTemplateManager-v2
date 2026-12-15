@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000898
+StartFragment:0000000141
+EndFragment:0000000862
+<html>
+<body>
+<!--StartFragment--><div data-pm-slice="0 0 []"><p>Dear Ms/Mr @</p><p></p><div data-panel-type="info" class="ak-editor-panel"><p>INFO_FOR_USER</p></div><p></p><p>Please contact us so that we can process your case further<br>Phone (Monday - Thursday from 6:00 - 19:30 and Friday from 6:00 - 17:00 UTC+1):</p><ul><li><p>Region A: +43 123 4567 8900</p></li><li><p>Region B: +41 98 765 4321</p></li><li><p>Region C: +45 1234 5678</p></li></ul><p></p><p>You can also find the contact information for your location <a target="_blank" rel="noopener noreferrer nofollow" href="https://example.com/wiki/contact+info">here</a>.</p><p>⚠️ <strong>Please note that we cannot offer support via chat and can only be reached by phone.</strong></p></div><!--EndFragment-->
+</body>
+</html>

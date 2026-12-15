@@ -1,0 +1,35 @@
+// A starting point for your own composite profile: it fills each clipboard format from another profile, for apps
+// that read more than one (HTML in a rich editor, text in a plain field). Auto is a composite like this.
+// Change what your target needs and delete the rest. Comments like this one are allowed.
+// Editors that read "$schema" check the file and suggest every key as you type.
+// Every key, tests and sharing: https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/
+// tests/example.html is pasted as tests/example.expected.html and .txt; an import runs it, so keep them in step.
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+
+  // Your own prefix, then composite, then a name: lowercase a-z, 0-9 and -, joined by dots.
+  "id": "my.composite.starter",
+  "kind": "composite",
+  // Shown in the paste menus, with "(custom)" after it. Never "Auto".
+  "name": "Starter composite",
+  "description": "HTML, RTF and Markdown text from the core profiles, a start for your own composite.",
+  // The systems whose editors this is for, by their official names, for example ["Example Helpdesk"].
+  "targets": [],
+  // Raise it with every change you pass on: an import tells newer from older by it.
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  // Pasted instead on a PC that doesn't have this profile: a core profile or marflow.auto.
+  "fallback": "marflow.auto",
+
+  // One part per slot (html, rtf, text), each from a single profile that fills that slot: a core one
+  // (marflow.plaintext, marflow.markdown, marflow.html, marflow.rtf), an official one or one of your own.
+  // A part's fallback fills the slot while its profile isn't installed, for example
+  // { "slot": "html", "from": "my.starter-html", "fallback": "marflow.html" }.
+  // Text is always on the clipboard: from the text part, else from Plaintext. A slot not named here stays empty.
+  "compose": [
+    { "slot": "html", "from": "marflow.html" },
+    { "slot": "rtf", "from": "marflow.rtf" },
+    { "slot": "text", "from": "marflow.markdown" }
+  ]
+}

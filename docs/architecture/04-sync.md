@@ -10,7 +10,7 @@ A **sync source** (`SyncSource`) links a shared `.ttmdata` file (for example in 
 | `IsActive` | Inactive sources aren't loaded; their cached folder is dropped |
 | `AllowSave` | Off: read-only, the file always wins and nothing is written back |
 | `ShortcutPrefix` | Namespaces the folder's multi keys (`TEAM` + separator + `REL`, or `REL` + separator + `TEAM` with `SyncSettings.PrefixAsSuffix`) |
-| `DefaultPasteMode` | Paste mode for templates newly created anywhere in the folder (`DataNode.NewTemplatePasteMode`); `null` (the default, left out of the file) takes `AppSettings.DefaultPasteMode` |
+| `DefaultPasteMode` | Paste mode for templates newly created anywhere in the folder (`DataNode.NewTemplatePaste`), with `DefaultPasteProfile` and `DefaultPasteFallback` beside it as on a template; `null` (the default, left out of the file) takes `AppSettings.DefaultPaste` |
 
 The list order is the priority order for single keys repeated across areas (local first, then sources top to bottom).
 
@@ -54,7 +54,7 @@ After a re-apply, `TreeChanged` makes `MainViewModel` refresh the tree in place 
 
 ## Opening a .ttmdata file
 
-The package registers `.ttmdata`. Opening one (double-click, Open with) activates the app with the file; a second launch hands the activation to the running instance (`AppInstance.RedirectActivationToAsync`). `MainPage.HandleOpenTtmDataFile` links it as a new active source and shows Settings > Sync (or just shows it when it is already linked; the app's own data file is never added).
+The package registers `.ttmdata` and `.ttmprofile`. Opening one (double-click, Open with) activates the app with the file (`AppEnvironment.FirstOpenableFile`); a second launch hands the activation to the running instance (`AppInstance.RedirectActivationToAsync`). `MainPage.HandleOpenFile` sends a `.ttmprofile` to Settings ▸ Paste profiles (`PasteProfileImportRequest`), which runs the same import as its Import button. For a `.ttmdata`, `MainPage.HandleOpenTtmDataFile` links it as a new active source and shows Settings > Sync (or just shows it when it is already linked; the app's own data file is never added).
 
 ---
 

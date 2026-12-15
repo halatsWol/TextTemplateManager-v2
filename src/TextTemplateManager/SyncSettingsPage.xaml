@@ -175,9 +175,9 @@
                         <TextBox x:Uid="SyncPage_NameBox" Grid.Column="2" Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBox Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  TextChanged="Prefix_TextChanged" Loaded="PrefixBox_Loaded" Unloaded="PrefixBox_Unloaded"/>
-                        <!-- Filled and sized in code: "App default", then the paste modes (DefaultPasteMode is nullable). -->
+                        <!-- Filled and sized in code: "App default", then the paste profiles. -->
                         <ComboBox x:Uid="SyncPage_PasteModeBox" Grid.Column="4" HorizontalAlignment="Stretch"
-                                  DataContextChanged="PasteModeBox_DataContextChanged" SelectionChanged="PasteModeBox_SelectionChanged"/>
+                                  DataContextChanged="PasteModeBox_DataContextChanged"/>
 
                         <Grid Grid.Column="5" ColumnSpacing="6" VerticalAlignment="Center">
                             <Grid.ColumnDefinitions>

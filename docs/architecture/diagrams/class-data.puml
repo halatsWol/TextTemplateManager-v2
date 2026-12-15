@@ -33,7 +33,7 @@ class DataNode {
 
 class StorageService {
   +DataDirectory / BackupDirectory / LegacyDirectory
-  +TranslationModelDirectory
+  +TranslationModelDirectory / OfficialProfileDirectory
   +{static} CreateDefault(environment)
   +SaveAsync(path, root)
   +SaveSharedAsync(path, root)

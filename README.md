@@ -37,14 +37,14 @@ Version 1 shipped as a per-user installer from GitHub with its own updater. Vers
 - **Folders, drag and drop, multi-select**: organize templates, move or export several items at once; collapse or expand the whole tree.
 - **Sync**: share a `.ttmdata` file through a cloud folder (e.g. OneDrive) or a network share; it shows as a pinned folder with per-source read-only, shortcut-prefix (or suffix) and paste-mode options. Opening a `.ttmdata` file adds it as a source. A synced folder whose file is gone keeps its last contents and can recreate the file.
 - **Area-aware shortcuts**: the same shortcut can be reused in the local tree and in synced folders; local wins, then the synced folders in order, and Quick Paste lists every match.
-- **Paste modes**: Auto, HTML/Jira, HTML, RTF, Markdown, Plaintext. Callout panels adapt to each mode: native panels in Jira, colored boxes in HTML/RTF, a labeled quote in Markdown. Pastes are kept out of the clipboard history.
+- **Paste profiles**: the paste modes Auto, HTML/Atlassian, HTML, RTF, Markdown and Plaintext are paste profiles, and there can be more: official ones for particular editors (such as HTML/Xurrent) come from the website with an opt-in daily update check, and your own are imported, exported, duplicated from an official one or built from a starter profile ([paste profiles](https://software.kmarflow.com/TextTemplateManager-v2/paste-profiles/)). Callout panels adapt to each profile: native panels in Jira, colored boxes in HTML/RTF, a labeled quote in Markdown. Pastes are kept out of the clipboard history.
 - **Search**: fuzzy by default, or **strict** (exactly as typed, with `*` and `.` as wildcards); optionally also in the template text.
 - **Translation** (experimental): translate a template or a selection on the PC, offline, with Mozilla's [Bergamot](https://github.com/mozilla/translations) engine; languages are downloaded once in Settings from Mozilla's servers (Firefox Translations models), and a translated copy gets the language on its title and multi-key shortcut.
 - **Templates in several languages**: one template holds its text in several languages, one editor tab each, with one title and one set of shortcuts; the first tab is pasted by default, Quick Paste and the tree's menu paste or copy the others, and **Translate ▸ Add as language** fills a new tab.
 - **Automatic backups**: after changes, every two hours and daily; restore all or part of a backup, or export one to move to another PC.
 - **Import and export** of `.ttmdata` files.
 - **Guided tour** on sample templates, and an in-app **manual** (PDF).
-- **Browser connector**: an opt-in local API for the companion extension [TTM-Connect](https://github.com/halatsWol/TTM-Connect) to list, paste and create templates, and from protocol 3 on to read and add a template's languages ([API docs](docs/user/BrowserConnectorApi.md)); content going in and out is sanitized. Available on:
+- **Browser connector**: an opt-in local API for the companion extension [TTM-Connect](https://github.com/halatsWol/TTM-Connect) to list, paste and create templates, from protocol 3 on to read and add a template's languages, and from protocol 4 on to paste with paste profiles ([API docs](docs/user/BrowserConnectorApi.md)); content going in and out is sanitized. Available on:
   - [Chrome Web Store](https://chrome.google.com/webstore/detail/jclopjpjdldbknjdhmjldehlkgbihlmi)
   - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ttm-connect/fbpmhopmnaoedcnbegdkpfblekhaindm)
   - [Firefox Add-ons](https://addons.mozilla.org/addon/ttm-connect/)
@@ -136,7 +136,7 @@ Found a vulnerability? Please report it privately as described in [SECURITY.md](
 
 ## Tech stack
 
-- **UI**: WinUI 3 / Windows App SDK 1.8, MVVM (CommunityToolkit.Mvvm)
+- **UI**: WinUI 3 / Windows App SDK 2.7, MVVM (CommunityToolkit.Mvvm)
 - **Editor**: TipTap / ProseMirror, bundled with esbuild, hosted in WebView2
 - **Translation**: Bergamot (WebAssembly, in a worker in the editor), Firefox Translations models, ZstdSharp
 - **Storage**: `System.Text.Json` (`.ttmdata` files), zip backups with checksums

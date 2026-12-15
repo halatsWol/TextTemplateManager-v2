@@ -6,7 +6,7 @@ using TextTemplateManager.Data;
 
 namespace TextTemplateManager.Controls;
 
-public enum SettingsPage { General, Integrations, Sync, Backups, Translation, Support }
+public enum SettingsPage { General, PasteProfiles, Integrations, Sync, Backups, Translation, Support }
 
 /// <summary>The in-window Settings: a page list on the left and the selected page on the right.</summary>
 public sealed partial class SettingsView : UserControl
@@ -16,7 +16,8 @@ public sealed partial class SettingsView : UserControl
     /// <summary>The store the pages edit. Set once by the page hosting this view.</summary>
     public DataNode? Store { get; set; }
 
-    /// <summary>The pages don't go online (the guided tour): Translation lists only what is installed.</summary>
+    /// <summary>The pages don't go online (the guided tour): Translation lists only what is installed, Paste profiles
+    /// offers no check or download.</summary>
     public bool Offline { get; set; }
 
     public bool IsOpen => Visibility == Visibility.Visible;
@@ -65,6 +66,10 @@ public sealed partial class SettingsView : UserControl
         {
             case SettingsPage.General:
                 PageFrame.Navigate(typeof(GeneralSettingsPage), store.CurrentSettings);
+                break;
+            case SettingsPage.PasteProfiles:
+                PageFrame.Navigate(typeof(PasteProfilesSettingsPage),
+                    new PasteProfilesSettingsPage.Parameters(store.CurrentSettings, parameter as PasteProfileImportRequest, Offline));
                 break;
             case SettingsPage.Integrations:
                 PageFrame.Navigate(typeof(IntegrationsSettingsPage), store.CurrentSettings);

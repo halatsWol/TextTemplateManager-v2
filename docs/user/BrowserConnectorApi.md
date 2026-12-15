@@ -42,20 +42,21 @@ Errors: `401` (missing/wrong token), `403` (non-extension origin, or a read-only
 
 The API speaks the protocol your client asks for, so older extensions keep working unchanged:
 
-- Send `x-ttm-protocol: 3` on every request to use protocol 3 (template languages). A higher number gets the highest version the app has; `/ping` tells you which one you got.
+- Send `x-ttm-protocol: 4` on every request to use protocol 4 (paste profiles and template languages), or `3` for protocol 3 (template languages). A higher number gets the highest version the app has; `/ping` tells you which one you got.
 - Without the header (or with `1`, `2` or anything unreadable) you get protocol 2, exactly as before: no language fields in the replies, the language parameters are ignored and `POST /template/language` is `404`.
-- An app older than TextTemplateManager 2.8 ignores the header and answers with protocol 2, so a protocol 3 client should check `protocol` in `/ping` and fall back to the protocol 2 calls when it reads 2.
+- An app older than TextTemplateManager 2.8 ignores the header and answers with protocol 2, and one before paste profiles answers with at most 3, so check `protocol` in `/ping` and fall back to the calls of the version you got.
 
 | protocol | adds |
 | --- | --- |
 | 1 | `/ping`, `/pastemodes`, `/tree`, `GET /template` |
 | 2 | `POST /template` (create) |
 | 3 | a template's languages: `language`/`languages` in `/tree`, `lang`/`langId` on `GET /template`, languages on `POST /template`, `POST /template/language` |
+| 4 | paste profiles: `GET /profiles`, `profile`/`missing` in `/tree`, `profile=` on `GET /template` and `profile`/`missing` in its reply |
 
 ## Endpoints
 
 ### `GET /ping`
-Connectivity + version check. `protocol` is the version this request was answered with: `2`, or `3` when you sent `x-ttm-protocol: 3` to an app that has it.
+Connectivity + version check. `protocol` is the version this request was answered with: `2`, or the version you sent in `x-ttm-protocol` (at most the app's highest).
 ```json
 { "app": "TextTemplateManager", "version": "1.0.1", "protocol": 2 }
 ```
@@ -69,6 +70,16 @@ The paste modes, in display order. `id` is what you pass to `/template?mode=`.
   { "id": "RTF", "label": "RTF" },
   { "id": "Markdown", "label": "Markdown" },
   { "id": "Plaintext", "label": "Plaintext" } ]
+```
+
+### `GET /profiles` (protocol 4)
+The paste profiles you can ask for, in display order: Auto first, then the installed profiles by name, then the core ones. `id` is what you pass to `/template?profile=`; `contentType` is what `/template` sends for it. The core RTF profile isn't listed: the connector never sends RTF, so it would send the same as Plaintext.
+```json
+[ { "id": "marflow.auto", "name": "Auto", "contentType": "text/html" },
+  { "id": "marflow.html-atlassian", "name": "HTML/Atlassian", "contentType": "text/html" },
+  { "id": "marflow.html", "name": "HTML", "contentType": "text/html" },
+  { "id": "marflow.markdown", "name": "Markdown", "contentType": "text/markdown" },
+  { "id": "marflow.plaintext", "name": "Plaintext", "contentType": "text/plain" } ]
 ```
 
 ### `GET /tree`
@@ -92,6 +103,8 @@ Protocol 3 adds to templates:
 - `language` is the language of the template's default text, an ISO 639-1 code (`zh-Hans`/`zh-Hant` for Chinese); missing when the template has none set.
 - `languages` is there only for a template in more than one language: every language that is pasted, the default first. `id` names the language within this template (4 hex characters, unique only inside it); use it with `langId`. A language the user hasn't set, or a second tab with the same language, isn't listed.
 
+Protocol 4 adds to templates `"profile": "marflow.html-atlassian"`, the template's own paste profile, and `"missing": true` when that profile isn't installed in this app (its fallback is pasted instead). `defaultMode` stays: it is the mode closest to the profile.
+
 ### `GET /template?id=<guid>&mode=<mode>`
 Rendered content for one template. `mode` is a `/pastemodes` id, or `default` / omitted to use the
 template's own default.
@@ -105,14 +118,22 @@ Protocol 3 adds `lang=<code>` or `langId=<id>` to pick one of the template's lan
   "content": "<p>Hallo</p>", "language": "de", "languageId": "c3d4" }
 ```
 `languageId` is there only for a template in more than one language. A language the template doesn't paste is `404` `language not found`.
+
+Protocol 4 adds `profile=<id>`, a `/profiles` id, or `default` / omitted for the template's own; it wins over `mode`. An id that isn't well formed (lowercase segments of `a-z`, `0-9` and `-`, separated by dots) is `400` `invalid profile`. The reply names the profile asked for and, when it isn't installed, `"missing": true`: you then get its fallback (for the template's own profile) or Auto. `mode` is the mode closest to that profile.
+```json
+{ "id": "<guid>", "name": "Offer", "mode": "Jira", "contentType": "text/html",
+  "content": "<p>Hello</p>", "profile": "marflow.html-atlassian" }
+```
+A mode name is read as the profile it stands for: `Plaintext`, `Markdown`, `RTF`, `HTML` the core profiles, `Auto` Auto, `Jira` `marflow.html-atlassian` with `marflow.html` as its fallback. An unknown name means the template's own.
 `contentType` tells you how to use `content`:
 
 | mode | contentType | how to insert |
 | --- | --- | --- |
 | Auto / HTML / Jira | `text/html` | insert as HTML (e.g. into a `contenteditable`, or write `text/html` to the clipboard) |
 | Markdown | `text/markdown` | insert the markdown source as text |
-| Plaintext | `text/plain` | insert as plain text |
-| RTF | `application/rtf` | RTF source (mainly useful for clipboard) |
+| Plaintext / RTF | `text/plain` | insert as plain text |
+
+RTF is never sent, in any protocol: web editors don't read it, so `mode=RTF` gets the plain text. Apps before paste profiles sent `application/rtf` here. One output per request: an HTML or text profile sends its output, Auto its HTML.
 
 ### `POST /template`
 Create a new template in the **local** area (e.g. from the page selection). Send a JSON body with

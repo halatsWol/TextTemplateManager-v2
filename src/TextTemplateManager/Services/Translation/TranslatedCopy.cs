@@ -23,7 +23,7 @@ public static class TranslatedCopy
         Title = title,
         Content = html,
         TagsCsv = original.TagsCsv,
-        DefaultPasteMode = original.DefaultPasteMode,
+        Paste = original.Paste,
         MultiKeyShortcut = MultiKey(original.MultiKeyShortcut, original.Title, from, to),
         Language = TemplateLanguages.NormalizeCode(to),
     };

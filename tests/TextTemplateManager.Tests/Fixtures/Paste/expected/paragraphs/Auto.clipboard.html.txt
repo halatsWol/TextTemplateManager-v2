@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000332
+StartFragment:0000000141
+EndFragment:0000000296
+<html>
+<body>
+<!--StartFragment--><p>First paragraph.</p><p>Second paragraph with a<br>line break.</p><p></p><p>After one blank line.</p><p></p><p></p><p></p><p>After three blank lines.</p><!--EndFragment-->
+</body>
+</html>

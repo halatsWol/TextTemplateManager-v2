@@ -1,0 +1,9 @@
+{
+  "id": "marflow.rtf",
+  "version": "1.0.0",
+  "files": {
+    "profile.json": "c2a24bf993cb18c1c759c1c674099d8bbabc5f2bb768e1458883e0ec7fda1e07",
+    "tests/basic.expected.rtf": "ff2f37c8e494c5bb3b522852028befbe3fc3957939b5fb788979a8591eddf902",
+    "tests/basic.html": "c6d776508afff3e5190a204efdf56887484869eddb41dce922d1876f5bf7225c"
+  }
+}

@@ -86,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0   # the release notes check compares with the previous tag
+          fetch-depth: 0   # the release notes check compares with the previous tag, the profile check with the branch profiles
 
       - name: Version
         id: ver
@@ -115,6 +115,12 @@ jobs:
           $mode = switch ($target) { { $_ -in 'store', 'all', '' } { 'store' } 'draft' { 'draft' } { $_ -in 'none', 'skip' } { 'none' } default { throw "Unknown 'publish: $target' in the tag message (store, draft or none)." } }
           "store_mode=$mode" >> $env:GITHUB_OUTPUT
           Write-Host "Store submission: $mode"
+
+      # fetch-depth 0 also brings the branch profiles.
+      - name: Bundled paste profiles up to date
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: ./build/Update-Profiles.ps1 -Check -NoFetch -Version ${{ steps.ver.outputs.version }}
 
       - name: Release notes updated since the previous tag
         if: startsWith(github.ref, 'refs/tags/')

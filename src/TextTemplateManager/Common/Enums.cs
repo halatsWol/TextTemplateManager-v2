@@ -15,7 +15,7 @@
         HTML,
         Auto,
         // HTML tuned for Atlassian Jira: preserves callout panels (data-panel-type divs) so
-        // Jira's comment editor reconstructs them. Displayed as "HTML/Jira" (see PasteModeLabel).
+        // Jira's comment editor reconstructs them. Shown as HTML/Atlassian, the profile's name.
         Jira
     }
 

@@ -15,7 +15,7 @@ Technical documentation of TextTemplateManager 2: which classes exist, how they 
 | [9. Application lifecycle](09-lifecycle.md) | Launch, single instance, startup questions, exit and sign-out, unexpected errors |
 | [10. Guided tour](10-guided-tour.md) | Sample store, overlay, steps, input suspension |
 | [11. Platform, build and release](11-platform-build-release.md) | Packaged vs. dev runs, manifest, build properties, release workflow |
-| [12. Testing](12-testing.md) | The test project, what it covers, UI checks |
+| [12. Testing](12-testing.md) | The test projects, what they cover, UI checks |
 | [13. In-app updates](13-updates.md) | Store updates while running, Restart to update, idle install, policies, the switch |
 
 Start reading: [1. Overview →](01-overview.md)

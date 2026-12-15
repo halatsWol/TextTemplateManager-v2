@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000497
+StartFragment:0000000141
+EndFragment:0000000461
+<html>
+<body>
+<!--StartFragment--><p># not a heading</p><p>1. not a list</p><p>- not a bullet</p><p>+ plus at line start, a+b, C++</p><p>&gt; not a quote</p><p>Stars *a* and _underscores_ and `ticks` and [brackets](x) and back\slash</p><p>Angle &lt;tag&gt; and ampersand &amp; and non-breaking&nbsp;space</p><p>Pipe | and tilde ~~ and hash # mid-line</p><!--EndFragment-->
+</body>
+</html>

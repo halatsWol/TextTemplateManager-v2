@@ -6,11 +6,12 @@ node "Microsoft Store" as Store
 node "Windows PC" {
   node "MSIX package MarflowSoftware.TextTemplateManager\n(C:\\Program Files\\WindowsApps, read-only)" as Pkg {
     artifact "ttm2.exe\n(.NET 10 self-contained)" as Exe
+    artifact "TextTemplateManager.Engine.dll\n(paste converters)" as EngineDll
     artifact "Assets\\editor\\*.html\n(TipTap bundles)" as EditorAssets
     artifact "Assets\\translator\n(Bergamot engine, worker)" as TranslatorAssets
     artifact "Manual.pdf, release.md, LICENSE" as Docs
   }
-  node "Framework package\nMicrosoft.WindowsAppRuntime.1.8" as WinAppSdk
+  node "Framework package\nMicrosoft.WindowsAppRuntime.2" as WinAppSdk
   node "Microsoft Edge WebView2 Runtime" as WebView2
   folder "%LocalAppData%\\Packages\\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\\LocalState" as LocalState {
     file "data.ttmdata"

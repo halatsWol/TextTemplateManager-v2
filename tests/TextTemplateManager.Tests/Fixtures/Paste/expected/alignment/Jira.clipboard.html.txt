@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000413
+StartFragment:0000000141
+EndFragment:0000000377
+<html>
+<body>
+<!--StartFragment--><h2 style="text-align: center;">Centered heading</h2><p style="text-align: center;">Centered paragraph.</p><p style="text-align: right;">Right aligned.</p><p style="text-align: justify;">Justified paragraph text.</p><p>Default left.</p><!--EndFragment-->
+</body>
+</html>

@@ -1,0 +1,16 @@
+Dear Ms/Mr @
+
+> ℹ️ **Info**
+>
+> INFO_FOR_USER
+
+Please contact us so that we can process your case further  
+Phone (Monday - Thursday from 6:00 - 19:30 and Friday from 6:00 - 17:00 UTC+1):
+
+- Region A: +43 123 4567 8900
+- Region B: +41 98 765 4321
+- Region C: +45 1234 5678
+
+You can also find the contact information for your location [here](https://example.com/wiki/contact+info).
+
+⚠️ **Please note that we cannot offer support via chat and can only be reached by phone.**

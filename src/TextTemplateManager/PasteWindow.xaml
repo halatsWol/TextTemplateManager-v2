@@ -20,14 +20,7 @@
             <!-- Shared by the tree and the shortcut rows; Opening finds the row it was opened on. -->
             <MenuFlyout x:Key="TreeItemContextMenu" Opening="ContextMenu_Opening">
                 <MenuFlyoutItem x:Uid="QuickPaste_PasteItem" Click="CtxPaste_Click" Icon="Paste"/>
-                <MenuFlyoutSubItem x:Uid="QuickPaste_PasteAsItem">
-                    <MenuFlyoutItem x:Uid="QuickPaste_PasteAsAuto" Tag="Auto" Click="CtxPasteAs_Click"/>
-                    <MenuFlyoutItem Text="HTML/Jira" Tag="Jira" Click="CtxPasteAs_Click"/>
-                    <MenuFlyoutItem Text="HTML" Tag="HTML" Click="CtxPasteAs_Click"/>
-                    <MenuFlyoutItem Text="RTF" Tag="RTF" Click="CtxPasteAs_Click"/>
-                    <MenuFlyoutItem Text="Markdown" Tag="Markdown" Click="CtxPasteAs_Click"/>
-                    <MenuFlyoutItem x:Uid="QuickPaste_PasteAsPlaintext" Tag="Plaintext" Click="CtxPasteAs_Click"/>
-                </MenuFlyoutSubItem>
+                <MenuFlyoutSubItem x:Uid="QuickPaste_PasteAsItem" Tag="PasteAs"/>
                 <MenuFlyoutSubItem x:Uid="QuickPaste_PasteLanguageItem" Tag="Languages"/>
             </MenuFlyout>
 

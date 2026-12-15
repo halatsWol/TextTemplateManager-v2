@@ -1,12 +1,16 @@
 # Builds the documentation site (GitHub Pages, https://software.kmarflow.com/TextTemplateManager-v2/) with MkDocs.
 # The pages in website/pages are the site's own; the manuals and the privacy policy are taken from where they live
 # (docs/user, PRIVACY.md), so the site, the PDFs and the in-app manual come from one text. Image links that point
-# into the app's Assets/ManualImages are rewritten to the site's images/ folder.
+# into the app's Assets/ManualImages are rewritten to the site's images/ folder. -Profiles is the catalog/ folder of the
+# branch profiles (the signed catalog and .ttmprofile files); it is served as is under profiles/, where the app's update
+# check looks. The profile schema is served there too, at the address profile.json files name in $schema. The page
+# paste-profiles.md gets its list of profiles from that catalog, for downloads by hand.
 #
 # Usage: pwsh -File build/Build-Website.ps1 -OutDir out/website     (needs mkdocs-material: pip install mkdocs-material)
 param(
     [string]$OutDir = 'out/website',
-    [string]$MkDocs = 'mkdocs'
+    [string]$MkDocs = 'mkdocs',
+    [string]$Profiles
 )
 
 $ErrorActionPreference = 'Stop'
@@ -62,10 +66,70 @@ exit /b
 [IO.File]::WriteAllText((Join-Path $docs 'downloads/Collect-TTMLogs.cmd'), (($launcher + "`n" + $collector) -replace "`r?`n", "`r`n"),
     [Text.Encoding]::ASCII)
 
+# The paste profiles page (website/pages/paste-profiles.md) gets every official profile, with its newest version and the
+# older ones, in place of its marker. Without a catalog (a local build) the list only says where it comes from.
+$dot = [char]0xB7
+function ConvertTo-MdText([string]$s) { [regex]::Replace(($s -replace '&', '&amp;' -replace '<', '&lt;' -replace '>', '&gt;'), '([\\`*_\[\]#|])', '\$1') }
+$md = [Text.StringBuilder]::new()
+if ($Profiles) {
+    $catalog = Get-Content (Join-Path $Profiles 'catalog.json') -Raw -Encoding utf8 | ConvertFrom-Json
+    [void]$md.AppendLine("List of $(([datetime]$catalog.published).ToUniversalTime().ToString('yyyy-MM-dd')).").AppendLine()
+    foreach ($p in $catalog.profiles | Sort-Object name) {
+        $versions = @($p.versions | Sort-Object { [version]$_.version } -Descending)
+        if (-not $versions) { continue }
+        [void]$md.AppendLine("## $(ConvertTo-MdText $p.name)").AppendLine()
+        [void]$md.AppendLine("$(ConvertTo-MdText $p.description)").AppendLine()
+        $about = "Id ``$($p.id)``"
+        if ($p.targets) { $about += " $dot made for $(($p.targets | ForEach-Object { ConvertTo-MdText $_ }) -join ', ')" }
+        [void]$md.AppendLine($about).AppendLine()
+        $describe = {
+            param($v)
+            $kb = ($v.size / 1KB).ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)
+            @{
+                File = [IO.Path]::GetFileName(([uri]$v.url).AbsolutePath)
+                Line = "**Version $($v.version)** $dot needs TextTemplateManager $($v.minAppVersion) or newer $dot $kb KB"
+                Notes = $v.releaseNotes ? (ConvertTo-MdText $v.releaseNotes) : $null
+            }
+        }
+        $newest = & $describe $versions[0]
+        [void]$md.AppendLine($newest.Line).AppendLine()
+        if ($newest.Notes) { [void]$md.AppendLine($newest.Notes).AppendLine() }
+        [void]$md.AppendLine("[Download $($newest.File)]($($versions[0].url)){ .md-button }").AppendLine()
+        [void]$md.AppendLine("SHA-256 ``$($versions[0].sha256)``").AppendLine()
+        if ($versions.Count -gt 1) {
+            [void]$md.AppendLine('??? note "Older versions"').AppendLine()
+            foreach ($v in $versions | Select-Object -Skip 1) {
+                $d = & $describe $v
+                [void]$md.AppendLine("    $($d.Line)").AppendLine()
+                if ($d.Notes) { [void]$md.AppendLine("    $($d.Notes)").AppendLine() }
+                [void]$md.AppendLine("    [$($d.File)]($($v.url)) $dot SHA-256 ``$($v.sha256)``").AppendLine()
+            }
+        }
+    }
+}
+else {
+    [void]$md.AppendLine('*The list is filled in from the signed catalog when the site is published.*')
+}
+$pagePath = Join-Path $docs 'paste-profiles.md'
+$page = Get-Content $pagePath -Raw -Encoding utf8
+if (-not $page.Contains('<!-- profile list -->')) { throw 'paste-profiles.md has no <!-- profile list --> marker' }
+Set-Content $pagePath $page.Replace('<!-- profile list -->', $md.ToString().TrimEnd()) -Encoding utf8 -NoNewline
+
 Push-Location $stage
 try {
     & $MkDocs build --strict
     if ($LASTEXITCODE -ne 0) { throw 'mkdocs build failed' }
 }
 finally { Pop-Location }
+
+# After MkDocs, so nothing in it is rewritten; a catalog without its signature would only be refused by the app.
+if ($Profiles) {
+    foreach ($file in 'catalog.json', 'catalog.signature.json') {
+        if (-not (Test-Path (Join-Path $Profiles $file))) { throw "$Profiles has no $file" }
+    }
+    Copy-Item $Profiles (Join-Path $stage 'site/profiles') -Recurse
+}
+# After the catalog: copied into a site/profiles that already exists, it would land in a folder of its own.
+New-Item -ItemType Directory -Force -Path (Join-Path $stage 'site/profiles') | Out-Null
+Copy-Item (Join-Path $root 'src/TextTemplateManager.Engine/Profiles/profile.schema.json') (Join-Path $stage 'site/profiles')
 Write-Host "Site built: $(Join-Path $stage 'site')"

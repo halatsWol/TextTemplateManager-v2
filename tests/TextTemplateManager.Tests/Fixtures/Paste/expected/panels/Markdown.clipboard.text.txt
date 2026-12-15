@@ -1,0 +1,23 @@
+Intro line.
+
+> ℹ️ **Info**
+>
+> Info panel
+
+> 🗒️ **Note**
+>
+> Note panel
+
+> ✅ **Success**
+>
+> Success panel
+
+> ⚠️ **Warning**
+>
+> Warning panel
+
+> ⛔ **Error**
+>
+> Error panel
+
+Outro line.

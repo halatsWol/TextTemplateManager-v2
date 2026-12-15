@@ -61,7 +61,7 @@
     <value>Modalità Incolla</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Automatica sceglie il formato migliore per l'app in cui incolli; HTML/Jira mantiene i pannelli in evidenza per Jira; HTML, RTF, Markdown e Solo testo incollano esattamente quello. Fai clic destro su un modello per copiarlo in un'altra modalità.</value>
+    <value>Automatica sceglie il formato migliore per l'app in cui incolli; HTML/Atlassian mantiene i pannelli in evidenza per Jira; HTML, RTF, Markdown e Solo testo incollano esattamente quello. Fai clic destro su un modello per copiarlo in un'altra modalità. Un'icona di avviso indica un modello il cui formato Incolla non è installato su questo PC.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Salvataggio</value>
@@ -85,13 +85,19 @@
     <value>Impostazioni ▸ Generale</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>File ▸ Impostazioni: la lingua dell'app, la scelta rapida globale che apre Quick Paste, la modalità Incolla per i nuovi modelli, l'avvio con Windows (anche nascosta nell'area di notifica), il salvataggio automatico e gli aggiornamenti.</value>
+    <value>File ▸ Impostazioni: la lingua dell'app, la scelta rapida globale che apre Quick Paste, la modalità Incolla per i nuovi modelli, cosa incolla Automatica nelle app che accettano solo testo, l'avvio con Windows (anche nascosta nell'area di notifica), il salvataggio automatico e gli aggiornamenti.</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Impostazioni ▸ Profili Incolla</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>I profili Incolla stabiliscono come viene formattato un modello quando viene incollato. Quelli ufficiali sono inclusi nell'app; i profili personali, ad esempio di un collega, si importano come file .ttmprofile. Qualsiasi profilo può essere esportato per passarlo ad altri, e uno ufficiale duplicato per modificarlo; Esporta profilo iniziale te ne dà uno da cui creare il tuo. È possibile cercare nuove versioni dei profili ufficiali una volta al giorno; è disattivato finché non lo attivi.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Impostazioni ▸ Integrazioni</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>Browser Connector permette all'estensione del browser TTM-Connect di incollare i modelli nelle pagine web e di salvare il testo selezionato come nuovo modello. Aprire un file .ttmdata (doppio clic in Esplora file) avvia TextTemplateManager e aggiunge il file come cartella sincronizzata; se un'altra app ha preso in carico i file .ttmdata, imposta di nuovo TextTemplateManager in App predefinite.</value>
+    <value>Browser Connector permette all'estensione del browser TTM-Connect di incollare i modelli nelle pagine web e di salvare il testo selezionato come nuovo modello. Aprire un file .ttmdata (doppio clic in Esplora file) avvia TextTemplateManager e aggiunge il file come cartella sincronizzata, e aprire un file .ttmprofile importa il profilo Incolla; se un'altra app ha preso in carico questi file, Imposta come predefinita li riporta indietro.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Impostazioni ▸ Sincronizzazione</value>

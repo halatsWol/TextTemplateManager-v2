@@ -29,7 +29,10 @@ Pensado para equipos
 Comparte plantillas mediante un archivo .ttmdata en una carpeta en la nube como OneDrive o en un recurso compartido de red. Cada archivo compartido aparece como una carpeta anclada; puede ser de solo lectura para algunas personas, y un prefijo mantiene separados los atajos de todos. Cada persona usa solo las carpetas compartidas que necesita, junto a sus propias plantillas.
 
 Plantillas completas
-Escribe con títulos, listas, tablas, colores, bloques de código con resaltado de sintaxis y paneles destacados. Los modos de pegado deciden el formato: Automático elige el mejor para la aplicación de destino; HTML/Jira conserva los paneles para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso.
+Escribe con títulos, listas, tablas, colores, bloques de código con resaltado de sintaxis y paneles destacados. Los modos de pegado deciden el formato: Automático elige el mejor para la aplicación de destino; HTML/Atlassian conserva los paneles y los colores del texto para Jira; HTML, RTF, Markdown y Texto sin formato pegan exactamente eso.
+
+Perfiles de pegado
+Cada modo de pegado es un perfil de pegado, y puede haber más: los nuevos perfiles oficiales y sus actualizaciones llegan desde el sitio web si activas la comprobación diaria en Configuración. Si ninguno sirve aún para un editor, crea el tuyo a partir del perfil inicial, o solicita uno.
 
 En varios idiomas
 Ten una plantilla en varios idiomas, uno por pestaña, con un solo título y un solo conjunto de abreviaturas. El primer idioma se pega por defecto; Quick Paste y el menú del clic derecho pegan o copian cualquier otro, y la traducción sin conexión puede rellenar un idioma nuevo por ti.
@@ -41,7 +44,7 @@ Traducción sin conexión (experimental)
 Traduce una plantilla o una selección a más de 50 idiomas, en el mismo lugar o como copia traducida, con alemán formal o informal. Descarga un idioma una vez en la Configuración; a partir de entonces la traducción se hace en tu PC y tu texto nunca sale de él.
 
 Tus datos, a salvo
-Los cambios se guardan cuando haces clic en Guardar, o mientras escribes con el guardado automático. Las copias de seguridad automáticas se crean después de tus cambios, cada dos horas y a diario, en tu carpeta Documentos; restaura una completa o en parte, o expórtala a otro PC. Todo se queda en tu PC y en los archivos compartidos que elijas; no se envía nada a ninguna parte. Solo las descargas de idiomas para la traducción vienen de los servidores de Mozilla.
+Los cambios se guardan cuando haces clic en Guardar, o mientras escribes con el guardado automático. Las copias de seguridad automáticas se crean después de tus cambios, cada dos horas y a diario, en tu carpeta Documentos; restaura una completa o en parte, o expórtala a otro PC. Todo se queda en tu PC y en los archivos compartidos que elijas; no se envía nada a ninguna parte. Solo las descargas de idiomas para la traducción vienen de los servidores de Mozilla y, si activas la comprobación, la lista de perfiles de pegado de software.kmarflow.com.
 
 Además
 - Se inicia con Windows, oculta en el área de notificación, si lo deseas.
@@ -61,7 +64,8 @@ One per field in Partner Center (no bullets).
 Quick Paste desde cualquier aplicación con un atajo global
 Pega con una tecla única, o mantén pulsada Alt y escribe una secuencia de teclas
 Texto enriquecido: títulos, listas, tablas, colores, bloques de código y paneles destacados
-Modos de pegado: Automático, HTML/Jira, HTML, RTF, Markdown y Texto sin formato
+Modos de pegado: Automático, HTML/Atlassian, HTML, RTF, Markdown y Texto sin formato
+Perfiles de pegado: oficiales con actualizaciones, o los tuyos
 Plantillas en varios idiomas, uno por pestaña; pega el que quieras
 Comparte plantillas con tu equipo mediante un archivo sincronizado en OneDrive o en un recurso compartido de red
 Carpetas compartidas de solo lectura y prefijos de atajo por archivo compartido
@@ -98,7 +102,7 @@ textos frecuentes
 01  Tus plantillas de texto en un solo lugar: carpetas, texto enriquecido, etiquetas y atajos para cada respuesta que escribes una y otra vez.
 02  Pega cualquier plantilla con una sola tecla: Mayús+Alt+Y abre Quick Paste en cualquier aplicación.
 03  O mantén pulsada Alt y escribe un código corto: las secuencias de teclas acotan la lista mientras escribes.
-04  Pegado en el formato que necesita la aplicación: Automático, HTML/Jira, HTML, RTF, Markdown o Texto sin formato.
+04  Pegado en el formato que necesita la aplicación: Automático, HTML/Atlassian, HTML, RTF, Markdown o Texto sin formato.
 05  Encuentra cualquier plantilla mientras escribes, por título, etiquetas o el propio texto, de forma aproximada o exacta.
 06  Comparte plantillas con tu equipo mediante un archivo sincronizado en OneDrive o en un recurso compartido de red.
 07  Copias de seguridad automáticas que puedes restaurar: después de tus cambios, cada dos horas y a diario.
@@ -115,7 +119,7 @@ The text in each screenshot, one line per image: file name | capture | caption |
 01-main|store-main | Tus plantillas de texto en un solo lugar | Carpetas, texto enriquecido, etiquetas y atajos para cada respuesta que escribes a menudo
 02-quick-paste|store-qp-single | Pega cualquier plantilla con una tecla | Mayús+Alt+Y abre Quick Paste en cualquier aplicación
 03-multi-key|store-qp-multi | O mantén pulsada Alt y escribe un código | Las secuencias de teclas acotan la lista mientras escribes
-04-paste-modes|store-pastemode | Pegado en el formato que necesita la app | Automático, HTML/Jira, HTML, RTF, Markdown o Texto sin formato
+04-paste-modes|store-pastemode | Pegado en el formato que necesita la app | Automático, HTML/Atlassian, HTML, RTF, Markdown o Texto sin formato
 05-search|store-search | Encuentra cualquier plantilla al escribir | Por título, etiquetas o texto, de forma aproximada o exacta
 06-sync|store-sync | Comparte plantillas con tu equipo | Un archivo sincronizado en OneDrive o en un recurso compartido de red
 07-backups|store-backups | Copias de seguridad que puedes restaurar | Después de tus cambios, cada dos horas y a diario

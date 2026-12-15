@@ -43,7 +43,7 @@ namespace TextTemplateManager.Models
                     Title = title,
                     Content = t.Content,
                     TagsCsv = t.TagsCsv,
-                    DefaultPasteMode = t.DefaultPasteMode,
+                    Paste = t.Paste,
                     SingleKeyShortcut = t.SingleKeyShortcut,
                     MultiKeyShortcut = t.MultiKeyShortcut,
                     Language = t.Language,

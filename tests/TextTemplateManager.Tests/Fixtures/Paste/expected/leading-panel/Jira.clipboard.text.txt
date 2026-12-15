@@ -1,0 +1,4 @@
+A panel as the very first block.
+Second line in the panel.
+
+Text after the panel.

@@ -61,7 +61,7 @@
     <value>Beillesztési módok</value>
   </data>
   <data name="StepPasteModes_Text" xml:space="preserve">
-    <value>Az Automatikus a legjobb formátumot választja ahhoz az alkalmazáshoz, amelybe beillesztesz; a HTML/Jira megtartja a kiemelő paneleket a Jirához; a HTML, RTF, Markdown és Csak szöveg pontosan azt illeszti be. Kattints jobb gombbal egy sablonra, ha más módban szeretnéd másolni.</value>
+    <value>Az Automatikus a legjobb formátumot választja ahhoz az alkalmazáshoz, amelybe beillesztesz; a HTML/Atlassian megtartja a kiemelő paneleket a Jirához; a HTML, RTF, Markdown és Csak szöveg pontosan azt illeszti be. Kattints jobb gombbal egy sablonra, ha más módban szeretnéd másolni. Figyelmeztető ikon jelzi azt a sablont, amelynek beillesztési formátuma nincs telepítve ezen a gépen.</value>
   </data>
   <data name="StepSaving_Title" xml:space="preserve">
     <value>Mentés</value>
@@ -85,13 +85,19 @@
     <value>Beállítások ▸ Általános</value>
   </data>
   <data name="StepSettingsGeneral_Text" xml:space="preserve">
-    <value>Fájl ▸ Beállítások: az alkalmazás nyelve, a Quick Paste-et megnyitó globális billentyűparancs, az új sablonok beillesztési módja, indítás a Windowszal (akár rejtve az értesítési területen), Automatikus mentés és frissítések.</value>
+    <value>Fájl ▸ Beállítások: az alkalmazás nyelve, a Quick Paste-et megnyitó globális billentyűparancs, az új sablonok beillesztési módja, hogy mit illeszt be az Automatikus a csak szöveget fogadó alkalmazásokba, indítás a Windowszal (akár rejtve az értesítési területen), Automatikus mentés és frissítések.</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Title" xml:space="preserve">
+    <value>Beállítások ▸ Beillesztési profilok</value>
+  </data>
+  <data name="StepSettingsPasteProfiles_Text" xml:space="preserve">
+    <value>A beillesztési profilok határozzák meg, milyen formázással kerül beillesztésre egy sablon. A hivatalosak az alkalmazással érkeznek; a saját profilokat, például egy kollégától, .ttmprofile fájlként importálhatod. Bármelyik profilt exportálhatod, hogy továbbadd, a hivatalosakat pedig duplikálhatod, hogy módosítsd őket; a Kezdőprofil exportálása egy kiindulópontot ad a sajátodhoz. A hivatalos profilok újabb verzióit naponta egyszer keresheti az alkalmazás; ez ki van kapcsolva, amíg be nem kapcsolod.</value>
   </data>
   <data name="StepSettingsIntegrations_Title" xml:space="preserve">
     <value>Beállítások ▸ Integrációk</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>A Browser Connectorral a TTM-Connect böngészőbővítmény weboldalakon illesztheti be a sablonokat, és a kijelölt szöveget új sablonként mentheti. Egy .ttmdata fájl megnyitása (dupla kattintás az Intézőben) elindítja a TextTemplateManagert, és szinkronizált mappaként adja hozzá a fájlt; ha egy másik alkalmazás átvette a .ttmdata fájlokat, állítsd vissza a TextTemplateManagert az Alapértelmezett alkalmazások között.</value>
+    <value>A Browser Connectorral a TTM-Connect böngészőbővítmény weboldalakon illesztheti be a sablonokat, és a kijelölt szöveget új sablonként mentheti. Egy .ttmdata fájl megnyitása (dupla kattintás az Intézőben) elindítja a TextTemplateManagert, és szinkronizált mappaként adja hozzá a fájlt, egy .ttmprofile fájl megnyitása pedig importálja a beillesztési profilt; ha egy másik alkalmazás átvette ezeket a fájlokat, a Beállítás alapértelmezettként visszaszerzi őket.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Beállítások ▸ Szinkronizálás</value>

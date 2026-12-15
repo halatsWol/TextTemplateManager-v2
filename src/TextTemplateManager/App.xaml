@@ -10,7 +10,6 @@
             </ResourceDictionary.MergedDictionaries>
 
             <helpers:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-            <helpers:PasteModeLabelConverter x:Key="PasteModeLabelConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

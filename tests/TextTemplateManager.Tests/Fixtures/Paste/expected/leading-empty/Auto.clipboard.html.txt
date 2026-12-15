@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000232
+StartFragment:0000000141
+EndFragment:0000000196
+<html>
+<body>
+<!--StartFragment--><p>Text after leading blank lines.</p><p>Last line.</p><!--EndFragment-->
+</body>
+</html>

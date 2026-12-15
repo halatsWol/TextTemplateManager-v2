@@ -29,6 +29,29 @@ namespace TextTemplateManager.Models
         /// (<see cref="AppSettings.DefaultPasteMode"/>). Left out of the file while null.</summary>
         [ObservableProperty] public partial PasteMode? DefaultPasteMode { get; set; }
 
+        /// <summary>The profile for new templates here, stored only when DefaultPasteMode doesn't already say it.</summary>
+        [ObservableProperty] public partial string? DefaultPasteProfile { get; set; }
+        [ObservableProperty] public partial string? DefaultPasteFallback { get; set; }
+
+        /// <summary>Null = the app's default.</summary>
+        [JsonIgnore]
+        public PasteChoice? DefaultPaste
+        {
+            get => DefaultPasteMode is { } mode ? new(mode, DefaultPasteProfile, DefaultPasteFallback) : null;
+            set
+            {
+                DefaultPasteMode = value?.Mode;
+                DefaultPasteProfile = value?.Profile;
+                DefaultPasteFallback = value?.Fallback;
+            }
+        }
+
+        partial void OnDefaultPasteModeChanged(PasteMode? value)
+        {
+            if (DefaultPasteProfile != null && (value is not { } mode || PasteFields.LegacyMode(DefaultPasteProfile, DefaultPasteFallback) != mode))
+                (DefaultPasteProfile, DefaultPasteFallback) = (null, null);
+        }
+
         // Screen readers name the Sync settings rows by it.
         public override string ToString() => Name;
 

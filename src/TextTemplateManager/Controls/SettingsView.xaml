@@ -18,6 +18,7 @@
                         SelectionChanged="Nav_SelectionChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="SettingsView_General" Tag="General" Icon="Setting"/>
+                <NavigationViewItem x:Uid="SettingsView_PasteProfiles" Tag="PasteProfiles" Icon="Paste"/>
                 <NavigationViewItem x:Uid="SettingsView_Integrations" Tag="Integrations" Icon="Link"/>
                 <NavigationViewItem x:Uid="SettingsView_Sync" Tag="Sync" Icon="Sync"/>
                 <NavigationViewItem x:Uid="SettingsView_Backups" Tag="Backups">

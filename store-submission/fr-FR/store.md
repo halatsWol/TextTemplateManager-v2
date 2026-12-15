@@ -29,7 +29,10 @@ Pensé pour les équipes
 Partagez vos modèles grâce à un fichier .ttmdata dans un dossier cloud comme OneDrive ou sur un partage réseau. Chaque fichier partagé apparaît comme un dossier épinglé ; il peut être en lecture seule pour certains, et un préfixe sépare les raccourcis de chacun. Chacun n'utilise que les dossiers partagés dont il a besoin, à côté de ses propres modèles.
 
 Des modèles riches
-Rédigez avec des titres, des listes, des tableaux, des couleurs, des blocs de code avec coloration syntaxique et des encadrés. Les modes de collage décident du format : Automatique choisit le meilleur pour l'application cible ; HTML/Jira conserve les encadrés pour Jira ; HTML, RTF, Markdown et Texte brut collent exactement cela.
+Rédigez avec des titres, des listes, des tableaux, des couleurs, des blocs de code avec coloration syntaxique et des encadrés. Les modes de collage décident du format : Automatique choisit le meilleur pour l'application cible ; HTML/Atlassian conserve les encadrés et les couleurs du texte pour Jira ; HTML, RTF, Markdown et Texte brut collent exactement cela.
+
+Profils de collage
+Chaque mode de collage est un profil de collage, et il peut y en avoir d'autres : les nouveaux profils officiels et leurs mises à jour viennent du site web si vous activez la vérification quotidienne dans les Paramètres. Si aucun ne convient encore à un éditeur, créez le vôtre à partir du profil de départ, ou demandez-en un.
 
 En plusieurs langues
 Gardez un modèle en plusieurs langues, une par onglet, avec un seul titre et un seul jeu d'abréviations. La première langue est collée par défaut ; Quick Paste et le menu contextuel collent ou copient n'importe quelle autre, et la traduction hors ligne peut remplir une nouvelle langue pour vous.
@@ -41,7 +44,7 @@ Traduction hors ligne (expérimentale)
 Traduisez un modèle ou une sélection dans plus de 50 langues, sur place ou en copie traduite, avec un allemand formel ou informel. Téléchargez une langue une fois dans les Paramètres ; la traduction s'exécute ensuite sur votre PC, et votre texte ne le quitte jamais.
 
 Vos données en sécurité
-Les modifications sont enregistrées quand vous cliquez sur Enregistrer, ou pendant la saisie avec l'enregistrement automatique. Des sauvegardes automatiques sont créées après vos modifications, toutes les deux heures et chaque jour, dans votre dossier Documents ; restaurez-en une en tout ou en partie, ou exportez-la vers un autre PC. Tout reste sur votre PC et dans les fichiers partagés que vous choisissez ; rien n'est envoyé ailleurs. Seuls les téléchargements de langues pour la traduction proviennent des serveurs de Mozilla.
+Les modifications sont enregistrées quand vous cliquez sur Enregistrer, ou pendant la saisie avec l'enregistrement automatique. Des sauvegardes automatiques sont créées après vos modifications, toutes les deux heures et chaque jour, dans votre dossier Documents ; restaurez-en une en tout ou en partie, ou exportez-la vers un autre PC. Tout reste sur votre PC et dans les fichiers partagés que vous choisissez ; rien n'est envoyé ailleurs. Seuls les téléchargements de langues pour la traduction proviennent des serveurs de Mozilla et, si vous activez la vérification, la liste des profils de collage de software.kmarflow.com.
 
 Et aussi
 - Démarre avec Windows, masqué dans la zone de notification, si vous le souhaitez.
@@ -61,7 +64,8 @@ One per field in Partner Center (no bullets).
 Quick Paste depuis n'importe quelle application avec un raccourci global
 Collage par touche unique, ou maintenez Alt et tapez une séquence de touches
 Texte enrichi : titres, listes, tableaux, couleurs, blocs de code et encadrés
-Modes de collage : Automatique, HTML/Jira, HTML, RTF, Markdown et Texte brut
+Modes de collage : Automatique, HTML/Atlassian, HTML, RTF, Markdown et Texte brut
+Profils de collage : officiels avec mises à jour, ou les vôtres
 Modèles en plusieurs langues, une par onglet ; collez celle de votre choix
 Partagez vos modèles avec votre équipe grâce à un fichier synchronisé sur OneDrive ou un partage réseau
 Dossiers partagés en lecture seule et préfixes de raccourci par fichier partagé
@@ -98,7 +102,7 @@ textes récurrents
 01  Vos modèles de texte en un seul endroit : dossiers, texte enrichi, balises et raccourcis pour chaque réponse que vous écrivez encore et encore.
 02  Collez n'importe quel modèle d'une seule touche : Maj+Alt+Y ouvre Quick Paste dans n'importe quelle application.
 03  Ou maintenez Alt et tapez un code court : les séquences de touches filtrent la liste pendant la saisie.
-04  Collé dans le format dont l'application a besoin : Automatique, HTML/Jira, HTML, RTF, Markdown ou Texte brut.
+04  Collé dans le format dont l'application a besoin : Automatique, HTML/Atlassian, HTML, RTF, Markdown ou Texte brut.
 05  Trouvez n'importe quel modèle pendant la saisie, par titre, balises ou texte, de façon approximative ou exacte.
 06  Partagez vos modèles avec votre équipe grâce à un fichier synchronisé sur OneDrive ou un partage réseau.
 07  Des sauvegardes automatiques à restaurer : après vos modifications, toutes les deux heures et chaque jour.
@@ -115,7 +119,7 @@ The text in each screenshot, one line per image: file name | capture | caption |
 01-main|store-main | Vos modèles de texte en un seul endroit | Dossiers, texte enrichi, balises et raccourcis pour chaque réponse que vous écrivez souvent
 02-quick-paste|store-qp-single | Collez n'importe quel modèle d'une touche | Maj+Alt+Y ouvre Quick Paste dans n'importe quelle application
 03-multi-key|store-qp-multi | Ou maintenez Alt et tapez un code court | Les séquences de touches filtrent la liste pendant la saisie
-04-paste-modes|store-pastemode | Collé dans le format qu'il faut | Automatique, HTML/Jira, HTML, RTF, Markdown ou Texte brut
+04-paste-modes|store-pastemode | Collé dans le format qu'il faut | Automatique, HTML/Atlassian, HTML, RTF, Markdown ou Texte brut
 05-search|store-search | Trouvez un modèle pendant la saisie | Par titre, balises ou texte, de façon approximative ou exacte
 06-sync|store-sync | Partagez vos modèles avec votre équipe | Un fichier synchronisé sur OneDrive ou un partage réseau
 07-backups|store-backups | Des sauvegardes automatiques à restaurer | Après vos modifications, toutes les deux heures et chaque jour

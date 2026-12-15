@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modo de pegado predeterminado</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automático: formato de texto</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>El texto que Automático pone en el portapapeles junto a HTML y RTF, para las aplicaciones que solo aceptan texto.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automático: formato de texto</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Inicio</value>
   </data>
@@ -222,13 +231,13 @@
     <value>Ver la documentación de la API</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Asociación de archivos</value>
+    <value>Asociaciones de archivos</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Los archivos .ttmdata se abren con TextTemplateManager (abrir uno lo agrega como origen de sincronización). Si otra aplicación los tomó, vuelve a elegir TextTemplateManager para .ttmdata en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas.</value>
+    <value>Los archivos .ttmdata y .ttmprofile se abren con TextTemplateManager: abrir un .ttmdata lo agrega como origen de sincronización, abrir un .ttmprofile importa el perfil de pegado. Si otra aplicación los tomó, Establecer como predeterminada abre TextTemplateManager en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas, donde vuelves a elegirla para cada tipo de archivo.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Abrir Aplicaciones predeterminadas</value>
+    <value>Establecer como predeterminada…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Versión {0}</value>
@@ -915,7 +924,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> da formato con la barra de herramientas — títulos, listas, tablas, colores y paneles Información/Nota/Correcto/Advertencia/Error. Usa el modo de pegado HTML/Jira para pegar paneles en Jira. Las pestañas sobre la barra contienen la plantilla en varios idiomas: + añade uno, el clic derecho en una pestaña ofrece más; por defecto se pega la primera.</value>
+    <value> da formato con la barra de herramientas — títulos, listas, tablas, colores y paneles Información/Nota/Correcto/Advertencia/Error. Usa el modo de pegado HTML/Atlassian para pegar paneles en Jira. Las pestañas sobre la barra contienen la plantilla en varios idiomas: + añade uno, el clic derecho en una pestaña ofrece más; por defecto se pega la primera.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +949,21 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Texto sin formato</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (falta – se usa {1})</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Falta un perfil de pegado</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>El perfil de pegado {0} no está instalado en este equipo, así que se pega {1} en su lugar.</value>
+  </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>Algunas partes del perfil de pegado {0} no se pueden usar en este equipo: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (se usa {1} en su lugar)</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Plantillas</value>
@@ -1517,12 +1541,6 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Pegar como</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automático</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Texto sin formato</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Instrucciones de uso</value>
   </data>
@@ -1602,7 +1620,7 @@ Las plantillas no se vieron afectadas. La actualización sigue lista; puedes vol
     <value>Clic derecho:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Pegar o Pegar como — Texto sin formato, Markdown, RTF, HTML, HTML/Jira o Automático; Pegar idioma para una plantilla en varios idiomas. También en las listas de abreviaturas.</value>
+    <value> Pegar o Pegar como — Texto sin formato, Markdown, RTF, HTML, HTML/Atlassian o Automático; Pegar idioma para una plantilla en varios idiomas. También en las listas de abreviaturas.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Buscar:</value>
@@ -1835,6 +1853,99 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Hay versiones más recientes de {0}. Instálalas en Configuración ▸ Traducción.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Actualizaciones de perfiles de pegado</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Hay versiones más recientes de {0}. Instálalas en Configuración ▸ Perfiles de pegado.</value>
+  </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>Buscar versiones más recientes de los perfiles oficiales una vez al día</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Instalarlas automáticamente (las nuevas versiones principales solo cuando lo elijas)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Buscar ahora</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Disponibles para descargar</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Perfiles oficiales disponibles para descargar</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Última búsqueda: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Aún no se ha buscado</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Actualizado: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Disponible: {0}</value>
+  </data>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>El catálogo de actualizaciones no está disponible en este momento ({0}). Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>El archivo no está disponible en este momento ({0}). Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>No se puede acceder al sitio web. Comprueba la conexión a Internet y vuelve a intentarlo.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>El sitio web no respondió a tiempo. Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>La descarga era más grande de lo esperado y se detuvo.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>Se rechazó el catálogo de actualizaciones: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>Los perfiles oficiales están al día.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>La versión {0} está disponible.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>La versión {0} requiere TextTemplateManager {1} o posterior.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Descargar</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>Descargar {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Actualizar a {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>Actualizar {0} a la versión {1}</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>Descargando {0}…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>No se pudo instalar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>¿Actualizar {0} a {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>{0} es una nueva versión principal y puede pegar de otra forma que {1}. Después puedes volver a {1}.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>Novedades:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>Datos de TextTemplateManager</value>
   </data>
@@ -1981,5 +2092,215 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   </data>
   <data name="LanguagePicker_ChangeTitle" xml:space="preserve">
     <value>Cambiar idioma</value>
+  </data>
+  <data name="SettingsView_PasteProfiles.Content" xml:space="preserve">
+    <value>Perfiles de pegado</value>
+  </data>
+  <data name="PasteProfilesPage_Title.Text" xml:space="preserve">
+    <value>Perfiles de pegado</value>
+  </data>
+  <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
+    <value>Un perfil de pegado decide cómo se da formato a una plantilla al pegarla. Los perfiles oficiales vienen con la aplicación. Los perfiles propios se importan como archivos .ttmprofile, por ejemplo de un compañero.</value>
+  </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Descargas, crear tu propio perfil y solicitar uno: perfiles de pegado en el sitio web</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
+    <value>Perfiles oficiales</value>
+  </data>
+  <data name="PasteProfilesPage_CustomHeader.Text" xml:space="preserve">
+    <value>Mis perfiles</value>
+  </data>
+  <data name="PasteProfilesPage_ImportButton.Content" xml:space="preserve">
+    <value>Importar…</value>
+  </data>
+  <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
+    <value>Recargar</value>
+  </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Exportar perfil inicial</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Texto sin formato</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Compuesto (varios formatos)</value>
+  </data>
+  <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
+    <value>Para crear tu propio perfil, exporta un perfil inicial del tipo que necesites, impórtalo y elige Editar. Después de editar el archivo de un perfil, elige Recargar para usar los cambios.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Perfiles oficiales</value>
+  </data>
+  <data name="PasteProfilesPage_CustomList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mis perfiles</value>
+  </data>
+  <data name="PasteProfiles_ExportButton" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="PasteProfiles_EditButton" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="PasteProfiles_RemoveButton" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="PasteProfiles_ExportName" xml:space="preserve">
+    <value>Exportar {0}</value>
+  </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplicar…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Duplicar {0} como perfil propio</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>La copia es un perfil propio que puedes editar. Las actualizaciones del original no la cambian; la lista indica cuando hay una versión más reciente del original.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplicar</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>{0} se copió como {1}. Elige Editar para cambiarlo.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>No se pudo duplicar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Basado en {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Basado en {0} {1}; la versión {2} del original está disponible</value>
+  </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Restablecer {0} a la versión incluida en la aplicación</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>¿Restablecer {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>Se quita la versión instalada {0}; se vuelve a usar la versión {1} de la aplicación.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Usar {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Usar la versión {1} de {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>Se usa {0} {1}; {2} se conserva para volver.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>No se pudo cambiar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_EditName" xml:space="preserve">
+    <value>Editar {0}</value>
+  </data>
+  <data name="PasteProfiles_RemoveName" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="PasteProfile_CustomName" xml:space="preserve">
+    <value>{0} (propio)</value>
+  </data>
+  <data name="PasteProfiles_RowDetail" xml:space="preserve">
+    <value>{0} · versión {1}</value>
+  </data>
+  <data name="PasteProfiles_RowTargets" xml:space="preserve">
+    <value>Se usa en: {0}</value>
+  </data>
+  <data name="PasteProfiles_RowBroken" xml:space="preserve">
+    <value>No se carga: {0}</value>
+  </data>
+  <data name="PasteProfiles_NoCustom" xml:space="preserve">
+    <value>Todavía ninguno. Importa un archivo .ttmprofile para añadir uno.</value>
+  </data>
+  <data name="PasteProfiles_FileType" xml:space="preserve">
+    <value>Perfil de pegado</value>
+  </data>
+  <data name="PasteProfiles_ImportFailed" xml:space="preserve">
+    <value>No se pudo importar {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_Imported" xml:space="preserve">
+    <value>{0} {1} está instalado.</value>
+  </data>
+  <data name="PasteProfiles_ImportedTests" xml:space="preserve">
+    <value>{0} {1} está instalado y sus pruebas se superan ({2}).</value>
+  </data>
+  <data name="PasteProfiles_ImportedTestsFailed" xml:space="preserve">
+    <value>{0} {1} está instalado, pero sus pruebas fallan: {2}</value>
+  </data>
+  <data name="PasteProfiles_AlreadyInstalled" xml:space="preserve">
+    <value>{0} {1} ya está instalado.</value>
+  </data>
+  <data name="PasteProfiles_ConflictTitle" xml:space="preserve">
+    <value>{0} {1} ya está instalado</value>
+  </data>
+  <data name="PasteProfiles_ConflictText" xml:space="preserve">
+    <value>El perfil instalado tiene la misma versión pero otro contenido. Conserva el tuyo, reemplázalo por el archivo importado o importa el archivo como copia con un id nuevo.</value>
+  </data>
+  <data name="PasteProfiles_ReplaceButton" xml:space="preserve">
+    <value>Reemplazar</value>
+  </data>
+  <data name="PasteProfiles_CopyButton" xml:space="preserve">
+    <value>Importar como copia</value>
+  </data>
+  <data name="PasteProfiles_KeepButton" xml:space="preserve">
+    <value>Conservar el mío</value>
+  </data>
+  <data name="PasteProfiles_CopyTitle" xml:space="preserve">
+    <value>Id de la copia</value>
+  </data>
+  <data name="PasteProfiles_CopyText" xml:space="preserve">
+    <value>Letras minúsculas, dígitos y guiones en al menos dos partes separadas por puntos, por ejemplo my.xurrent-2. En un perfil compuesto, la segunda parte es composite.</value>
+  </data>
+  <data name="PasteProfiles_CopyImportButton" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="PasteProfiles_DowngradeTitle" xml:space="preserve">
+    <value>¿Instalar una versión anterior?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeText" xml:space="preserve">
+    <value>{0} {1} está instalado. ¿Reemplazarlo por la versión anterior {2}?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeButton" xml:space="preserve">
+    <value>Instalar versión anterior</value>
+  </data>
+  <data name="PasteProfiles_RemoveTitle" xml:space="preserve">
+    <value>¿Quitar {0}?</value>
+  </data>
+  <data name="PasteProfiles_RemoveText" xml:space="preserve">
+    <value>Las plantillas que lo usan pegan su formato de reserva hasta que se vuelva a importar.</value>
+  </data>
+  <data name="PasteProfiles_RemoveFailed" xml:space="preserve">
+    <value>No se pudo quitar {0}. Puede que uno de sus archivos esté abierto en otra aplicación.</value>
+  </data>
+  <data name="PasteProfiles_Exported" xml:space="preserve">
+    <value>Guardado en {0}.</value>
+  </data>
+  <data name="PasteProfiles_ExportFailed" xml:space="preserve">
+    <value>No se pudo guardar el perfil: {0}</value>
+  </data>
+  <data name="PasteProfiles_EditFailed" xml:space="preserve">
+    <value>No se pudo abrir el archivo: {0}</value>
+  </data>
+  <data name="PasteProfiles_Reloaded" xml:space="preserve">
+    <value>Perfiles recargados.</value>
+  </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>No se pudo abrir la ventana de archivos: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Comprobando {0}…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Instalando {0}…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Cargando los perfiles…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Ejecutando las pruebas ({0})…</value>
   </data>
 </root>

@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000001359
+StartFragment:0000000141
+EndFragment:0000001323
+<html>
+<body>
+<!--StartFragment--><div data-pm-slice="0 0 []"><p>Intro line.</p><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0;"><tr><td style="background-color:#deebff;border-left:4px solid #2684ff;padding:8px 12px;"><p>ℹ️&nbsp;Info panel</p></td></tr></table><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0;"><tr><td style="background-color:#eae6ff;border-left:4px solid #6554c0;padding:8px 12px;"><p>🗒️&nbsp;Note panel</p></td></tr></table><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0;"><tr><td style="background-color:#e3fcef;border-left:4px solid #36b37e;padding:8px 12px;"><p>✅&nbsp;Success panel</p></td></tr></table><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0;"><tr><td style="background-color:#fffae6;border-left:4px solid #ffab00;padding:8px 12px;"><p>⚠️&nbsp;Warning panel</p></td></tr></table><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0;"><tr><td style="background-color:#ffebe6;border-left:4px solid #ff5630;padding:8px 12px;"><p>⛔&nbsp;Error panel</p></td></tr></table><p>Outro line.</p></div><!--EndFragment-->
+</body>
+</html>

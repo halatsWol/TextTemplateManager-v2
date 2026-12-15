@@ -689,7 +689,6 @@ const svg = (inner, extra = '') =>
 const ICONS = {
     undo: svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'),
     redo: svg('<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>'),
-    type: svg('<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>'),
     bullet: svg('<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/>'),
     ordered: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><text x="1.5" y="8" font-size="7" fill="currentColor" stroke="none" font-family="sans-serif">1</text><text x="1.5" y="14" font-size="7" fill="currentColor" stroke="none" font-family="sans-serif">2</text><text x="1.5" y="20" font-size="7" fill="currentColor" stroke="none" font-family="sans-serif">3</text></svg>',
     textColor: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17 11 6 16 17"/><line x1="7.5" y1="13" x2="14.5" y2="13"/><rect x="4" y="19.5" width="14" height="2.6" rx="1" fill="currentColor" stroke="none"/></svg>',
@@ -817,22 +816,26 @@ toolbar.appendChild(button(ICONS.undo, t('Undo'), () => run(c => c.undo())))
 toolbar.appendChild(button(ICONS.redo, t('Redo'), () => run(c => c.redo())))
 toolbar.appendChild(sep())
 
-// Format (Normal + Heading 1..6 + Preformat) = 7 text styles + preformat
-popupButton(ICONS.type, t('TextFormat'), (pop, close) => {
-    const item = (label, onClick) => {
+// Format (Normal + Heading 1..6 + Preformat) = 7 text styles + preformat. The button and the current style's
+// entry show as active.
+const isPreformat = () => editor.isActive('codeBlock', { lineNumbers: false })
+addActive(popupButton('<span class="sx">H<sub>1</sub></span>', t('TextFormat'), (pop, close) => {
+    const item = (label, onClick, isActive) => {
         const el = document.createElement('button')
         el.className = 'menu-item'
         el.textContent = label
         el.onclick = (e) => { e.preventDefault(); onClick(); close() }
+        addActive(el, isActive)
         pop.appendChild(el)
     }
     const menuSep = () => { const d = document.createElement('div'); d.className = 'menu-sep'; pop.appendChild(d) }
-    item(t('Normal'), () => run(c => c.setParagraph()))
+    item(t('Normal'), () => run(c => c.setParagraph()), () => editor.isActive('paragraph'))
     menuSep()
-    for (let lvl = 1; lvl <= 6; lvl++) item(t('Heading', lvl), () => run(c => c.toggleHeading({ level: lvl })))
+    for (let lvl = 1; lvl <= 6; lvl++)
+        item(t('Heading', lvl), () => run(c => c.toggleHeading({ level: lvl })), () => editor.isActive('heading', { level: lvl }))
     menuSep()
-    item(t('Preformat'), () => run(c => c.toggleCodeBlock({ lineNumbers: false })))
-})
+    item(t('Preformat'), () => run(c => c.toggleCodeBlock({ lineNumbers: false })), isPreformat)
+}), () => editor.isActive('heading') || isPreformat())
 toolbar.appendChild(sep())
 
 // Inline styles
@@ -1090,12 +1093,13 @@ toolbar.appendChild(button(ICONS.hr, t('Divider'), () => run(c => c.setHorizonta
 
 // Callout panels (info / note / success / warning / error). Choosing the active type again
 // removes the panel. Pastes into Jira as a matching panel via the HTML/Jira paste mode.
-popupButton(ICONS.panel, t('Panel'), (pop, close) => {
+addActive(popupButton(ICONS.panel, t('Panel'), (pop, close) => {
     const item = (label, type) => {
         const el = document.createElement('button')
         el.className = 'menu-item panel-item panel-item-' + type
         el.innerHTML = '<span class="panel-dot"></span>' + label
         el.onclick = (e) => { e.preventDefault(); run(c => c.togglePanel(type)); close() }
+        addActive(el, () => editor.isActive('panel', { panelType: type }))
         pop.appendChild(el)
     }
     item(t('PanelInfo'), 'info')
@@ -1103,11 +1107,12 @@ popupButton(ICONS.panel, t('Panel'), (pop, close) => {
     item(t('PanelSuccess'), 'success')
     item(t('PanelWarning'), 'warning')
     item(t('PanelError'), 'error')
-})
+}), () => editor.isActive('panel'))
 toolbar.appendChild(sep())
 
-// Text alignment
-popupButton(ICONS.alignLeft, t('TextAlignment'), (pop, close) => {
+// Text alignment. Left is the default (no attribute), so the button shows as active only for the others.
+const isAligned = () => ['center', 'right', 'justify'].some(a => editor.isActive({ textAlign: a }))
+addActive(popupButton(ICONS.alignLeft, t('TextAlignment'), (pop, close) => {
     const alignRow = document.createElement('div')
     alignRow.className = 'align-row'
     const opt = (icon, value, title) => {
@@ -1117,6 +1122,7 @@ popupButton(ICONS.alignLeft, t('TextAlignment'), (pop, close) => {
         el.title = title
         el.setAttribute('aria-label', title)
         el.onclick = (e) => { e.preventDefault(); run(c => c.setTextAlign(value)); close() }
+        addActive(el, value === 'left' ? () => !isAligned() : () => editor.isActive({ textAlign: value }))
         alignRow.appendChild(el)
     }
     opt(ICONS.alignLeft, 'left', t('AlignLeft'))
@@ -1124,7 +1130,7 @@ popupButton(ICONS.alignLeft, t('TextAlignment'), (pop, close) => {
     opt(ICONS.alignRight, 'right', t('AlignRight'))
     opt(ICONS.alignJustify, 'justify', t('Justify'))
     pop.appendChild(alignRow)
-})
+}), isAligned)
 
 // Clear formatting (remove inline marks + reset block type to a normal paragraph)
 toolbar.appendChild(button(ICONS.clear, t('ClearFormatting'), () => run(c => c.unsetAllMarks().clearNodes())))

@@ -19,16 +19,24 @@ public sealed class BrowserConnectorTests : IDisposable
         public List<(string Id, string? Language, string? LanguageId, string Content)> Written { get; } = new();
         public string AppVersion => "9.9.9";
         public IReadOnlyList<PasteModeDto> PasteModes() => new[] { new PasteModeDto("Auto", "Auto") };
+        public IReadOnlyList<ProfileDto> Profiles() => new[] { new ProfileDto("marflow.auto", "Auto", "text/html") };
+        public List<string?> AskedProfiles { get; } = new();
         public IReadOnlyList<ConnectorNodeDto> Tree() =>
             new[]
             {
-                new ConnectorNodeDto("1", "Hello", "template", "Auto", "local", null),
+                new ConnectorNodeDto("1", "Hello", "template", "Auto", "local", null, Profile: "my.gone", Missing: true),
                 new ConnectorNodeDto("f", "Folder", "folder", null, "local",
                     [new ConnectorNodeDto("7", "Offer", "template", "Auto", "local", null, "en", [new("a1a1", "en"), new("b2b2", "de")])]),
             };
-        public TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null) => id switch
+        public TemplateContentDto? Template(string id, string? mode, string? language = null, string? languageId = null, string? profile = null)
         {
-            "1" => new TemplateContentDto("1", "Hello", mode ?? "Auto", "text/html", "<p>hi</p>"),
+            AskedProfiles.Add(profile);
+            return TemplateFor(id, mode, language, languageId);
+        }
+
+        private static TemplateContentDto? TemplateFor(string id, string? mode, string? language, string? languageId) => id switch
+        {
+            "1" => new TemplateContentDto("1", "Hello", mode ?? "Auto", "text/html", "<p>hi</p>", Profile: "my.gone", Missing: true),
             "7" when language == "de" || languageId == "b2b2" => new TemplateContentDto("7", "Offer", mode ?? "Auto", "text/html", "<p>Hallo</p>", "de", "b2b2"),
             "7" when language == null && languageId == null => new TemplateContentDto("7", "Offer", mode ?? "Auto", "text/html", "<p>Hello</p>", "en", "a1a1"),
             "7" => throw new ConnectorRefusal(404, "language not found"),
@@ -177,7 +185,8 @@ public sealed class BrowserConnectorTests : IDisposable
     [InlineData("1", 2)]
     [InlineData("abc", 2)]
     [InlineData("3", 3)]
-    [InlineData("7", 3)]
+    [InlineData("4", 4)]
+    [InlineData("7", 4)]
     public async Task Ping_answers_with_the_protocol_the_client_asked_for_and_v2_otherwise(string? asked, int expected) =>
         Assert.Contains($"\"protocol\":{expected}", await Text(await Send(HttpMethod.Get, "/ping", protocol: asked)));
 
@@ -214,6 +223,41 @@ public sealed class BrowserConnectorTests : IDisposable
         Assert.Contains("<p>Hallo</p>", byId);
         Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
         Assert.Equal("{\"error\":\"language not found\"}", await Text(missing));
+    }
+
+    [Fact]
+    public async Task Only_a_v4_client_gets_the_profiles_and_can_ask_for_one()
+    {
+        string tree4 = await Text(await Send(HttpMethod.Get, "/tree", protocol: "4"));
+        string tree3 = await Text(await Send(HttpMethod.Get, "/tree", protocol: "3"));
+        string template4 = await Text(await Send(HttpMethod.Get, "/template?id=1&profile=my.tool", protocol: "4"));
+        string template3 = await Text(await Send(HttpMethod.Get, "/template?id=1&profile=my.tool", protocol: "3"));
+        string template2 = await Text(await Send(HttpMethod.Get, "/template?id=1&profile=my.tool"));
+        await Send(HttpMethod.Get, "/template?id=1&profile=default", protocol: "4");
+
+        Assert.Contains("\"defaultMode\":\"Auto\",\"source\":\"local\",\"profile\":\"my.gone\",\"missing\":true}", tree4);
+        Assert.Contains("\"languages\":[", tree4);
+        Assert.DoesNotContain("profile", tree3);
+        Assert.Contains("\"languages\":[", tree3);
+        Assert.EndsWith("\"content\":\"<p>hi</p>\",\"profile\":\"my.gone\",\"missing\":true}", template4);
+        Assert.DoesNotContain("profile", template3);
+        Assert.DoesNotContain("missing", template2);
+        Assert.Equal(["my.tool", null, null, "default"], _data.AskedProfiles);   // "default" is the data source's to read, like the mode
+        Assert.Equal("[{\"id\":\"marflow.auto\",\"name\":\"Auto\",\"contentType\":\"text/html\"}]",
+            await Text(await Send(HttpMethod.Get, "/profiles", protocol: "4")));
+        Assert.Equal(HttpStatusCode.NotFound, (await Send(HttpMethod.Get, "/profiles", protocol: "3")).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("Markdown")]
+    [InlineData("my..tool")]
+    [InlineData("my.Tool")]
+    public async Task A_v4_request_for_a_malformed_profile_id_is_refused(string profile)
+    {
+        var res = await Send(HttpMethod.Get, "/template?id=1&profile=" + Uri.EscapeDataString(profile), protocol: "4");
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+        Assert.Equal("{\"error\":\"invalid profile\"}", await Text(res));
+        Assert.Empty(_data.AskedProfiles);
     }
 
     [Fact]

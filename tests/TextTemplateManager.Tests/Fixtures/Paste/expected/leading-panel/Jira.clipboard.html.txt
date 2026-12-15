@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000368
+StartFragment:0000000141
+EndFragment:0000000332
+<html>
+<body>
+<!--StartFragment--><div data-pm-slice="0 0 []"><div data-panel-type="info" class="ak-editor-panel"><p>A panel as the very first block.</p><p>Second line in the panel.</p></div><p>Text after the panel.</p></div><!--EndFragment-->
+</body>
+</html>

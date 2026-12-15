@@ -27,11 +27,14 @@ case (/ping)
   :app, version, the protocol;
 case (/pastemodes)
   :modes with labels;
+case (/profiles (v4))
+  :Auto, installed by name, HTML / Markdown / Plaintext;
 case (/tree)
-  :AppConnectorData snapshot\n(rebuilt on the UI thread after TreeChanged / DataSaved)\nv2: without the language fields;
+  :AppConnectorData snapshot\n(rebuilt on the UI thread after TreeChanged / DataSaved)\nv2: without the language fields; v2/v3: without profile/missing;
 case (GET /template?id=&mode=)
+  :v4: profile= (400 when not well formed);
   :v3: the tab for lang= / langId= (404 when not pasted);
-  :HtmlSanitizer.Sanitize(content)\n-> PasteService.RenderForMode(mode);
+  :HtmlSanitizer.Sanitize(content)\n-> ConnectorProfiles.Render:\nprofile, else mode as its profile, else the template's own;\nmissing -> fallback or Auto; RTF -> its text;
 case (POST /template)
   :v3: languages checked first (400);
   :marshal to the UI thread:\nsanitize, unique title, add to the local root, save;

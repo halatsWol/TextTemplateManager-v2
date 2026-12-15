@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000560
+StartFragment:0000000141
+EndFragment:0000000524
+<html>
+<body>
+<!--StartFragment--><p><span style="color: #e81123;">Red text</span>, <span style="color: #0078d4;">blue text</span>, <span style="color: #000000;">black text</span> and <mark data-color="#fff100" style="background-color: #fff100; color: inherit;">highlighted</mark> plus <mark data-color="#00ff00" style="background-color: #00ff00; color: inherit;"><span style="color: #e81123;">both</span></mark>.</p><!--EndFragment-->
+</body>
+</html>

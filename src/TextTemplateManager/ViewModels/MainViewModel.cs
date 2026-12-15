@@ -11,6 +11,7 @@ using TextTemplateManager.Common;
 using TextTemplateManager.Data;
 using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
+using TextTemplateManager.Services.Pasting;
 using TextTemplateManager.Services.Translation;
 
 
@@ -18,7 +19,6 @@ namespace TextTemplateManager.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    public List<PasteMode> PasteModes { get; } = PasteModeLabel.DisplayOrder.ToList();
     private readonly DataNode _dataNode;
     private DispatcherQueue _ui;
     private DispatcherQueueTimer _syncPollTimer = null!;   // set in the constructor's timer setup
@@ -248,6 +248,7 @@ public partial class MainViewModel : ObservableObject
     {
         _dataNode = store;
         _ui = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        PasteService.ProfilesChanged += () => { foreach (var node in _nodes.Values) node.RefreshMissingProfile(); };
 
         // Re-project on sync re-apply; re-select if the refresh dropped the selection.
         _dataNode.TreeChanged += () => _ui?.TryEnqueue(() =>
@@ -462,7 +463,7 @@ public partial class MainViewModel : ObservableObject
         {
             Title = ItemTitles.Unique(Loc.Get("Main_NewTemplateTitle"), siblings),
             Id = Guid.NewGuid(),
-            DefaultPasteMode = _dataNode.NewTemplatePasteMode(parent)
+            Paste = _dataNode.NewTemplatePaste(parent)
         };
         FirstLanguage.Added(item);
 

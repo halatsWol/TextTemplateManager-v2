@@ -1,0 +1,10 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000000696
+StartFragment:0000000141
+EndFragment:0000000660
+<html>
+<body>
+<!--StartFragment--><div data-pm-slice="0 0 []"><div data-panel-type="warning" class="ak-editor-panel"><p><strong>Attention:</strong> <span style="color: #ff5630; --custom-palette-color: #ff5630;" data-text-custom-color="#ff5630" class="fabric-text-color-mark">red inside</span> a panel.</p><ul><li><p>List in a panel</p></li><li><p>Second item</p></li></ul></div><p>Coloured <span style="color: #36b37e; --custom-palette-color: #36b37e;" data-text-custom-color="#36b37e" class="fabric-text-color-mark">green</span> text outside.</p></div><!--EndFragment-->
+</body>
+</html>

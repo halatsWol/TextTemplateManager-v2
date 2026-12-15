@@ -38,4 +38,8 @@
     <ProjectReference Include="..\..\src\TextTemplateManager\TextTemplateManager.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\TextTemplateManager.Engine.Tests\TestSigner.cs" Link="TestSigner.cs" />
+  </ItemGroup>
+
 </Project>

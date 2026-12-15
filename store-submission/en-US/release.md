@@ -12,9 +12,26 @@ Coming from TextTemplateManager 1: your templates and settings are backed up at 
 
 ### What's new in this release
 
-#### Security
+#### New
 
-- **.NET:** the bundled .NET runtime is updated to version 10.0.16, with Microsoft's security fixes of December 2026. Nothing else changes.
+- **Paste profiles:** every paste mode is now a paste profile, and there can be more than the ones built in. **Settings ▸ Paste profiles** lists them, and templates and Quick Paste pick a profile just like a paste mode. Official profiles for particular editors come with the app or from the website; the daily check for new profiles and their updates is off until you turn it on there.
+- **HTML/Atlassian:** HTML/Jira is now called HTML/Atlassian, the official profile for the Atlassian editors such as Jira Cloud. Templates set to HTML/Jira keep it.
+- **HTML/Xurrent:** a new official profile for the Xurrent editor, to download in **Settings ▸ Paste profiles**: blank lines stay, panels become tables with their symbol.
+- **Your own profiles:** import a `.ttmprofile` file from a colleague, or simply open it; export any profile to pass it on, or **Duplicate…** an official one to change it. **Export starter profile** gives you a start for Plaintext, Markdown, HTML, RTF or a composite of several formats. The paste profiles page on the website explains how, and how to request a profile for an editor none fits yet.
+- **Auto text format:** **Settings ▸ General ▸ Auto: text format** chooses whether Auto puts plain text or Markdown next to HTML and RTF.
+- **Missing profiles:** a template whose profile isn't installed on this PC, for example from a synced file, pastes with its fallback (Plaintext, Markdown, RTF or HTML) and shows a badge. Older versions of TextTemplateManager paste it in its old paste mode.
+- **Browser extension:** TTM-Connect 1.3 lists the paste profiles and pastes with them. Older versions of the extension keep working with the paste modes.
+- **Default app:** **Settings ▸ Integrations ▸ Set as default app…** opens Windows Default apps at TextTemplateManager, to choose it again for `.ttmdata` and `.ttmprofile` files.
+
+#### Improved
+
+- **Editor:** the Format, Panel and alignment menus mark what the cursor is in, and the Format button now shows H₁.
+- **Windows App SDK 2.7:** TextTemplateManager now runs on the newest Windows App SDK.
+
+#### Fixed
+
+- **Markdown lists:** a list item's later paragraphs no longer run into its first one, and sub-items under numbered steps line up with the step's text.
+- **RTF lists:** an item's text is now on the line of its bullet instead of below it, for example in Word and Outlook.
 
 {{CHANGELOG}}
 

@@ -6,7 +6,35 @@ namespace TextTemplateManager.Models;
 public partial class AppSettings : ObservableObject
 {
     [ObservableProperty] public partial PasteMode DefaultPasteMode { get; set; } = PasteMode.Auto;
+
+    // The profile for new templates, stored only when DefaultPasteMode doesn't already say it (see PasteChoice).
+    [ObservableProperty] public partial string? DefaultPasteProfile { get; set; }
+    [ObservableProperty] public partial string? DefaultPasteFallback { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public PasteChoice DefaultPaste
+    {
+        get => new(DefaultPasteMode, DefaultPasteProfile, DefaultPasteFallback);
+        set
+        {
+            DefaultPasteMode = value.Mode;
+            DefaultPasteProfile = value.Profile;
+            DefaultPasteFallback = value.Fallback;
+        }
+    }
+
+    partial void OnDefaultPasteModeChanged(PasteMode value)
+    {
+        if (DefaultPasteProfile != null && PasteFields.LegacyMode(DefaultPasteProfile, DefaultPasteFallback) != value)
+            (DefaultPasteProfile, DefaultPasteFallback) = (null, null);
+    }
     [ObservableProperty] public partial string PasteWindowHotkey { get; set; } = "Shift+Alt+Y";
+
+    // Which text Auto puts next to HTML and RTF: plain text (as before profiles) or Markdown. For this PC only; written
+    // only when Markdown, so settings files without it keep their format.
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial Engine.Profiles.AutoTextFormat AutoTextFormat { get; set; } = Engine.Profiles.AutoTextFormat.Plaintext;
 
     // When on, hides the dismissible cross-area shortcut warnings (the same shortcut used in local +
     // sync, or across sync folders). Same-area duplicate conflicts still block. Off by default.
@@ -75,4 +103,15 @@ public partial class AppSettings : ObservableObject
     public partial bool TranslationAutoInstall { get; set; } = false;
 
     [ObservableProperty] public partial string? TranslationLastCheck { get; set; }
+
+    // Settings > Paste profiles: the same daily check against the profile catalog, for the official profiles in use.
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial bool ProfileAutoCheck { get; set; } = false;
+
+    [ObservableProperty]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public partial bool ProfileAutoInstall { get; set; } = false;
+
+    [ObservableProperty] public partial string? ProfileLastCheck { get; set; }
 }

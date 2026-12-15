@@ -1,0 +1,61 @@
+// A starting point for your own paste profile: plain text without marks, for fields that take only text.
+// Change what your target needs and delete the rest. Comments like this one are allowed.
+// Editors that read "$schema" check the file and suggest every key as you type.
+// The Markdown starter shows every key with an example. Every key, tests and sharing:
+// https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/
+// tests/example.html is pasted as tests/example.expected.txt; an import runs it, so keep both in step.
+{
+  "$schema": "https://software.kmarflow.com/TextTemplateManager-v2/profiles/profile.schema.json",
+
+  // Your own prefix and a name, lowercase a-z, 0-9 and -, joined by a dot. The prefix marflow is reserved.
+  "id": "my.starter-plaintext",
+  "kind": "single",
+  // Shown in the paste menus, with "(custom)" after it. Never "Auto".
+  "name": "Starter Plaintext",
+  "description": "Plain text laid out with line breaks and simple list marks, a start for your own profile.",
+  // The systems whose editors this is for, by their official names, for example ["Example Helpdesk"].
+  "targets": [],
+  // Raise it with every change you pass on: an import tells newer from older by it.
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "minAppVersion": "2.10.0",
+  // Pasted instead on a PC that doesn't have this profile.
+  "fallback": "marflow.plaintext",
+
+  "output": {
+    "slot": "text",
+    // rules writes every element through the templates below; an element without one keeps only its text.
+    "engine": "rules",
+
+    "blocks": {
+      // A line break before and after each block leaves one blank line between blocks once blankLines merges them.
+      "p": "\n{content}\n",
+      "p:empty": "\n",
+      // Headings as a paragraph of their own. Underlined instead: "\n{content}\n==========\n".
+      "h": "\n{content}\n",
+      // {indent} is two spaces per nesting level, {n} the item's number.
+      "li:ul": "{indent}• {content}\n",
+      "li:ol": "{indent}{n}. {content}\n",
+      "blockquote": "\n{content}\n",
+      "blockquote:line": "    ",
+      "pre": "\n{content}\n",
+      // Table cells separated by tabs.
+      "table": "\n{content}\n",
+      "tr": "{content}\n",
+      "td": "{content}\t",
+      "th": "{content}\t",
+      "hr": "\n----------\n",
+      "br": "\n",
+      // {type} is info, note, success, warning or error, {emoji} its symbol.
+      "panel": "\n{emoji} {type}:{content}\n"
+    },
+
+    "inline": {
+      // Links keep their target after the text.
+      "a": "{content} ({href})"
+    },
+
+    // keep or merge: merge turns runs of blank lines into one.
+    "blankLines": "merge"
+  }
+}

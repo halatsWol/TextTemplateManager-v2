@@ -41,7 +41,13 @@ public sealed partial class IntegrationsSettingsPage : Page
     }
 
     // NavigateUri did nothing for the ms-settings: link; the shell opens it.
-    private void OpenDefaultApps_Click(object sender, RoutedEventArgs e) => ExternalLinks.Open("ms-settings:defaultapps");
+    private void OpenDefaultApps_Click(object sender, RoutedEventArgs e) => ExternalLinks.Open(ExternalLinks.DefaultAppsUri(PackageAumid()));
+
+    private static string? PackageAumid()
+    {
+        try { return Windows.ApplicationModel.Package.Current.Id.FamilyName + "!App"; }
+        catch (InvalidOperationException) { return null; }
+    }
 
 
     // ---- Browser connector ----

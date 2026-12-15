@@ -333,7 +333,7 @@ public sealed class RestoreService
                 current.Title = restored.Title;
                 current.Content = restored.Content;
                 current.TagsCsv = restored.TagsCsv;
-                current.DefaultPasteMode = restored.DefaultPasteMode;
+                current.Paste = restored.Paste;
                 current.SingleKeyShortcut = restored.SingleKeyShortcut;
                 current.MultiKeyShortcut = restored.MultiKeyShortcut;
                 current.Language = restored.Language;

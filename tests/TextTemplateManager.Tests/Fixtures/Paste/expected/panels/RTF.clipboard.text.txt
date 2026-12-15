@@ -1,0 +1,12 @@
+Intro line.
+Info panel
+
+Note panel
+
+Success panel
+
+Warning panel
+
+Error panel
+
+Outro line.

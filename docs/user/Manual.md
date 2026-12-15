@@ -105,7 +105,7 @@ Changes to a template or folder (its title, text, tags, shortcuts and default pa
 **Ctrl+click** a link to open it in your default browser, and hover over a link to see where it 
 points. A plain click just places the cursor so you can edit the link.
 
-![A template of the synced folder Team in the editor: a heading, an Info callout panel and a list, its Single Key (R) and Multi Key (REL) shortcuts, its tags, and the HTML/Jira default paste mode. The badge on the folder marks it as synchronized.](<../../src/TextTemplateManager/Assets/ManualImages/TTM_MainWindow_TemplateExample(syncedTemplate).png>)
+![A template of the synced folder Team in the editor: a heading, an Info callout panel and a list, its Single Key (R) and Multi Key (REL) shortcuts, its tags, and the HTML/Atlassian default paste mode. The badge on the folder marks it as synchronized.](<../../src/TextTemplateManager/Assets/ManualImages/TTM_MainWindow_TemplateExample(syncedTemplate).png>)
 
 ### Code blocks
 
@@ -197,12 +197,16 @@ The modes are listed below in the order they appear in the app.
 
 | Mode | Description |
 | --- | --- |
-| Auto | Chooses the most suitable format for the target application — the most broadly compatible choice. Callout panels render as colored boxes. |
-| HTML/Jira | HTML tuned for Atlassian Jira: callout panels and text colors are preserved so Jira's comment editor rebuilds them natively (colors snap to Jira's nearest palette color). |
+| Auto | Chooses the most suitable format for the target application — the most broadly compatible choice. Callout panels render as colored boxes. Apps that take only text get plain text, or Markdown if you choose so in *Settings ▸ General*. |
+| HTML/Atlassian | HTML tuned for Atlassian Jira: callout panels and text colors are preserved so Jira's comment editor rebuilds them natively (colors snap to Jira's nearest palette color). Called HTML/Jira before. |
 | HTML | HTML markup. Callout panels are rendered as colored boxes, for broad compatibility with email clients, word processors, and web apps. |
 | RTF | Rich Text Format. Callout panels are rendered as shaded, bordered boxes. |
 | Markdown | Markdown source text. Callout panels become a labeled blockquote. |
 | Plaintext | Unformatted text only. |
+
+Paste profiles you add in *Settings ▸ Paste profiles* appear in the same list, by their name. One of your own named like an official one reads *name (custom)*.
+
+A template can also use a paste format that isn't installed on this PC, for example one set on another PC that shares the template through a synced folder. Its paste mode then reads *name (missing – using HTML)*, and it is pasted in the format named there until you pick another one. A yellow warning icon marks such a template in the tree (point at it for details), and the first time in a session that you paste or copy one, a Windows notification says which format is missing and what was pasted instead. A profile that combines other profiles, one for each kind of content an app can take, gets the same warning when some of those profiles aren't installed, or make another kind of content than the one they're used for; it names each one and what is pasted in its place.
 
 ---
 
@@ -309,7 +313,7 @@ cross-area shortcut warnings** in **Settings ▸ General**.
 
 ## Settings
 
-Open settings from **File ▸ Settings**. It has a **General**, an **Integrations**, a **Sync**, a **Backups**, a **Translation** and a **Support** tab (for backups, see *Automatic backups* and *Restoring a backup*).
+Open settings from **File ▸ Settings**. It has a **General**, a **Paste profiles**, an **Integrations**, a **Sync**, a **Backups**, a **Translation** and a **Support** tab (for backups, see *Automatic backups* and *Restoring a backup*).
 
 ### General
 
@@ -321,6 +325,7 @@ Open settings from **File ▸ Settings**. It has a **General**, an **Integration
 
 - **Global shortcut** — the hotkey that opens Quick Paste from any application; click the field and press the combination. If another application already uses that combination, a warning appears below the field (and once at startup); choose a different one.
 - **Default paste mode** — the mode applied to newly created templates (see *Paste modes*). A synchronized folder can have its own (see *Sync*).
+- **Auto: text format** — what Auto pastes into apps that take only text: **Plaintext** (the default) or **Markdown**. Apps that take HTML or RTF aren't affected. This setting belongs to this PC.
 
 **Startup**
 
@@ -343,16 +348,30 @@ If TextTemplateManager 1 was set up on this PC, both switches take over its choi
 
 - **Hide cross-area shortcut warnings** — suppress the dismissible note shown when the same shortcut is used in more than one area (local and synchronized folders). Off by default; blocking same-area conflicts are always shown. See *Keyboard shortcuts and conflicts*.
 
-![Settings ▸ General: the app language, the Quick Paste shortcut, the default paste mode for new templates, startup and the start of Editing.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings1.png)
+![Settings ▸ General: the app language, the Quick Paste shortcut, the default paste mode for new templates, the text format Auto puts next to HTML and RTF, and startup.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings1.png)
 
 ![Settings ▸ General, scrolled down: Autosave, Updates with the version, what the updater is doing, Check for updates, the switches for automatic updates and idle install, then Other.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings2.png)
+
+### Paste profiles
+
+A paste profile decides how a template is formatted when it is pasted; the paste modes (see *Paste modes*) are profiles too. The link under the page's introduction opens the website's paste profiles page: every official profile to download, how to make your own, and how to request one for a service. **Official profiles** lists the ones that come with the app, each with its id, version and, where known, the apps it is made for. **Export…** saves any of them as a `.ttmprofile` file, for example for a colleague without internet access; an official profile stays official on the other PC. **Duplicate…** makes a copy of your own that you can edit: give it an id (suggested: `my.` and the original's name). Updates of the original don't change the copy; under **My profiles** it shows which version it is based on and when a newer version of the original is available. When a profile was updated, **Use x.y** switches back to the version before, and the same button switches forward again. **Reset** goes back to the version that comes with the app, and **Remove** deletes an official profile the app doesn't bring; templates that use it paste their fallback format.
+
+Official profiles get new versions from the website. **Check for newer versions of the official profiles once a day** is off by default; while it is off, the app doesn't contact the website for profiles. When it is on, the app loads the list of official profiles from software.kmarflow.com once a day and tells you in a notification when a profile you use has a newer version. With **Install them automatically** on, it installs updates itself, except a new major version, which may paste differently: that one waits for you. **Check now** checks right away and shows when the last check was. A profile with a newer version shows **Update to x.y**; for a new major version, the app first shows what changed and asks. Official profiles you don't have yet are listed under **Available to download**, each with **Download**. A version that needs a newer TextTemplateManager is named with the version it needs. Every download is checked against the list and its signature before it is installed. If you go back with **Use x.y** or **Reset**, the daily check doesn't install that version again on its own; **Update** installs it when you choose.
+
+**My profiles** lists the profiles you added. **Import…** installs a `.ttmprofile` file, your own or an official one; opening a `.ttmprofile` file in File Explorer does the same. The website's [paste profiles](https://software.kmarflow.com/TextTemplateManager-v2/paste-profiles/) page offers every official profile, older versions included, as a file to import this way. The file is checked before anything is installed; if it is refused, the page says why. If the same profile is already installed, the version decides: a newer one replaces it, the same one is left as it is, an older one is installed only after you confirm. The same version with other content asks whether to keep yours, replace it, or import the file as a copy with a new id. If the file carries tests, they run after the import and the page shows the result.
+
+**Export starter profile** saves a profile to start your own from, of the kind you choose: **Plaintext**, **Markdown** (every setting the rules engine has), **HTML**, **RTF** or **Composite** (several formats from other profiles, like Auto). Each has its settings with an example and a comment on what they do, and one test. Import it, choose **Edit**, change what your target needs and choose **Reload**. The [paste profile guide](https://software.kmarflow.com/TextTemplateManager-v2/profile-guide/) on the website explains every setting, tests and sharing.
+
+**Edit** opens a profile's file in the app Windows uses for `.json` files; after saving it, choose **Reload** to use the changes. **Remove** deletes a profile of your own; templates that use it paste their fallback format until it is installed again. A profile that doesn't load is listed with the reason, and can be edited or removed.
+
+![Settings ▸ Paste profiles: the link to the website, the daily check for official profiles, the official profiles with Duplicate and Export, and My profiles with Import, Reload and Export starter profile.](../../src/TextTemplateManager/Assets/ManualImages/TTM_PasteProfilesSettings.png)
 
 ### Integrations
 
 - **Browser extension** — enable a local connector for a companion browser extension (see below).
-- **File association** — `.ttmdata` files open with this app (opening one adds it as a sync source — see the **Sync** tab). If another program took them over, **Open Default apps** takes you to Windows Settings ▸ Apps ▸ Default apps, where you can choose this app for `.ttmdata` again.
+- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` adds it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
 
-![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the .ttmdata file association.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
+![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the file associations with Set as default app.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
 
 #### Browser extension
 
@@ -608,7 +627,7 @@ Application data is stored per user in the app's own package folder:
 
 `%LocalAppData%\Packages\MarflowSoftware.TextTemplateManager_eb1r5ey0kd4ny\LocalState`
 
-This folder contains your template data, application settings, and synchronization configuration. Windows removes it when you uninstall the app or reset it in **Settings ▸ Apps**. Shared synchronization files are stored wherever you place them, and are not kept in this folder. The automatic backups are in `Documents\TextTemplateManager\Backups`, outside this folder, so they stay when the app is reset or removed. Downloaded translation languages are in the package's `LocalCache\TranslationModels` folder next to it; they aren't part of backups, since they can be downloaded again, and Reset and Uninstall remove them too.
+This folder contains your template data, application settings, and synchronization configuration. Windows removes it when you uninstall the app or reset it in **Settings ▸ Apps**. Shared synchronization files are stored wherever you place them, and are not kept in this folder. The automatic backups are in `Documents\TextTemplateManager\Backups`, outside this folder, so they stay when the app is reset or removed. Paste profiles are in its `PasteProfiles` folder (`Official`, `Custom`, and `Catalog` with the last list of official profiles); they aren't part of backups, so export profiles of your own (see *Paste profiles*) to keep a copy. Downloaded translation languages are in the package's `LocalCache\TranslationModels` folder next to it; they aren't part of backups, since they can be downloaded again, and Reset and Uninstall remove them too.
 
 Exiting from **File ▸ Exit** or the tray icon, and signing out of or shutting down Windows, first save anything still pending; if a synced file is slow to respond, a "Saving changes…" message appears until it is done. Changes to a template or folder that you haven't saved (with **Autosave** off) are asked about first, as when closing the window; when Windows signs out or shuts down, they are saved.
 
@@ -646,6 +665,6 @@ None of this touches the backups in `Documents\TextTemplateManager\Backups` or y
 ## Support
 
 For questions, permission requests, or to report an issue, contact 
-[contact@kmarflow.com](mailto:contact@kmarflow.com), or open the website with **Help ▸ Go to website** ([software.kmarflow.com/TextTemplateManager-v2](https://software.kmarflow.com/TextTemplateManager-v2/)): its **Help & troubleshooting** page answers common questions and has forms for problem reports and feature requests, by e-mail or on GitHub. **Settings ▸ Support** has the same buttons in the app, with the app and Windows version already filled in, and **Export logs…** for the logs to attach.
+[contact@kmarflow.com](mailto:contact@kmarflow.com), or open the website with **Help ▸ Go to website** ([software.kmarflow.com/TextTemplateManager-v2](https://software.kmarflow.com/TextTemplateManager-v2/)): its **Help & troubleshooting** page answers common questions and has forms for problem reports, feature requests and paste profile requests, by e-mail or on GitHub. **Settings ▸ Support** has the problem report and feature request buttons in the app, with the app and Windows version already filled in, and **Export logs…** for the logs to attach.
 
 To report a security vulnerability, please don't open a public issue: write to [contact@kmarflow.com](mailto:contact@kmarflow.com), or, with a GitHub account, open the **Security** tab on the project's GitHub page and choose **Report a vulnerability**. Only the developer sees the report until a fix is out.

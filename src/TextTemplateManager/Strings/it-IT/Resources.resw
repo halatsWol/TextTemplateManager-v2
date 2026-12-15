@@ -140,6 +140,15 @@
   <data name="GeneralPage_PasteModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Modalità Incolla predefinita</value>
   </data>
+  <data name="GeneralPage_AutoTextLabel.Text" xml:space="preserve">
+    <value>Automatica: formato del testo</value>
+  </data>
+  <data name="GeneralPage_AutoTextText.Text" xml:space="preserve">
+    <value>Il testo che Automatica mette negli Appunti accanto a HTML e RTF, per le app che accettano solo testo.</value>
+  </data>
+  <data name="GeneralPage_AutoTextCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Automatica: formato del testo</value>
+  </data>
   <data name="GeneralPage_StartupHeading.Text" xml:space="preserve">
     <value>Avvio</value>
   </data>
@@ -222,13 +231,13 @@
     <value>Visualizza la documentazione dell'API</value>
   </data>
   <data name="IntegrationsPage_FileAssociationHeading.Text" xml:space="preserve">
-    <value>Associazione file</value>
+    <value>Associazioni file</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>I file .ttmdata si aprono con TextTemplateManager (aprirne uno lo aggiunge come origine di sincronizzazione). Se un'altra app li ha presi in carico, scegli di nuovo TextTemplateManager per .ttmdata in Impostazioni di Windows › App › App predefinite.</value>
+    <value>I file .ttmdata e .ttmprofile si aprono con TextTemplateManager: aprire un .ttmdata lo aggiunge come origine di sincronizzazione, aprire un .ttmprofile importa il profilo Incolla. Se un'altra app li ha presi in carico, Imposta come predefinita apre TextTemplateManager in Impostazioni di Windows › App › App predefinite, dove lo scegli di nuovo per ogni tipo di file.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
-    <value>Apri App predefinite</value>
+    <value>Imposta come predefinita…</value>
   </data>
   <data name="General_Version" xml:space="preserve">
     <value>Versione {0}</value>
@@ -915,7 +924,7 @@
     <value>Editor:</value>
   </data>
   <data name="MainPage_GuideEditorText.Text" xml:space="preserve">
-    <value> formatta con la barra degli strumenti — titoli, elenchi, tabelle, colori e pannelli Info/Nota/Riuscito/Avviso/Errore. Usa la modalità Incolla HTML/Jira per incollare i pannelli in Jira. Le schede sopra la barra contengono il modello in più lingue: + ne aggiunge una, il clic destro su una scheda offre altro; per impostazione predefinita viene incollata la prima.</value>
+    <value> formatta con la barra degli strumenti — titoli, elenchi, tabelle, colori e pannelli Info/Nota/Riuscito/Avviso/Errore. Usa la modalità Incolla HTML/Atlassian per incollare i pannelli in Jira. Le schede sopra la barra contengono il modello in più lingue: + ne aggiunge una, il clic destro su una scheda offre altro; per impostazione predefinita viene incollata la prima.</value>
   </data>
   <data name="MainPage_GuideQuickPasteLabel.Text" xml:space="preserve">
     <value>Quick Paste:</value>
@@ -940,6 +949,21 @@
   </data>
   <data name="PasteMode_Plaintext" xml:space="preserve">
     <value>Solo testo</value>
+  </data>
+  <data name="PasteMode_Missing" xml:space="preserve">
+    <value>{0} (mancante – si usa {1})</value>
+  </data>
+  <data name="PasteProfile_MissingTitle" xml:space="preserve">
+    <value>Profilo Incolla mancante</value>
+  </data>
+  <data name="PasteProfile_MissingText" xml:space="preserve">
+    <value>Il profilo Incolla {0} non è installato su questo PC, quindi viene incollato {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPartsText" xml:space="preserve">
+    <value>Alcune parti del profilo Incolla {0} non possono essere usate su questo PC: {1}.</value>
+  </data>
+  <data name="PasteProfile_MissingPart" xml:space="preserve">
+    <value>{0} (si usa {1})</value>
   </data>
   <data name="Main_TreeName" xml:space="preserve">
     <value>Modelli</value>
@@ -1517,12 +1541,6 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
   <data name="QuickPaste_PasteAsItem.Text" xml:space="preserve">
     <value>Incolla come</value>
   </data>
-  <data name="QuickPaste_PasteAsAuto.Text" xml:space="preserve">
-    <value>Automatica</value>
-  </data>
-  <data name="QuickPaste_PasteAsPlaintext.Text" xml:space="preserve">
-    <value>Solo testo</value>
-  </data>
   <data name="QuickPaste_HelpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Istruzioni per l'uso</value>
   </data>
@@ -1602,7 +1620,7 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
     <value>Clic destro:</value>
   </data>
   <data name="QuickPaste_GuideRightClickText.Text" xml:space="preserve">
-    <value> Incolla o Incolla come — Solo testo, Markdown, RTF, HTML, HTML/Jira o Automatica; Incolla lingua per un modello in più lingue. Anche negli elenchi delle abbreviazioni.</value>
+    <value> Incolla o Incolla come — Solo testo, Markdown, RTF, HTML, HTML/Atlassian o Automatica; Incolla lingua per un modello in più lingue. Anche negli elenchi delle abbreviazioni.</value>
   </data>
   <data name="QuickPaste_GuideSearchLabel.Text" xml:space="preserve">
     <value>Cerca:</value>
@@ -1835,6 +1853,99 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="Translation_UpdatesText" xml:space="preserve">
     <value>Sono disponibili nuove versioni di {0}. Installale in Impostazioni ▸ Traduzione.</value>
   </data>
+  <data name="PasteProfiles_UpdatesTitle" xml:space="preserve">
+    <value>Aggiornamenti dei profili Incolla</value>
+  </data>
+  <data name="PasteProfiles_UpdatesText" xml:space="preserve">
+    <value>Sono disponibili nuove versioni di {0}. Installale in Impostazioni ▸ Profili Incolla.</value>
+  </data>
+  <data name="PasteProfilesPage_AutoCheckBox.Content" xml:space="preserve">
+    <value>Cerca nuove versioni dei profili ufficiali una volta al giorno</value>
+  </data>
+  <data name="PasteProfilesPage_AutoInstallBox.Content" xml:space="preserve">
+    <value>Installale automaticamente (le nuove versioni principali solo quando lo scegli)</value>
+  </data>
+  <data name="PasteProfilesPage_CheckButton.Content" xml:space="preserve">
+    <value>Cerca ora</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableHeader.Text" xml:space="preserve">
+    <value>Disponibili per il download</value>
+  </data>
+  <data name="PasteProfilesPage_AvailableList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Profili ufficiali disponibili per il download</value>
+  </data>
+  <data name="PasteProfiles_LastCheck" xml:space="preserve">
+    <value>Ultima ricerca: {0}</value>
+  </data>
+  <data name="PasteProfiles_NeverChecked" xml:space="preserve">
+    <value>Nessuna ricerca finora</value>
+  </data>
+  <data name="PasteProfiles_CheckingCatalog" xml:space="preserve">
+    <value>Ricerca di aggiornamenti…</value>
+  </data>
+  <data name="PasteProfiles_CheckInstalled" xml:space="preserve">
+    <value>Aggiornati: {0}</value>
+  </data>
+  <data name="PasteProfiles_CheckFound" xml:space="preserve">
+    <value>Disponibili: {0}</value>
+  </data>
+  <data name="PasteProfiles_CatalogUnavailable" xml:space="preserve">
+    <value>Il catalogo degli aggiornamenti non è disponibile al momento ({0}). Riprova più tardi.</value>
+  </data>
+  <data name="PasteProfiles_FileUnavailable" xml:space="preserve">
+    <value>Il file non è disponibile al momento ({0}). Riprova più tardi.</value>
+  </data>
+  <data name="PasteProfiles_NoConnection" xml:space="preserve">
+    <value>Il sito web non è raggiungibile. Controlla la connessione a Internet e riprova.</value>
+  </data>
+  <data name="PasteProfiles_TimedOut" xml:space="preserve">
+    <value>Il sito web non ha risposto in tempo. Riprova più tardi.</value>
+  </data>
+  <data name="PasteProfiles_TooLarge" xml:space="preserve">
+    <value>Il download era più grande del previsto ed è stato interrotto.</value>
+  </data>
+  <data name="PasteProfiles_CatalogRefused" xml:space="preserve">
+    <value>Il catalogo degli aggiornamenti è stato rifiutato: {0}</value>
+  </data>
+  <data name="PasteProfiles_UpToDate" xml:space="preserve">
+    <value>I profili ufficiali sono aggiornati.</value>
+  </data>
+  <data name="PasteProfiles_RowUpdate" xml:space="preserve">
+    <value>È disponibile la versione {0}.</value>
+  </data>
+  <data name="PasteProfiles_RowRequires" xml:space="preserve">
+    <value>La versione {0} richiede TextTemplateManager {1} o successivo.</value>
+  </data>
+  <data name="PasteProfiles_DownloadButton" xml:space="preserve">
+    <value>Scarica</value>
+  </data>
+  <data name="PasteProfiles_DownloadName" xml:space="preserve">
+    <value>Scarica {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateButton" xml:space="preserve">
+    <value>Aggiorna a {0}</value>
+  </data>
+  <data name="PasteProfiles_UpdateName" xml:space="preserve">
+    <value>Aggiorna {0} alla versione {1}</value>
+  </data>
+  <data name="PasteProfiles_Downloading" xml:space="preserve">
+    <value>Download di {0}…</value>
+  </data>
+  <data name="PasteProfiles_DownloadFailed" xml:space="preserve">
+    <value>Impossibile installare {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_MajorTitle" xml:space="preserve">
+    <value>Aggiornare {0} a {1}?</value>
+  </data>
+  <data name="PasteProfiles_MajorText" xml:space="preserve">
+    <value>{0} è una nuova versione principale e potrebbe incollare in modo diverso da {1}. Dopo puoi tornare a {1}.</value>
+  </data>
+  <data name="PasteProfiles_ReleaseNotes" xml:space="preserve">
+    <value>Novità:</value>
+  </data>
+  <data name="PasteProfiles_MajorButton" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
   <data name="Picker_DataFileType" xml:space="preserve">
     <value>Dati di TextTemplateManager</value>
   </data>
@@ -1981,5 +2092,215 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   </data>
   <data name="LanguagePicker_ChangeTitle" xml:space="preserve">
     <value>Cambia lingua</value>
+  </data>
+  <data name="SettingsView_PasteProfiles.Content" xml:space="preserve">
+    <value>Profili Incolla</value>
+  </data>
+  <data name="PasteProfilesPage_Title.Text" xml:space="preserve">
+    <value>Profili Incolla</value>
+  </data>
+  <data name="PasteProfilesPage_IntroText.Text" xml:space="preserve">
+    <value>Un profilo Incolla stabilisce come viene formattato un modello quando viene incollato. I profili ufficiali sono inclusi nell'app. I profili personali si importano come file .ttmprofile, ad esempio da un collega.</value>
+  </data>
+  <data name="PasteProfilesPage_WebsiteLink.Content" xml:space="preserve">
+    <value>Download, creare un profilo personale e richiederne uno: profili Incolla sul sito web</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialHeader.Text" xml:space="preserve">
+    <value>Profili ufficiali</value>
+  </data>
+  <data name="PasteProfilesPage_CustomHeader.Text" xml:space="preserve">
+    <value>I miei profili</value>
+  </data>
+  <data name="PasteProfilesPage_ImportButton.Content" xml:space="preserve">
+    <value>Importa…</value>
+  </data>
+  <data name="PasteProfilesPage_ReloadButton.Content" xml:space="preserve">
+    <value>Ricarica</value>
+  </data>
+  <data name="PasteProfilesPage_StarterButton.Content" xml:space="preserve">
+    <value>Esporta profilo iniziale</value>
+  </data>
+  <data name="PasteProfilesPage_StarterPlaintext.Text" xml:space="preserve">
+    <value>Solo testo</value>
+  </data>
+  <data name="PasteProfilesPage_StarterComposite.Text" xml:space="preserve">
+    <value>Composto (più formati)</value>
+  </data>
+  <data name="PasteProfilesPage_EditText.Text" xml:space="preserve">
+    <value>Per creare un profilo tuo, esporta un profilo iniziale del tipo che ti serve, importalo e scegli Modifica. Dopo aver modificato il file di un profilo, scegli Ricarica per usare le modifiche.</value>
+  </data>
+  <data name="PasteProfilesPage_OfficialList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Profili ufficiali</value>
+  </data>
+  <data name="PasteProfilesPage_CustomList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>I miei profili</value>
+  </data>
+  <data name="PasteProfiles_ExportButton" xml:space="preserve">
+    <value>Esporta…</value>
+  </data>
+  <data name="PasteProfiles_EditButton" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="PasteProfiles_RemoveButton" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="PasteProfiles_ExportName" xml:space="preserve">
+    <value>Esporta {0}</value>
+  </data>
+  <data name="PasteProfiles_DuplicateButton" xml:space="preserve">
+    <value>Duplica…</value>
+  </data>
+  <data name="PasteProfiles_DuplicateName" xml:space="preserve">
+    <value>Duplica {0} come profilo personale</value>
+  </data>
+  <data name="PasteProfiles_DuplicateText" xml:space="preserve">
+    <value>La copia è un profilo personale che puoi modificare. Gli aggiornamenti dell'originale non la cambiano; l'elenco indica quando è disponibile una versione più recente dell'originale.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateConfirm" xml:space="preserve">
+    <value>Duplica</value>
+  </data>
+  <data name="PasteProfiles_Duplicated" xml:space="preserve">
+    <value>{0} è stato copiato come {1}. Scegli Modifica per cambiarlo.</value>
+  </data>
+  <data name="PasteProfiles_DuplicateFailed" xml:space="preserve">
+    <value>Impossibile duplicare {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOn" xml:space="preserve">
+    <value>Basato su {0} {1}</value>
+  </data>
+  <data name="PasteProfiles_RowBasedOnNewer" xml:space="preserve">
+    <value>Basato su {0} {1}; è disponibile la versione {2} dell'originale</value>
+  </data>
+  <data name="PasteProfiles_ResetButton" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="PasteProfiles_ResetName" xml:space="preserve">
+    <value>Ripristina {0} alla versione inclusa nell'app</value>
+  </data>
+  <data name="PasteProfiles_ResetTitle" xml:space="preserve">
+    <value>Ripristinare {0}?</value>
+  </data>
+  <data name="PasteProfiles_ResetText" xml:space="preserve">
+    <value>La versione installata {0} viene rimossa; si torna a usare la versione {1} dell'app.</value>
+  </data>
+  <data name="PasteProfiles_SwitchButton" xml:space="preserve">
+    <value>Usa {0}</value>
+  </data>
+  <data name="PasteProfiles_SwitchName" xml:space="preserve">
+    <value>Usa la versione {1} di {0}</value>
+  </data>
+  <data name="PasteProfiles_Switched" xml:space="preserve">
+    <value>È in uso {0} {1}; {2} resta disponibile per tornare indietro.</value>
+  </data>
+  <data name="PasteProfiles_SwitchFailed" xml:space="preserve">
+    <value>Impossibile cambiare {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_EditName" xml:space="preserve">
+    <value>Modifica {0}</value>
+  </data>
+  <data name="PasteProfiles_RemoveName" xml:space="preserve">
+    <value>Rimuovi {0}</value>
+  </data>
+  <data name="PasteProfile_CustomName" xml:space="preserve">
+    <value>{0} (personale)</value>
+  </data>
+  <data name="PasteProfiles_RowDetail" xml:space="preserve">
+    <value>{0} · versione {1}</value>
+  </data>
+  <data name="PasteProfiles_RowTargets" xml:space="preserve">
+    <value>Usato in: {0}</value>
+  </data>
+  <data name="PasteProfiles_RowBroken" xml:space="preserve">
+    <value>Non si carica: {0}</value>
+  </data>
+  <data name="PasteProfiles_NoCustom" xml:space="preserve">
+    <value>Ancora nessuno. Importa un file .ttmprofile per aggiungerne uno.</value>
+  </data>
+  <data name="PasteProfiles_FileType" xml:space="preserve">
+    <value>Profilo Incolla</value>
+  </data>
+  <data name="PasteProfiles_ImportFailed" xml:space="preserve">
+    <value>Impossibile importare {0}: {1}</value>
+  </data>
+  <data name="PasteProfiles_Imported" xml:space="preserve">
+    <value>{0} {1} è installato.</value>
+  </data>
+  <data name="PasteProfiles_ImportedTests" xml:space="preserve">
+    <value>{0} {1} è installato e i suoi test vengono superati ({2}).</value>
+  </data>
+  <data name="PasteProfiles_ImportedTestsFailed" xml:space="preserve">
+    <value>{0} {1} è installato, ma i suoi test non vengono superati: {2}</value>
+  </data>
+  <data name="PasteProfiles_AlreadyInstalled" xml:space="preserve">
+    <value>{0} {1} è già installato.</value>
+  </data>
+  <data name="PasteProfiles_ConflictTitle" xml:space="preserve">
+    <value>{0} {1} è già installato</value>
+  </data>
+  <data name="PasteProfiles_ConflictText" xml:space="preserve">
+    <value>Il profilo installato ha la stessa versione ma un contenuto diverso. Mantieni il tuo, sostituiscilo con il file importato o importa il file come copia con un nuovo id.</value>
+  </data>
+  <data name="PasteProfiles_ReplaceButton" xml:space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="PasteProfiles_CopyButton" xml:space="preserve">
+    <value>Importa come copia</value>
+  </data>
+  <data name="PasteProfiles_KeepButton" xml:space="preserve">
+    <value>Mantieni il mio</value>
+  </data>
+  <data name="PasteProfiles_CopyTitle" xml:space="preserve">
+    <value>Id della copia</value>
+  </data>
+  <data name="PasteProfiles_CopyText" xml:space="preserve">
+    <value>Lettere minuscole, cifre e trattini in almeno due parti separate da punti, ad esempio my.xurrent-2. In un profilo composto la seconda parte è composite.</value>
+  </data>
+  <data name="PasteProfiles_CopyImportButton" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="PasteProfiles_DowngradeTitle" xml:space="preserve">
+    <value>Installare una versione precedente?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeText" xml:space="preserve">
+    <value>{0} {1} è installato. Sostituirlo con la versione precedente {2}?</value>
+  </data>
+  <data name="PasteProfiles_DowngradeButton" xml:space="preserve">
+    <value>Installa versione precedente</value>
+  </data>
+  <data name="PasteProfiles_RemoveTitle" xml:space="preserve">
+    <value>Rimuovere {0}?</value>
+  </data>
+  <data name="PasteProfiles_RemoveText" xml:space="preserve">
+    <value>I modelli che lo usano incollano la formattazione di riserva finché non viene importato di nuovo.</value>
+  </data>
+  <data name="PasteProfiles_RemoveFailed" xml:space="preserve">
+    <value>Impossibile rimuovere {0}. Uno dei suoi file potrebbe essere aperto in un'altra app.</value>
+  </data>
+  <data name="PasteProfiles_Exported" xml:space="preserve">
+    <value>Salvato in {0}.</value>
+  </data>
+  <data name="PasteProfiles_ExportFailed" xml:space="preserve">
+    <value>Impossibile salvare il profilo: {0}</value>
+  </data>
+  <data name="PasteProfiles_EditFailed" xml:space="preserve">
+    <value>Impossibile aprire il file: {0}</value>
+  </data>
+  <data name="PasteProfiles_Reloaded" xml:space="preserve">
+    <value>Profili ricaricati.</value>
+  </data>
+  <data name="PasteProfiles_PickerFailed" xml:space="preserve">
+    <value>Impossibile aprire la finestra dei file: {0}</value>
+  </data>
+  <data name="PasteProfiles_Checking" xml:space="preserve">
+    <value>Verifica di {0} in corso…</value>
+  </data>
+  <data name="PasteProfiles_Installing" xml:space="preserve">
+    <value>Installazione di {0} in corso…</value>
+  </data>
+  <data name="PasteProfiles_Loading" xml:space="preserve">
+    <value>Caricamento dei profili in corso…</value>
+  </data>
+  <data name="PasteProfiles_Testing" xml:space="preserve">
+    <value>Esecuzione dei test ({0}) in corso…</value>
   </data>
 </root>
