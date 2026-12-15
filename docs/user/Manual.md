@@ -105,7 +105,7 @@ Changes to a template or folder (its title, text, tags, shortcuts and default pa
 **Ctrl+click** a link to open it in your default browser, and hover over a link to see where it 
 points. A plain click just places the cursor so you can edit the link.
 
-![A template of the synced folder Team in the editor: a heading, an Info callout panel and a list, its Single Key (R) and Multi Key (REL) shortcuts, its tags, and the HTML/Jira default paste mode. The badge on the folder marks it as synchronized.](<../../src/TextTemplateManager/Assets/ManualImages/TTM_MainWindow_TemplateExample(syncedTemplate).png>)
+![A template of the synced folder Team in the editor: a heading, an Info callout panel and a list, its Single Key (R) and Multi Key (REL) shortcuts, its tags, and the HTML/Atlassian default paste mode. The badge on the folder marks it as synchronized.](<../../src/TextTemplateManager/Assets/ManualImages/TTM_MainWindow_TemplateExample(syncedTemplate).png>)
 
 ### Code blocks
 
@@ -348,7 +348,7 @@ If TextTemplateManager 1 was set up on this PC, both switches take over its choi
 
 - **Hide cross-area shortcut warnings** — suppress the dismissible note shown when the same shortcut is used in more than one area (local and synchronized folders). Off by default; blocking same-area conflicts are always shown. See *Keyboard shortcuts and conflicts*.
 
-![Settings ▸ General: the app language, the Quick Paste shortcut, the default paste mode for new templates, startup and the start of Editing.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings1.png)
+![Settings ▸ General: the app language, the Quick Paste shortcut, the default paste mode for new templates, the text format Auto puts next to HTML and RTF, and startup.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings1.png)
 
 ![Settings ▸ General, scrolled down: Autosave, Updates with the version, what the updater is doing, Check for updates, the switches for automatic updates and idle install, then Other.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GeneralSettings2.png)
 
@@ -364,12 +364,14 @@ Official profiles get new versions from the website. **Check for newer versions 
 
 **Edit** opens a profile's file in the app Windows uses for `.json` files; after saving it, choose **Reload** to use the changes. **Remove** deletes a profile of your own; templates that use it paste their fallback format until it is installed again. A profile that doesn't load is listed with the reason, and can be edited or removed.
 
+![Settings ▸ Paste profiles: the link to the website, the daily check for official profiles, the official profiles with Duplicate and Export, and My profiles with Import, Reload and Export starter profile.](../../src/TextTemplateManager/Assets/ManualImages/TTM_PasteProfilesSettings.png)
+
 ### Integrations
 
 - **Browser extension** — enable a local connector for a companion browser extension (see below).
 - **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` adds it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
 
-![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the .ttmdata file association.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
+![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the file associations with Set as default app.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
 
 #### Browser extension
 
