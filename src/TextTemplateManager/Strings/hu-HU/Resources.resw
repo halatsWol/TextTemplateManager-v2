@@ -2219,6 +2219,15 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>Még nincs ilyen. Egy .ttmprofile fájl importálásával adhatsz hozzá.</value>
   </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>A szervezet kikapcsolta. A saját profilt használó sablonok a tartalék formázásukat illesztik be.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>A szervezet állította be: az itt lévő profilok továbbra is működnek, de újakat nem lehet importálni vagy duplikálni.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>A(z) {0} importálása nem sikerült: a szervezet nem engedélyez saját beillesztési profilokat, csak hivatalosakat.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Beillesztési profil</value>
   </data>

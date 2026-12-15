@@ -2216,6 +2216,15 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>None yet. Import a .ttmprofile file to add one.</value>
   </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>Turned off by your organization. Templates that use one of your own profiles paste their fallback instead.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>Set by your organization: the profiles here keep working, but none can be imported or duplicated.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>{0} couldn't be imported: your organization doesn't allow your own paste profiles, only official ones.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Paste profile</value>
   </data>

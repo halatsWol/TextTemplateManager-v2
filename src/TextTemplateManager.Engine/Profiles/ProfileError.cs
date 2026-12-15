@@ -34,6 +34,7 @@ public enum ProfileErrorCode
     InvalidCatalog,
     OutdatedCatalog,
     DownloadMismatch,
+    BlockedByPolicy,
 }
 
 /// <summary>Why a profile file was refused. <see cref="Path"/> points at the field ("output.blocks.h"), empty for the

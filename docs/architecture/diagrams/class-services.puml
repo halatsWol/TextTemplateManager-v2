@@ -111,6 +111,11 @@ package "Services.Pasting" {
     +Catalog / Trust  (kept catalog, revocations)
     +AcceptCatalog(json, signature)
     +Skipped(id) / Skip(id, version)
+    +Policy : ProfilePolicy  (read at every Load)
+  }
+  class ProfilePolicy <<record>> {
+    +Custom : CustomProfilesMode
+    +{static} Read()
   }
   class ProfileUpdater {
     +Start()
@@ -393,6 +398,7 @@ package "Engine (TextTemplateManager.Engine.dll)" {
     +Check(file, installed) : ImportPlan
     +Apply(plan, installed, newId)
     +Duplicate(original, newId, installed)  (basedOn)
+    +AllowsCustom  (policy)
   }
   ProfileImporter ..> OfficialProfileStore : signed
   ProfileImporter ..> CustomProfileStore : unsigned
@@ -431,6 +437,7 @@ PasteService ..> WindowHelper
 PasteService ..> MissingProfileNotices : once per profile
 PasteService o-- ProfileLibrary : Library
 ProfileLibrary ..> ProfileImporter
+ProfileLibrary ..> ProfilePolicy
 ProfileLibrary ..> ProfileSet : Load
 ProfileLibrary ..> ProfileCatalog : kept, AcceptCatalog
 ProfileUpdater ..> ProfileLibrary : catalog, installs

@@ -2216,6 +2216,15 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>Aucun pour l'instant. Importez un fichier .ttmprofile pour en ajouter un.</value>
   </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>Désactivé par l'organisation. Les modèles qui utilisent vos propres profils collent leur mise en forme de secours.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>Défini par l'organisation : les profils ci-dessous continuent de fonctionner, mais aucun ne peut être importé ni dupliqué.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>Impossible d'importer {0} : l'organisation n'autorise pas les profils de collage personnels, seulement les profils officiels.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Profil de collage</value>
   </data>

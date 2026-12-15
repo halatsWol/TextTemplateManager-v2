@@ -209,6 +209,25 @@ public sealed class ProfileImporterTests : IDisposable
     }
 
     [Fact]
+    public void Without_new_custom_profiles_only_signed_ones_come_in()
+    {
+        var plan = Check(Custom(Xurrent));
+        var blocked = new ProfileImporter(official, custom, Trust, newCustom: false);
+        Assert.False(blocked.AllowsCustom);
+
+        Assert.Equal(ProfileErrorCode.BlockedByPolicy, Refusal(blocked.Check(Zip(Custom(Xurrent)), Installed)));
+        // A plan checked before the policy changed isn't installed either.
+        Assert.Equal(ProfileErrorCode.BlockedByPolicy, Assert.Single(blocked.Apply(plan, Installed).Errors).Code);
+        var signed = Main.Package(OfficialProfiles.BundledJson(ProfileIds.HtmlAtlassian));
+        Assert.Equal(ProfileErrorCode.BlockedByPolicy, Assert.Single(blocked.Duplicate(signed, "my.atlassian", Installed).Errors).Code);
+        Assert.Empty(custom.LoadAll().Profiles);
+
+        var officialPlan = blocked.Check(Zip(signed), Installed);
+        Assert.True(blocked.Apply(officialPlan, Installed).Success);
+        Assert.Equal(ProfileIds.HtmlAtlassian, Assert.Single(official.LoadAll().Profiles).Id);
+    }
+
+    [Fact]
     public void A_revoked_official_version_is_refused()
     {
         var revoked = new ProfileImporter(official, custom, Trust.Revoke("main", [], [new RevokedVersion(ProfileIds.HtmlAtlassian, new SemVersion(1, 0, 0))]));

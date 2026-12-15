@@ -28,9 +28,13 @@ public sealed record ImportPlan(ProfilePackage? Package, ProfileLoadResult Resul
 }
 
 /// <summary>Imports a .ttmprofile: one way in for custom and signed official profiles. The signature, not a field,
-/// decides which store it goes to.</summary>
-public sealed class ProfileImporter(OfficialProfileStore official, CustomProfileStore custom, ProfileTrust trust, SemVersion? appVersion = null)
+/// decides which store it goes to. Without <paramref name="newCustom"/> (an administrator's policy) no custom profile
+/// comes in, neither imported nor duplicated.</summary>
+public sealed class ProfileImporter(OfficialProfileStore official, CustomProfileStore custom, ProfileTrust trust, SemVersion? appVersion = null,
+    bool newCustom = true)
 {
+    public bool AllowsCustom => newCustom;
+
     /// <summary>Reads and checks a .ttmprofile against what is installed (<paramref name="installed"/>, for the parts
     /// of composites). Checks, in this order: the file, its profile (schema, ids, kind, names, fallbacks, composite
     /// fields), the composite's installed parts, the signature, the version.</summary>
@@ -45,6 +49,7 @@ public sealed class ProfileImporter(OfficialProfileStore official, CustomProfile
     public ImportPlan Check(ProfilePackage package, ProfileSet installed)
     {
         bool signed = package.IsSigned;
+        if (!signed && !newCustom) return Refused(package, null, ProfileErrorCode.BlockedByPolicy, "", "custom");
         var result = signed ? package.LoadOfficial(trust, appVersion) : package.LoadCustom(appVersion);
         if (result.Profile is not { } profile) return new(package, result, signed, ImportAction.Install, null);
         if (signed && trust.IsRevoked(profile.Id, profile.Version))
@@ -65,6 +70,7 @@ public sealed class ProfileImporter(OfficialProfileStore official, CustomProfile
     public ProfileLoadResult Apply(ImportPlan plan, ProfileSet installed, string? newId = null)
     {
         if (!plan.Success || plan.Package is not { } package) return plan.Result;
+        if (!plan.Official && !newCustom) return new(null, plan.Result.Id, [new ProfileError(ProfileErrorCode.BlockedByPolicy, "", "custom")]);
         if (newId is null) return plan.Official ? official.Install(package) : custom.Install(package);
 
         if (plan.Official) return new(null, newId, [new ProfileError(ProfileErrorCode.InvalidId, "id", newId)]);
@@ -79,6 +85,7 @@ public sealed class ProfileImporter(OfficialProfileStore official, CustomProfile
     /// core profile's copy falls back to the original.</summary>
     public ProfileLoadResult Duplicate(ProfilePackage original, string newId, ProfileSet installed)
     {
+        if (!newCustom) return new(null, newId, [new ProfileError(ProfileErrorCode.BlockedByPolicy, "", "custom")]);
         var source = original.LoadOfficial(trust, appVersion);
         if (source.Profile is not { } profile) return source;
         if (installed.Contains(newId) || custom.Load(newId) is not null) return new(null, newId, [new ProfileError(ProfileErrorCode.IdTaken, "id", newId)]);

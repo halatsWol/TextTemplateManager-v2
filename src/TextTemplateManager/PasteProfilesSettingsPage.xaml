@@ -67,7 +67,7 @@
                       ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>
 
             <TextBlock x:Uid="PasteProfilesPage_CustomHeader" Style="{StaticResource SubtitleTextBlockStyle}"/>
-            <TextBlock x:Uid="PasteProfilesPage_EditText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+            <TextBlock x:Name="EditHint" x:Uid="PasteProfilesPage_EditText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button x:Name="ImportButton" x:Uid="PasteProfilesPage_ImportButton" Click="Import_Click" Style="{StaticResource AccentButtonStyle}"/>

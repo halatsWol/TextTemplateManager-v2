@@ -219,6 +219,27 @@ Without access to them, install the languages from a file: on a PC that has them
 
 ---
 
+## Paste profiles
+
+Paste profiles decide what a paste puts on the clipboard. The official ones are signed; users can also import their own (unsigned `.ttmprofile` files) or make one with **Duplicate** in **Settings ▸ Paste profiles**. Every template keeps a fallback with its profile, so a template whose profile isn't installed still pastes, with that fallback.
+
+### Paste profile policy
+
+DWORD value under `HKLM\SOFTWARE\Policies\Marflow Software\TextTemplateManager`:
+
+| Value | Meaning |
+| --- | --- |
+| `CustomPasteProfiles` | `0`: users' own profiles aren't loaded; templates that use one paste with their fallback, and **Settings ▸ Paste profiles** says they are turned off. The files stay in the profile folder, so removing the value brings them back. `1`: the installed ones keep working, and users can still edit them, but no new ones can be imported or duplicated. `2` or not set: users import, duplicate and edit their own profiles. With `0` and `1` the import of signed official profiles still works. |
+
+The app reads the value at start and each time it reloads the profiles (**Reload** in **Settings ▸ Paste profiles**, or after an import, update or removal there). For example, only official profiles:
+
+    Windows Registry Editor Version 5.00
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Marflow Software\TextTemplateManager]
+    "CustomPasteProfiles"=dword:00000000
+
+---
+
 ## Reset and removal
 
 Per user, in **Settings ▸ Apps ▸ Installed apps ▸ TextTemplateManager ▸ …**:
@@ -252,7 +273,7 @@ None of these remove the backups (`Documents\TextTemplateManager\Backups`) or sh
 | `Documents\TextTemplateManager\Backups` | Automatic backups (follows a redirected Documents folder, e.g. OneDrive folder backup). Kept on Reset and Uninstall. |
 | Wherever the user puts them | Shared sync files (`.ttmdata`), typically in OneDrive or on a share. |
 | `%LocalAppData%\Marflow Software\TextTemplateManager` | Version 1's data, read only by version 2. |
-| `HKLM\SOFTWARE\Policies\Marflow Software\TextTemplateManager` | Update policy values (`InAppUpdates`, `AllowUpdateDespiteStorePolicy`, `IdleInstall`), see *Update policy*. Read only. |
+| `HKLM\SOFTWARE\Policies\Marflow Software\TextTemplateManager` | Update policy values (`InAppUpdates`, `AllowUpdateDespiteStorePolicy`, `AutomaticUpdates`, `IdleInstall`), see *Update policy*, and `CustomPasteProfiles`, see *Paste profile policy*. Read only. |
 
 Backups are `.zip` files named `ttm-backup-<kind>-<yyyyMMdd-HHmmss>.zip`, each holding the templates, settings, sync settings, a copy of every shared sync file and a manifest with checksums:
 

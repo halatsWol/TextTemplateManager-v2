@@ -115,9 +115,18 @@ public sealed partial class PasteProfilesSettingsPage : Page
             .ToList();
         OfficialList.ItemsSource = official.ToList();
         CustomList.ItemsSource = custom;
-        NoCustomText.Text = Loc.Get("PasteProfiles_NoCustom");
-        NoCustomText.Visibility = custom.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var mode = CustomMode;
+        StarterButton.Visibility = EditHint.Visibility = mode == CustomProfilesMode.Allowed ? Visibility.Visible : Visibility.Collapsed;
+        NoCustomText.Text = mode switch
+        {
+            CustomProfilesMode.Off => Loc.Get("PasteProfiles_CustomOffByPolicy"),
+            CustomProfilesMode.KeepInstalled => Loc.Get("PasteProfiles_CustomNoNewByPolicy"),
+            _ => Loc.Get("PasteProfiles_NoCustom"),
+        };
+        NoCustomText.Visibility = custom.Count == 0 || mode != CustomProfilesMode.Allowed ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    private CustomProfilesMode CustomMode => _library?.Policy.Custom ?? CustomProfilesMode.Allowed;
 
     private PasteProfileRow Row(ProfileSet set, PasteProfile p, bool custom, ProfileOffer? offer = null)
     {
@@ -133,7 +142,7 @@ public sealed partial class PasteProfilesSettingsPage : Page
         bool installed = _library?.Official.Load(p.Id)?.Success == true;
         var previous = _library?.Official.PreviousVersion(p.Id)?.Version;
         string? switchTo = previous is { } v && (bundled is null || v >= bundled) ? v.ToString() : null;
-        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: true,
+        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: CustomMode == CustomProfilesMode.Allowed,
             canRemove: installed && bundled is null, canReset: installed && bundled is { } b && p.Version > b, switchTo: switchTo,
             offer: CanGoOnline ? offer : null);
     }
@@ -202,6 +211,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
             return;
         }
         finally { Busy(null); }
+        if (plan.Result.Errors.Any(e => e.Code == ProfileErrorCode.BlockedByPolicy))
+        {
+            ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportBlockedByPolicy", file));
+            return;
+        }
         if (plan.Result.Profile is not { } profile)
         {
             ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, string.Join("; ", plan.Result.Errors)));

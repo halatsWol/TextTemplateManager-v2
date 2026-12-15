@@ -2216,6 +2216,15 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>Ancora nessuno. Importa un file .ttmprofile per aggiungerne uno.</value>
   </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>Disattivato dall'organizzazione. I modelli che usano profili propri incollano la formattazione di riserva.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>Impostato dall'organizzazione: i profili qui continuano a funzionare, ma non se ne possono importare né duplicare altri.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>Impossibile importare {0}: l'organizzazione non consente profili Incolla personali, solo quelli ufficiali.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Profilo Incolla</value>
   </data>
