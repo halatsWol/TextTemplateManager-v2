@@ -18,6 +18,9 @@ updates:
       # .NET LTS lines only (even majors): skip the odd STS majors of the runtime packages.
       - dependency-name: "System.*"
         versions: ["11.*", "13.*", "15.*", "17.*", "19.*", "21.*", "23.*", "25.*"]
+      # Microsoft.WindowsAppSDK.ML pins the exact version it needs (2.7.2 needs 2.5.103) and fails the restore on
+      # any other: raise it by hand together with the Windows App SDK.
+      - dependency-name: Microsoft.Windows.AI.MachineLearning
     commit-message:
       prefix: deps
 

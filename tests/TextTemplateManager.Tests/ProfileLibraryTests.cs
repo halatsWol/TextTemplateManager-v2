@@ -42,4 +42,56 @@ public sealed class ProfileLibraryTests : IDisposable
         Assert.True(library.Custom.Remove("my.notes"));
         Assert.False(library.Load().Contains("my.notes"));
     }
+
+    [Theory]
+    [InlineData(null, CustomProfilesMode.Allowed)]
+    [InlineData(0, CustomProfilesMode.Off)]
+    [InlineData(1, CustomProfilesMode.KeepInstalled)]
+    [InlineData(2, CustomProfilesMode.Allowed)]
+    [InlineData(7, CustomProfilesMode.Allowed)]
+    public void The_custom_profile_policy_reads_its_value(int? value, CustomProfilesMode mode)
+    {
+        var policy = ProfilePolicy.FromValues(value);
+        Assert.Equal(mode, policy.Custom);
+        Assert.Equal(mode != CustomProfilesMode.Allowed, policy.SetByOrganization);
+    }
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void The_download_policy_reads_its_value(int? value, bool downloads)
+    {
+        var policy = ProfilePolicy.FromValues(null, value);
+        Assert.Equal(downloads, policy.Downloads);
+        Assert.Equal(!downloads, policy.SetByOrganization);
+    }
+
+    [Fact]
+    public void The_policy_is_read_again_at_every_load()
+    {
+        var policy = ProfilePolicy.Default;
+        var governed = new ProfileLibrary(Path.Combine(root, "Official"), Path.Combine(root, "Custom"), null, readPolicy: () => policy);
+        var package = new ProfilePackage(new Dictionary<string, byte[]> { [ProfilePackage.ProfileFile] = Encoding.UTF8.GetBytes(Notes) });
+        Assert.True(governed.Custom.Install(package).Success);
+        Directory.CreateDirectory(Path.Combine(root, "Custom", "my.broken"));
+        File.WriteAllText(Path.Combine(root, "Custom", "my.broken", "profile.json"), "{");
+        Assert.True(governed.Load().IsCustom("my.notes"));
+        Assert.True(governed.Importer.AllowsCustom);
+
+        policy = ProfilePolicy.FromValues(1);
+        Assert.True(governed.Load().IsCustom("my.notes"));
+        Assert.False(governed.Importer.AllowsCustom);
+
+        // Off: still on disk, but neither pasted with nor listed as broken.
+        policy = ProfilePolicy.FromValues(0);
+        var set = governed.Load(installBundled: true);
+        Assert.False(set.Contains("my.notes"));
+        Assert.True(set.Contains(ProfileIds.HtmlAtlassian));
+        Assert.Empty(governed.BrokenCustom);
+        Assert.NotNull(governed.Custom.Load("my.notes"));
+
+        policy = ProfilePolicy.Default;
+        Assert.True(governed.Load().IsCustom("my.notes"));
+    }
 }

@@ -71,6 +71,7 @@ public sealed partial class PasteProfilesSettingsPage : Page
     private ProfileUpdater? _updater;
     private AppSettings? _settings;
     private bool _offline;
+    private bool _downloads = true;
 
     public PasteProfilesSettingsPage()
     {
@@ -86,23 +87,28 @@ public sealed partial class PasteProfilesSettingsPage : Page
         _updater = PasteService.Updater;
         _settings = parameters?.Settings;
         _offline = parameters?.Offline == true;
+        _downloads = _updater?.DownloadsAllowed ?? true;
         ImportButton.IsEnabled = _library != null;
         AutoCheckBox.IsChecked = _settings?.ProfileAutoCheck == true;
         AutoInstallBox.IsChecked = _settings?.ProfileAutoInstall == true;
-        AutoCheckBox.IsEnabled = _settings != null;
-        AutoInstallBox.IsEnabled = AutoCheckBox.IsChecked == true;
+        // Turned off by policy, the switches keep the user's choice for when the policy goes away, but can't be changed.
+        AutoCheckBox.IsEnabled = _settings != null && _downloads;
+        AutoInstallBox.IsEnabled = AutoCheckBox.IsChecked == true && _downloads;
+        DownloadsPolicyNote.Text = _downloads ? "" : Loc.Get("PasteProfiles_DownloadsOffByPolicy");
+        DownloadsPolicyNote.Visibility = _downloads ? Visibility.Collapsed : Visibility.Visible;
         CheckButton.IsEnabled = CanGoOnline;
         ShowLastCheck();
         BuildRows();
         if (parameters?.Import is { } request) _ = ImportAsync(request.Path);
     }
 
-    private bool CanGoOnline => _updater != null && _library != null && !_offline;
+    private bool CanGoOnline => _updater != null && _library != null && !_offline && _downloads;
 
     private void BuildRows()
     {
         var set = PasteService.Profiles;
-        var offers = _library is { } library ? ProfileUpdater.Offers(library, set) : [];
+        // The catalog kept from earlier checks still counts for revocations, but with downloads off by policy it offers nothing.
+        var offers = _library is { } library && _downloads ? ProfileUpdater.Offers(library, set) : [];
         var official = set.All.Where(p => !set.IsCustom(p.Id)).Select(p => Row(set, p, custom: false, offers.FirstOrDefault(o => o.Id == p.Id)))
             .Concat((_library?.BrokenOfficial ?? []).Select(b => Broken(b, custom: false)));
         var available = offers.Where(o => o.Installed is null).Select(Available)
@@ -115,9 +121,18 @@ public sealed partial class PasteProfilesSettingsPage : Page
             .ToList();
         OfficialList.ItemsSource = official.ToList();
         CustomList.ItemsSource = custom;
-        NoCustomText.Text = Loc.Get("PasteProfiles_NoCustom");
-        NoCustomText.Visibility = custom.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var mode = CustomMode;
+        StarterButton.Visibility = EditHint.Visibility = mode == CustomProfilesMode.Allowed ? Visibility.Visible : Visibility.Collapsed;
+        NoCustomText.Text = mode switch
+        {
+            CustomProfilesMode.Off => Loc.Get("PasteProfiles_CustomOffByPolicy"),
+            CustomProfilesMode.KeepInstalled => Loc.Get("PasteProfiles_CustomNoNewByPolicy"),
+            _ => Loc.Get("PasteProfiles_NoCustom"),
+        };
+        NoCustomText.Visibility = custom.Count == 0 || mode != CustomProfilesMode.Allowed ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    private CustomProfilesMode CustomMode => _library?.Policy.Custom ?? CustomProfilesMode.Allowed;
 
     private PasteProfileRow Row(ProfileSet set, PasteProfile p, bool custom, ProfileOffer? offer = null)
     {
@@ -133,7 +148,7 @@ public sealed partial class PasteProfilesSettingsPage : Page
         bool installed = _library?.Official.Load(p.Id)?.Success == true;
         var previous = _library?.Official.PreviousVersion(p.Id)?.Version;
         string? switchTo = previous is { } v && (bundled is null || v >= bundled) ? v.ToString() : null;
-        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: true,
+        return new(p.Id, PasteOptions.Name(set, p.Id), detail, custom, canExport: true, canDuplicate: CustomMode == CustomProfilesMode.Allowed,
             canRemove: installed && bundled is null, canReset: installed && bundled is { } b && p.Version > b, switchTo: switchTo,
             offer: CanGoOnline ? offer : null);
     }
@@ -202,6 +217,11 @@ public sealed partial class PasteProfilesSettingsPage : Page
             return;
         }
         finally { Busy(null); }
+        if (plan.Result.Errors.Any(e => e.Code == ProfileErrorCode.BlockedByPolicy))
+        {
+            ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportBlockedByPolicy", file));
+            return;
+        }
         if (plan.Result.Profile is not { } profile)
         {
             ShowInfo(InfoBarSeverity.Error, Loc.Format("PasteProfiles_ImportFailed", file, string.Join("; ", plan.Result.Errors)));

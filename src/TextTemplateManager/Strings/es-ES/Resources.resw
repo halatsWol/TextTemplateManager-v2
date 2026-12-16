@@ -2216,6 +2216,18 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>Todavía ninguno. Importa un archivo .ttmprofile para añadir uno.</value>
   </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>Desactivado por la organización. Las plantillas que usan perfiles propios pegan su formato de reserva.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>Establecido por la organización: los perfiles de aquí siguen funcionando, pero no se pueden importar ni duplicar otros.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>No se pudo importar {0}: la organización no permite perfiles de pegado propios, solo los oficiales.</value>
+  </data>
+  <data name="PasteProfiles_DownloadsOffByPolicy" xml:space="preserve">
+    <value>Desactivado por la organización: TextTemplateManager no busca ni descarga perfiles oficiales. Los instalados siguen funcionando.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Perfil de pegado</value>
   </data>

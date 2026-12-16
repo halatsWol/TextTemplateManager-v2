@@ -32,7 +32,7 @@ If TextTemplateManager 1 is still installed, you're also asked once whether to r
 
 ### The guided tour
 
-**Help ▸ Start tutorial** walks you through the main window, the settings and Quick Paste step by step: each step highlights a part of the window and explains it on a card beside it. The tour uses sample templates, so your own templates and settings are never changed; while it runs, the window can't be used and the Quick Paste shortcut and the browser connector are paused. For its last part the tour opens Quick Paste itself; there it never pastes anything. **Next** and **Back** move between the steps, and **Skip tutorial**, the close button or **Esc** end the tour at any time.
+**Help ▸ Start guided tour** walks you through the main window, the settings and Quick Paste step by step: each step highlights a part of the window and explains it on a card beside it. The tour uses sample templates, so your own templates and settings are never changed; while it runs, the window can't be used and the Quick Paste shortcut and the browser connector are paused. For its last part the tour opens Quick Paste itself; there it never pastes anything. **Next** and **Back** move between the steps, and **Skip the tour**, the close button or **Esc** end the tour at any time.
 
 ![A step of the guided tour: the tree is highlighted, the card beside it explains it.](../../src/TextTemplateManager/Assets/ManualImages/TTM_GuidedTour.png)
 

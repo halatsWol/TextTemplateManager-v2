@@ -780,7 +780,7 @@
     <value>Open Manual</value>
   </data>
   <data name="MainPage_TutorialItem.Text" xml:space="preserve">
-    <value>Start tutorial</value>
+    <value>Start guided tour</value>
   </data>
   <data name="MainPage_WebsiteItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>software.kmarflow.com: online help, troubleshooting and problem reports</value>
@@ -933,10 +933,10 @@
     <value> press the global hotkey (Settings ▸ General) anywhere to paste a template into the active app.</value>
   </data>
   <data name="MainPage_TourHintTip.Subtitle" xml:space="preserve">
-    <value>Start it again any time with Help ▸ Start tutorial.</value>
+    <value>Start it again any time with Help ▸ Start guided tour.</value>
   </data>
   <data name="MainPage_TourHintTip.Title" xml:space="preserve">
-    <value>Tutorial closed</value>
+    <value>Guided tour closed</value>
   </data>
   <data name="Common_CancelButton" xml:space="preserve">
     <value>Cancel</value>
@@ -1197,7 +1197,7 @@ You can try again in Settings ▸ Backups ▸ Import from TextTemplateManager 1.
     <value>Take the guided tour?</value>
   </data>
   <data name="Main_TourOfferText" xml:space="preserve">
-    <value>A short tour shows the main window, the settings and Quick Paste on sample templates; your own templates aren't touched. You can also start it any time from Help ▸ Start tutorial.</value>
+    <value>A short tour shows the main window, the settings and Quick Paste on sample templates; your own templates aren't touched. You can also start it any time from Help ▸ Start guided tour.</value>
   </data>
   <data name="Main_TourOfferTakeButton" xml:space="preserve">
     <value>Take the tour</value>
@@ -1488,16 +1488,16 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Template editor</value>
   </data>
   <data name="Tour_Card.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Tutorial</value>
+    <value>Guided tour</value>
   </data>
   <data name="Tour_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Close the tutorial</value>
+    <value>Close the tour</value>
   </data>
   <data name="Tour_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Close the tutorial (Esc)</value>
+    <value>Close the tour (Esc)</value>
   </data>
   <data name="Tour_SkipButton.Content" xml:space="preserve">
-    <value>Skip tutorial</value>
+    <value>Skip the tour</value>
   </data>
   <data name="Tour_BackButton.Content" xml:space="preserve">
     <value>Back</value>
@@ -2215,6 +2215,18 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   </data>
   <data name="PasteProfiles_NoCustom" xml:space="preserve">
     <value>None yet. Import a .ttmprofile file to add one.</value>
+  </data>
+  <data name="PasteProfiles_CustomOffByPolicy" xml:space="preserve">
+    <value>Turned off by your organization. Templates that use one of your own profiles paste their fallback instead.</value>
+  </data>
+  <data name="PasteProfiles_CustomNoNewByPolicy" xml:space="preserve">
+    <value>Set by your organization: the profiles here keep working, but none can be imported or duplicated.</value>
+  </data>
+  <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
+    <value>{0} couldn't be imported: your organization doesn't allow your own paste profiles, only official ones.</value>
+  </data>
+  <data name="PasteProfiles_DownloadsOffByPolicy" xml:space="preserve">
+    <value>Turned off by your organization: TextTemplateManager doesn't check for or download official profiles. The installed ones keep working.</value>
   </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Paste profile</value>

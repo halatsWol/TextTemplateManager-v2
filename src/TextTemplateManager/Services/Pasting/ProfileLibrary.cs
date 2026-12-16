@@ -19,14 +19,19 @@ public sealed class ProfileLibrary
 
     private readonly string officialDirectory;
     private readonly string? catalogDirectory;
+    private readonly Func<ProfilePolicy> readPolicy;
 
-    public ProfileLibrary(string officialDirectory, string customDirectory, SemVersion? appVersion, string? catalogDirectory = null)
-        : this(officialDirectory, customDirectory, appVersion, catalogDirectory, ProfileTrust.App) { }
+    public ProfileLibrary(string officialDirectory, string customDirectory, SemVersion? appVersion, string? catalogDirectory = null,
+        Func<ProfilePolicy>? readPolicy = null)
+        : this(officialDirectory, customDirectory, appVersion, catalogDirectory, ProfileTrust.App, readPolicy) { }
 
-    internal ProfileLibrary(string officialDirectory, string customDirectory, SemVersion? appVersion, string? catalogDirectory, ProfileTrust trust)
+    internal ProfileLibrary(string officialDirectory, string customDirectory, SemVersion? appVersion, string? catalogDirectory, ProfileTrust trust,
+        Func<ProfilePolicy>? readPolicy = null)
     {
         this.officialDirectory = officialDirectory;
         this.catalogDirectory = catalogDirectory;
+        this.readPolicy = readPolicy ?? ProfilePolicy.Read;
+        Policy = this.readPolicy();
         AppVersion = appVersion;
         CustomDirectory = customDirectory;
         Custom = new CustomProfileStore(customDirectory, appVersion);
@@ -34,10 +39,13 @@ public sealed class ProfileLibrary
         Catalog = ReadSavedCatalog(kept);
         Trust = Catalog?.Apply(kept) ?? kept;
         Official = new OfficialProfileStore(officialDirectory, Trust, appVersion);
-        Importer = new ProfileImporter(Official, Custom, Trust, appVersion);
+        Importer = NewImporter();
     }
 
     public SemVersion? AppVersion { get; }
+
+    /// <summary>The administrator's policy, read again at every <see cref="Load"/>.</summary>
+    public ProfilePolicy Policy { get; private set; }
 
     /// <summary>The app's keys with the last catalog's revocations.</summary>
     public ProfileTrust Trust { get; private set; }
@@ -62,9 +70,12 @@ public sealed class ProfileLibrary
     /// in first.</summary>
     public ProfileSet Load(bool installBundled = false)
     {
+        Policy = readPolicy();
+        Importer = NewImporter();
         var refused = installBundled ? Official.InstallBundled(OfficialProfiles.Packages()) : [];
         var official = Official.LoadAll();
-        var custom = Custom.LoadAll();
+        // Turned off by policy, custom profiles stay on disk but count as not installed.
+        var custom = Policy.Custom == CustomProfilesMode.Off ? new InstalledProfiles([], []) : Custom.LoadAll();
         BrokenOfficial = official.Broken;
         BrokenCustom = custom.Broken;
         foreach (var problem in refused.Concat(official.Broken).Concat(custom.Broken))
@@ -97,9 +108,12 @@ public sealed class ProfileLibrary
         if (catalogDirectory is not null && !Trust.RevokedKeys.SetEquals(revokedKeys))
             WriteFile(RevokedKeysFile, JsonSerializer.SerializeToUtf8Bytes(Trust.RevokedKeys.Order(StringComparer.Ordinal)));
         Official = new OfficialProfileStore(officialDirectory, Trust, AppVersion);
-        Importer = new ProfileImporter(Official, Custom, Trust, AppVersion);
+        Importer = NewImporter();
         return null;
     }
+
+    private ProfileImporter NewImporter() =>
+        new(Official, Custom, Trust, AppVersion, newCustom: Policy.Custom == CustomProfilesMode.Allowed);
 
     /// <summary>The version the user went back from (Use x.y, Reset); updates up to it aren't installed on their
     /// own.</summary>

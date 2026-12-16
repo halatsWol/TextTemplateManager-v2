@@ -59,6 +59,8 @@
                     <TextBlock x:Name="CheckText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                 </StackPanel>
+                <TextBlock x:Name="DownloadsPolicyNote" TextWrapping="Wrap" Visibility="Collapsed"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             </StackPanel>
             <ListView x:Name="OfficialList" x:Uid="PasteProfilesPage_OfficialList" SelectionMode="None"
                       ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>
@@ -67,7 +69,7 @@
                       ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>
 
             <TextBlock x:Uid="PasteProfilesPage_CustomHeader" Style="{StaticResource SubtitleTextBlockStyle}"/>
-            <TextBlock x:Uid="PasteProfilesPage_EditText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+            <TextBlock x:Name="EditHint" x:Uid="PasteProfilesPage_EditText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button x:Name="ImportButton" x:Uid="PasteProfilesPage_ImportButton" Click="Import_Click" Style="{StaticResource AccentButtonStyle}"/>
