@@ -14,24 +14,12 @@ Coming from TextTemplateManager 1: your templates and settings are backed up at 
 
 #### New
 
-- **Paste profiles:** every paste mode is now a paste profile, and there can be more than the ones built in. **Settings ▸ Paste profiles** lists them, and templates and Quick Paste pick a profile just like a paste mode. Official profiles for particular editors come with the app or from the website; the daily check for new profiles and their updates is off until you turn it on there.
-- **HTML/Atlassian:** HTML/Jira is now called HTML/Atlassian, the official profile for the Atlassian editors such as Jira Cloud. Templates set to HTML/Jira keep it.
-- **HTML/Xurrent:** a new official profile for the Xurrent editor, to download in **Settings ▸ Paste profiles**: blank lines stay, panels become tables with their symbol.
-- **Your own profiles:** import a `.ttmprofile` file from a colleague, or simply open it; export any profile to pass it on, or **Duplicate…** an official one to change it. **Export starter profile** gives you a start for Plaintext, Markdown, HTML, RTF or a composite of several formats. The paste profiles page on the website explains how, and how to request a profile for an editor none fits yet.
-- **Auto text format:** **Settings ▸ General ▸ Auto: text format** chooses whether Auto puts plain text or Markdown next to HTML and RTF.
-- **Missing profiles:** a template whose profile isn't installed on this PC, for example from a synced file, pastes with its fallback (Plaintext, Markdown, RTF or HTML) and shows a badge. Older versions of TextTemplateManager paste it in its old paste mode.
-- **Browser extension:** TTM-Connect 1.3 lists the paste profiles and pastes with them. Older versions of the extension keep working with the paste modes.
-- **Default app:** **Settings ▸ Integrations ▸ Set as default app…** opens Windows Default apps at TextTemplateManager, to choose it again for `.ttmdata` and `.ttmprofile` files.
+- **Paste profile policies:** administrators can now limit paste profiles. `CustomPasteProfiles` turns off the users' own profiles, or keeps the installed ones but allows no new ones; `PasteProfileDownloads` turns off the check for and download of official profiles. **Settings ▸ Paste profiles** then says that your organization set it. The Administrator & Deployment Guide has the details.
 
 #### Improved
 
-- **Editor:** the Format, Panel and alignment menus mark what the cursor is in, and the Format button now shows H₁.
-- **Windows App SDK 2.7:** TextTemplateManager now runs on the newest Windows App SDK.
-
-#### Fixed
-
-- **Markdown lists:** a list item's later paragraphs no longer run into its first one, and sub-items under numbered steps line up with the step's text.
-- **RTF lists:** an item's text is now on the line of its bullet instead of below it, for example in Word and Outlook.
+- **Guided tour:** the tutorial is now called the guided tour: **Help ▸ Start guided tour**.
+- **Windows App SDK 2.7.2:** the latest fixes of the Windows App SDK.
 
 {{CHANGELOG}}
 
