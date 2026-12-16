@@ -115,9 +115,11 @@ package "Services.Pasting" {
   }
   class ProfilePolicy <<record>> {
     +Custom : CustomProfilesMode
+    +Downloads : bool
     +{static} Read()
   }
   class ProfileUpdater {
+    +DownloadsAllowed : bool  (policy, read each time)
     +Start()
     +TickAsync() : once a day, if on
     +CheckAsync(install, notify)
@@ -442,6 +444,7 @@ ProfileLibrary ..> ProfileSet : Load
 ProfileLibrary ..> ProfileCatalog : kept, AcceptCatalog
 ProfileUpdater ..> ProfileLibrary : catalog, installs
 ProfileUpdater ..> ProfileCatalog : CheckDownload
+ProfileUpdater ..> ProfilePolicy
 PasteOptions ..> ProfileSet : names, Resolve
 PasteService ..> VariableHelper
 PasteService ..> HtmlUtils : colours, leading empty lines

@@ -115,6 +115,29 @@ public sealed class ProfileUpdaterTests : IDisposable
     }
 
     [Fact]
+    public async Task Nothing_goes_online_while_the_policy_turns_downloads_off()
+    {
+        Publish(["1.0.0", "1.1.0"]);
+        var policy = new ProfilePolicy(CustomProfilesMode.Allowed, Downloads: false);
+        using var governed = new ProfileUpdater(Settings, () => Library, Fetch, () => Now, (_, message) => notices.Add(message),
+            () => { reloads++; return Task.CompletedTask; }, () => policy);
+        Settings.ProfileAutoInstall = true;
+
+        Assert.False(governed.DownloadsAllowed);
+        Assert.Null(await governed.TickAsync());
+        Assert.Equal(Loc.Get("PasteProfiles_DownloadsOffByPolicy"), (await governed.CheckAsync(install: true, notify: true)).Problem);
+        var version = new CatalogVersion(new SemVersion(1, 1, 0), 1, new SemVersion(2, 10, 0), 1, "", new Uri("https://example.invalid/p"), null);
+        Assert.Equal(Loc.Get("PasteProfiles_DownloadsOffByPolicy"), await governed.InstallAsync(Id, version));
+        Assert.Empty(fetched);
+        Assert.Null(Installed());
+        Assert.Null(Settings.ProfileLastCheck);
+
+        // Read again before every check: lifted, the next tick goes online.
+        policy = ProfilePolicy.Default;
+        Assert.Equal("1.1.0", Assert.Single((await governed.TickAsync())!.Installed).Offered.Version.ToString());
+    }
+
+    [Fact]
     public async Task The_daily_check_installs_a_minor_update_on_its_own_when_allowed()
     {
         Publish(["1.0.0", "1.1.0"]);

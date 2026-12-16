@@ -2225,6 +2225,9 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
     <value>Impossibile importare {0}: l'organizzazione non consente profili Incolla personali, solo quelli ufficiali.</value>
   </data>
+  <data name="PasteProfiles_DownloadsOffByPolicy" xml:space="preserve">
+    <value>Disattivato dall'organizzazione: TextTemplateManager non cerca né scarica profili ufficiali. Quelli installati continuano a funzionare.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Profilo Incolla</value>
   </data>

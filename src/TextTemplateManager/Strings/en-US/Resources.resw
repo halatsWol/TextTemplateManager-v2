@@ -2225,6 +2225,9 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
     <value>{0} couldn't be imported: your organization doesn't allow your own paste profiles, only official ones.</value>
   </data>
+  <data name="PasteProfiles_DownloadsOffByPolicy" xml:space="preserve">
+    <value>Turned off by your organization: TextTemplateManager doesn't check for or download official profiles. The installed ones keep working.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Paste profile</value>
   </data>

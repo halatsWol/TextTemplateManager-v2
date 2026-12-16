@@ -59,6 +59,8 @@
                     <TextBlock x:Name="CheckText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                 </StackPanel>
+                <TextBlock x:Name="DownloadsPolicyNote" TextWrapping="Wrap" Visibility="Collapsed"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
             </StackPanel>
             <ListView x:Name="OfficialList" x:Uid="PasteProfilesPage_OfficialList" SelectionMode="None"
                       ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}"/>

@@ -29,7 +29,8 @@ public sealed record ProfileUpdateResult(IReadOnlyList<ProfileUpdate> Offered, I
 
 /// <summary>Updates the official profiles from the signed catalog: once a day when the option is on (an hourly tick
 /// asks whether a day has passed since the last check), or when asked. With automatic download on it installs the
-/// updates it may; anything else is told to the user. Off by default; nothing goes online while it is off.</summary>
+/// updates it may; anything else is told to the user. Off by default; nothing goes online while it is off, nor while
+/// the PasteProfileDownloads policy turns downloads off (read again before every check and download).</summary>
 public sealed class ProfileUpdater : IDisposable
 {
     public const string CatalogUrl = SupportLinks.WebsiteUrl + "profiles/" + ProfileCatalog.FileName;
@@ -45,16 +46,18 @@ public sealed class ProfileUpdater : IDisposable
     private readonly Func<DateTime> _now;
     private readonly Action<string, string>? _notify;
     private readonly Func<Task> _reload;
+    private readonly Func<ProfilePolicy> _readPolicy;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private CancellationTokenSource? _loop;
     private PeriodicTimer? _timer;
 
     public ProfileUpdater(AppSettings settings, Func<ProfileLibrary?> library, Func<Task> reload, Action<string, string>? notify = null)
-        : this(settings, library, (uri, max, ct) => FetchAsync(Http, uri, max, ct), () => DateTime.UtcNow, notify, reload) { }
+        : this(settings, library, (uri, max, ct) => FetchAsync(Http, uri, max, ct), () => DateTime.UtcNow, notify, reload, ProfilePolicy.Read) { }
 
     internal ProfileUpdater(AppSettings settings, Func<ProfileLibrary?> library, Func<Uri, long, CancellationToken, Task<byte[]>> fetch,
-        Func<DateTime> now, Action<string, string>? notify, Func<Task> reload)
+        Func<DateTime> now, Action<string, string>? notify, Func<Task> reload, Func<ProfilePolicy>? readPolicy = null)
     {
+        _readPolicy = readPolicy ?? (() => ProfilePolicy.Default);
         _settings = settings;
         _library = library;
         _fetch = fetch;
@@ -132,6 +135,9 @@ public sealed class ProfileUpdater : IDisposable
 
     public static bool IsDue(DateTime? lastUtc, DateTime nowUtc) => TranslationUpdater.IsDue(lastUtc, nowUtc);
 
+    /// <summary>False while the PasteProfileDownloads policy turns catalog checks and downloads off.</summary>
+    public bool DownloadsAllowed => _readPolicy().Downloads;
+
     public void Start()
     {
         _loop = new CancellationTokenSource();
@@ -153,7 +159,7 @@ public sealed class ProfileUpdater : IDisposable
     /// <summary>Checks when the option is on and a check is due.</summary>
     public async Task<ProfileUpdateResult?> TickAsync(CancellationToken ct = default)
     {
-        if (!_settings.ProfileAutoCheck || !IsDue(TranslationUpdater.ParseLastCheck(_settings.ProfileLastCheck), _now())) return null;
+        if (!_settings.ProfileAutoCheck || !DownloadsAllowed || !IsDue(TranslationUpdater.ParseLastCheck(_settings.ProfileLastCheck), _now())) return null;
         var result = await CheckAsync(_settings.ProfileAutoInstall, notify: true, ct);
         if (result.Problem == null) _settings.ProfileLastCheck = _now().ToString("o", CultureInfo.InvariantCulture);
         return result;
@@ -164,6 +170,7 @@ public sealed class ProfileUpdater : IDisposable
     public async Task<ProfileUpdateResult> CheckAsync(bool install, bool notify, CancellationToken ct = default)
     {
         if (_library() is not { } library) return new([], [], null);
+        if (!DownloadsAllowed) return new([], [], Loc.Get("PasteProfiles_DownloadsOffByPolicy"));
         await _gate.WaitAsync(ct);
         try
         {
@@ -200,6 +207,7 @@ public sealed class ProfileUpdater : IDisposable
     public async Task<string?> InstallAsync(string id, CatalogVersion version, CancellationToken ct = default)
     {
         if (_library() is not { } library) return null;
+        if (!DownloadsAllowed) return Loc.Get("PasteProfiles_DownloadsOffByPolicy");
         await _gate.WaitAsync(ct);
         try
         {

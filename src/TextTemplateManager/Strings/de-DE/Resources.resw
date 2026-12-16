@@ -2225,6 +2225,9 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="PasteProfiles_ImportBlockedByPolicy" xml:space="preserve">
     <value>{0} konnte nicht importiert werden: Die Organisation erlaubt keine eigenen Einfügeprofile, nur offizielle.</value>
   </data>
+  <data name="PasteProfiles_DownloadsOffByPolicy" xml:space="preserve">
+    <value>Von der Organisation ausgeschaltet: TextTemplateManager sucht und lädt keine offiziellen Profile. Die installierten funktionieren weiter.</value>
+  </data>
   <data name="PasteProfiles_FileType" xml:space="preserve">
     <value>Einfügeprofil</value>
   </data>

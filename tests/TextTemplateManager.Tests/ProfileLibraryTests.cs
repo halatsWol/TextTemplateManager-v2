@@ -56,6 +56,17 @@ public sealed class ProfileLibraryTests : IDisposable
         Assert.Equal(mode != CustomProfilesMode.Allowed, policy.SetByOrganization);
     }
 
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    public void The_download_policy_reads_its_value(int? value, bool downloads)
+    {
+        var policy = ProfilePolicy.FromValues(null, value);
+        Assert.Equal(downloads, policy.Downloads);
+        Assert.Equal(!downloads, policy.SetByOrganization);
+    }
+
     [Fact]
     public void The_policy_is_read_again_at_every_load()
     {
