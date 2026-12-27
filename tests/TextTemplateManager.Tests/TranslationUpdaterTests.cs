@@ -6,6 +6,7 @@ using Xunit;
 namespace TextTemplateManager.Tests;
 
 /// <summary>Settings ▸ Translation's daily update check: when it runs, what it updates, and that it stays offline when off.</summary>
+[Collection("Translation installs")]
 public class TranslationUpdaterTests
 {
     private static readonly DateTime Now = new(2026, 10, 24, 12, 0, 0, DateTimeKind.Utc);

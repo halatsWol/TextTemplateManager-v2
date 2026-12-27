@@ -81,6 +81,44 @@ public sealed partial class ModelStore
 
     public static bool Stopped => StopForExit.IsCancellationRequested;
 
+    /// <summary>Counts as a running install until disposed. For several installs in a row: without it the app is
+    /// idle for a moment between two of them, and an exit that waits would quit there.</summary>
+    public static IDisposable KeepBusy()
+    {
+        Enter(0);
+        return new BusyScope();
+    }
+
+    private sealed class BusyScope : IDisposable
+    {
+        private int _disposed;
+        public void Dispose() { if (Interlocked.Exchange(ref _disposed, 1) == 0) Leave(0); }
+    }
+
+    private static void Enter(long bytes)
+    {
+        lock (ActiveLock)
+        {
+            if (_active++ == 0)
+            {
+                _idle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                _bytesQueued = 0;
+                Interlocked.Exchange(ref _bytesDone, 0);
+            }
+            _bytesQueued += bytes;
+        }
+    }
+
+    private static void Leave(long bytesLeft)
+    {
+        lock (ActiveLock)
+        {
+            // A failed or stopped install counts as done, so the others' progress still reaches 100 %.
+            Interlocked.Add(ref _bytesDone, bytesLeft);
+            if (--_active == 0) _idle.TrySetResult();
+        }
+    }
+
     /// <summary>The app's one client for Mozilla's servers.</summary>
     public static HttpClient Http { get; } = CreateHttpClient();
 
@@ -125,21 +163,19 @@ public sealed partial class ModelStore
 
     /// <summary>Downloads and installs one direction, replacing an installed one. Reports the downloaded bytes.
     /// Nothing changes unless every file arrives with the published hashes.</summary>
-    public async Task InstallAsync(HttpClient http, ModelPair pair, IProgress<long>? downloaded = null, CancellationToken cancel = default)
+    public Task InstallAsync(HttpClient http, ModelPair pair, IProgress<long>? downloaded = null, CancellationToken cancel = default) =>
+        InstallAsync(http, [pair], downloaded, cancel);
+
+    /// <summary>The same for several directions, one after the other, as one download: exit waits for all of them.
+    /// Reports the bytes of all together; the first one that fails ends it, those before it stay installed.</summary>
+    public async Task InstallAsync(HttpClient http, IReadOnlyList<ModelPair> pairs, IProgress<long>? downloaded = null, CancellationToken cancel = default)
     {
-        if (!FolderPattern().IsMatch(FolderName(pair.From, pair.To)) || !AreSafe(pair.Files.Select(f => f.Name)))
-            throw new InvalidDataException($"{pair.Key}: name not allowed");
+        foreach (var pair in pairs)
+            if (!FolderPattern().IsMatch(FolderName(pair.From, pair.To)) || !AreSafe(pair.Files.Select(f => f.Name)))
+                throw new InvalidDataException($"{pair.Key}: name not allowed");
         System.IO.Directory.CreateDirectory(Directory);
-        lock (ActiveLock)
-        {
-            if (_active++ == 0)
-            {
-                _idle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-                _bytesQueued = 0;
-                Interlocked.Exchange(ref _bytesDone, 0);
-            }
-            _bytesQueued += pair.DownloadSize;
-        }
+        long total = pairs.Sum(p => p.DownloadSize);
+        Enter(total);
         long counted = 0;
         void Count(long n)
         {
@@ -150,31 +186,28 @@ public sealed partial class ModelStore
         {
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel, StopForExit.Token);
             var token = linked.Token;
-            await InstallGate.WaitAsync(token);
-            // Off the UI thread: reading, hashing and unpacking ran there between awaits and froze the window.
-            try { await Task.Run(() => InstallUnguardedAsync(http, pair, downloaded, Count, token), token); }
-            finally { InstallGate.Release(); }
-        }
-        finally
-        {
-            lock (ActiveLock)
+            long before = 0;
+            foreach (var pair in pairs)
             {
-                // A failed or stopped install counts as done, so the others' progress still reaches 100 %.
-                Interlocked.Add(ref _bytesDone, pair.DownloadSize - counted);
-                if (--_active == 0) _idle.TrySetResult();
+                await InstallGate.WaitAsync(token);
+                // Off the UI thread: reading, hashing and unpacking ran there between awaits and froze the window.
+                try { await Task.Run(() => InstallUnguardedAsync(http, pair, before, downloaded, Count, token), token); }
+                finally { InstallGate.Release(); }
+                before += pair.DownloadSize;
             }
         }
+        finally { Leave(total - counted); }
     }
 
-    private async Task InstallUnguardedAsync(HttpClient http, ModelPair pair, IProgress<long>? downloaded, Action<long> count,
-        CancellationToken cancel)
+    private async Task InstallUnguardedAsync(HttpClient http, ModelPair pair, long before, IProgress<long>? downloaded,
+        Action<long> count, CancellationToken cancel)
     {
         string partial = Path.Combine(Directory, PartialPrefix + FolderName(pair.From, pair.To));
         DeleteQuietly(partial);
         System.IO.Directory.CreateDirectory(partial);
         try
         {
-            long total = 0;
+            long total = before;
             // Every report is posted to the UI thread; one per chunk from a fast server starves its input.
             var sinceReport = System.Diagnostics.Stopwatch.StartNew();
             void Read(long n)

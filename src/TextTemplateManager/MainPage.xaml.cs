@@ -969,7 +969,7 @@ namespace TextTemplateManager
                         PrimaryButtonText = Loc.Get("Main_StopAndExitButton"),
                         CloseButtonText = Loc.Get("Common_CancelButton"),
                     };
-                    // A language's second direction joins the total only when it starts, so the share can drop; the bar doesn't.
+                    // With several languages, the next one joins the total only when it starts, so the share can drop; the bar doesn't.
                     void ShowProgress()
                     {
                         bar.Value = Math.Max(bar.Value, Math.Round(Services.Translation.ModelStore.Progress * 100));

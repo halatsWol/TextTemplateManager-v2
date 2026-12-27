@@ -107,6 +107,7 @@ public sealed class TranslationUpdater : IDisposable
 
             var done = new List<ModelPair>();
             string? problem = null;
+            using var busy = ModelStore.KeepBusy();
             foreach (var pair in outdated)
             {
                 try { await _install(pair, ct); done.Add(pair); }

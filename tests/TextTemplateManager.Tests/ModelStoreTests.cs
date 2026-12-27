@@ -9,6 +9,7 @@ namespace TextTemplateManager.Tests;
 
 /// <summary>Installing translation models: Mozilla's files arrive zstd-compressed, are checked against both hashes,
 /// and only a complete folder takes the place of an installed one. Export and import carry them to PCs offline.</summary>
+[Collection("Translation installs")]
 public class ModelStoreTests
 {
     private const string Base = "https://models.test/";
@@ -18,12 +19,13 @@ public class ModelStoreTests
         public Dictionary<string, byte[]> Files { get; } = new();
         public List<string> Requests { get; } = new();
         public TaskCompletionSource? Hold { get; set; }
+        public string HoldOnly { get; set; } = "";
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             string url = request.RequestUri!.ToString();
             Requests.Add(url);
-            if (Hold != null) await Hold.Task;
+            if (Hold != null && url.Contains(HoldOnly)) await Hold.Task;
             return Files.TryGetValue(url, out var body)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(body) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound);
@@ -131,7 +133,7 @@ public class ModelStoreTests
         Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
     }
 
-    // Exit asks while a download runs (only this class installs, and its tests run one after the other).
+    // Exit asks while a download runs (the classes that install share a collection, so their tests run one after the other).
     [Fact]
     public async Task The_app_knows_while_a_download_runs()
     {
@@ -148,6 +150,48 @@ public class ModelStoreTests
         await ModelStore.WhenIdle.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.False(ModelStore.Busy);
         Assert.Equal(1, ModelStore.Progress);
+    }
+
+    [Fact]
+    public async Task Both_directions_of_a_language_are_one_download()
+    {
+        var (store, server, http) = Setup();
+        var pairs = new[] { Publish(server, "et", "en"), Publish(server, "en", "et") };
+        server.Hold = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        server.HoldOnly = "enet";
+        long reported = 0;
+
+        var install = store.InstallAsync(http, pairs, new SyncProgress(n => reported = n));
+        var idle = ModelStore.WhenIdle;
+        for (int i = 0; i < 250 && !server.Requests.ToArray().Any(r => r.Contains("enet")); i++) await Task.Delay(20);
+
+        Assert.Equal("et", Assert.Single(store.Installed()).From);
+        Assert.False(idle.IsCompleted);
+        Assert.InRange(ModelStore.Progress, 0.1, 0.9);
+        server.Hold.SetResult();
+        await install;
+        await idle.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(2, store.Installed().Count);
+        Assert.Equal(pairs.Sum(p => p.DownloadSize), reported);
+        Assert.Equal(1, ModelStore.Progress);
+    }
+
+    [Fact]
+    public async Task Installs_in_a_row_can_be_kept_as_one_wait()
+    {
+        var (store, server, http) = Setup();
+        var busy = ModelStore.KeepBusy();
+        var idle = ModelStore.WhenIdle;
+
+        await store.InstallAsync(http, Publish(server, "en", "de"));
+        Assert.False(idle.IsCompleted);
+        await store.InstallAsync(http, Publish(server, "en", "fr"));
+        Assert.False(idle.IsCompleted);
+        busy.Dispose();
+        busy.Dispose();
+
+        await idle.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.False(ModelStore.Busy);
     }
 
     [Fact]
