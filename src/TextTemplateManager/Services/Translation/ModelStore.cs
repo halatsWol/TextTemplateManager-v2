@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using TextTemplateManager.Helpers;
@@ -32,7 +33,7 @@ public sealed record InstalledPair(string Directory, ModelInfo Info, long Size)
 /// <summary>The installed translation models: one folder per direction ("en-de") with the model files and a
 /// model.json, which the editor's translator reads (src/editor/src/translator/worker.js). Installs download
 /// Mozilla's files, check both hashes, unpack them and only then put the folder in place.</summary>
-public sealed class ModelStore
+public sealed partial class ModelStore
 {
     public const string InfoFileName = "model.json";
     private const string PartialPrefix = ".partial-";
@@ -126,6 +127,8 @@ public sealed class ModelStore
     /// Nothing changes unless every file arrives with the published hashes.</summary>
     public async Task InstallAsync(HttpClient http, ModelPair pair, IProgress<long>? downloaded = null, CancellationToken cancel = default)
     {
+        if (!FolderPattern().IsMatch(FolderName(pair.From, pair.To)) || !AreSafe(pair.Files.Select(f => f.Name)))
+            throw new InvalidDataException($"{pair.Key}: name not allowed");
         System.IO.Directory.CreateDirectory(Directory);
         lock (ActiveLock)
         {
@@ -230,6 +233,9 @@ public sealed class ModelStore
         using var zip = ZipFile.OpenRead(zipPath);
         var folders = zip.Entries.Where(e => e.FullName.EndsWith("/" + InfoFileName, StringComparison.Ordinal))
             .Select(e => e.FullName[..^(InfoFileName.Length + 1)]).Where(f => !f.Contains('/')).ToList();
+        // Checked before the first folder is touched: a name with "..\" or a root would delete and write outside the store.
+        if (folders.FirstOrDefault(f => !FolderPattern().IsMatch(f)) is { } unsafeFolder)
+            throw new InvalidDataException($"{unsafeFolder}: folder name not allowed");
         foreach (var folder in folders)
         {
             string partial = Path.Combine(Directory, PartialPrefix + folder);
@@ -238,7 +244,7 @@ public sealed class ModelStore
             try
             {
                 zip.GetEntry($"{folder}/{InfoFileName}")!.ExtractToFile(Path.Combine(partial, InfoFileName));
-                if (ReadInfo(partial) is not { } info || folder != FolderName(info.From, info.To) || !IsSafe(info))
+                if (ReadInfo(partial) is not { } info || folder != FolderName(info.From, info.To) || !AreSafe(info.Files.Values))
                     throw new InvalidDataException($"{folder}: model.json is not valid");
                 foreach (var (type, file) in info.Files)
                 {
@@ -303,9 +309,16 @@ public sealed class ModelStore
         DeleteQuietly(old);
     }
 
-    // File names come from the zip's model.json and end up in paths: no folders, no "..".
-    private static bool IsSafe(ModelInfo info) =>
-        info.Files.Count > 0 && info.Files.Values.All(f => f.Length > 0 && f == Path.GetFileName(f) && f != InfoFileName && !f.StartsWith('.'));
+    // Names from a zip or the online list end up in paths: a folder is language codes ("en-zh-Hans") only, a file
+    // a plain name.
+    [GeneratedRegex(@"\A[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\z")]
+    private static partial Regex FolderPattern();
+
+    [GeneratedRegex(@"\A[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\z")]
+    private static partial Regex FilePattern();
+
+    private static bool AreSafe(IEnumerable<string> files) =>
+        files.Any() && files.All(f => FilePattern().IsMatch(f) && !f.Equals(InfoFileName, StringComparison.OrdinalIgnoreCase));
 
     private static ModelInfo? ReadInfo(string dir)
     {

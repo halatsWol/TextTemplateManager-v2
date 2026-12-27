@@ -243,6 +243,66 @@ public class ModelStoreTests
         Assert.Empty(store.Installed());
     }
 
+    // A zip whose files and hashes are right, so only the folder name can stop it.
+    private static string ZipWithFolder(string root, string from, string to)
+    {
+        byte[] content = Encoding.UTF8.GetBytes("planted");
+        string zip = Path.Combine(root, "evil.zip");
+        using var archive = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create);
+        using (var w = new StreamWriter(archive.CreateEntry($"{from}-{to}/model.json").Open()))
+            w.Write(JsonSerializer.Serialize(new { from, to, name = "m", version = "3.0", architecture = "x",
+                files = new { model = "planted.bin" }, hashes = new { model = Sha(content) } }));
+        using (var s = archive.CreateEntry($"{from}-{to}/planted.bin").Open()) s.Write(content);
+        return zip;
+    }
+
+    [Fact]
+    public void An_import_cannot_delete_a_folder_outside_the_store()
+    {
+        string root = TestEnvironment.NewScratchDir();
+        string outside = Directory.CreateDirectory(Path.Combine(root, "outside")).FullName;
+        File.WriteAllText(Path.Combine(outside, "important.txt"), "user data");
+        var store = new ModelStore(Path.Combine(root, "TranslationModels"), Base);
+        Directory.CreateDirectory(store.Directory);
+
+        Assert.Throws<InvalidDataException>(() => store.Import(ZipWithFolder(root, "a", @"\..\..\outside")));
+
+        Assert.Equal("user data", File.ReadAllText(Path.Combine(outside, "important.txt")));
+        Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
+    }
+
+    [Fact]
+    public void An_import_cannot_create_a_folder_outside_the_store()
+    {
+        string root = TestEnvironment.NewScratchDir();
+        var store = new ModelStore(Path.Combine(root, "TranslationModels"), Base);
+        Directory.CreateDirectory(store.Directory);
+        string rooted = root[Path.GetPathRoot(root)!.Length..];
+
+        Assert.Throws<InvalidDataException>(() => store.Import(ZipWithFolder(root, $@"\{rooted}\new", "folder")));
+
+        Assert.False(Directory.Exists(Path.Combine(root, "new-folder")));
+        Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
+    }
+
+    [Theory]
+    [InlineData("..\\en", "de", null)]
+    [InlineData("en", "..\\..\\de", null)]
+    [InlineData("en", "de", "..\\..\\x.bin")]
+    [InlineData("en", "de", "model.json")]
+    [InlineData("en", "de", "x.bin:stream")]
+    public async Task A_listed_model_with_a_name_that_is_no_plain_name_is_not_downloaded(string from, string to, string? file)
+    {
+        var (store, server, http) = Setup();
+        var pair = Publish(server, "en", "de") with { From = from, To = to };
+        if (file != null) pair = pair with { Files = [pair.Files[0] with { Name = file }, .. pair.Files.Skip(1)] };
+
+        await Assert.ThrowsAsync<InvalidDataException>(() => store.InstallAsync(http, pair));
+
+        Assert.Empty(server.Requests);
+        Assert.False(Directory.Exists(store.Directory));
+    }
+
     private sealed class SyncProgress(Action<long> report) : IProgress<long>
     {
         public void Report(long value) => report(value);
