@@ -1754,6 +1754,19 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Cet emplacement ne peut pas exister sur ce PC, par exemple parce que le lecteur ou le partage réseau est absent.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Ce n'est pas le nom d'un fichier .ttmdata, rien n'est donc écrit à cet endroit.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Voulez-vous vous connecter à ces serveurs ?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Cette sauvegarde lie des fichiers de synchronisation sur des serveurs réseau que TextTemplateManager n'utilise pas encore sur ce PC :
+
+{0}
+
+Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre compte. Continuez uniquement si vous les connaissez.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>La sauvegarde contient une copie de ses modèles et dossiers.</value>
   </data>

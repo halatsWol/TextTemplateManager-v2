@@ -177,6 +177,22 @@ public class StorageServiceTests
         Assert.Contains("Beta", await File.ReadAllTextAsync(path));
     }
 
+    // A restored source can point at any file; saving leaves one alone that isn't a sync file by name.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_sync_source_never_writes_a_file_with_another_name(bool exists)
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "settings.json");
+        if (exists) await File.WriteAllTextAsync(path, "{}");
+
+        Assert.NotNull(await _storage.SaveSharedAsync(path, Tree("Root", "Alpha")));
+        Assert.NotNull((await _storage.SaveSharedIfUnchangedAsync(path, Tree("Root", "Alpha"), StorageService.LastWriteUtc(path))).Problem);
+
+        Assert.Equal(exists ? "{}" : null, exists ? await File.ReadAllTextAsync(path) : null);
+        Assert.Equal(exists, File.Exists(path));
+    }
+
     [Fact]
     public async Task Unreadable_settings_fall_back_to_defaults_but_keep_the_original()
     {

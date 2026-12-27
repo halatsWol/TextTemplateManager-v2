@@ -1754,6 +1754,19 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Diesen Ort kann es auf diesem PC nicht geben, zum Beispiel weil das Laufwerk oder die Netzwerkfreigabe fehlt.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Das ist kein Name einer .ttmdata-Datei, deshalb wird dort nichts geschrieben.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Möchtest du dich mit diesen Servern verbinden?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Diese Sicherung verknüpft Sync-Dateien auf Netzwerkservern, die TextTemplateManager auf diesem PC noch nicht verwendet:
+
+{0}
+
+Um nach den Dateien zu suchen, meldet sich Windows mit deinem Konto bei diesen Servern an. Fahr nur fort, wenn du sie kennst.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>Die Sicherung enthält eine Kopie ihrer Vorlagen und Ordner.</value>
   </data>

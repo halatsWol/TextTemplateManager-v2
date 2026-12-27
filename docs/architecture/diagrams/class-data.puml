@@ -88,6 +88,7 @@ class RestoreService {
   +RestoreAsync(backupPath, parts, placements) : RestoreResult
   +RecoverInterrupted()
   +FindSyncedFolderTargets(backupPath)
+  +FindNewNetworkServers(backupPath)
   +{static} FindSyncLocationIssues(backupPath)
   +{static} LocationProblem(path)
 }

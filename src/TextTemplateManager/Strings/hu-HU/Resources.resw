@@ -1757,6 +1757,19 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Ez a hely nem létezhet ezen a gépen, például mert hiányzik a meghajtó vagy a hálózati megosztás.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Ez nem egy .ttmdata fájl neve, ezért az alkalmazás nem ír oda semmit.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Szeretnél csatlakozni ezekhez a kiszolgálókhoz?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Ez a biztonsági másolat olyan hálózati kiszolgálókon lévő szinkronizálási fájlokat csatol, amelyeket a TextTemplateManager ezen a gépen még nem használ:
+
+{0}
+
+A fájlok kereséséhez a Windows a fiókoddal jelentkezik be ezekre a kiszolgálókra. Csak akkor folytasd, ha ismered őket.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>A biztonsági másolat tartalmazza a sablonjainak és mappáinak másolatát.</value>
   </data>

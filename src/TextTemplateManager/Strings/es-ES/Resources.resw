@@ -1754,6 +1754,19 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Esta ubicación no puede existir en este equipo, por ejemplo, porque falta la unidad o el recurso compartido de red.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Este no es el nombre de un archivo .ttmdata, así que no se escribe nada ahí.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>¿Quieres conectarte a estos servidores?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Esta copia de seguridad vincula archivos de sincronización en servidores de red que TextTemplateManager todavía no usa en este equipo:
+
+{0}
+
+Para buscar los archivos, Windows inicia sesión en estos servidores con tu cuenta. Continúa solo si los conoces.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>La copia de seguridad contiene una copia de sus plantillas y carpetas.</value>
   </data>

@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
+using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
 using TextTemplateManager.Services.Platform;
 
@@ -457,8 +458,17 @@ public sealed class StorageService
         catch { return default; }
     }
 
+    /// <summary>Whether the path names a .ttmdata file. Paths of sync files also come from restored backups, so nothing
+    /// is written under another name (a script, another program's file). A colon would name a stream of another file.</summary>
+    public static bool IsDataFileName(string path)
+    {
+        string name = path[(path.LastIndexOfAny(['\\', '/']) + 1)..];
+        return !name.Contains(':') && Path.GetExtension(name).Equals(".ttmdata", StringComparison.OrdinalIgnoreCase);
+    }
+
     private async Task<SharedWrite> SaveSharedCoreAsync(string path, Folder root, DateTime? lastSeenWriteUtc)
     {
+        if (!IsDataFileName(path)) return new(Loc.Get("Sync_NotADataFile"), null);
         string json = JsonSerializer.Serialize(root, Json.Folder);
         var result = new SharedWrite(null, null);
         await WithWriteLock(path, async () =>

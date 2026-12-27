@@ -1754,6 +1754,19 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>This location can't exist on this PC, for example because the drive or network share isn't there.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>This isn't the name of a .ttmdata file, so nothing is written there.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Connect to these servers?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>This backup links sync files on network servers that TextTemplateManager doesn't use on this PC yet:
+
+{0}
+
+To look for the files, Windows signs in to these servers with your account. Only continue if you know them.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>The backup holds a copy of its templates and folders.</value>
   </data>

@@ -52,6 +52,10 @@ A source whose file is missing is never written back automatically; the user cho
 
 After a re-apply, `TreeChanged` makes `MainViewModel` refresh the tree in place (`ApplyFilter`), or rebind it completely (`ReloadTree`) when the synced folders' order changed, because WinUI's `TreeView` can't move items of its bound root collection. The selection is put back if the refresh dropped it, and shortcuts are validated again.
 
+## Only .ttmdata files are written
+
+A source's path can come from a restored backup, so `StorageService` writes a shared file only under a `.ttmdata` name (`IsDataFileName`): a save to any other name is refused and shown as the source's write problem, and a restore neither offers nor accepts one. Reading isn't limited.
+
 ## Opening a .ttmdata file
 
 The package registers `.ttmdata` and `.ttmprofile`. Opening one (double-click, Open with) activates the app with the file (`AppEnvironment.FirstOpenableFile`); a second launch hands the activation to the running instance (`AppInstance.RedirectActivationToAsync`). `MainPage.HandleOpenFile` sends a `.ttmprofile` to Settings ▸ Paste profiles (`PasteProfileImportRequest`), which runs the same import as its Import button. For a `.ttmdata`, `MainPage.HandleOpenTtmDataFile` links it as a new active source and shows Settings > Sync (or just shows it when it is already linked; the app's own data file is never added).

@@ -1754,6 +1754,19 @@ Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.<
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Questa posizione non può esistere su questo PC, ad esempio perché l'unità o la condivisione di rete non c'è.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Questo non è il nome di un file .ttmdata, quindi non viene scritto nulla lì.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Vuoi connetterti a questi server?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Questo backup collega file di sincronizzazione su server di rete che TextTemplateManager non usa ancora su questo PC:
+
+{0}
+
+Per cercare i file, Windows accede a questi server con il tuo account. Continua solo se li conosci.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>Il backup contiene una copia dei suoi modelli e delle sue cartelle.</value>
   </data>

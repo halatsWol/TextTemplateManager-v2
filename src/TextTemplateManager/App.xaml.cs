@@ -524,6 +524,10 @@ namespace TextTemplateManager
         public IReadOnlyList<SyncedFolderTarget> SyncedFolderTargets(string backupPath) =>
             new RestoreService(_store.Storage).FindSyncedFolderTargets(backupPath);
 
+        /// <summary>The network servers a backup links files on that the current sync settings don't.</summary>
+        public IReadOnlyList<string> NewNetworkServers(string backupPath) =>
+            new RestoreService(_store.Storage).FindNewNetworkServers(backupPath);
+
         /// <summary>Writes a full backup zip to <paramref name="path"/>, after saving any pending edits so it holds
         /// what the user sees.</summary>
         public async Task<BackupResult> ExportBackupAsync(string path)
