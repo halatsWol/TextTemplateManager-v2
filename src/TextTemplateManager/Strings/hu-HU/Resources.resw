@@ -234,7 +234,7 @@
     <value>Fájltársítások</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása szinkronizálási forrásként adja hozzá a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
+    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása rákérdezés után szinkronizálási forrásként csatolja a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Beállítás alapértelmezettként…</value>
@@ -1112,6 +1112,17 @@ Ez nem vonható vissza.</value>
   </data>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>A hozzáadott fájl az alkalmazás saját adatfájlja, ezért nem csatolható szinkronizálási forrásként.</value>
+  </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Szeretnéd szinkronizált mappaként csatolni ezt a fájlt?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+A sablonjai csak olvasható szinkronizált mappaként kerülnek a listádba, és a fájl minden módosításakor változnak. Csak olyanoktól származó fájlt csatolj, akikben megbízol.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Csatolás</value>
   </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>A kézikönyv nem érhető el</value>

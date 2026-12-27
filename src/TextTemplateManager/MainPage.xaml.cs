@@ -522,8 +522,8 @@ namespace TextTemplateManager
                 HandleOpenTtmDataFile(path);
         }
 
-        /// <summary>Handles a .ttmdata opened via the file association: links it as a sync source
-        /// (unless it's this app's own data file or already linked), then shows Sync settings.</summary>
+        /// <summary>Handles a .ttmdata opened via the file association: asks, then links it as a sync source
+        /// (unless it's this app's own data file or already linked) and shows Sync settings.</summary>
         public async void HandleOpenTtmDataFile(string path)
         {
             string full;
@@ -539,11 +539,16 @@ namespace TextTemplateManager
                 return;
             }
 
-            var sync = _store.CurrentSyncSettings;
-            bool already = sync.Sources.Any(s => string.Equals(s.Path, full, StringComparison.OrdinalIgnoreCase));
-            if (!already)
+            bool IsLinked() => _store.CurrentSyncSettings.Sources.Any(s => string.Equals(s.Path, full, StringComparison.OrdinalIgnoreCase));
+            if (!IsLinked())
             {
-                sync.Sources.Add(new SyncSource
+                // Opened twice, the file may have been linked by the question this one waited for.
+                await WaitUntilDialogCanOpenAsync();
+                if (!IsLinked() && !await ConfirmLinkAsync(full)) return;
+            }
+            if (!IsLinked())
+            {
+                _store.CurrentSyncSettings.Sources.Add(new SyncSource
                 {
                     Name = System.IO.Path.GetFileNameWithoutExtension(full),
                     Path = full,
@@ -555,6 +560,19 @@ namespace TextTemplateManager
             }
 
             OpenSyncSettings();
+        }
+
+        private async Task<bool> ConfirmLinkAsync(string path)
+        {
+            var dialog = new ContentDialog
+            {
+                Title = Loc.Get("Main_LinkFileTitle"),
+                Content = Loc.Format("Main_LinkFileText", path),
+                PrimaryButtonText = Loc.Get("Main_LinkFileButton"),
+                CloseButtonText = Loc.Get("Common_CancelButton"),
+                DefaultButton = ContentDialogButton.Close,
+            };
+            return await ShowWhenFreeAsync(dialog) == ContentDialogResult.Primary;
         }
 
         private void GoToWebsite_Click(object sender, RoutedEventArgs e) => ExternalLinks.Open(SupportLinks.WebsiteUrl);
@@ -848,8 +866,12 @@ namespace TextTemplateManager
                 Loaded += onLoaded;
                 await loaded.Task;
             }
-            while (_dialogOpen) await Task.Delay(200);
+            while (_dialogOpen || IsSettingsDialogOpen()) await Task.Delay(200);
         }
+
+        // Settings pages open their own dialogs, which _dialogOpen doesn't cover.
+        private bool IsSettingsDialogOpen() => XamlRoot != null
+            && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(XamlRoot).Any(p => p.Child is ContentDialog);
 
         private async Task ShowMessageAsync(string title, string message)
         {

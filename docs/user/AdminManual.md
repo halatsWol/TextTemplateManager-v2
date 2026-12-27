@@ -196,7 +196,7 @@ The startup task is the same switch as the app's entry in Windows **Settings ▸
 
 ## File associations
 
-The package registers the `.ttmdata` and `.ttmprofile` file types; Windows adds and removes the associations with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and adds the file as a sync source; opening a `.ttmprofile` file imports the paste profile, with the same checks and questions as the app's Import button. If another program took a file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**; **Set as default app…** in the app's Settings ▸ Integrations opens its page there.
+The package registers the `.ttmdata` and `.ttmprofile` file types; Windows adds and removes the associations with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and asks whether to link the file as a sync source (read-only at first); opening a `.ttmprofile` file imports the paste profile, with the same checks and questions as the app's Import button. If another program took a file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**; **Set as default app…** in the app's Settings ▸ Integrations opens its page there.
 
 ---
 

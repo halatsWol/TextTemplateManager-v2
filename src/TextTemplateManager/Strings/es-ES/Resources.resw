@@ -234,7 +234,7 @@
     <value>Asociaciones de archivos</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Los archivos .ttmdata y .ttmprofile se abren con TextTemplateManager: abrir un .ttmdata lo agrega como origen de sincronización, abrir un .ttmprofile importa el perfil de pegado. Si otra aplicación los tomó, Establecer como predeterminada abre TextTemplateManager en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas, donde vuelves a elegirla para cada tipo de archivo.</value>
+    <value>Los archivos .ttmdata y .ttmprofile se abren con TextTemplateManager: abrir un .ttmdata lo vincula, tras confirmarlo, como origen de sincronización, abrir un .ttmprofile importa el perfil de pegado. Si otra aplicación los tomó, Establecer como predeterminada abre TextTemplateManager en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas, donde vuelves a elegirla para cada tipo de archivo.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Establecer como predeterminada…</value>
@@ -1109,6 +1109,17 @@ Todos los elementos de esta carpeta también se eliminarán. Esta acción no se 
   </data>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>El archivo agregado es el propio archivo de datos de esta aplicación, así que no se puede vincular como origen de sincronización.</value>
+  </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>¿Quieres vincular este archivo como carpeta sincronizada?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Sus plantillas se agregan a la lista como carpeta sincronizada de solo lectura y cambian cada vez que cambia el archivo. Vincula solo archivos de personas de confianza.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Vincular</value>
   </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manual no disponible</value>

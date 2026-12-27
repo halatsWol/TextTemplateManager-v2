@@ -234,7 +234,7 @@
     <value>Associations de fichiers</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Les fichiers .ttmdata et .ttmprofile s'ouvrent avec TextTemplateManager : ouvrir un .ttmdata l'ajoute comme source de synchronisation, ouvrir un .ttmprofile importe le profil de collage. Si une autre application les a repris, Définir par défaut ouvre TextTemplateManager dans Paramètres Windows › Applications › Applications par défaut, où vous le choisissez de nouveau pour chaque type de fichier.</value>
+    <value>Les fichiers .ttmdata et .ttmprofile s'ouvrent avec TextTemplateManager : ouvrir un .ttmdata le lie, après confirmation, comme source de synchronisation, ouvrir un .ttmprofile importe le profil de collage. Si une autre application les a repris, Définir par défaut ouvre TextTemplateManager dans Paramètres Windows › Applications › Applications par défaut, où vous le choisissez de nouveau pour chaque type de fichier.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Définir par défaut…</value>
@@ -1109,6 +1109,17 @@ Tous les éléments de ce dossier seront également supprimés. Cette action est
   </data>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>Le fichier ajouté est le propre fichier de données de cette application, il ne peut donc pas être lié comme source de synchronisation.</value>
+  </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Voulez-vous lier ce fichier comme dossier synchronisé ?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Ses modèles sont ajoutés à votre liste dans un dossier synchronisé en lecture seule et changent chaque fois que le fichier change. Ne liez que des fichiers provenant de personnes de confiance.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Lier</value>
   </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manuel indisponible</value>

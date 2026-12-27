@@ -234,7 +234,7 @@
     <value>File associations</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>.ttmdata and .ttmprofile files open with TextTemplateManager: opening a .ttmdata adds it as a sync source, opening a .ttmprofile imports the paste profile. If another app took them over, Set as default app opens TextTemplateManager in Windows Settings › Apps › Default apps, where you choose it again for each file type.</value>
+    <value>.ttmdata and .ttmprofile files open with TextTemplateManager: opening a .ttmdata offers to link it as a sync source, opening a .ttmprofile imports the paste profile. If another app took them over, Set as default app opens TextTemplateManager in Windows Settings › Apps › Default apps, where you choose it again for each file type.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Set as default app…</value>
@@ -1109,6 +1109,17 @@ All items inside this folder will be deleted as well. This cannot be undone.</va
   </data>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>The added file is this app's own data file, so it can't be linked as a sync source.</value>
+  </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Link this file as a synced folder?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Its templates are added to your tree as a read-only synced folder and change whenever the file changes. Only link files from people you trust.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Link</value>
   </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manual unavailable</value>

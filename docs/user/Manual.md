@@ -369,7 +369,7 @@ Official profiles get new versions from the website. **Check for newer versions 
 ### Integrations
 
 - **Browser extension** — enable a local connector for a companion browser extension (see below).
-- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` adds it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
+- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` offers to link it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
 
 ![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the file associations with Set as default app.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
 
@@ -471,8 +471,10 @@ If a source's file cannot be found (for example, it has been moved, deleted or i
 If your changes can't be saved to a source's file (for example because the file is read-only, or the shared folder refuses writes), a yellow warning icon appears on its folder in the tree and on its row here; point at it to see the reason. Your changes are kept, and the app keeps trying: as soon as the file can be written again, they are saved and the warning goes away. A file that is briefly locked, for example while OneDrive uploads it, is simply read again once it is free.
 
 You can also add a source by **opening a `.ttmdata` file** — double-click it in File Explorer, or use
-**Open with ▸ TextTemplateManager**. The app comes to the front on this page with the file linked as an active
-source; if the file is already linked it is simply shown here, and the app's own data file is never
+**Open with ▸ TextTemplateManager**. The app comes to the front and asks whether to link the file; only link
+files from people you trust, because their templates appear in your tree and change whenever the file does.
+With **Link** the file becomes an active, read-only source and this page opens; with **Cancel** nothing is
+added. If the file is already linked it is simply shown here, and the app's own data file is never
 added. (TextTemplateManager runs as a single instance, so opening a file always uses the window that
 is already running.)
 

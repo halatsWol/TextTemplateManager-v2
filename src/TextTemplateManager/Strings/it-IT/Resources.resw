@@ -234,7 +234,7 @@
     <value>Associazioni file</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>I file .ttmdata e .ttmprofile si aprono con TextTemplateManager: aprire un .ttmdata lo aggiunge come origine di sincronizzazione, aprire un .ttmprofile importa il profilo Incolla. Se un'altra app li ha presi in carico, Imposta come predefinita apre TextTemplateManager in Impostazioni di Windows › App › App predefinite, dove lo scegli di nuovo per ogni tipo di file.</value>
+    <value>I file .ttmdata e .ttmprofile si aprono con TextTemplateManager: aprire un .ttmdata lo collega, dopo una conferma, come origine di sincronizzazione, aprire un .ttmprofile importa il profilo Incolla. Se un'altra app li ha presi in carico, Imposta come predefinita apre TextTemplateManager in Impostazioni di Windows › App › App predefinite, dove lo scegli di nuovo per ogni tipo di file.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Imposta come predefinita…</value>
@@ -1109,6 +1109,17 @@ Anche tutti gli elementi in questa cartella verranno eliminati. L'operazione non
   </data>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>Il file aggiunto è il file di dati di questa app, quindi non può essere collegato come origine di sincronizzazione.</value>
+  </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Vuoi collegare questo file come cartella sincronizzata?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+I suoi modelli vengono aggiunti all'elenco come cartella sincronizzata di sola lettura e cambiano ogni volta che cambia il file. Collega solo file di persone di cui ti fidi.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Collega</value>
   </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manuale non disponibile</value>
