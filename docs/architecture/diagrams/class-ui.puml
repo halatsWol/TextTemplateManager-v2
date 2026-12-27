@@ -84,6 +84,7 @@ class ConflictPanel <<UserControl>>
 class TemplateEditor <<UserControl>> {
   +Show(template, editable)
   +FlushAsync()
+  +FlushBeforeLeavingAsync()  (2 s at most)
   +FocusPart(text)
   +FocusTabs()
   +DetectLanguageAsync(html) : string?

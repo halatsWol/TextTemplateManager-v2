@@ -95,7 +95,7 @@ namespace TextTemplateManager
             };
 
             // On exit, take the editor's content that it hasn't reported yet; the data save runs after.
-            if (!tour) (Application.Current as App)?.AddExitFlush(Editor.FlushAsync);
+            if (!tour) (Application.Current as App)?.AddExitFlush(Editor.FlushBeforeLeavingAsync);
 
             Settings.Store = store;
             Settings.Offline = tour;
@@ -161,7 +161,7 @@ namespace TextTemplateManager
         /// user cancels, so nothing closes.</summary>
         public async Task<bool> ResolveUnsavedEditsAsync()
         {
-            await Editor.FlushAsync();
+            await Editor.FlushBeforeLeavingAsync();
             if (!ViewModel.HasUnsavedChanges) return true;
             switch (await AskUnsavedChangesAsync())
             {
@@ -174,7 +174,7 @@ namespace TextTemplateManager
         /// <summary>Windows is signing out or shutting down: nothing can be asked, so unsaved edits are saved.</summary>
         public async Task KeepUnsavedEditsAsync()
         {
-            await Editor.FlushAsync();
+            await Editor.FlushBeforeLeavingAsync();
             await ViewModel.SaveEditsAsync();
         }
 

@@ -114,12 +114,21 @@ public sealed partial class TemplateEditor : UserControl
     }
 
     /// <summary>Reads the editor's HTML and saves it to the template tab it belongs to.</summary>
-    public async Task FlushAsync()
+    public Task FlushAsync() => FlushAsync(GetHtmlAsync);
+
+    // Windows allows about 4 s at sign-out, and the save still has to fit in.
+    private readonly EditorReadLimit _leaveLimit = new(TimeSpan.FromSeconds(2));
+
+    /// <summary>Like <see cref="FlushAsync()"/>, but gives up on an editor page that hangs, so the app can still be
+    /// closed. The text it reported before (250 ms after each change) is kept.</summary>
+    public Task FlushBeforeLeavingAsync() => FlushAsync(() => _leaveLimit.ReadAsync(GetHtmlAsync));
+
+    private async Task FlushAsync(Func<Task<string?>> read)
     {
         var t = _current;
         string? tab = _currentTab;
         if (t == null || EditorWebView?.CoreWebView2 == null) return;
-        if (await GetHtmlAsync() is { } html) TemplateTabs.SetContent(t, tab, html);
+        if (await read() is { } html) TemplateTabs.SetContent(t, tab, html);
     }
 
     private async Task<string?> GetHtmlAsync()
