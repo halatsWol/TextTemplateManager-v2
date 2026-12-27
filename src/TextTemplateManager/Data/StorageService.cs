@@ -357,8 +357,39 @@ public sealed class StorageService
     {
         string tmp = path + ".tmp";
         await WriteTempAsync(tmp, content);
-        File.Move(tmp, path, overwrite: true);
-        Interlocked.Increment(ref _writeCount);
+        await MoveOverAsync(tmp, path);
+    }
+
+    /// <summary>Moves a written temp file over its target, trying again for about a second while another program has
+    /// the target open. False, with the temp file deleted, when <paramref name="stillWanted"/> says no before a new
+    /// attempt.</summary>
+    private async Task<bool> MoveOverAsync(string tmp, string path, Func<bool>? stillWanted = null)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            if (attempt > 0 && stillWanted?.Invoke() == false)
+            {
+                File.Delete(tmp);
+                return false;
+            }
+            try
+            {
+                File.Move(tmp, path, overwrite: true);
+                Interlocked.Increment(ref _writeCount);
+                return true;
+            }
+            // Windows answers "access denied", not a sharing violation, when another program has the target open.
+            catch (Exception ex) when (attempt < 5 && (ex is IOException || ex is UnauthorizedAccessException && !IsReadOnly(path)))
+            {
+                await Task.Delay(200);
+            }
+        }
+    }
+
+    private static bool IsReadOnly(string path)
+    {
+        try { return File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly); }
+        catch { return false; }
     }
 
     /// <summary>Save the root Folder to path (local or sync location).</summary>
@@ -370,7 +401,7 @@ public sealed class StorageService
             // Skip the write if the file already matches, so its modified-time doesn't churn.
             if (File.Exists(path))
             {
-                string existing = await File.ReadAllTextAsync(path);
+                string? existing = await ReadAllTextSharedAsync(path);   // null while another program locks it
                 if (string.Equals(existing, json, StringComparison.Ordinal))
                     return;
             }
@@ -484,17 +515,9 @@ public sealed class StorageService
             try
             {
                 await WriteTempAsync(tmp, json);
-                for (int attempt = 0; ; attempt++)
-                {
-                    try
-                    {
-                        File.Move(tmp, path, overwrite: true);
-                        Interlocked.Increment(ref _writeCount);
-                        result = new(null, LastWriteUtc(path));
-                        return;
-                    }
-                    catch (IOException) when (attempt < 5) { await Task.Delay(200); }   // target locked -> retry
-                }
+                // Whatever had it open may have written to it.
+                if (await MoveOverAsync(tmp, path, () => lastSeenWriteUtc == null || LastWriteUtc(path) == lastSeenWriteUtc))
+                    result = new(null, LastWriteUtc(path));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

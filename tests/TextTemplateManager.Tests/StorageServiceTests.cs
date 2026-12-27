@@ -158,6 +158,126 @@ public class StorageServiceTests
             Assert.Equal(new StorageService.SharedRead(null, true), await StorageService.ReadRootSharedAsync(good));
     }
 
+    // Long enough that the first attempt has failed.
+    private static async Task UntilRetryingAsync(string path, Task save)
+    {
+        while (!File.Exists(path + ".tmp") && !save.IsCompleted) await Task.Delay(5);
+        await Task.Delay(150);
+    }
+
+    [Fact]
+    public async Task A_sync_file_another_program_has_open_is_written_once_it_is_free()
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "team.ttmdata");
+        await _storage.SaveSharedAsync(path, Tree("Root", "Alpha"));
+
+        Task<StorageService.SharedWrite> save;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            save = _storage.SaveSharedIfUnchangedAsync(path, Tree("Root", "Beta"), StorageService.LastWriteUtc(path));
+            await UntilRetryingAsync(path, save);
+            Assert.False(save.IsCompleted);
+        }
+
+        var result = await save;
+        Assert.Null(result.Problem);
+        Assert.Equal(StorageService.LastWriteUtc(path), result.SeenWriteUtc);
+        Assert.Contains("Beta", await File.ReadAllTextAsync(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+
+    [Fact]
+    public async Task A_sync_file_changed_by_the_program_that_had_it_open_is_left_alone()
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "team.ttmdata");
+        await _storage.SaveSharedAsync(path, Tree("Root", "Alpha"));
+
+        Task<StorageService.SharedWrite> save;
+        using (var other = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
+        {
+            save = _storage.SaveSharedIfUnchangedAsync(path, Tree("Root", "Beta"), StorageService.LastWriteUtc(path));
+            await UntilRetryingAsync(path, save);
+            Assert.False(save.IsCompleted);
+            other.SetLength(0);
+            other.Write("changed elsewhere"u8);
+        }
+
+        Assert.Equal(new StorageService.SharedWrite(null, null), await save);
+        Assert.Equal("changed elsewhere", await File.ReadAllTextAsync(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+
+    [Fact]
+    public async Task A_sync_file_that_stays_open_elsewhere_reports_why_and_keeps_its_content()
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "team.ttmdata");
+        await _storage.SaveSharedAsync(path, Tree("Root", "Alpha"));
+        string before = await File.ReadAllTextAsync(path);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            Assert.NotNull(await _storage.SaveSharedAsync(path, Tree("Root", "Beta")));
+
+        Assert.Equal(before, await File.ReadAllTextAsync(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+
+    [Theory]
+    [InlineData(FileShare.ReadWrite)]
+    [InlineData(FileShare.None)]
+    public async Task The_templates_file_another_program_has_open_is_written_once_it_is_free(FileShare share)
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "data.ttmdata");
+        await _storage.SaveAsync(path, Tree("Root", "Alpha"));
+
+        Task save;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, share))
+        {
+            save = _storage.SaveAsync(path, Tree("Root", "Beta"));
+            await UntilRetryingAsync(path, save);
+            Assert.False(save.IsCompleted);
+        }
+
+        await save;
+        Assert.Contains("Beta", await File.ReadAllTextAsync(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+
+    [Fact]
+    public async Task Settings_files_another_program_has_open_are_written_once_they_are_free()
+    {
+        var storage = new StorageService(TestEnvironment.NewScratchDir());
+        await storage.SaveSettingsAsync(new AppSettings());
+        await storage.SaveSyncSettingsAsync(new SyncSettings());
+
+        Task settings, sync;
+        using (new FileStream(storage.GetSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (new FileStream(storage.GetSyncSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            settings = storage.SaveSettingsAsync(new AppSettings { TutorialOfferDone = true });
+            sync = storage.SaveSyncSettingsAsync(new SyncSettings { Separator = "+" });
+            await UntilRetryingAsync(storage.GetSettingsPath(), settings);
+            Assert.False(settings.IsCompleted);
+            Assert.False(sync.IsCompleted);
+        }
+
+        await Task.WhenAll(settings, sync);
+        Assert.True((await storage.LoadSettingsAsync()).TutorialOfferDone);
+        Assert.Equal("+", (await storage.LoadSyncSettingsAsync()).Separator);
+    }
+
+    [Fact]
+    public async Task The_templates_file_that_stays_open_elsewhere_fails_the_save_and_keeps_its_content()
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "data.ttmdata");
+        await _storage.SaveAsync(path, Tree("Root", "Alpha"));
+        string before = await File.ReadAllTextAsync(path);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(() => _storage.SaveAsync(path, Tree("Root", "Beta")));
+
+        Assert.Equal(before, await File.ReadAllTextAsync(path));
+    }
+
     [Fact]
     public async Task A_sync_file_that_cannot_be_written_reports_why_and_leaves_no_temp_file()
     {
