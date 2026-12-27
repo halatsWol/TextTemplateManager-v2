@@ -799,6 +799,8 @@ namespace TextTemplateManager
                 core.Settings.AreDefaultContextMenusEnabled = false;
                 core.Settings.IsStatusBarEnabled = false;
                 core.WebMessageReceived += Preview_WebMessageReceived;
+                core.NavigationStarting += Preview_NavigationStarting;
+                core.NewWindowRequested += Preview_NewWindowRequested;
 
                 PreviewWebView.NavigateToString(EditorPages.Preview);
             }
@@ -806,6 +808,21 @@ namespace TextTemplateManager
             {
                 Debug.WriteLine($"[Preview] init failed: {ex.Message}");
             }
+        }
+
+        // The page itself arrives as a data: URL (NavigateToString); a template must not lead the preview anywhere else.
+        private void Preview_NavigationStarting(CoreWebView2 sender, CoreWebView2NavigationStartingEventArgs args)
+        {
+            if (args.Uri.StartsWith("data:", StringComparison.OrdinalIgnoreCase)) return;
+            args.Cancel = true;
+            if (args.IsUserInitiated) ExternalLinks.OpenWebLink(args.Uri);
+        }
+
+        // The editor's links have target="_blank": the browser opens them, not a window of the app.
+        private void Preview_NewWindowRequested(CoreWebView2 sender, CoreWebView2NewWindowRequestedEventArgs args)
+        {
+            args.Handled = true;
+            if (args.IsUserInitiated) ExternalLinks.OpenWebLink(args.Uri);
         }
 
         private void Preview_WebMessageReceived(CoreWebView2 sender, CoreWebView2WebMessageReceivedEventArgs args)
@@ -836,8 +853,7 @@ namespace TextTemplateManager
             if (!_previewReady || PreviewWebView?.CoreWebView2 == null) return;
             try
             {
-                string arg = System.Text.Json.JsonSerializer.Serialize(html ?? string.Empty);
-                await PreviewWebView.CoreWebView2.ExecuteScriptAsync($"window.previewApi.setContent({arg})");
+                await PreviewWebView.CoreWebView2.ExecuteScriptAsync(EditorPages.PreviewScript(html));
             }
             catch (Exception ex)
             {
