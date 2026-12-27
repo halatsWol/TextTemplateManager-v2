@@ -1161,10 +1161,10 @@ Les fichiers d'origine n'ont pas été remplacés.</value>
 Voulez-vous supprimer l'ancienne version maintenant ?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Supprimer TextTemplateManager 1</value>
+    <value>Supprimer</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Le conserver</value>
+    <value>Conserver</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 supprimé</value>
@@ -1263,10 +1263,10 @@ Détails : {0}</value>
     <value>Une langue de traduction est encore en cours de téléchargement. Attendez la fin puis quittez, ou arrêtez-le et quittez maintenant ; vous pourrez la télécharger de nouveau plus tard dans Paramètres ▸ Traduction.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Attendre, puis quitter</value>
+    <value>Attendre</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Arrêter et quitter</value>
+    <value>Quitter maintenant</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Progression du téléchargement</value>
@@ -1673,7 +1673,7 @@ Les modèles n'ont pas été touchés. La mise à jour reste prête ; vous pouv
     <value>Quitter l'application</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Le laisser manquant</value>
+    <value>Continuer sans fichier</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>La restauration a échoué, rien n'a été modifié.</value>
@@ -1744,10 +1744,10 @@ Conserver : le dossier affiche le fichier tel qu'il est maintenant.
 Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'utilisent.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Remplacer par la copie de la sauvegarde</value>
+    <value>Remplacer</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Conserver le fichier</value>
+    <value>Conserver</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Aucun fichier de synchronisation n'est connu pour ce dossier, ni dans les paramètres de synchronisation actuels ni dans ceux de la sauvegarde.</value>
@@ -1785,10 +1785,10 @@ Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre com
     <value>La sauvegarde n'en contient pas de copie ; seul un fichier existant peut donc être lié à la place.</value>
   </data>
   <data name="Restore_RecreateButton" xml:space="preserve">
-    <value>Le recréer à cet endroit</value>
+    <value>Recréer le fichier</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Créer le dossier et le fichier</value>
+    <value>Créer le dossier</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Impossible de lire le fichier de synchronisation « {0} »</value>
@@ -1797,7 +1797,7 @@ Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre com
     <value>Le fichier de synchronisation « {0} » est manquant</value>
   </data>
   <data name="Restore_ChooseLocationButton" xml:space="preserve">
-    <value>Choisir un emplacement…</value>
+    <value>Autre emplacement…</value>
   </data>
   <data name="Restore_LinkAnotherButton" xml:space="preserve">
     <value>Lier un autre fichier…</value>
@@ -2280,7 +2280,7 @@ Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre com
     <value>Remplacer</value>
   </data>
   <data name="PasteProfiles_CopyButton" xml:space="preserve">
-    <value>Importer comme copie</value>
+    <value>Importer une copie</value>
   </data>
   <data name="PasteProfiles_KeepButton" xml:space="preserve">
     <value>Garder le mien</value>

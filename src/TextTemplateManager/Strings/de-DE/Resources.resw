@@ -1161,7 +1161,7 @@ Die Originaldateien wurden nicht überschrieben.</value>
 Möchtest du die alte Version jetzt entfernen?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>TextTemplateManager 1 entfernen</value>
+    <value>Entfernen</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
     <value>Behalten</value>
@@ -1263,10 +1263,10 @@ Details: {0}</value>
     <value>Eine Übersetzungssprache wird noch heruntergeladen. Warte, bis sie fertig ist, und beende dann, oder brich den Download ab und beende jetzt; du kannst sie später in Einstellungen ▸ Übersetzung erneut herunterladen.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Warten, dann beenden</value>
+    <value>Warten</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Abbrechen und beenden</value>
+    <value>Jetzt beenden</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Download-Fortschritt</value>
@@ -1673,7 +1673,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>App beenden</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Fehlen lassen</value>
+    <value>Ohne Datei fortfahren</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>Wiederherstellen fehlgeschlagen, es wurde nichts geändert.</value>
@@ -1700,7 +1700,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>{0} und {1}</value>
   </data>
   <data name="Restore_ConfirmReplace" xml:space="preserve">
-    <value>Die aktuellen {0} werden durch die aus {1} ersetzt.</value>
+    <value>Die aktuellen {0} werden durch die aus der Sicherung ersetzt ({1}).</value>
   </data>
   <data name="Restore_ConfirmIntoFiles" xml:space="preserve">
     <value>Ohne die Sync-Einstellungen werden die synchronisierten Vorlagen und Ordner in ihre Sync-Dateien wiederhergestellt. Als Nächstes wirst du für jeden synchronisierten Ordner gefragt.</value>
@@ -1744,10 +1744,10 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
 Überschreiben: Die Datei erhält die Kopie aus der Sicherung, für alle, die sie verwenden.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Mit der Kopie aus der Sicherung überschreiben</value>
+    <value>Überschreiben</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Datei behalten</value>
+    <value>Behalten</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Für sie ist keine Sync-Datei bekannt, weder in den aktuellen Sync-Einstellungen noch in denen der Sicherung.</value>
@@ -1788,7 +1788,7 @@ Um nach den Dateien zu suchen, meldet sich Windows mit deinem Konto bei diesen S
     <value>Dort neu erstellen</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Ordner und Datei erstellen</value>
+    <value>Ordner erstellen</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Sync-Datei „{0}“ kann nicht gelesen werden</value>
@@ -1803,7 +1803,7 @@ Um nach den Dateien zu suchen, meldet sich Windows mit deinem Konto bei diesen S
     <value>Andere Datei verknüpfen…</value>
   </data>
   <data name="Restore_SkipFolderButton" xml:space="preserve">
-    <value>Diesen Ordner überspringen</value>
+    <value>Ordner überspringen</value>
   </data>
   <data name="Restore_OverwriteOlder" xml:space="preserve">
     <value>Nur überschreiben, wo die aus der Sicherung neuer ist</value>

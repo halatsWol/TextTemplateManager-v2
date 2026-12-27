@@ -1161,10 +1161,10 @@ The original files were not overwritten.</value>
 Remove the old version now?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Remove TextTemplateManager 1</value>
+    <value>Remove</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Keep it</value>
+    <value>Keep</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 removed</value>
@@ -1263,10 +1263,10 @@ Details: {0}</value>
     <value>A translation language is still downloading. Wait for it to finish and then exit, or stop it and exit now; you can download it again later in Settings ▸ Translation.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Wait, then exit</value>
+    <value>Wait</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Stop and exit</value>
+    <value>Exit now</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Download progress</value>
@@ -1673,7 +1673,7 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Exit App</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Leave it missing</value>
+    <value>Continue without it</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>Restoring failed, nothing was changed.</value>
@@ -1744,10 +1744,10 @@ Keep it: the folder shows the file as it is now.
 Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Overwrite with the backup's copy</value>
+    <value>Overwrite</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Keep the file</value>
+    <value>Keep</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>No sync file is known for it, neither in the current sync settings nor in the backup's.</value>
@@ -1788,7 +1788,7 @@ To look for the files, Windows signs in to these servers with your account. Only
     <value>Recreate it there</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Create the folder and the file</value>
+    <value>Create the folder</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Sync file "{0}" can't be read</value>

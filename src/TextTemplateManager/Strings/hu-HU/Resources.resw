@@ -288,7 +288,7 @@
     <value>Letöltés</value>
   </data>
   <data name="General_TryAgainButton" xml:space="preserve">
-    <value>Újra</value>
+    <value>Újrapróbálkozás</value>
   </data>
   <data name="General_CheckUpdatesButton" xml:space="preserve">
     <value>Frissítések keresése</value>
@@ -573,7 +573,7 @@
     <value>Minden frissítés letöltése</value>
   </data>
   <data name="TranslationPage_RetryButton.Content" xml:space="preserve">
-    <value>Újra</value>
+    <value>Újrapróbálkozás</value>
   </data>
   <data name="TranslationPage_FilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Nyelvek keresése</value>
@@ -1164,7 +1164,7 @@ Az eredeti fájlok nem lettek felülírva.</value>
 Szeretnéd most eltávolítani a régi verziót?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>A TextTemplateManager 1 eltávolítása</value>
+    <value>Eltávolítás</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
     <value>Megtartás</value>
@@ -1220,7 +1220,7 @@ Szeretnéd most eltávolítani a régi verziót?</value>
     <value>Később</value>
   </data>
   <data name="Main_TourOfferNeverButton" xml:space="preserve">
-    <value>Ne jelenjen meg többé</value>
+    <value>Ne mutasd többet</value>
   </data>
   <data name="Main_WhatsNewTitle" xml:space="preserve">
     <value>Újdonságok – {0}</value>
@@ -1254,7 +1254,7 @@ Részletek: {0}</value>
     <value>A legutóbbi módosítások mentése még nem fejeződött be (lehet, hogy egy szinkronizált fájl foglalt). Ha most kilépsz, elveszhetnek.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
-    <value>Várakozás tovább</value>
+    <value>Várakozás folytatása</value>
   </data>
   <data name="Main_QuitAnywayButton" xml:space="preserve">
     <value>Kilépés mindenképp</value>
@@ -1266,10 +1266,10 @@ Részletek: {0}</value>
     <value>Egy fordítási nyelv letöltése még folyamatban van. Várd meg, amíg befejeződik, és utána lépj ki, vagy állítsd le, és lépj ki most; később újra letöltheted a Beállítások ▸ Fordítás részen.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Várakozás, aztán kilépés</value>
+    <value>Várakozás</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Leállítás és kilépés</value>
+    <value>Kilépés most</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Letöltés állapota</value>
@@ -1676,7 +1676,7 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
     <value>Kilépés az alkalmazásból</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Maradjon hiányzó</value>
+    <value>Folytatás fájl nélkül</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>A visszaállítás sikertelen, semmi sem változott.</value>
@@ -1747,10 +1747,10 @@ Megtartás: a mappa a fájlt a mostani állapotában mutatja.
 Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, mindenki számára, aki használja.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Felülírás a biztonsági másolat példányával</value>
+    <value>Felülírás</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>A fájl megtartása</value>
+    <value>Megtartás</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Nem ismert hozzá szinkronizálási fájl, sem az aktuális szinkronizálási beállításokban, sem a biztonsági másolatéban.</value>
@@ -1791,7 +1791,7 @@ A fájlok kereséséhez a Windows a fiókoddal jelentkezik be ezekre a kiszolgá
     <value>Újbóli létrehozás ott</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>A mappa és a fájl létrehozása</value>
+    <value>Mappa létrehozása</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>A szinkronizálási fájl nem olvasható: „{0}”</value>
@@ -2283,7 +2283,7 @@ A fájlok kereséséhez a Windows a fiókoddal jelentkezik be ezekre a kiszolgá
     <value>Csere</value>
   </data>
   <data name="PasteProfiles_CopyButton" xml:space="preserve">
-    <value>Importálás másolatként</value>
+    <value>Másolat importálása</value>
   </data>
   <data name="PasteProfiles_KeepButton" xml:space="preserve">
     <value>Saját megtartása</value>

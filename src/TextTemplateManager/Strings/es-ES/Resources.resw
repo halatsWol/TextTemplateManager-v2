@@ -1161,10 +1161,10 @@ Los archivos originales no se sobrescribieron.</value>
 ¿Quieres quitar la versión anterior ahora?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Quitar TextTemplateManager 1</value>
+    <value>Quitar</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Conservarlo</value>
+    <value>Conservar</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 quitado</value>
@@ -1263,10 +1263,10 @@ Detalles: {0}</value>
     <value>Todavía se está descargando un idioma de traducción. Espera a que termine y sal después, o detén la descarga y sal ahora; puedes volver a descargarlo más tarde en Configuración ▸ Traducción.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Esperar y salir</value>
+    <value>Esperar</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Detener y salir</value>
+    <value>Salir ahora</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Progreso de la descarga</value>
@@ -1744,10 +1744,10 @@ Conservar: la carpeta muestra el archivo tal como está ahora.
 Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos los que lo usan.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Sobrescribir con la copia de la copia de seguridad</value>
+    <value>Sobrescribir</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Conservar el archivo</value>
+    <value>Conservar</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>No se conoce ningún archivo de sincronización para esta carpeta, ni en la configuración de sincronización actual ni en la de la copia de seguridad.</value>
@@ -1788,7 +1788,7 @@ Para buscar los archivos, Windows inicia sesión en estos servidores con tu cuen
     <value>Volver a crearlo allí</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Crear la carpeta y el archivo</value>
+    <value>Crear la carpeta</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>No se puede leer el archivo de sincronización «{0}»</value>

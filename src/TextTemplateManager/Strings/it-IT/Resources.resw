@@ -1161,10 +1161,10 @@ I file originali non sono stati sovrascritti.</value>
 Vuoi rimuovere ora la versione precedente?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Rimuovi TextTemplateManager 1</value>
+    <value>Rimuovi</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Mantienilo</value>
+    <value>Mantieni</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 rimosso</value>
@@ -1263,10 +1263,10 @@ Dettagli: {0}</value>
     <value>Il download di una lingua di traduzione è ancora in corso. Attendi che finisca e poi esci, oppure interrompilo ed esci subito; potrai scaricarla di nuovo più tardi in Impostazioni ▸ Traduzione.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Attendi, poi esci</value>
+    <value>Attendi</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Interrompi ed esci</value>
+    <value>Esci ora</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Avanzamento del download</value>
@@ -1673,7 +1673,7 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
     <value>Esci dall'app</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Lascialo mancante</value>
+    <value>Continua senza file</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>Ripristino non riuscito, non è stato modificato nulla.</value>
@@ -1738,16 +1738,16 @@ I modelli non sono stati toccati. L'aggiornamento resta pronto; puoi riprovare.<
   <data name="Restore_ChangedText" xml:space="preserve">
     <value>{0}
 
-Il file è stato modificato l'ultima volta il {1:f} ed è diverso dalla copia nel backup ({2}).
+Il file è stato modificato l'ultima volta {1:f} ed è diverso dalla copia nel backup ({2}).
 
 Mantieni: la cartella mostra il file così com'è ora.
 Sovrascrivi: il file riceve la copia del backup, per tutti quelli che lo usano.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Sovrascrivi con la copia del backup</value>
+    <value>Sovrascrivi</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Mantieni il file</value>
+    <value>Mantieni</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Non è noto alcun file di sincronizzazione per questa cartella, né nelle impostazioni di sincronizzazione attuali né in quelle del backup.</value>
@@ -1788,7 +1788,7 @@ Per cercare i file, Windows accede a questi server con il tuo account. Continua 
     <value>Ricrealo lì</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Crea la cartella e il file</value>
+    <value>Crea la cartella</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Impossibile leggere il file di sincronizzazione “{0}”</value>
