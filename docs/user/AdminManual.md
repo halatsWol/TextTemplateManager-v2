@@ -83,7 +83,7 @@ The first time version 2 finds version 1's data (`%LocalAppData%\Marflow Softwar
 - takes over version 1's start-with-Windows and start-hidden choices;
 - offers the user to import version 1's templates, settings and sync settings (also possible later in **Settings ▸ Backups ▸ Import from TextTemplateManager 1**).
 
-If version 1 is still installed, the user is asked once whether to remove it; **Remove TextTemplateManager 1** runs version 1's own uninstaller, which leaves its data folder in place.
+If version 1 is still installed, the user is asked once whether to remove it; **Remove** runs version 1's own uninstaller, which leaves its data folder in place.
 
 Version 1 and version 2 can share the same sync files at the same time; the file format is the same. Templates in several languages (from 2.8) are the exception: version 1 and 2.6 or older drop a template's other languages when they save a shared file, while 2.7 keeps them. Where shared files hold such templates, every PC that saves them should run 2.7 or newer. When two PCs change the same template before seeing each other's change, the current version keeps changes to different languages or fields from both; 2.8.1 and older replace the whole template with the newer one, so that only works fully when every PC that saves the file is up to date.
 
@@ -196,7 +196,7 @@ The startup task is the same switch as the app's entry in Windows **Settings ▸
 
 ## File associations
 
-The package registers the `.ttmdata` and `.ttmprofile` file types; Windows adds and removes the associations with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and adds the file as a sync source; opening a `.ttmprofile` file imports the paste profile, with the same checks and questions as the app's Import button. If another program took a file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**; **Set as default app…** in the app's Settings ▸ Integrations opens its page there.
+The package registers the `.ttmdata` and `.ttmprofile` file types; Windows adds and removes the associations with the package. Opening a `.ttmdata` file starts the app (or brings the running one forward) and asks whether to link the file as a sync source (read-only at first); opening a `.ttmprofile` file imports the paste profile, with the same checks and questions as the app's Import button. If another program took a file type over, users choose TextTemplateManager again in **Settings ▸ Apps ▸ Default apps**; **Set as default app…** in the app's Settings ▸ Integrations opens its page there.
 
 ---
 

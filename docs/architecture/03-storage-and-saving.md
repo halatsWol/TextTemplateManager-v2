@@ -11,7 +11,7 @@ One `StorageService` instance exists per data folder (the app's, the tour's samp
 **Writes**
 
 - Every write of a path goes through `WithWriteLock(path, ...)`: one `SemaphoreSlim` per path, so two saves of the same file never overlap (a slow OneDrive file doesn't hold up the others).
-- Own files are written **atomically**: to `<file>.tmp`, flushed to disk, then moved over the target (`WriteAtomicAsync`). A crash leaves the old or the new file, never a mix.
+- Own files are written **atomically**: to `<file>.tmp`, flushed to disk, then moved over the target (`WriteAtomicAsync`). A crash leaves the old or the new file, never a mix. While another program has the target open (a virus scan, a backup), the move is tried again for about a second (`MoveOverAsync`, also used for sync files); after that the save fails and the `.tmp` is removed.
 - Tree files are **skipped when unchanged** (`SaveAsync`, `SaveSharedAsync` compare the serialized text with the file), so modified times don't churn; this matters for sync files on OneDrive, where a needless rewrite on several PCs creates conflict copies. Sync write-back also skips a file written elsewhere since it was last read (`SaveSharedIfUnchangedAsync`, see [4](04-sync.md#writing-back)).
 - Sync files are read and written **shared** (`FileShare.ReadWrite | Delete`) with retries, because OneDrive briefly locks them.
 - Write activity is visible to others: `WritesInFlight`, `WriteCount` (writes that changed a file), `WritesQuiet(ms)` and `WaitForWritesAsync()`. Backups wait for quiet; exit waits for writes to finish.
@@ -28,7 +28,7 @@ One `StorageService` instance exists per data folder (the app's, the tour's samp
 
 - `LocalItems` (the root's children): synced folders first (in sync-settings order), then local items.
 - `CurrentSettings` (`AppSettings`) and `CurrentSyncSettings` (`SyncSettings`).
-- Events: `TreeChanged` (after a sync re-apply or a connector create; the main window re-projects the tree), `DataSaved` (after a successful write; "Saved" indicator, connector snapshot), `ShortcutsChanged` (any shortcut edit or sync apply; revalidation).
+- Events: `TreeChanged` (after a sync re-apply or a connector create; the main window re-projects the tree), `DataSaved` (after a successful write; "Saved" indicator, connector snapshot), `SaveProblemChanged` (a save failed, or everything is written again), `ShortcutsChanged` (any shortcut edit or sync apply; revalidation).
 
 ### Loading
 
@@ -48,6 +48,8 @@ One `StorageService` instance exists per data folder (the app's, the tour's samp
 - `FlushPendingSaveAsync()` writes a pending edit or settings save now (Save button, exit), and waits for a settings save that is already writing, so nothing is still being written when the app exits.
 
 `SaveDataAsync()` (one at a time, `_saveLock`) writes `data.ttmdata`, then each active sync source with saving allowed (`WriteSyncSourcesAsync`), then raises `DataSaved`.
+
+**A save that fails** (one of the app's own files open elsewhere for longer than the retry, a full disk) doesn't throw, because most saves start in async-void handlers, where an exception ends the app. `TryWriteAsync` keeps the reason per file in `SaveProblem` and raises `SaveProblemChanged`; the main window shows it in `SaveProblemBar` until everything is written. The changes stay in memory, and `RetryFailedSavesAsync` writes them at the next 4-second poll (`MainViewModel`), or the next save does. Export, restore and Restart to update don't go ahead while there is a problem; exit keeps trying (see [9](09-lifecycle.md#exit-and-sign-out)).
 
 **Save suppression.** `SuppressSaves()` returns a scope; while any scope is open (counted, so nested scopes are safe) neither change tracking nor `SaveDataAsync` writes anything. It wraps loading, multi-item deletes, moves, imports and sync applies, which then save once at the end.
 

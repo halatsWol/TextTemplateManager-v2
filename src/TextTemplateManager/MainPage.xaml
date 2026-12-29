@@ -126,15 +126,19 @@
                         Content="&#xE897;" FontFamily="Segoe MDL2 Assets" Click="MainHelpButton_Click" Style="{StaticResource SubtleButtonStyle}"/>
             </StackPanel>
 
-            <!-- In-app updates: downloading, ready (Restart to update), blocked by policy, failed. See MainPage.Updates.cs. -->
-            <InfoBar x:Name="UpdateBar" x:Uid="MainPage_UpdateBar" Grid.Row="1" IsOpen="False" Margin="10,0,10,6" CloseButtonClick="UpdateBar_CloseButtonClick">
-                <InfoBar.ActionButton>
-                    <Button x:Name="UpdateBarAction" Click="UpdateBarAction_Click"/>
-                </InfoBar.ActionButton>
-                <InfoBar.Content>
-                    <ProgressBar x:Name="UpdateProgress" Visibility="Collapsed" Margin="0,0,0,8" Maximum="1"/>
-                </InfoBar.Content>
-            </InfoBar>
+            <StackPanel Grid.Row="1">
+                <!-- Open while a change isn't written to disk; closes itself once it is. -->
+                <InfoBar x:Name="SaveProblemBar" Severity="Warning" IsOpen="False" IsClosable="False" Margin="10,0,10,6"/>
+                <!-- In-app updates: downloading, ready (Restart to update), blocked by policy, failed. See MainPage.Updates.cs. -->
+                <InfoBar x:Name="UpdateBar" x:Uid="MainPage_UpdateBar" IsOpen="False" Margin="10,0,10,6" CloseButtonClick="UpdateBar_CloseButtonClick">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="UpdateBarAction" Click="UpdateBarAction_Click"/>
+                    </InfoBar.ActionButton>
+                    <InfoBar.Content>
+                        <ProgressBar x:Name="UpdateProgress" Visibility="Collapsed" Margin="0,0,0,8" Maximum="1"/>
+                    </InfoBar.Content>
+                </InfoBar>
+            </StackPanel>
 
             <!-- Main Content Grid -->
             <Grid Grid.Row="2">

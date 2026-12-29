@@ -139,5 +139,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Neu: Richtlinien für Einfügeprofile für Administratoren. CustomPasteProfiles schaltet die eigenen Einfügeprofile der Benutzer aus oder erlaubt keine neuen, PasteProfileDownloads schaltet die Suche nach offiziellen Profilen und ihren Download aus; Einstellungen, Einfügeprofile zeigt, wenn die Organisation sie festgelegt hat. Verbessert: Windows App SDK 2.7.2.
+Behoben: Darfst du eine synchronisierte Datei nicht ändern, ist Speichern unter Einstellungen, Sync ausgegraut und der Ordner schreibgeschützt. Lässt sich eine Datei nicht speichern, beendet sich die App nicht mehr, sondern behält deine Änderungen und speichert sie, sobald es geht. Die App lässt sich auch beenden, wenn der Editor nicht mehr reagiert. Kürzere, klarere Schaltflächen in Dialogen. Sicherheit: Die Vorschau in Quick Paste führt keine Skripte aus und lädt nichts aus dem Internet, geöffnete Vorlagendateien werden erst nach deiner Zustimmung verknüpft, und beim Wiederherstellen einer Sicherung fragt die App, bevor sie sich mit neuen Servern verbindet.
 ```

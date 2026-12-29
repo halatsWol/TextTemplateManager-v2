@@ -27,6 +27,10 @@ public sealed class RestoreFlow
     /// a shared sync file is only written when the user recreates a missing one.</summary>
     public async Task<Outcome> RunAsync(string backupPath, RestoreParts parts, string description, bool confirm, Action? restoring = null)
     {
+        if (confirm && (parts & RestoreParts.Sync) != 0
+            && await Task.Run(() => App.NewNetworkServers(backupPath)) is { Count: > 0 } servers && !await ConfirmServersAsync(servers))
+            return new Outcome(true, null);
+
         bool writeFiles = parts.HasFlag(RestoreParts.SyncedFolders);
         var issues = parts.HasFlag(RestoreParts.SyncSettings)
             ? await Task.Run(() => RestoreService.FindSyncLocationIssues(backupPath))
@@ -59,6 +63,21 @@ public sealed class RestoreFlow
         await new ContentDialog { XamlRoot = _xamlRoot, Title = Loc.Get("Restore_RestoredTitle"), Content = outcome.Problem, CloseButtonText = Loc.Get("Main_QuitButton") }.ShowAsync();
         App.Shutdown();
         return new Outcome(false, null);
+    }
+
+    // Before the paths in the backup are looked at: that alone makes Windows sign in to their servers.
+    private async Task<bool> ConfirmServersAsync(IReadOnlyList<string> servers)
+    {
+        var dialog = new ContentDialog
+        {
+            XamlRoot = _xamlRoot,
+            Title = Loc.Get("Restore_ServersTitle"),
+            Content = Loc.Format("Restore_ServersText", string.Join("\n", servers)),
+            PrimaryButtonText = Loc.Get("Main_ContinueButton"),
+            CloseButtonText = Loc.Get("Common_CancelButton"),
+            DefaultButton = ContentDialogButton.Close,
+        };
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
     private async Task<bool> ConfirmAsync(RestoreParts parts, string description, int issues, int changed, int targets)
@@ -122,6 +141,7 @@ public sealed class RestoreFlow
             SyncLocationProblem.FileMissing => Loc.Get("Restore_FileMissing"),
             SyncLocationProblem.FolderMissing => Loc.Format("Restore_FolderMissing", System.IO.Path.GetDirectoryName(path)),
             SyncLocationProblem.Unreadable => Loc.Get("Restore_FileUnreadable"),
+            SyncLocationProblem.NotADataFile => Loc.Get("Sync_NotADataFile"),
             _ => Loc.Get("Restore_LocationImpossible"),
         };
         string copy = hasCopy ? Loc.Get("Restore_HasCopy") : Loc.Get("Restore_NoCopy");

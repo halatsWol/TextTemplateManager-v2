@@ -9,6 +9,7 @@ namespace TextTemplateManager.Tests;
 
 /// <summary>Installing translation models: Mozilla's files arrive zstd-compressed, are checked against both hashes,
 /// and only a complete folder takes the place of an installed one. Export and import carry them to PCs offline.</summary>
+[Collection("Translation installs")]
 public class ModelStoreTests
 {
     private const string Base = "https://models.test/";
@@ -18,12 +19,13 @@ public class ModelStoreTests
         public Dictionary<string, byte[]> Files { get; } = new();
         public List<string> Requests { get; } = new();
         public TaskCompletionSource? Hold { get; set; }
+        public string HoldOnly { get; set; } = "";
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             string url = request.RequestUri!.ToString();
             Requests.Add(url);
-            if (Hold != null) await Hold.Task;
+            if (Hold != null && url.Contains(HoldOnly)) await Hold.Task;
             return Files.TryGetValue(url, out var body)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(body) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound);
@@ -131,7 +133,7 @@ public class ModelStoreTests
         Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
     }
 
-    // Exit asks while a download runs (only this class installs, and its tests run one after the other).
+    // Exit asks while a download runs (the classes that install share a collection, so their tests run one after the other).
     [Fact]
     public async Task The_app_knows_while_a_download_runs()
     {
@@ -148,6 +150,48 @@ public class ModelStoreTests
         await ModelStore.WhenIdle.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.False(ModelStore.Busy);
         Assert.Equal(1, ModelStore.Progress);
+    }
+
+    [Fact]
+    public async Task Both_directions_of_a_language_are_one_download()
+    {
+        var (store, server, http) = Setup();
+        var pairs = new[] { Publish(server, "et", "en"), Publish(server, "en", "et") };
+        server.Hold = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        server.HoldOnly = "enet";
+        long reported = 0;
+
+        var install = store.InstallAsync(http, pairs, new SyncProgress(n => reported = n));
+        var idle = ModelStore.WhenIdle;
+        for (int i = 0; i < 250 && !server.Requests.ToArray().Any(r => r.Contains("enet")); i++) await Task.Delay(20);
+
+        Assert.Equal("et", Assert.Single(store.Installed()).From);
+        Assert.False(idle.IsCompleted);
+        Assert.InRange(ModelStore.Progress, 0.1, 0.9);
+        server.Hold.SetResult();
+        await install;
+        await idle.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(2, store.Installed().Count);
+        Assert.Equal(pairs.Sum(p => p.DownloadSize), reported);
+        Assert.Equal(1, ModelStore.Progress);
+    }
+
+    [Fact]
+    public async Task Installs_in_a_row_can_be_kept_as_one_wait()
+    {
+        var (store, server, http) = Setup();
+        var busy = ModelStore.KeepBusy();
+        var idle = ModelStore.WhenIdle;
+
+        await store.InstallAsync(http, Publish(server, "en", "de"));
+        Assert.False(idle.IsCompleted);
+        await store.InstallAsync(http, Publish(server, "en", "fr"));
+        Assert.False(idle.IsCompleted);
+        busy.Dispose();
+        busy.Dispose();
+
+        await idle.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.False(ModelStore.Busy);
     }
 
     [Fact]
@@ -241,6 +285,66 @@ public class ModelStoreTests
 
         Assert.Throws<InvalidDataException>(() => store.Import(zip));
         Assert.Empty(store.Installed());
+    }
+
+    // A zip whose files and hashes are right, so only the folder name can stop it.
+    private static string ZipWithFolder(string root, string from, string to)
+    {
+        byte[] content = Encoding.UTF8.GetBytes("planted");
+        string zip = Path.Combine(root, "evil.zip");
+        using var archive = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create);
+        using (var w = new StreamWriter(archive.CreateEntry($"{from}-{to}/model.json").Open()))
+            w.Write(JsonSerializer.Serialize(new { from, to, name = "m", version = "3.0", architecture = "x",
+                files = new { model = "planted.bin" }, hashes = new { model = Sha(content) } }));
+        using (var s = archive.CreateEntry($"{from}-{to}/planted.bin").Open()) s.Write(content);
+        return zip;
+    }
+
+    [Fact]
+    public void An_import_cannot_delete_a_folder_outside_the_store()
+    {
+        string root = TestEnvironment.NewScratchDir();
+        string outside = Directory.CreateDirectory(Path.Combine(root, "outside")).FullName;
+        File.WriteAllText(Path.Combine(outside, "important.txt"), "user data");
+        var store = new ModelStore(Path.Combine(root, "TranslationModels"), Base);
+        Directory.CreateDirectory(store.Directory);
+
+        Assert.Throws<InvalidDataException>(() => store.Import(ZipWithFolder(root, "a", @"\..\..\outside")));
+
+        Assert.Equal("user data", File.ReadAllText(Path.Combine(outside, "important.txt")));
+        Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
+    }
+
+    [Fact]
+    public void An_import_cannot_create_a_folder_outside_the_store()
+    {
+        string root = TestEnvironment.NewScratchDir();
+        var store = new ModelStore(Path.Combine(root, "TranslationModels"), Base);
+        Directory.CreateDirectory(store.Directory);
+        string rooted = root[Path.GetPathRoot(root)!.Length..];
+
+        Assert.Throws<InvalidDataException>(() => store.Import(ZipWithFolder(root, $@"\{rooted}\new", "folder")));
+
+        Assert.False(Directory.Exists(Path.Combine(root, "new-folder")));
+        Assert.Empty(Directory.GetFileSystemEntries(store.Directory));
+    }
+
+    [Theory]
+    [InlineData("..\\en", "de", null)]
+    [InlineData("en", "..\\..\\de", null)]
+    [InlineData("en", "de", "..\\..\\x.bin")]
+    [InlineData("en", "de", "model.json")]
+    [InlineData("en", "de", "x.bin:stream")]
+    public async Task A_listed_model_with_a_name_that_is_no_plain_name_is_not_downloaded(string from, string to, string? file)
+    {
+        var (store, server, http) = Setup();
+        var pair = Publish(server, "en", "de") with { From = from, To = to };
+        if (file != null) pair = pair with { Files = [pair.Files[0] with { Name = file }, .. pair.Files.Skip(1)] };
+
+        await Assert.ThrowsAsync<InvalidDataException>(() => store.InstallAsync(http, pair));
+
+        Assert.Empty(server.Requests);
+        Assert.False(Directory.Exists(store.Directory));
     }
 
     private sealed class SyncProgress(Action<long> report) : IProgress<long>

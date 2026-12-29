@@ -28,7 +28,7 @@ When the application starts without any templates yet and finds something to sta
 
 ![The first start on a PC where TextTemplateManager 1 was used: import its templates, or start fresh.](../../src/TextTemplateManager/Assets/ManualImages/TTM_FirstStart.png)
 
-If TextTemplateManager 1 is still installed, you're also asked once whether to remove it. **Remove TextTemplateManager 1** runs its own uninstaller; its data folder stays on this PC. If it can't be removed from here, remove it in Windows **Settings ▸ Apps ▸ Installed apps**.
+If TextTemplateManager 1 is still installed, you're also asked once whether to remove it. **Remove** runs its own uninstaller; its data folder stays on this PC. If it can't be removed from here, remove it in Windows **Settings ▸ Apps ▸ Installed apps**.
 
 ### The guided tour
 
@@ -96,7 +96,7 @@ callout panels, and code blocks with syntax highlighting.
 
 The toolbar works from the keyboard too. It is one stop of the main window's **Tab** order: the arrow keys (**←** / **→**, **Home**, **End**) move along its buttons, **Enter** opens a button's menu (text and highlight colors, table, alignment, symbols, translation) and **Tab** moves into it, **Esc** closes the menu again. **Tab** from the toolbar goes into the text, with the cursor at the end. In the text, **Tab** nests a list item (**Shift + Tab** moves it back out), moves to the next table cell and indents a line in a code block (**Shift + Tab** takes the indent off again); anywhere else **Tab** moves on to the template's shortcuts and **Shift + Tab** goes back to the toolbar. **Ctrl + Tab** always moves on. In the table menu, the arrow keys choose the number of rows and columns and **Enter** inserts the table.
 
-Changes to a template or folder (its title, text, tags, shortcuts and default paste mode) wait for you to save them: a **Save** button appears in the top-right corner, next to the help button, and **Ctrl+S** saves too, also while typing in the editor. If you select another item, close the window or exit while changes aren't saved, you're asked whether to **Save** them, **Don't save** them (the item goes back to how it was last saved), or **Cancel** (you stay on the item, changes kept, and the window stays open). A brief **Saved** indicator appears each time your data is written. To save as you type instead, switch on **Autosave** in **Settings ▸ General**. Adding, deleting, moving and importing items are always saved at once.
+Changes to a template or folder (its title, text, tags, shortcuts and default paste mode) wait for you to save them: a **Save** button appears in the top-right corner, next to the help button, and **Ctrl+S** saves too, also while typing in the editor. If you select another item, close the window or exit while changes aren't saved, you're asked whether to **Save** them, **Don't save** them (the item goes back to how it was last saved), or **Cancel** (you stay on the item, changes kept, and the window stays open). A brief **Saved** indicator appears each time your data is written. If a file can't be written, for example because a backup program has it open, a notice above the template list says so; your changes are kept and saved as soon as the file can be written. To save as you type instead, switch on **Autosave** in **Settings ▸ General**. Adding, deleting, moving and importing items are always saved at once.
 
 ![A changed title: the Save button appears in the top-right corner.](../../src/TextTemplateManager/Assets/ManualImages/TTM_SaveButton.png)
 
@@ -369,7 +369,7 @@ Official profiles get new versions from the website. **Check for newer versions 
 ### Integrations
 
 - **Browser extension** — enable a local connector for a companion browser extension (see below).
-- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` adds it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
+- **File associations** — `.ttmdata` and `.ttmprofile` files open with this app: opening a `.ttmdata` offers to link it as a sync source (see the **Sync** tab), opening a `.ttmprofile` imports the paste profile (see *Paste profiles*). If another program took them over, **Set as default app…** opens this app's page in Windows Settings ▸ Apps ▸ Default apps, where you choose it again for each file type.
 
 ![Settings ▸ Integrations: the browser connector with its port and pairing token, the extension store links, and the file associations with Set as default app.](../../src/TextTemplateManager/Assets/ManualImages/TTM_IntegrationsSettings.png)
 
@@ -445,6 +445,9 @@ Each source offers the following options:
   without deleting the underlying file, or removing it from the list completely.
 - **Save** — when enabled, the folder is editable and your changes are written back to the shared
   file. When disabled, the folder is read-only and the shared file always takes precedence on reload.
+  While you aren't allowed to change the file (you only have read permission for it or its folder, or it
+  is marked read-only), **Save** is greyed out and the folder is read-only; your setting comes back once
+  you may change the file.
 - **Name** — the folder's title as shown on this computer. It is set here only; the pinned sync
   folder's name is read-only in the tree.
 - **Prefix** — the text that namespaces the folder's multi-key shortcuts (for example, a prefix of
@@ -468,11 +471,13 @@ If a source's file cannot be found (for example, it has been moved, deleted or i
 - **Recreate the file from the cached copy**: writes the folder back out as the sync file where it was, or, if that folder no longer exists, where you choose. The source then uses the new file.
 - **Link another file…**: points the source at an existing file, for example one that was moved.
 
-If your changes can't be saved to a source's file (for example because the file is read-only, or the shared folder refuses writes), a yellow warning icon appears on its folder in the tree and on its row here; point at it to see the reason. Your changes are kept, and the app keeps trying: as soon as the file can be written again, they are saved and the warning goes away. A file that is briefly locked, for example while OneDrive uploads it, is simply read again once it is free.
+If your changes can't be saved to a source's file (for example because you lost the permission to change it before they were written), a yellow warning icon appears on its folder in the tree and on its row here; point at it to see the reason. Your changes are kept, and the app keeps trying: as soon as the file can be written again, they are saved and the warning goes away. To drop such changes instead, clear **Active** and tick it again: the folder is then loaded from the file. A file that is briefly locked, for example while OneDrive uploads it, is simply read again once it is free.
 
 You can also add a source by **opening a `.ttmdata` file** — double-click it in File Explorer, or use
-**Open with ▸ TextTemplateManager**. The app comes to the front on this page with the file linked as an active
-source; if the file is already linked it is simply shown here, and the app's own data file is never
+**Open with ▸ TextTemplateManager**. The app comes to the front and asks whether to link the file; only link
+files from people you trust, because their templates appear in your tree and change whenever the file does.
+With **Link** the file becomes an active, read-only source and this page opens; with **Cancel** nothing is
+added. If the file is already linked it is simply shown here, and the app's own data file is never
 added. (TextTemplateManager runs as a single instance, so opening a file always uses the window that
 is already running.)
 
@@ -486,7 +491,7 @@ Here you download the languages for the editor's **Translate** button (see *Tran
 
 ![Settings ▸ Translation: the daily check for newer language versions, German installed and up to date, and the other languages from Mozilla's list.](../../src/TextTemplateManager/Assets/ManualImages/TTM_Settings_Translation.png)
 
-Each row is a language with its download size and the space it takes on disk, or **Installed** and the space it uses. **Download** installs it, in both directions (to and from English) where Mozilla offers both; a few languages exist in one direction only, which the row says. While it downloads, **Cancel** stops it, and the download keeps running if you leave Settings. Quitting the app while a language downloads asks first: **Wait, then exit** finishes the download and shows how far it is (that dialog can still stop it), **Stop and exit** stops it, **Cancel** keeps the app running. Every installed language has **Update**, which you can click when Mozilla has published a newer version (the row then says **update available**, otherwise **up to date**), and **Remove** deletes a language. **Search languages** filters the list. Every downloaded file is checked against Mozilla's checksums before it's used.
+Each row is a language with its download size and the space it takes on disk, or **Installed** and the space it uses. **Download** installs it, in both directions (to and from English) where Mozilla offers both; a few languages exist in one direction only, which the row says. While it downloads, **Cancel** stops it, and the download keeps running if you leave Settings. Quitting the app while a language downloads asks first: **Wait** finishes the download, shows how far it is (that dialog can still stop it) and then quits, **Exit now** stops it, **Cancel** keeps the app running. Every installed language has **Update**, which you can click when Mozilla has published a newer version (the row then says **update available**, otherwise **up to date**), and **Remove** deletes a language. **Search languages** filters the list. Every downloaded file is checked against Mozilla's checksums before it's used.
 
 Mozilla publishes improved versions of the languages now and then. With **Check for newer versions of the installed languages once a day** on, the app looks once a day while it runs (the first time a few minutes after it starts); when there is a newer version, a notification says so and the language shows **Update** here. With **Download them automatically** on as well, the newer version is downloaded without asking, checked the same way. Both are off by default, and nothing goes online for it while they are off; only languages you installed are updated. While newer versions aren't downloaded automatically, **Download all updates** below the options downloads every newer version at once; the list of languages is loaded each time you open the page, so it also works with the daily check off.
 
@@ -541,15 +546,15 @@ Each backup is one `.zip` file with your templates, your settings, your sync set
    - **Settings**.
    - **Sync**, made of two parts you can also choose one by one: **Sync settings** (the linked files and their options) and **Synced templates and folders** (the synced folders as last seen in their files, which is what they show while a file is missing). With only one part chosen, Sync shows a dash.
 3. Click **Restore…** and confirm. To restore an exported backup instead, click **Restore from file…** and pick the `.zip` file: it is checked the same way, added to the top of the list and offered for restoring with everything it holds; cancel the confirmation to change what is ticked, then click **Restore…**. To take over version 1's data, click **Import from TextTemplateManager 1…** (shown when TextTemplateManager 1 was used on this PC): its backup is made first if there isn't one yet, then selected and confirmed the same way. Of the settings, only those version 1 had are replaced.
-4. When restoring sync settings, you're asked about each linked sync file of the backup that isn't on this PC. Without **Synced templates and folders** ticked, **Choose a location…** is replaced by **Link another file…**:
-   - **Recreate it there** (the folder still exists) or **Create the folder and the file** (the folder is gone too): the file is written where it was, from the backup's copy.
-   - **Choose a location…**: the file is written where you choose, and the sync settings point there. This is the only way when the location can't exist on this PC, for example a drive or network share that isn't there.
-   - **Leave it missing**: the synced folder shows its copy from the backup until the file is back (see **Sync** for recreating it later).
+4. If the backup links sync files on network servers this PC doesn't use yet, you're asked first whether to connect to them, because Windows signs in there with your account. Only continue if you know them. When restoring sync settings, you're then asked about each linked sync file of the backup that isn't on this PC. Without **Synced templates and folders** ticked, **Choose a location…** is replaced by **Link another file…**:
+   - **Recreate it there** (the folder still exists) or **Create the folder** (the folder is gone too): the file is written where it was, from the backup's copy.
+   - **Choose a location…**: the file is written where you choose, and the sync settings point there. This is the only way when the location can't exist on this PC, for example a drive or network share that isn't there, or when the file isn't a `.ttmdata` file.
+   - **Continue without it**: the synced folder shows its copy from the backup until the file is back (see **Sync** for recreating it later).
    - If the backup holds no copy of the file, you can only link another existing file instead.
 
    With **Synced templates and folders** ticked, you're also asked for each linked sync file you may save to (**Save** ticked in **Settings ▸ Sync**) that is there but has changed since the backup whether to keep it; the file of a read-only source always stays as it is, without asking:
-   - **Keep the file** (the default): the file stays as it is, and its synced folder shows the file's contents.
-   - **Overwrite with the backup's copy**: the file gets the backup's copy, for everyone who uses it.
+   - **Keep** (the default): the file stays as it is, and its synced folder shows the file's contents.
+   - **Overwrite**: the file gets the backup's copy, for everyone who uses it.
 5. When restoring **Synced templates and folders** without the sync settings, each synced folder of the backup is restored into its sync file (the one your current sync settings link, otherwise the one the backup's settings linked, which is then linked again):
    - If the file is there, its templates are merged like an import: folders with the same name are merged, and for templates that already exist you choose to overwrite all of them, overwrite only where the backup's is more recent, or keep the ones in the file.
    - If the file is missing, you get the same choices as above (recreate it, choose a location, or skip the folder).

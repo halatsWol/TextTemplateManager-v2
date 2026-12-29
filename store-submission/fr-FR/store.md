@@ -139,5 +139,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Nouveau : stratégies pour les profils de collage, pour les administrateurs. CustomPasteProfiles désactive les profils de collage personnels des utilisateurs ou n'en permet pas de nouveaux, PasteProfileDownloads désactive la recherche et le téléchargement des profils officiels ; Paramètres, Profils de collage indique quand l'organisation les a définies. Amélioré : Windows App SDK 2.7.2.
+Corrigé : si vous n'avez pas l'autorisation de modifier un fichier synchronisé, Enregistrer est grisé dans Paramètres, Synchronisation et le dossier est en lecture seule. Si un fichier ne peut pas être enregistré, l'application ne se ferme plus : elle conserve vos modifications et les enregistre dès que possible. Elle se ferme aussi lorsque l'éditeur ne répond plus. Boutons plus courts et plus clairs dans les boîtes de dialogue. Sécurité : l'aperçu de Quick Paste n'exécute aucun script et ne charge rien depuis Internet, les fichiers de modèles ouverts ne sont liés qu'avec votre accord, et la restauration d'une sauvegarde demande avant de se connecter à de nouveaux serveurs.
 ```

@@ -234,7 +234,7 @@
     <value>File associations</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>.ttmdata and .ttmprofile files open with TextTemplateManager: opening a .ttmdata adds it as a sync source, opening a .ttmprofile imports the paste profile. If another app took them over, Set as default app opens TextTemplateManager in Windows Settings › Apps › Default apps, where you choose it again for each file type.</value>
+    <value>.ttmdata and .ttmprofile files open with TextTemplateManager: opening a .ttmdata offers to link it as a sync source, opening a .ttmprofile imports the paste profile. If another app took them over, Set as default app opens TextTemplateManager in Windows Settings › Apps › Default apps, where you choose it again for each file type.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Set as default app…</value>
@@ -366,7 +366,7 @@
     <value>Save:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> on = editable and your changes write back to the file; off = read-only (the file always wins on reload).</value>
+    <value> on = editable and your changes write back to the file; off = read-only (the file always wins on reload). Greyed out while you aren't allowed to change the file.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Name &amp; Prefix:</value>
@@ -1110,6 +1110,17 @@ All items inside this folder will be deleted as well. This cannot be undone.</va
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>The added file is this app's own data file, so it can't be linked as a sync source.</value>
   </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Link this file as a synced folder?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Its templates are added to your tree as a read-only synced folder and change whenever the file changes. Only link files from people you trust.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Link</value>
+  </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manual unavailable</value>
   </data>
@@ -1150,10 +1161,10 @@ The original files were not overwritten.</value>
 Remove the old version now?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Remove TextTemplateManager 1</value>
+    <value>Remove</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Keep it</value>
+    <value>Keep</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 removed</value>
@@ -1233,11 +1244,17 @@ Details: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Saving changes…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Couldn't save your changes</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Your changes are kept here and saved as soon as the file can be written. Another program may be using it.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Still saving</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>Your latest changes haven't finished saving yet (a synced file may be busy). Quitting now can lose them.</value>
+    <value>Your latest changes haven't finished saving yet (a file may be busy). Quitting now can lose them.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Keep waiting</value>
@@ -1252,10 +1269,10 @@ Details: {0}</value>
     <value>A translation language is still downloading. Wait for it to finish and then exit, or stop it and exit now; you can download it again later in Settings ▸ Translation.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Wait, then exit</value>
+    <value>Wait</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Stop and exit</value>
+    <value>Exit now</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Download progress</value>
@@ -1662,7 +1679,7 @@ Your templates weren't affected. The update stays ready; you can try again.</val
     <value>Exit App</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Leave it missing</value>
+    <value>Continue without it</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>Restoring failed, nothing was changed.</value>
@@ -1733,10 +1750,10 @@ Keep it: the folder shows the file as it is now.
 Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Overwrite with the backup's copy</value>
+    <value>Overwrite</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Keep the file</value>
+    <value>Keep</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>No sync file is known for it, neither in the current sync settings nor in the backup's.</value>
@@ -1754,6 +1771,19 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>This location can't exist on this PC, for example because the drive or network share isn't there.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>This isn't the name of a .ttmdata file, so nothing is written there.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Connect to these servers?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>This backup links sync files on network servers that TextTemplateManager doesn't use on this PC yet:
+
+{0}
+
+To look for the files, Windows signs in to these servers with your account. Only continue if you know them.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>The backup holds a copy of its templates and folders.</value>
   </data>
@@ -1764,7 +1794,7 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
     <value>Recreate it there</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Create the folder and the file</value>
+    <value>Create the folder</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Sync file "{0}" can't be read</value>
@@ -1837,6 +1867,12 @@ Overwrite it: the file gets the backup's copy, for everyone who uses it.</value>
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>not a readable zip</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>The file is write-protected.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>You don't have permission to change this file (or its folder), or it is marked read-only. The synced folder is read-only until that changes.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Couldn't save to the sync file: {0} Your changes are kept here and saved to the file as soon as it can be written.</value>

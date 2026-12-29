@@ -171,7 +171,11 @@
                         </Grid.ColumnDefinitions>
 
                         <CheckBox x:Uid="SyncPage_ActiveBox" Grid.Column="0" MinWidth="0" Loaded="ActiveBox_Loaded" IsChecked="{x:Bind IsActive, Mode=TwoWay}"/>
-                        <CheckBox x:Uid="SyncPage_SaveBox" Grid.Column="1" MinWidth="0" Loaded="SaveBox_Loaded" IsChecked="{x:Bind AllowSave, Mode=TwoWay}"/>
+                        <!-- A disabled box shows no tooltip of its own, so the reason is on the grid around it. -->
+                        <Grid Grid.Column="1" Background="Transparent" ToolTipService.ToolTip="{x:Bind SaveHint, Mode=OneWay}">
+                            <CheckBox x:Uid="SyncPage_SaveBox" MinWidth="0" Loaded="SaveBox_Loaded" IsChecked="{x:Bind SaveChecked, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind CanChangeSave, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind SaveHint, Mode=OneWay}"/>
+                        </Grid>
                         <TextBox x:Uid="SyncPage_NameBox" Grid.Column="2" Text="{x:Bind Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBox Grid.Column="3" Text="{x:Bind ShortcutPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  TextChanged="Prefix_TextChanged" Loaded="PrefixBox_Loaded" Unloaded="PrefixBox_Unloaded"/>

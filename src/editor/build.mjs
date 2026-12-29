@@ -29,11 +29,11 @@ function write(file, text) {
 function page(shell, bundleFile, js) {
   let html = readFileSync(resolve(here, 'src', shell), 'utf8')
   const link = /<link[^>]*editor\.css[^>]*>/
-  const script = new RegExp(`<script[^>]*${bundleFile.replaceAll('.', '\\.')}[^>]*></script>`)
+  const script = new RegExp(`<script([^>]*?) src="[^"]*${bundleFile.replaceAll('.', '\\.')}[^>]*></script>`)
   if (!link.test(html) || !script.test(html)) throw new Error(`${shell}: stylesheet or script tag not found`)
   html = html.replace(link, () => `<style>${css}</style>`)
   // An accidental </script> in the bundle would close the inline tag.
-  html = html.replace(script, () => `<script>${js.replaceAll('</script', '<\\/script')}</script>`)
+  html = html.replace(script, (_, attributes) => `<script${attributes}>${js.replaceAll('</script', '<\\/script')}</script>`)
   write(resolve(outDir, shell), html)
 }
 

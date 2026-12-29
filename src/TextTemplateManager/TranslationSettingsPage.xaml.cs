@@ -220,6 +220,7 @@ public sealed partial class TranslationSettingsPage : Page
 
     private async void UpdateAll_Click(object sender, RoutedEventArgs e)
     {
+        using var busy = ModelStore.KeepBusy();
         foreach (var row in _rows.Where(r => r.IsOutdated && !r.IsBusy).ToList())
             await DownloadAsync(row);
     }
@@ -235,17 +236,12 @@ public sealed partial class TranslationSettingsPage : Page
         row.Progress = 0;
         row.Refresh();
         RefreshUpdateAll();
-        long total = pairs.Sum(p => p.DownloadSize), done = 0;
+        long total = pairs.Sum(p => p.DownloadSize);
         string? problem = null;
         try
         {
-            foreach (var pair in pairs)
-            {
-                long before = done;
-                var progress = new Progress<long>(n => row.Progress = 100.0 * (before + n) / total);
-                await store.InstallAsync(Http, pair, progress, row.Cancel.Token);
-                done += pair.DownloadSize;
-            }
+            var progress = new Progress<long>(n => row.Progress = 100.0 * n / total);
+            await store.InstallAsync(Http, pairs, progress, row.Cancel.Token);
         }
         catch (OperationCanceledException) when (row.Cancel.IsCancellationRequested || ModelStore.Stopped) { }
         catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException

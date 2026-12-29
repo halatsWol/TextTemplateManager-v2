@@ -485,6 +485,17 @@ namespace TextTemplateManager
             catch (Exception ex) { LogCrash("ExitBackup", ex); }
         }
 
+        // Before the app goes away: goes on while a file can't be written, until the caller stops waiting.
+        private async Task PersistUntilSavedAsync()
+        {
+            await PersistPendingAsync();
+            while (_store.SaveProblem != null)
+            {
+                await Task.Delay(1000);
+                await PersistPendingAsync();
+            }
+        }
+
         /// <summary>The backups the Backups settings page lists and restores from.</summary>
         public BackupService Backups => _backups ??= new BackupService(_store.Storage);
         private BackupService? _backups;
@@ -496,6 +507,7 @@ namespace TextTemplateManager
             IReadOnlyCollection<SyncFilePlacement>? placements = null)
         {
             await PersistPendingAsync();   // also a recent backup of anything not backed up yet
+            if (_store.SaveProblem is { } unsaved) return new RestoreOutcome(false, Loc.Format("Main_SaveFailedText", unsaved));
             StopAcceptingWork();
             if (_backupScheduler != null) await _backupScheduler.StopAsync();
             await _store.Storage.SuspendWritesAsync();
@@ -524,11 +536,16 @@ namespace TextTemplateManager
         public IReadOnlyList<SyncedFolderTarget> SyncedFolderTargets(string backupPath) =>
             new RestoreService(_store.Storage).FindSyncedFolderTargets(backupPath);
 
+        /// <summary>The network servers a backup links files on that the current sync settings don't.</summary>
+        public IReadOnlyList<string> NewNetworkServers(string backupPath) =>
+            new RestoreService(_store.Storage).FindNewNetworkServers(backupPath);
+
         /// <summary>Writes a full backup zip to <paramref name="path"/>, after saving any pending edits so it holds
         /// what the user sees.</summary>
         public async Task<BackupResult> ExportBackupAsync(string path)
         {
             await _store.FlushPendingSaveAsync();
+            if (_store.SaveProblem is { } unsaved) return new BackupResult(BackupOutcome.Failed, Problem: unsaved);
             await _store.Storage.WaitForWritesAsync();
             return await Backups.CreateAsync(BackupTier.Exported, BackupSource.Live(_store.Storage), quietMs: 500,
                 quietTimeout: TimeSpan.FromSeconds(10), targetPath: path);
@@ -584,7 +601,7 @@ namespace TextTemplateManager
                 }
             }
             StopAcceptingWork();
-            var save = PersistPendingAsync();
+            var save = PersistUntilSavedAsync();
             if (await Task.WhenAny(save, Task.Delay(TimeSpan.FromSeconds(1))) != save
                 && MainWindow.Content is MainPage page)
             {
@@ -695,6 +712,14 @@ namespace TextTemplateManager
             }
             StopAcceptingWork();
             await PersistPendingAsync();
+            if (_store.SaveProblem != null)
+            {
+                // The switch would end the app with changes only in memory; the main window says why.
+                UpdateGlobalHotkey(_store.CurrentSettings.PasteWindowHotkey);
+                ApplyBrowserConnectorSettings();
+                if (!idle) ShowMainWindow();
+                return;
+            }
             // Windows restarts the app after the switch only once it has run for 60 s (RegisterApplicationRestart).
             var uptime = DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime;
             if (uptime < TimeSpan.FromSeconds(65)) await Task.Delay(TimeSpan.FromSeconds(65) - uptime);
@@ -734,7 +759,7 @@ namespace TextTemplateManager
                 Allowed: _updates.IdleInstallAllowed(_store.CurrentSettings.IdleInstall),
                 WindowVisible: MainWindow.Visible,
                 QuickPasteVisible: _pasteWindow?.Visible == true,
-                UnsavedChanges: page?.ViewModel.HasUnsavedChanges ?? true,
+                UnsavedChanges: _store.SaveProblem != null || (page?.ViewModel.HasUnsavedChanges ?? true),
                 Busy: _tour != null || page == null || page.IsDialogOpen,
                 UserIdle: IdleInstall.UserIdleTime(),
                 AppUptime: DateTime.Now - _startedAt);
@@ -823,7 +848,7 @@ namespace TextTemplateManager
         {
             try { if (MainWindow.Content is MainPage page) await page.KeepUnsavedEditsAsync(); }
             catch (Exception ex) { LogCrash("SessionEndEdits", ex); }
-            await PersistPendingAsync();
+            await PersistUntilSavedAsync();
         }
 
         // Final: Windows ends the process as soon as this returns, so wait here (keeping the UI thread's

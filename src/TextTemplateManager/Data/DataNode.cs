@@ -90,7 +90,10 @@ public class DataNode
             if (_lastSyncedUnsaved.Remove(source.Id)
                 && _lastSynced.TryGetValue(source.Id, out var synced)
                 && string.Equals(synced.Path, source.Path, StringComparison.OrdinalIgnoreCase))
-                await Storage.SaveSyncStateAsync(source.Id, source.Path, synced.Root);
+            {
+                try { await Storage.SaveSyncStateAsync(source.Id, source.Path, synced.Root); }
+                catch { _lastSyncedUnsaved.Add(source.Id); throw; }
+            }
 
         var files = active.Select(s => Storage.GetSyncStatePath(s.Id, s.Path)).ToList();
         string key = string.Join("|", files);
@@ -146,6 +149,7 @@ public class DataNode
         await LoadLastSyncedAsync();
         // Merge active sources; guard the churn from autosaving.
         using (SuppressSaves()) await ApplySyncAsync();
+        await RefreshWriteProtectionAsync();
         foreach (var item in RootFolder.Children) AttachChangeTracking(item);
 
         _isInitialized = true;
@@ -155,7 +159,7 @@ public class DataNode
             await SaveDataAsync();
     }
 
-    public Task SaveSyncSettingsAsync() => Storage.SaveSyncSettingsAsync(CurrentSyncSettings);
+    public Task SaveSyncSettingsAsync() => TryWriteAsync(OwnFile.SyncSettings, () => Storage.SaveSyncSettingsAsync(CurrentSyncSettings));
 
     #endregion
 
@@ -491,7 +495,7 @@ public class DataNode
         }
     }
 
-    // Derived properties (conflict flags) are not real data edits: changing them must not bump LastChange
+    // Derived properties (conflict flags, the write warning) are not real data edits: changing them must not bump LastChange
     // or save, which would churn the sync file.
     private static readonly HashSet<string> _nonPersistedProps = new()
     {
@@ -500,6 +504,8 @@ public class DataNode
         nameof(Template.HasSingleKeyCrossAreaWarning),
         nameof(Template.HasMultiKeyCrossAreaWarning),
         nameof(Template.HasLanguageConflict),
+        nameof(BaseItem.SyncWriteProblem),
+        nameof(BaseItem.HasSyncWriteProblem),
     };
 
     private CancellationTokenSource? _editSaveDebounce;
@@ -528,7 +534,54 @@ public class DataNode
         _ = SaveAfterDelayAsync(cts.Token);
     }
 
-    /// <summary>Writes debounced edits and settings changes now instead of after the delay (on exit).</summary>
+    private enum OwnFile { Data, Settings, SyncSettings }
+
+    private readonly Dictionary<OwnFile, string> _failedWrites = new();
+
+    /// <summary>Why one of the app's own files couldn't be written, null when all are saved. The changes stay in
+    /// memory and <see cref="RetryFailedSavesAsync"/> writes them later.</summary>
+    public string? SaveProblem
+    {
+        get { lock (_failedWrites) return _failedWrites.Values.FirstOrDefault(); }
+    }
+
+    /// <summary>Raised when <see cref="SaveProblem"/> changes, from any thread.</summary>
+    public event Action? SaveProblemChanged;
+
+    // Most saves start in async void handlers, where an exception ends the app.
+    private async Task<bool> TryWriteAsync(OwnFile file, Func<Task> write)
+    {
+        string? problem = null;
+        try { await write(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problem = ex.Message; }
+
+        string? before = SaveProblem;
+        lock (_failedWrites)
+        {
+            if (problem == null) _failedWrites.Remove(file);
+            else _failedWrites[file] = problem;
+        }
+        if (SaveProblem != before) SaveProblemChanged?.Invoke();
+        return problem == null;
+    }
+
+    private bool HasFailed(OwnFile file)
+    {
+        lock (_failedWrites) return _failedWrites.ContainsKey(file);
+    }
+
+    private Task SaveSettingsAsync() => TryWriteAsync(OwnFile.Settings, () => Storage.SaveSettingsAsync(CurrentSettings));
+
+    /// <summary>Writes again what couldn't be written before.</summary>
+    public async Task RetryFailedSavesAsync()
+    {
+        if (HasFailed(OwnFile.Data)) await SaveDataAsync();
+        if (HasFailed(OwnFile.Settings)) await SaveSettingsAsync();
+        if (HasFailed(OwnFile.SyncSettings)) await SaveSyncSettingsAsync();
+    }
+
+    /// <summary>Writes debounced edits and settings changes now instead of after the delay (on exit), and settings
+    /// that couldn't be written before.</summary>
     public async Task FlushPendingSaveAsync()
     {
         _editSaveDebounce?.Cancel();
@@ -536,9 +589,14 @@ public class DataNode
         if (_settingsSaveDebounce is { IsCancellationRequested: false } pending)
         {
             pending.Cancel();
-            await Storage.SaveSettingsAsync(CurrentSettings);
+            await SaveSettingsAsync();
         }
-        else await _settingsSave;   // a delayed save that is already writing
+        else
+        {
+            await _settingsSave;   // a delayed save that is already writing
+            if (HasFailed(OwnFile.Settings)) await SaveSettingsAsync();
+        }
+        if (HasFailed(OwnFile.SyncSettings)) await SaveSyncSettingsAsync();
     }
 
     private CancellationTokenSource? _settingsSaveDebounce;
@@ -560,7 +618,7 @@ public class DataNode
         await Task.Delay(SettingsSaveDelay);
         if (cts.IsCancellationRequested) return;
         cts.Cancel();   // marks it done, so a flush doesn't write it a second time
-        await Storage.SaveSettingsAsync(CurrentSettings);
+        await SaveSettingsAsync();
     }
 
     private async Task SaveAfterDelayAsync(CancellationToken ct)
@@ -582,6 +640,8 @@ public class DataNode
         await SaveDataAsync();
     }
 
+    /// <summary>Writes the tree to the data file and the sync files. A data file that can't be written doesn't
+    /// throw: see <see cref="SaveProblem"/>.</summary>
     public async Task SaveDataAsync()
     {
         if (SavesSuppressed || !_isInitialized) return;
@@ -589,10 +649,12 @@ public class DataNode
         bool saved = false;
         try
         {
-            await Storage.SaveAsync(_localDataPath, RootFolder);
-            await WriteSyncSourcesAsync();
-            await SaveLastSyncedAsync();
-            saved = true;
+            saved = await TryWriteAsync(OwnFile.Data, async () =>
+            {
+                await Storage.SaveAsync(_localDataPath, RootFolder);
+                await WriteSyncSourcesAsync();
+                await SaveLastSyncedAsync();
+            });
         }
         finally
         {
@@ -619,6 +681,7 @@ public class DataNode
         try
         {
             using (SuppressSaves()) await ApplySyncAsync();
+            await RefreshWriteProtectionAsync();
 
             foreach (var item in RootFolder.Children) AttachChangeTracking(item);
             TreeChanged?.Invoke();
@@ -647,6 +710,8 @@ public class DataNode
     {
         if (!_isInitialized) return;
 
+        if (Environment.TickCount64 >= _nextProtectionCheck) await RefreshWriteProtectionAsync();
+
         bool changed = false;
         foreach (var source in CurrentSyncSettings.Sources.Where(s => s.IsActive).ToList())
         {
@@ -659,6 +724,31 @@ public class DataNode
 
         if (changed) await ReapplySyncAsync();
         else if (CurrentSyncSettings.Sources.Any(s => s.HasWriteProblem)) await SaveDataAsync();   // retry the failed write
+    }
+
+    private const int ProtectionCheckEveryMs = 30_000;   // it opens the files, so not at every poll
+    private long _nextProtectionCheck;
+
+    /// <summary>Raised when a sync file became write-protected or writable again, from any thread.</summary>
+    public event Action? WriteProtectionChanged;
+
+    /// <summary>Looks up which sync files the user may change. While that can't be told, the last answer stays.</summary>
+    public async Task RefreshWriteProtectionAsync()
+    {
+        _nextProtectionCheck = Environment.TickCount64 + ProtectionCheckEveryMs;
+        foreach (var source in CurrentSyncSettings.Sources.Where(s => !string.IsNullOrWhiteSpace(s.Path)).ToList())
+        {
+            string path = source.Path;
+            bool? isProtected = await Task.Run(() => WriteProtection.Check(path));
+            if (source.Path == path) SetWriteProtected(source, isProtected);
+        }
+    }
+
+    private void SetWriteProtected(SyncSource source, bool? isProtected)
+    {
+        if (isProtected is not { } value || source.IsWriteProtected == value) return;
+        source.IsWriteProtected = value;
+        WriteProtectionChanged?.Invoke();
     }
 
     private static DateTime GetLastWriteSafe(string path) => StorageService.LastWriteUtc(path);
@@ -674,7 +764,7 @@ public class DataNode
     public bool IsItemReadOnly(BaseItem item)
     {
         var src = GetSyncSourceForItem(item);
-        return src != null && !src.AllowSave;
+        return src != null && !src.CanSave;
     }
 
     /// <summary>The paste mode a template newly created in <paramref name="parent"/> gets: its sync folder's own
@@ -811,6 +901,7 @@ public class DataNode
                 SetWriteProblem(source, folder, null);   // nothing written, nothing failing
                 continue;
             }
+            // Also a write-protected file: edits made before it became that are kept and reported until they're in it.
             var assigned = new List<BaseItem>();
             var tree = BuildFileTree(folder, assigned);
             StorageService.SharedWrite result;
@@ -819,6 +910,7 @@ public class DataNode
                 result = await Storage.SaveSharedIfUnchangedAsync(source.Path, tree, _lastSeenWrite.GetValueOrDefault(source.Id));
             }
             catch (Exception ex) { result = new(ex.Message, null); }
+            SetWriteProtected(source, result.WriteProtected);
 
             if (result.SeenWriteUtc is { } seen)
             {

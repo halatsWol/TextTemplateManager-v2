@@ -11,6 +11,7 @@ class DataNode {
   ..events..
   +TreeChanged
   +DataSaved
+  +SaveProblemChanged
   +ShortcutsChanged
   ..
   +InitializeAsync()
@@ -20,6 +21,7 @@ class DataNode {
   +ExportFolderAsync() / ExportItemsAsync()
   +ExportTree(items) / InOneArea(items)
   +SaveDataAsync() / FlushPendingSaveAsync()
+  +SaveProblem / RetryFailedSavesAsync()
   +ReapplySyncAsync() / CheckSyncFilesForChangesAsync()
   +RecreateSyncFileAsync(source, path)
   +ResolveSingleKey(key) : Template
@@ -88,6 +90,7 @@ class RestoreService {
   +RestoreAsync(backupPath, parts, placements) : RestoreResult
   +RecoverInterrupted()
   +FindSyncedFolderTargets(backupPath)
+  +FindNewNetworkServers(backupPath)
   +{static} FindSyncLocationIssues(backupPath)
   +{static} LocationProblem(path)
 }

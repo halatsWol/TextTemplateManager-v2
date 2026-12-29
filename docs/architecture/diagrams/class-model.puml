@@ -116,6 +116,8 @@ class SyncSource <<ObservableObject>> {
   +DefaultPasteFallback : string?
   ..transient..
   +IsFileMissing : bool
+  +IsWriteProtected : bool
+  +CanSave / SaveChecked : bool
   +CanMoveUp : bool
   +CanMoveDown : bool
 }

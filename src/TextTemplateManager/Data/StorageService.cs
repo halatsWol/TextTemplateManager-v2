@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
+using TextTemplateManager.Helpers;
 using TextTemplateManager.Models;
 using TextTemplateManager.Services.Platform;
 
@@ -355,9 +356,48 @@ public sealed class StorageService
     private async Task WriteAtomicAsync(string path, string content)
     {
         string tmp = path + ".tmp";
-        await WriteTempAsync(tmp, content);
-        File.Move(tmp, path, overwrite: true);
-        Interlocked.Increment(ref _writeCount);
+        try
+        {
+            await WriteTempAsync(tmp, content);
+            await MoveOverAsync(tmp, path);
+        }
+        catch
+        {
+            try { File.Delete(tmp); } catch { }
+            throw;
+        }
+    }
+
+    /// <summary>Moves a written temp file over its target, trying again for about a second while another program has
+    /// the target open. False, with the temp file deleted, when <paramref name="stillWanted"/> says no before a new
+    /// attempt.</summary>
+    private async Task<bool> MoveOverAsync(string tmp, string path, Func<bool>? stillWanted = null)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            if (attempt > 0 && stillWanted?.Invoke() == false)
+            {
+                File.Delete(tmp);
+                return false;
+            }
+            try
+            {
+                File.Move(tmp, path, overwrite: true);
+                Interlocked.Increment(ref _writeCount);
+                return true;
+            }
+            // Windows answers "access denied", not a sharing violation, when another program has the target open.
+            catch (Exception ex) when (attempt < 5 && (ex is IOException || ex is UnauthorizedAccessException && !IsReadOnly(path)))
+            {
+                await Task.Delay(200);
+            }
+        }
+    }
+
+    private static bool IsReadOnly(string path)
+    {
+        try { return File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly); }
+        catch { return false; }
     }
 
     /// <summary>Save the root Folder to path (local or sync location).</summary>
@@ -369,7 +409,7 @@ public sealed class StorageService
             // Skip the write if the file already matches, so its modified-time doesn't churn.
             if (File.Exists(path))
             {
-                string existing = await File.ReadAllTextAsync(path);
+                string? existing = await ReadAllTextSharedAsync(path);   // null while another program locks it
                 if (string.Equals(existing, json, StringComparison.Ordinal))
                     return;
             }
@@ -441,8 +481,9 @@ public sealed class StorageService
     public async Task<string?> SaveSharedAsync(string path, Folder root) => (await SaveSharedCoreAsync(path, root, null)).Problem;
 
     /// <summary>A sync file write's outcome: why it failed, or null; <paramref name="SeenWriteUtc"/> is the file's
-    /// write time when it now holds the tree (written, or already equal), null when nothing was written.</summary>
-    public sealed record SharedWrite(string? Problem, DateTime? SeenWriteUtc);
+    /// write time when it now holds the tree (written, or already equal), null when nothing was written;
+    /// <paramref name="WriteProtected"/> is null when that wasn't looked at.</summary>
+    public sealed record SharedWrite(string? Problem, DateTime? SeenWriteUtc, bool? WriteProtected = null);
 
     /// <summary>Like <see cref="SaveSharedAsync"/>, but writes only while the file still has the write time
     /// <paramref name="lastSeenWriteUtc"/> (when it was last read or written here). A file changed since then holds
@@ -457,8 +498,27 @@ public sealed class StorageService
         catch { return default; }
     }
 
+    /// <summary>Whether the path names a .ttmdata file. Paths of sync files also come from restored backups, so nothing
+    /// is written under another name (a script, another program's file). A colon would name a stream of another file.</summary>
+    public static bool IsDataFileName(string path)
+    {
+        string name = path[(path.LastIndexOfAny(['\\', '/']) + 1)..];
+        return !name.Contains(':') && Path.GetExtension(name).Equals(".ttmdata", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Whether the file differs from the tree only in how it is written (by another version, by hand): it is taken
+    // through the same way in and out as the app's copy.
+    private static bool SameTree(string? fileText, string json)
+    {
+        if (fileText == null || ParseTree(Encoding.UTF8.GetBytes(fileText)) is not { } tree) return false;
+        var read = new Folder();
+        SyncEngine.Merge(read, tree, "", Guid.Empty, allowSave: false);
+        return string.Equals(JsonSerializer.Serialize(DataNode.BuildFileTree(read), Json.Folder), json, StringComparison.Ordinal);
+    }
+
     private async Task<SharedWrite> SaveSharedCoreAsync(string path, Folder root, DateTime? lastSeenWriteUtc)
     {
+        if (!IsDataFileName(path)) return new(Loc.Get("Sync_NotADataFile"), null);
         string json = JsonSerializer.Serialize(root, Json.Folder);
         var result = new SharedWrite(null, null);
         await WithWriteLock(path, async () =>
@@ -469,22 +529,20 @@ public sealed class StorageService
             if (lastSeenWriteUtc != null && before != after) return;   // written to while being read
             if (string.Equals(existing, json, StringComparison.Ordinal)) { result = new(null, after); return; }
             if (lastSeenWriteUtc != null && after != lastSeenWriteUtc) return;
+            // Checked here too: with full access to the folder, the move would replace a file the user may only read.
+            if (WriteProtection.Check(path) == true)
+            {
+                result = SameTree(existing, json) ? new(null, after, true) : new(Loc.Get("Sync_WriteProtected"), null, true);
+                return;
+            }
 
             string tmp = path + ".tmp";
             try
             {
                 await WriteTempAsync(tmp, json);
-                for (int attempt = 0; ; attempt++)
-                {
-                    try
-                    {
-                        File.Move(tmp, path, overwrite: true);
-                        Interlocked.Increment(ref _writeCount);
-                        result = new(null, LastWriteUtc(path));
-                        return;
-                    }
-                    catch (IOException) when (attempt < 5) { await Task.Delay(200); }   // target locked -> retry
-                }
+                // Whatever had it open may have written to it.
+                if (await MoveOverAsync(tmp, path, () => lastSeenWriteUtc == null || LastWriteUtc(path) == lastSeenWriteUtc))
+                    result = new(null, LastWriteUtc(path), false);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

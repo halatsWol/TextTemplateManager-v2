@@ -234,7 +234,7 @@
     <value>Dateizuordnungen</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>.ttmdata- und .ttmprofile-Dateien öffnen sich mit TextTemplateManager: Eine geöffnete .ttmdata wird als Sync-Quelle hinzugefügt, ein geöffnetes .ttmprofile als Einfügeprofil importiert. Hat eine andere App sie übernommen, öffnet „Als Standard-App festlegen“ TextTemplateManager in den Windows-Einstellungen › Apps › Standard-Apps; dort wählst du es für jeden Dateityp wieder aus.</value>
+    <value>.ttmdata- und .ttmprofile-Dateien öffnen sich mit TextTemplateManager: Eine geöffnete .ttmdata wird nach Rückfrage als Sync-Quelle verknüpft, ein geöffnetes .ttmprofile als Einfügeprofil importiert. Hat eine andere App sie übernommen, öffnet „Als Standard-App festlegen“ TextTemplateManager in den Windows-Einstellungen › Apps › Standard-Apps; dort wählst du es für jeden Dateityp wieder aus.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Als Standard-App festlegen…</value>
@@ -366,7 +366,7 @@
     <value>Speichern:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> ein = bearbeitbar, Änderungen werden in die Datei zurückgeschrieben; aus = schreibgeschützt (beim Neuladen gilt immer die Datei).</value>
+    <value> ein = bearbeitbar, Änderungen werden in die Datei zurückgeschrieben; aus = schreibgeschützt (beim Neuladen gilt immer die Datei). Ausgegraut, solange du die Datei nicht ändern darfst.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Name &amp; Präfix:</value>
@@ -1110,6 +1110,17 @@ Alle Elemente in diesem Ordner werden ebenfalls gelöscht. Das lässt sich nicht
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>Die hinzugefügte Datei ist die eigene Datendatei dieser App und kann daher nicht als Sync-Quelle verknüpft werden.</value>
   </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Möchtest du diese Datei als synchronisierten Ordner verknüpfen?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Ihre Vorlagen kommen als schreibgeschützter synchronisierter Ordner in deine Liste und ändern sich, sobald sich die Datei ändert. Verknüpfe nur Dateien von Personen, denen du vertraust.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Verknüpfen</value>
+  </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Handbuch nicht verfügbar</value>
   </data>
@@ -1150,7 +1161,7 @@ Die Originaldateien wurden nicht überschrieben.</value>
 Möchtest du die alte Version jetzt entfernen?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>TextTemplateManager 1 entfernen</value>
+    <value>Entfernen</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
     <value>Behalten</value>
@@ -1233,11 +1244,17 @@ Details: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Änderungen werden gespeichert…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Änderungen konnten nicht gespeichert werden</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Die Änderungen bleiben hier erhalten und werden gespeichert, sobald sich die Datei schreiben lässt. Vielleicht verwendet sie gerade ein anderes Programm.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Wird noch gespeichert</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>Die letzten Änderungen sind noch nicht fertig gespeichert (eine synchronisierte Datei ist vielleicht belegt). Wenn du jetzt beendest, können sie verloren gehen.</value>
+    <value>Die letzten Änderungen sind noch nicht fertig gespeichert (eine Datei ist vielleicht belegt). Wenn du jetzt beendest, können sie verloren gehen.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Weiter warten</value>
@@ -1252,10 +1269,10 @@ Details: {0}</value>
     <value>Eine Übersetzungssprache wird noch heruntergeladen. Warte, bis sie fertig ist, und beende dann, oder brich den Download ab und beende jetzt; du kannst sie später in Einstellungen ▸ Übersetzung erneut herunterladen.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Warten, dann beenden</value>
+    <value>Warten</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Abbrechen und beenden</value>
+    <value>Jetzt beenden</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Download-Fortschritt</value>
@@ -1662,7 +1679,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>App beenden</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Fehlen lassen</value>
+    <value>Ohne Datei fortfahren</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>Wiederherstellen fehlgeschlagen, es wurde nichts geändert.</value>
@@ -1689,7 +1706,7 @@ Die Vorlagen sind nicht betroffen. Das Update bleibt bereit; du kannst es noch e
     <value>{0} und {1}</value>
   </data>
   <data name="Restore_ConfirmReplace" xml:space="preserve">
-    <value>Die aktuellen {0} werden durch die aus {1} ersetzt.</value>
+    <value>Die aktuellen {0} werden durch die aus der Sicherung ersetzt ({1}).</value>
   </data>
   <data name="Restore_ConfirmIntoFiles" xml:space="preserve">
     <value>Ohne die Sync-Einstellungen werden die synchronisierten Vorlagen und Ordner in ihre Sync-Dateien wiederhergestellt. Als Nächstes wirst du für jeden synchronisierten Ordner gefragt.</value>
@@ -1733,10 +1750,10 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
 Überschreiben: Die Datei erhält die Kopie aus der Sicherung, für alle, die sie verwenden.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Mit der Kopie aus der Sicherung überschreiben</value>
+    <value>Überschreiben</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Datei behalten</value>
+    <value>Behalten</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Für sie ist keine Sync-Datei bekannt, weder in den aktuellen Sync-Einstellungen noch in denen der Sicherung.</value>
@@ -1754,6 +1771,19 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Diesen Ort kann es auf diesem PC nicht geben, zum Beispiel weil das Laufwerk oder die Netzwerkfreigabe fehlt.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Das ist kein Name einer .ttmdata-Datei, deshalb wird dort nichts geschrieben.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Möchtest du dich mit diesen Servern verbinden?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Diese Sicherung verknüpft Sync-Dateien auf Netzwerkservern, die TextTemplateManager auf diesem PC noch nicht verwendet:
+
+{0}
+
+Um nach den Dateien zu suchen, meldet sich Windows mit deinem Konto bei diesen Servern an. Fahr nur fort, wenn du sie kennst.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>Die Sicherung enthält eine Kopie ihrer Vorlagen und Ordner.</value>
   </data>
@@ -1764,7 +1794,7 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
     <value>Dort neu erstellen</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Ordner und Datei erstellen</value>
+    <value>Ordner erstellen</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Sync-Datei „{0}“ kann nicht gelesen werden</value>
@@ -1779,7 +1809,7 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
     <value>Andere Datei verknüpfen…</value>
   </data>
   <data name="Restore_SkipFolderButton" xml:space="preserve">
-    <value>Diesen Ordner überspringen</value>
+    <value>Ordner überspringen</value>
   </data>
   <data name="Restore_OverwriteOlder" xml:space="preserve">
     <value>Nur überschreiben, wo die aus der Sicherung neuer ist</value>
@@ -1837,6 +1867,12 @@ Behalten: Der Ordner zeigt die Datei so, wie sie jetzt ist.
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>keine lesbare Zip-Datei</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>Die Datei ist schreibgeschützt.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Du darfst diese Datei (oder ihren Ordner) nicht ändern, oder sie ist als schreibgeschützt markiert. Solange das so ist, ist der synchronisierte Ordner schreibgeschützt.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Speichern in die Sync-Datei fehlgeschlagen: {0} Die Änderungen bleiben hier erhalten und werden in die Datei gespeichert, sobald sie sich schreiben lässt.</value>

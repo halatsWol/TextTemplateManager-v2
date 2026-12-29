@@ -97,7 +97,7 @@
     <value>Paramètres ▸ Intégrations</value>
   </data>
   <data name="StepSettingsIntegrations_Text" xml:space="preserve">
-    <value>Browser Connector permet à l'extension de navigateur TTM-Connect de coller les modèles dans les pages web et d'enregistrer le texte sélectionné comme nouveau modèle. Ouvrir un fichier .ttmdata (double-clic dans l'Explorateur) lance TextTemplateManager et ajoute le fichier comme dossier synchronisé, et ouvrir un fichier .ttmprofile importe le profil de collage ; si une autre application a repris ces fichiers, Définir par défaut les récupère.</value>
+    <value>Browser Connector permet à l'extension de navigateur TTM-Connect de coller les modèles dans les pages web et d'enregistrer le texte sélectionné comme nouveau modèle. Ouvrir un fichier .ttmdata (double-clic dans l'Explorateur) lance TextTemplateManager et, après confirmation, lie le fichier comme dossier synchronisé, et ouvrir un fichier .ttmprofile importe le profil de collage ; si une autre application a repris ces fichiers, Définir par défaut les récupère.</value>
   </data>
   <data name="StepSettingsSync_Title" xml:space="preserve">
     <value>Paramètres ▸ Synchronisation</value>

@@ -7,7 +7,7 @@ participant App
 participant MainPage
 participant HotkeyListener
 participant BrowserConnector
-participant "exit flushes\n(TemplateEditor.FlushAsync)" as Flush
+participant "exit flushes\n(TemplateEditor.FlushBeforeLeavingAsync)" as Flush
 participant DataNode
 participant StorageService
 participant BackupScheduler
@@ -16,21 +16,21 @@ participant UpdateService
 == Exit ==
 User -> App : ExitAsync()
 App -> App : EndTutorial()
-App -> MainPage : ResolveUnsavedEditsAsync()\nSave / Don't save / Cancel
+App -> MainPage : ResolveUnsavedEditsAsync()\n(editor content, 2 s at most)\nSave / Don't save / Cancel
 alt Cancel
   App --> User : stays open
 end
 opt a translation language downloads (ModelStore.Busy)
-  App -> MainPage : ResolveTranslationDownloadsAsync()\nWait, then exit / Stop and exit / Cancel
+  App -> MainPage : ResolveTranslationDownloadsAsync()\nWait / Exit now / Cancel
   alt Cancel
     App --> User : stays open, the download goes on
   end
 end
 App -> HotkeyListener : Register("None")
 App -> BrowserConnector : Stop()
-App -> App : PersistPendingAsync()
+App -> App : PersistUntilSavedAsync(): PersistPendingAsync(),\nagain every second while a file can't be written
 activate App
-App -> Flush : registered flushes (editor content)
+App -> Flush : registered flushes (editor content, 2 s at most)
 App -> DataNode : FlushPendingSaveAsync()\n(debounced edit + settings save now)
 App -> StorageService : WaitForWritesAsync()
 App -> BackupScheduler : FlushAsync(5 s)\n(a recent backup of changes not backed up)
@@ -50,7 +50,7 @@ App -> App : Shutdown(): update timers stopped, tray icon off,\ninstance key unr
 participant Windows as OS
 OS -> App : WM_QUERYENDSESSION
 App -> MainPage : KeepUnsavedEditsAsync()\n(nothing can be asked: edits are saved)
-App -> App : PersistPendingAsync() (started now)
+App -> App : PersistUntilSavedAsync() (started now)
 OS -> App : WM_ENDSESSION
 App -> App : stop hotkey and connector
 App -> App : PumpMessagesUntil(saved, 4 s)

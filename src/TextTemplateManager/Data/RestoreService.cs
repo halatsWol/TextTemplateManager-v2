@@ -35,6 +35,8 @@ public enum SyncLocationProblem
     FolderMissing,
     /// <summary>The path can't exist on this PC (no such drive or share, not a valid path).</summary>
     Unreachable,
+    /// <summary>Not the name of a .ttmdata file: nothing is written there.</summary>
+    NotADataFile,
     /// <summary>A file is there but doesn't load as a sync file.</summary>
     Unreadable,
 }
@@ -122,8 +124,11 @@ public sealed class RestoreService
                     {
                         if (syncSettings.Sources.FirstOrDefault(s => s.Id == placement.SourceId) is not { } source) continue;
                         if (placement.WriteCopy)
+                        {
+                            CheckCanPlace(placement.Path);
                             placedFiles.Add((SyncFileCopy(zip, manifest!, source.Id) ?? throw new InvalidDataException($"the backup holds no copy of {source.Name}"),
                                 placement.Path));
+                        }
                         source.Path = placement.Path;
                     }
                     if (placements is { Count: > 0 }) sync = StorageService.SerializeSyncSettings(syncSettings);
@@ -196,6 +201,12 @@ public sealed class RestoreService
         }
     }
 
+    private static void CheckCanPlace(string path)
+    {
+        if (WriteProtection.Check(path) == true) throw new UnauthorizedAccessException($"{path}: {Loc.Get("Sync_WriteProtected")}");
+        if (!StorageService.IsDataFileName(path)) throw new InvalidDataException($"{path}: {Loc.Get("Sync_NotADataFile")}");
+    }
+
     private static byte[] ReadChecked(ZipArchive zip, BackupEntry entry)
     {
         byte[] content;
@@ -229,6 +240,7 @@ public sealed class RestoreService
             if (folders.FirstOrDefault(f => f.Id == placement.SourceId) is not { } folder) continue;
             if (placement.WriteCopy)
             {
+                CheckCanPlace(placement.Path);
                 var file = DataNode.BuildFileTree(folder);
                 if (placement.MergeAs is { } how)
                 {
@@ -417,7 +429,7 @@ public sealed class RestoreService
 
     /// <summary>The active, writable sources in the backup's sync settings whose file exists and holds something else
     /// than the backup's copy of it (compared as trees, so formatting alone doesn't count). A read-only source's file
-    /// always wins, so it is kept without asking.</summary>
+    /// always wins, so it is kept without asking, and so is a write-protected one.</summary>
     public static IReadOnlyList<ChangedSyncFile> FindChangedSyncFiles(string backupPath)
     {
         var changed = new List<ChangedSyncFile>();
@@ -426,12 +438,48 @@ public sealed class RestoreService
         if (manifest!.Files.FirstOrDefault(f => f.Kind == BackupFileKind.SyncSettings && f.Included) is not { } entry) return changed;
         foreach (var source in StorageService.ParseSyncSettings(ReadChecked(zip, entry))!.Sources.Where(s => s.IsActive && s.AllowSave))
         {
-            if (string.IsNullOrWhiteSpace(source.Path) || !File.Exists(source.Path)) continue;
+            if (string.IsNullOrWhiteSpace(source.Path) || !StorageService.IsDataFileName(source.Path) || !File.Exists(source.Path)) continue;
+            if (WriteProtection.Check(source.Path) == true) continue;
             if (SyncFileCopy(zip, manifest, source.Id) is not { } copy || ReadSyncFile(source.Path) is not { } current) continue;
             if (StorageService.SerializeTree(current).AsSpan().SequenceEqual(StorageService.SerializeTree(StorageService.ParseTree(copy)!))) continue;
             changed.Add(new(source.Id, source.Name, source.Path, File.GetLastWriteTime(source.Path)));
         }
         return changed;
+    }
+
+    /// <summary>The servers (as "\\server") the backup's sync settings link files on and the current ones don't. Windows
+    /// signs in to a server as soon as a path on it is looked at, so this reads the paths only, and the user is asked
+    /// before anything else does.</summary>
+    public IReadOnlyList<string> FindNewNetworkServers(string backupPath)
+    {
+        if (BackupService.Verify(backupPath, out var manifest) != null) return Array.Empty<string>();
+        using var zip = ZipFile.OpenRead(backupPath);
+        if (manifest!.Files.FirstOrDefault(f => f.Kind == BackupFileKind.SyncSettings && f.Included) is not { } entry) return Array.Empty<string>();
+        string settingsPath = _storage.GetSyncSettingsPath();
+        var current = File.Exists(settingsPath) ? StorageService.ParseSyncSettings(File.ReadAllBytes(settingsPath)) : null;
+
+        static IEnumerable<string> Servers(Models.SyncSettings? settings) =>
+            settings?.Sources.Select(s => NetworkServer(s.Path)).OfType<string>() ?? Enumerable.Empty<string>();
+        return Servers(StorageService.ParseSyncSettings(ReadChecked(zip, entry)))
+            .Except(Servers(current), StringComparer.OrdinalIgnoreCase).Select(server => @"\\" + server).ToList();
+    }
+
+    /// <summary>The server of a network path in any of the forms Windows takes, or null for a path on this PC. A device
+    /// path that names no drive counts as its own server, since it can lead to the network too.</summary>
+    internal static string? NetworkServer(string? path)
+    {
+        string p = (path ?? "").Replace('/', '\\');
+        if (p.StartsWith(@"\??\", StringComparison.Ordinal)) p = @"\\?\" + p[4..];
+        if (!p.StartsWith(@"\\", StringComparison.Ordinal)) return null;
+        p = p[2..];
+        if (p.StartsWith(@"?\", StringComparison.Ordinal) || p.StartsWith(@".\", StringComparison.Ordinal))
+        {
+            string device = p[2..];
+            if (device.Length >= 2 && char.IsAsciiLetter(device[0]) && device[1] == ':') return null;
+            if (!device.StartsWith(@"UNC\", StringComparison.OrdinalIgnoreCase)) return p;
+            p = device[4..];
+        }
+        return p.Split('\\')[0];
     }
 
     /// <summary>What keeps a file from being at <paramref name="path"/>; null when it is there.</summary>
@@ -446,6 +494,7 @@ public sealed class RestoreService
             if (folder == null || Path.GetFileName(full).Length == 0 || Directory.Exists(full)
                 || full[Path.GetPathRoot(full)!.Length..].Split(Path.DirectorySeparatorChar).Any(name => name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
                 return SyncLocationProblem.Unreachable;
+            if (!StorageService.IsDataFileName(full)) return SyncLocationProblem.NotADataFile;
             if (Directory.Exists(folder)) return SyncLocationProblem.FileMissing;
 
             // Creatable when the nearest existing ancestor is a folder: the drive or share root at least.

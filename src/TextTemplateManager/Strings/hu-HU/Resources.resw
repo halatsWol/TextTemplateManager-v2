@@ -234,7 +234,7 @@
     <value>Fájltársítások</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása szinkronizálási forrásként adja hozzá a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
+    <value>A .ttmdata és .ttmprofile fájlok a TextTemplateManagerrel nyílnak meg: egy .ttmdata megnyitása rákérdezés után szinkronizálási forrásként csatolja a fájlt, egy .ttmprofile megnyitása importálja a beillesztési profilt. Ha egy másik alkalmazás átvette őket, a Beállítás alapértelmezettként megnyitja a TextTemplateManagert a Windows Beállítások › Alkalmazások › Alapértelmezett alkalmazások részen, ahol minden fájltípushoz újra kiválaszthatod.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Beállítás alapértelmezettként…</value>
@@ -288,7 +288,7 @@
     <value>Letöltés</value>
   </data>
   <data name="General_TryAgainButton" xml:space="preserve">
-    <value>Újra</value>
+    <value>Újrapróbálkozás</value>
   </data>
   <data name="General_CheckUpdatesButton" xml:space="preserve">
     <value>Frissítések keresése</value>
@@ -366,7 +366,7 @@
     <value>Mentés:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> be = szerkeszthető, a módosítások visszaíródnak a fájlba; ki = csak olvasható (újratöltéskor mindig a fájl számít).</value>
+    <value> be = szerkeszthető, a módosítások visszaíródnak a fájlba; ki = csak olvasható (újratöltéskor mindig a fájl számít). Szürke, amíg nincs jogosultságod módosítani a fájlt.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Név és előtag:</value>
@@ -573,7 +573,7 @@
     <value>Minden frissítés letöltése</value>
   </data>
   <data name="TranslationPage_RetryButton.Content" xml:space="preserve">
-    <value>Újra</value>
+    <value>Újrapróbálkozás</value>
   </data>
   <data name="TranslationPage_FilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Nyelvek keresése</value>
@@ -1113,6 +1113,17 @@ Ez nem vonható vissza.</value>
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>A hozzáadott fájl az alkalmazás saját adatfájlja, ezért nem csatolható szinkronizálási forrásként.</value>
   </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Szeretnéd szinkronizált mappaként csatolni ezt a fájlt?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+A sablonjai csak olvasható szinkronizált mappaként kerülnek a listádba, és a fájl minden módosításakor változnak. Csak olyanoktól származó fájlt csatolj, akikben megbízol.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Csatolás</value>
+  </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>A kézikönyv nem érhető el</value>
   </data>
@@ -1153,7 +1164,7 @@ Az eredeti fájlok nem lettek felülírva.</value>
 Szeretnéd most eltávolítani a régi verziót?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>A TextTemplateManager 1 eltávolítása</value>
+    <value>Eltávolítás</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
     <value>Megtartás</value>
@@ -1209,7 +1220,7 @@ Szeretnéd most eltávolítani a régi verziót?</value>
     <value>Később</value>
   </data>
   <data name="Main_TourOfferNeverButton" xml:space="preserve">
-    <value>Ne jelenjen meg többé</value>
+    <value>Ne mutasd többet</value>
   </data>
   <data name="Main_WhatsNewTitle" xml:space="preserve">
     <value>Újdonságok – {0}</value>
@@ -1236,14 +1247,20 @@ Részletek: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Módosítások mentése…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Nem sikerült menteni a módosításokat</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} A módosítások itt megmaradnak, és mentésre kerülnek, amint a fájl írható lesz. Lehet, hogy egy másik program használja.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>A mentés még tart</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>A legutóbbi módosítások mentése még nem fejeződött be (lehet, hogy egy szinkronizált fájl foglalt). Ha most kilépsz, elveszhetnek.</value>
+    <value>A legutóbbi módosítások mentése még nem fejeződött be (lehet, hogy egy fájl foglalt). Ha most kilépsz, elveszhetnek.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
-    <value>Várakozás tovább</value>
+    <value>Várakozás folytatása</value>
   </data>
   <data name="Main_QuitAnywayButton" xml:space="preserve">
     <value>Kilépés mindenképp</value>
@@ -1255,10 +1272,10 @@ Részletek: {0}</value>
     <value>Egy fordítási nyelv letöltése még folyamatban van. Várd meg, amíg befejeződik, és utána lépj ki, vagy állítsd le, és lépj ki most; később újra letöltheted a Beállítások ▸ Fordítás részen.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Várakozás, aztán kilépés</value>
+    <value>Várakozás</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Leállítás és kilépés</value>
+    <value>Kilépés most</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Letöltés állapota</value>
@@ -1665,7 +1682,7 @@ A sablonokat ez nem érintette. A frissítés készen áll; újra megpróbálhat
     <value>Kilépés az alkalmazásból</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Maradjon hiányzó</value>
+    <value>Folytatás fájl nélkül</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>A visszaállítás sikertelen, semmi sem változott.</value>
@@ -1736,10 +1753,10 @@ Megtartás: a mappa a fájlt a mostani állapotában mutatja.
 Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, mindenki számára, aki használja.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Felülírás a biztonsági másolat példányával</value>
+    <value>Felülírás</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>A fájl megtartása</value>
+    <value>Megtartás</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Nem ismert hozzá szinkronizálási fájl, sem az aktuális szinkronizálási beállításokban, sem a biztonsági másolatéban.</value>
@@ -1757,6 +1774,19 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Ez a hely nem létezhet ezen a gépen, például mert hiányzik a meghajtó vagy a hálózati megosztás.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Ez nem egy .ttmdata fájl neve, ezért az alkalmazás nem ír oda semmit.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Szeretnél csatlakozni ezekhez a kiszolgálókhoz?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Ez a biztonsági másolat olyan hálózati kiszolgálókon lévő szinkronizálási fájlokat csatol, amelyeket a TextTemplateManager ezen a gépen még nem használ:
+
+{0}
+
+A fájlok kereséséhez a Windows a fiókoddal jelentkezik be ezekre a kiszolgálókra. Csak akkor folytasd, ha ismered őket.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>A biztonsági másolat tartalmazza a sablonjainak és mappáinak másolatát.</value>
   </data>
@@ -1767,7 +1797,7 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
     <value>Újbóli létrehozás ott</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>A mappa és a fájl létrehozása</value>
+    <value>Mappa létrehozása</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>A szinkronizálási fájl nem olvasható: „{0}”</value>
@@ -1840,6 +1870,12 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>nem olvasható zip-fájl</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>A fájl írásvédett.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Nincs jogosultságod módosítani ezt a fájlt (vagy a mappáját), vagy írásvédettként van megjelölve. Amíg ez így van, a szinkronizált mappa csak olvasható.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Nem sikerült menteni a szinkronizálási fájlba: {0} A módosítások itt megmaradnak, és a fájlba kerülnek, amint az írható lesz.</value>
@@ -2259,7 +2295,7 @@ Felülírás: a fájl a biztonsági másolatban lévő példányt kapja meg, min
     <value>Csere</value>
   </data>
   <data name="PasteProfiles_CopyButton" xml:space="preserve">
-    <value>Importálás másolatként</value>
+    <value>Másolat importálása</value>
   </data>
   <data name="PasteProfiles_KeepButton" xml:space="preserve">
     <value>Saját megtartása</value>

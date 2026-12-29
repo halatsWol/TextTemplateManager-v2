@@ -234,7 +234,7 @@
     <value>Associations de fichiers</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Les fichiers .ttmdata et .ttmprofile s'ouvrent avec TextTemplateManager : ouvrir un .ttmdata l'ajoute comme source de synchronisation, ouvrir un .ttmprofile importe le profil de collage. Si une autre application les a repris, Définir par défaut ouvre TextTemplateManager dans Paramètres Windows › Applications › Applications par défaut, où vous le choisissez de nouveau pour chaque type de fichier.</value>
+    <value>Les fichiers .ttmdata et .ttmprofile s'ouvrent avec TextTemplateManager : ouvrir un .ttmdata le lie, après confirmation, comme source de synchronisation, ouvrir un .ttmprofile importe le profil de collage. Si une autre application les a repris, Définir par défaut ouvre TextTemplateManager dans Paramètres Windows › Applications › Applications par défaut, où vous le choisissez de nouveau pour chaque type de fichier.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Définir par défaut…</value>
@@ -366,7 +366,7 @@
     <value>Enregistrer :</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> activé = modifiable, les modifications sont réécrites dans le fichier ; désactivé = lecture seule (au rechargement, le fichier l'emporte toujours).</value>
+    <value> activé = modifiable, les modifications sont réécrites dans le fichier ; désactivé = lecture seule (au rechargement, le fichier l'emporte toujours). Grisé tant que vous n'avez pas l'autorisation de modifier le fichier.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Nom et préfixe :</value>
@@ -1110,6 +1110,17 @@ Tous les éléments de ce dossier seront également supprimés. Cette action est
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>Le fichier ajouté est le propre fichier de données de cette application, il ne peut donc pas être lié comme source de synchronisation.</value>
   </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>Voulez-vous lier ce fichier comme dossier synchronisé ?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Ses modèles sont ajoutés à votre liste dans un dossier synchronisé en lecture seule et changent chaque fois que le fichier change. Ne liez que des fichiers provenant de personnes de confiance.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Lier</value>
+  </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manuel indisponible</value>
   </data>
@@ -1150,10 +1161,10 @@ Les fichiers d'origine n'ont pas été remplacés.</value>
 Voulez-vous supprimer l'ancienne version maintenant ?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Supprimer TextTemplateManager 1</value>
+    <value>Supprimer</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Le conserver</value>
+    <value>Conserver</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 supprimé</value>
@@ -1233,11 +1244,17 @@ Détails : {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Enregistrement des modifications…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Impossible d'enregistrer les modifications</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Les modifications sont conservées ici et enregistrées dès que le fichier est accessible en écriture. Un autre programme l'utilise peut-être.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Enregistrement toujours en cours</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>L'enregistrement des dernières modifications n'est pas encore terminé (un fichier synchronisé est peut-être occupé). Si vous quittez maintenant, elles risquent d'être perdues.</value>
+    <value>L'enregistrement des dernières modifications n'est pas encore terminé (un fichier est peut-être occupé). Si vous quittez maintenant, elles risquent d'être perdues.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Continuer d'attendre</value>
@@ -1252,10 +1269,10 @@ Détails : {0}</value>
     <value>Une langue de traduction est encore en cours de téléchargement. Attendez la fin puis quittez, ou arrêtez-le et quittez maintenant ; vous pourrez la télécharger de nouveau plus tard dans Paramètres ▸ Traduction.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Attendre, puis quitter</value>
+    <value>Attendre</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Arrêter et quitter</value>
+    <value>Quitter maintenant</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Progression du téléchargement</value>
@@ -1662,7 +1679,7 @@ Les modèles n'ont pas été touchés. La mise à jour reste prête ; vous pouv
     <value>Quitter l'application</value>
   </data>
   <data name="Restore_LeaveMissingButton" xml:space="preserve">
-    <value>Le laisser manquant</value>
+    <value>Continuer sans fichier</value>
   </data>
   <data name="Restore_Failed" xml:space="preserve">
     <value>La restauration a échoué, rien n'a été modifié.</value>
@@ -1733,10 +1750,10 @@ Conserver : le dossier affiche le fichier tel qu'il est maintenant.
 Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'utilisent.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Remplacer par la copie de la sauvegarde</value>
+    <value>Remplacer</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Conserver le fichier</value>
+    <value>Conserver</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>Aucun fichier de synchronisation n'est connu pour ce dossier, ni dans les paramètres de synchronisation actuels ni dans ceux de la sauvegarde.</value>
@@ -1754,6 +1771,19 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Cet emplacement ne peut pas exister sur ce PC, par exemple parce que le lecteur ou le partage réseau est absent.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Ce n'est pas le nom d'un fichier .ttmdata, rien n'est donc écrit à cet endroit.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>Voulez-vous vous connecter à ces serveurs ?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Cette sauvegarde lie des fichiers de synchronisation sur des serveurs réseau que TextTemplateManager n'utilise pas encore sur ce PC :
+
+{0}
+
+Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre compte. Continuez uniquement si vous les connaissez.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>La sauvegarde contient une copie de ses modèles et dossiers.</value>
   </data>
@@ -1761,10 +1791,10 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>La sauvegarde n'en contient pas de copie ; seul un fichier existant peut donc être lié à la place.</value>
   </data>
   <data name="Restore_RecreateButton" xml:space="preserve">
-    <value>Le recréer à cet endroit</value>
+    <value>Recréer le fichier</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Créer le dossier et le fichier</value>
+    <value>Créer le dossier</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>Impossible de lire le fichier de synchronisation « {0} »</value>
@@ -1773,7 +1803,7 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>Le fichier de synchronisation « {0} » est manquant</value>
   </data>
   <data name="Restore_ChooseLocationButton" xml:space="preserve">
-    <value>Choisir un emplacement…</value>
+    <value>Autre emplacement…</value>
   </data>
   <data name="Restore_LinkAnotherButton" xml:space="preserve">
     <value>Lier un autre fichier…</value>
@@ -1837,6 +1867,12 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>pas un fichier zip lisible</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>Le fichier est protégé en écriture.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Vous n'avez pas l'autorisation de modifier ce fichier (ou son dossier), ou il est marqué en lecture seule. Le dossier synchronisé reste en lecture seule tant que c'est le cas.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Impossible d'enregistrer dans le fichier de synchronisation : {0} Les modifications sont conservées ici et enregistrées dans le fichier dès qu'il est accessible en écriture.</value>
@@ -2256,7 +2292,7 @@ Remplacer : le fichier reçoit la copie de la sauvegarde, pour tous ceux qui l'
     <value>Remplacer</value>
   </data>
   <data name="PasteProfiles_CopyButton" xml:space="preserve">
-    <value>Importer comme copie</value>
+    <value>Importer une copie</value>
   </data>
   <data name="PasteProfiles_KeepButton" xml:space="preserve">
     <value>Garder le mien</value>

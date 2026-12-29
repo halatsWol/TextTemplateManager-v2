@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Net;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -11,7 +12,13 @@ namespace TextTemplateManager.Helpers;
 public static partial class EditorPages
 {
     public static string Editor => Localized(Read("editor.html"), Loc.Editor.Get("PageTitle"));
-    public static string Preview => Localized(Read("preview.html"), Loc.Editor.Get("PreviewPageTitle"));
+    public static string Preview => Localized(Read("preview.html"), Loc.Editor.Get("PreviewPageTitle"))
+        .Replace("__NONCE__", RandomNumberGenerator.GetHexString(32));
+
+    /// <summary>The script that shows a template in the preview page. The page sets the HTML as it is, and templates can
+    /// come from shared or imported files, so it is cleaned here.</summary>
+    public static string PreviewScript(string? html) =>
+        $"window.previewApi.setContent({JsonSerializer.Serialize(HtmlSanitizer.Sanitize(html))})";
 
     private static string Read(string name) =>
         File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "editor", name));

@@ -40,6 +40,15 @@ public partial class MainViewModel : ObservableObject
     public bool IsSelectedReadOnly => SelectedItem != null && _dataNode.IsItemReadOnly(SelectedItem);
     public bool IsSelectedEditable => !IsSelectedReadOnly;
 
+    /// <summary>The selected item's folder became read-only or editable.</summary>
+    public void RefreshEditable()
+    {
+        OnPropertyChanged(nameof(IsSelectedReadOnly));
+        OnPropertyChanged(nameof(IsSelectedEditable));
+        OnPropertyChanged(nameof(CanAddHere));
+        OnPropertyChanged(nameof(CanDeleteSelection));
+    }
+
     // Add lands in the selected folder (or the selected item's parent); it's blocked when that target
     // is a read-only (save-off) sync folder. A null target means local root, which is always writable.
     public bool CanAddHere
@@ -335,6 +344,7 @@ public partial class MainViewModel : ObservableObject
         _syncPollTimer.Interval = TimeSpan.FromSeconds(4);
         _syncPollTimer.Tick += async (s, e) =>
         {
+            try { await _dataNode.RetryFailedSavesAsync(); } catch { }
             try { await _dataNode.CheckSyncFilesForChangesAsync(); } catch { }
         };
         _syncPollTimer.Start();

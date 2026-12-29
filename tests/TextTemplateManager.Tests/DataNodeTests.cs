@@ -136,6 +136,60 @@ public class DataNodeTests
     }
 
     [Fact]
+    public async Task Templates_that_cannot_be_written_are_kept_reported_and_written_later()
+    {
+        var (node, path) = await NewNodeAsync();
+        var template = new Template { Title = "Before" };
+        await node.AddItemAsync(template);
+        int saves = 0, changes = 0;
+        node.DataSaved += () => Interlocked.Increment(ref saves);
+        node.SaveProblemChanged += () => Interlocked.Increment(ref changes);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            template.Title = "After";
+            await node.FlushPendingSaveAsync();
+
+            Assert.NotNull(node.SaveProblem);
+            Assert.Equal("After", node.LocalItems.Single().Title);
+            Assert.False(File.Exists(path + ".tmp"));
+            Assert.Equal((0, 1), (saves, changes));
+        }
+        Assert.Equal("Before", (await StorageService.LoadRootAsync(path))!.Children.Single().Title);
+
+        await node.RetryFailedSavesAsync();
+
+        Assert.Null(node.SaveProblem);
+        Assert.Equal((1, 2), (saves, changes));
+        Assert.Equal("After", (await StorageService.LoadRootAsync(path))!.Children.Single().Title);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Settings_that_cannot_be_written_are_written_by_a_retry_or_the_next_flush(bool flush)
+    {
+        var (node, _) = await NewNodeAsync();
+        await node.Storage.SaveSettingsAsync(node.CurrentSettings);
+        await node.SaveSyncSettingsAsync();
+
+        using (new FileStream(node.Storage.GetSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (new FileStream(node.Storage.GetSyncSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            node.CurrentSettings.BrowserConnectorPort = 48000;
+            node.CurrentSyncSettings.Separator = ".";
+            await Task.WhenAll(node.FlushPendingSaveAsync(), node.SaveSyncSettingsAsync());
+            Assert.NotNull(node.SaveProblem);
+        }
+
+        await (flush ? node.FlushPendingSaveAsync() : node.RetryFailedSavesAsync());
+
+        Assert.Null(node.SaveProblem);
+        Assert.Equal(48000, (await node.Storage.LoadSettingsAsync()).BrowserConnectorPort);
+        Assert.Equal(".", (await node.Storage.LoadSyncSettingsAsync()).Separator);
+    }
+
+    [Fact]
     public async Task A_content_edit_is_saved_by_the_store_alone()
     {
         // The editor only sets Content; the store's debounced save is the one save path.
@@ -252,6 +306,148 @@ public class DataNodeTests
         Assert.False(source.HasWriteProblem);
         Assert.False(folder.HasSyncWriteProblem);
         Assert.Contains("edited here", await File.ReadAllTextAsync(path));
+    }
+
+    [Fact]
+    public async Task A_write_protected_sync_file_makes_its_folder_read_only_and_keeps_the_users_choice()
+    {
+        var (node, path) = await NodeWithWritableSyncFileAsync();
+        var source = node.CurrentSyncSettings.Sources[0];
+        var template = (Template)node.LocalItems[0].Children[0];
+        int changes = 0;
+        node.WriteProtectionChanged += () => Interlocked.Increment(ref changes);
+        Assert.False(node.IsItemReadOnly(template));
+
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            await node.RefreshWriteProtectionAsync();
+
+            Assert.True(node.IsItemReadOnly(template));
+            Assert.False(source.SaveChecked);
+            Assert.False(source.CanChangeSave);
+            Assert.NotNull(source.SaveHint);
+            source.SaveChecked = false;   // what the box writes back when it is shown unticked
+            Assert.True(source.AllowSave);
+
+            await node.SaveDataAsync();
+            Assert.False(source.HasWriteProblem);   // nothing changed here, so nothing to warn about
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+
+        await node.RefreshWriteProtectionAsync();
+
+        Assert.False(node.IsItemReadOnly(template));
+        Assert.True(source.SaveChecked);
+        Assert.Null(source.SaveHint);
+        Assert.Equal(2, changes);
+    }
+
+    [Fact]
+    public async Task Edits_made_before_a_sync_file_became_write_protected_survive_its_changes_and_are_written_later()
+    {
+        var (node, path) = await NodeWithWritableSyncFileAsync();
+        var source = node.CurrentSyncSettings.Sources[0];
+        ((Template)node.LocalItems[0].Children[0]).Content = "<p>edited here</p>";
+        WriteOutsideChange(path);
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            await node.CheckSyncFilesForChangesAsync();
+
+            Assert.True(source.IsWriteProtected);
+            Assert.True(source.HasWriteProblem);
+            Assert.Contains(node.LocalItems[0].Children, c => c is Template { Content: "<p>edited here</p>" });
+            Assert.Contains(node.LocalItems[0].Children, c => c.Title == "Added outside");
+            Assert.DoesNotContain("edited here", await File.ReadAllTextAsync(path));
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+
+        await node.CheckSyncFilesForChangesAsync();
+
+        Assert.False(source.IsWriteProtected);
+        Assert.False(source.HasWriteProblem);
+        string written = await File.ReadAllTextAsync(path);
+        Assert.Contains("edited here", written);
+        Assert.Contains("Added outside", written);
+    }
+
+    [Fact]
+    public async Task A_write_protected_sync_file_written_differently_is_no_unsaved_change()
+    {
+        var (node, path) = await NodeWithWritableSyncFileAsync();
+        await node.SaveDataAsync();
+        var file = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        file["Title"] = "Team";
+        file["Children"]![0]!.AsObject().Remove("ParentId");
+        string indented = file.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, IndentSize = 6 });
+        await File.WriteAllTextAsync(path, indented);
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            await node.ReapplySyncAsync();
+
+            Assert.True(node.CurrentSyncSettings.Sources[0].IsWriteProtected);
+            Assert.False(node.CurrentSyncSettings.Sources[0].HasWriteProblem);
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+    }
+
+    [Fact]
+    public async Task A_file_write_protected_from_the_start_gives_no_warning()
+    {
+        string dir = TestEnvironment.NewScratchDir(), path = Path.Combine(TestEnvironment.NewScratchDir(), "team.ttmdata");
+        const string file = """{"Id":"00000000-0000-0000-0000-000000000000","Title":"Root","LastChange":"20261011070000","Children":[{"$type":"template","Title":"In","Content":"<p>s</p>","Id":"33333333-3333-3333-3333-333333333332","LastChange":"20261011070000","Children":[]}]}""";
+        await File.WriteAllTextAsync(path, file);
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            var storage = new StorageService(dir);
+            await storage.SaveSyncSettingsAsync(new SyncSettings { Sources = { new SyncSource { Name = "Team", Path = path, IsActive = true, AllowSave = true } } });
+            var node = new DataNode(storage);
+            await node.InitializeAsync();
+            await node.SaveDataAsync();
+
+            Assert.True(node.CurrentSyncSettings.Sources[0].IsWriteProtected);
+            Assert.Null(node.CurrentSyncSettings.Sources[0].WriteProblem);
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+    }
+
+    [Fact]
+    public async Task Showing_a_write_problem_is_no_edit_of_the_folder()
+    {
+        var (node, path) = await NodeWithWritableSyncFileAsync();
+        var folder = node.LocalItems[0];
+        string before = folder.LastChange;
+        ((Template)folder.Children[0]).Content = "<p>edited here</p>";
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        try
+        {
+            await node.SaveDataAsync();
+
+            Assert.True(folder.HasSyncWriteProblem);
+            Assert.Equal(before, folder.LastChange);
+        }
+        finally { File.SetAttributes(path, FileAttributes.Normal); }
+    }
+
+    [Fact]
+    public void Write_protection_is_told_from_a_file_that_is_missing_or_open_elsewhere()
+    {
+        string path = Path.Combine(TestEnvironment.NewScratchDir(), "team.ttmdata");
+        Assert.Null(WriteProtection.Check(path));
+        File.WriteAllText(path, "{}");
+        var written = File.GetLastWriteTimeUtc(path);
+
+        Assert.False(WriteProtection.Check(path));
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None)) Assert.Null(WriteProtection.Check(path));
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        Assert.True(WriteProtection.Check(path));
+
+        File.SetAttributes(path, FileAttributes.Normal);
+        Assert.Equal("{}", File.ReadAllText(path));
+        Assert.Equal(written, File.GetLastWriteTimeUtc(path));
     }
 
     // A writable synced folder with one template, loaded; the file as another PC would rewrite it.

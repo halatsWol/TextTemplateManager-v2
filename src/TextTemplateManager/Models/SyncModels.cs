@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json.Serialization;
 using TextTemplateManager.Common;
+using TextTemplateManager.Helpers;
 
 namespace TextTemplateManager.Models
 {
@@ -19,7 +20,7 @@ namespace TextTemplateManager.Models
         /// <summary>Inactive sources aren't loaded (cached data dropped).</summary>
         [ObservableProperty] public partial bool IsActive { get; set; } = true;
 
-        /// <summary>Off = read-only (nothing written back).</summary>
+        /// <summary>The user's choice; off = read-only (nothing written back). See <see cref="CanSave"/>.</summary>
         [ObservableProperty] public partial bool AllowSave { get; set; } = false;
 
         /// <summary>Namespaces this folder's multikey shortcuts (e.g. "and" → "and-msg").</summary>
@@ -64,6 +65,40 @@ namespace TextTemplateManager.Models
         /// <summary>Re-reads <see cref="IsFileMissing"/> for the UI after the file appeared or vanished at the
         /// same path (recreated, back online).</summary>
         public void RefreshFileState() => OnPropertyChanged(nameof(IsFileMissing));
+
+        /// <summary>The user may only read the file (permissions, read-only attribute). Transient, not persisted.</summary>
+        [ObservableProperty]
+        [JsonIgnore]
+        public partial bool IsWriteProtected { get; set; }
+
+        /// <summary>Whether the folder can be edited: <see cref="AllowSave"/> is on and the file may be written.</summary>
+        [JsonIgnore]
+        public bool CanSave => AllowSave && !IsWriteProtected;
+
+        /// <summary>The Save box: shown off while the file is write-protected, without changing the stored choice (the
+        /// binding writes the shown value back).</summary>
+        [JsonIgnore]
+        public bool SaveChecked
+        {
+            get => CanSave;
+            set { if (!IsWriteProtected) AllowSave = value; }
+        }
+
+        [JsonIgnore]
+        public bool CanChangeSave => !IsWriteProtected;
+
+        /// <summary>Why the Save box is greyed out, else null.</summary>
+        [JsonIgnore]
+        public string? SaveHint => IsWriteProtected ? Loc.Get("Sync_WriteProtectedHint") : null;
+
+        partial void OnAllowSaveChanged(bool value) => OnPropertyChanged(nameof(SaveChecked));
+
+        partial void OnIsWriteProtectedChanged(bool value)
+        {
+            OnPropertyChanged(nameof(SaveChecked));
+            OnPropertyChanged(nameof(CanChangeSave));
+            OnPropertyChanged(nameof(SaveHint));
+        }
 
         /// <summary>The message for a failed write to the file (read-only, a share refusing writes); null once a
         /// write succeeds. Transient, not persisted.</summary>

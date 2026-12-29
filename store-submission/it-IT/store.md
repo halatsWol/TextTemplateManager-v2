@@ -139,5 +139,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Novità: criteri per i profili Incolla per gli amministratori. CustomPasteProfiles disattiva i profili Incolla personali degli utenti o non ne consente di nuovi, PasteProfileDownloads disattiva la ricerca e il download dei profili ufficiali; Impostazioni, Profili Incolla indica quando li ha impostati l'organizzazione. Miglioramenti: Windows App SDK 2.7.2.
+Correzioni: se non hai l'autorizzazione per modificare un file sincronizzato, Salva in Impostazioni, Sincronizzazione è disattivato e la cartella è di sola lettura. Se un file non può essere salvato, l'app non si chiude più: conserva le modifiche e le salva appena possibile. L'app si chiude anche quando l'editor non risponde più. Pulsanti più brevi e chiari nelle finestre di dialogo. Sicurezza: l'anteprima di Quick Paste non esegue script e non carica nulla da Internet, i file di modelli aperti vengono collegati solo con il tuo consenso, e il ripristino di un backup chiede prima di connettersi a nuovi server.
 ```

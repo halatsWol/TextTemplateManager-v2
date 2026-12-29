@@ -234,7 +234,7 @@
     <value>Asociaciones de archivos</value>
   </data>
   <data name="IntegrationsPage_FileAssociationText.Text" xml:space="preserve">
-    <value>Los archivos .ttmdata y .ttmprofile se abren con TextTemplateManager: abrir un .ttmdata lo agrega como origen de sincronización, abrir un .ttmprofile importa el perfil de pegado. Si otra aplicación los tomó, Establecer como predeterminada abre TextTemplateManager en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas, donde vuelves a elegirla para cada tipo de archivo.</value>
+    <value>Los archivos .ttmdata y .ttmprofile se abren con TextTemplateManager: abrir un .ttmdata lo vincula, tras confirmarlo, como origen de sincronización, abrir un .ttmprofile importa el perfil de pegado. Si otra aplicación los tomó, Establecer como predeterminada abre TextTemplateManager en Configuración de Windows › Aplicaciones › Aplicaciones predeterminadas, donde vuelves a elegirla para cada tipo de archivo.</value>
   </data>
   <data name="IntegrationsPage_DefaultAppsLink.Content" xml:space="preserve">
     <value>Establecer como predeterminada…</value>
@@ -366,7 +366,7 @@
     <value>Guardar:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> activado = editable, los cambios se escriben en el archivo; desactivado = solo lectura (al recargar, siempre prevalece el archivo).</value>
+    <value> activado = editable, los cambios se escriben en el archivo; desactivado = solo lectura (al recargar, siempre prevalece el archivo). Atenuado mientras no tengas permiso para modificar el archivo.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Nombre y prefijo:</value>
@@ -1110,6 +1110,17 @@ Todos los elementos de esta carpeta también se eliminarán. Esta acción no se 
   <data name="Main_NotSyncSourceText" xml:space="preserve">
     <value>El archivo agregado es el propio archivo de datos de esta aplicación, así que no se puede vincular como origen de sincronización.</value>
   </data>
+  <data name="Main_LinkFileTitle" xml:space="preserve">
+    <value>¿Quieres vincular este archivo como carpeta sincronizada?</value>
+  </data>
+  <data name="Main_LinkFileText" xml:space="preserve">
+    <value>{0}
+
+Sus plantillas se agregan a la lista como carpeta sincronizada de solo lectura y cambian cada vez que cambia el archivo. Vincula solo archivos de personas de confianza.</value>
+  </data>
+  <data name="Main_LinkFileButton" xml:space="preserve">
+    <value>Vincular</value>
+  </data>
   <data name="Main_ManualUnavailableTitle" xml:space="preserve">
     <value>Manual no disponible</value>
   </data>
@@ -1150,10 +1161,10 @@ Los archivos originales no se sobrescribieron.</value>
 ¿Quieres quitar la versión anterior ahora?</value>
   </data>
   <data name="Main_LegacyRemoveButton" xml:space="preserve">
-    <value>Quitar TextTemplateManager 1</value>
+    <value>Quitar</value>
   </data>
   <data name="Main_LegacyKeepButton" xml:space="preserve">
-    <value>Conservarlo</value>
+    <value>Conservar</value>
   </data>
   <data name="Main_LegacyRemovedTitle" xml:space="preserve">
     <value>TextTemplateManager 1 quitado</value>
@@ -1233,11 +1244,17 @@ Detalles: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Guardando los cambios…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>No se pudieron guardar los cambios</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Los cambios se conservan aquí y se guardan en cuanto se pueda escribir en el archivo. Puede que otro programa lo esté usando.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Todavía se está guardando</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>Los últimos cambios aún no terminaron de guardarse (puede que un archivo sincronizado esté ocupado). Si sales ahora, podrías perderlos.</value>
+    <value>Los últimos cambios aún no terminaron de guardarse (puede que un archivo esté ocupado). Si sales ahora, podrías perderlos.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Seguir esperando</value>
@@ -1252,10 +1269,10 @@ Detalles: {0}</value>
     <value>Todavía se está descargando un idioma de traducción. Espera a que termine y sal después, o detén la descarga y sal ahora; puedes volver a descargarlo más tarde en Configuración ▸ Traducción.</value>
   </data>
   <data name="Main_WaitThenExitButton" xml:space="preserve">
-    <value>Esperar y salir</value>
+    <value>Esperar</value>
   </data>
   <data name="Main_StopAndExitButton" xml:space="preserve">
-    <value>Detener y salir</value>
+    <value>Salir ahora</value>
   </data>
   <data name="Main_DownloadProgressName" xml:space="preserve">
     <value>Progreso de la descarga</value>
@@ -1733,10 +1750,10 @@ Conservar: la carpeta muestra el archivo tal como está ahora.
 Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos los que lo usan.</value>
   </data>
   <data name="Restore_OverwriteButton" xml:space="preserve">
-    <value>Sobrescribir con la copia de la copia de seguridad</value>
+    <value>Sobrescribir</value>
   </data>
   <data name="Restore_KeepFileButton" xml:space="preserve">
-    <value>Conservar el archivo</value>
+    <value>Conservar</value>
   </data>
   <data name="Restore_NoFileKnown" xml:space="preserve">
     <value>No se conoce ningún archivo de sincronización para esta carpeta, ni en la configuración de sincronización actual ni en la de la copia de seguridad.</value>
@@ -1754,6 +1771,19 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   <data name="Restore_LocationImpossible" xml:space="preserve">
     <value>Esta ubicación no puede existir en este equipo, por ejemplo, porque falta la unidad o el recurso compartido de red.</value>
   </data>
+  <data name="Sync_NotADataFile" xml:space="preserve">
+    <value>Este no es el nombre de un archivo .ttmdata, así que no se escribe nada ahí.</value>
+  </data>
+  <data name="Restore_ServersTitle" xml:space="preserve">
+    <value>¿Quieres conectarte a estos servidores?</value>
+  </data>
+  <data name="Restore_ServersText" xml:space="preserve">
+    <value>Esta copia de seguridad vincula archivos de sincronización en servidores de red que TextTemplateManager todavía no usa en este equipo:
+
+{0}
+
+Para buscar los archivos, Windows inicia sesión en estos servidores con tu cuenta. Continúa solo si los conoces.</value>
+  </data>
   <data name="Restore_HasCopy" xml:space="preserve">
     <value>La copia de seguridad contiene una copia de sus plantillas y carpetas.</value>
   </data>
@@ -1764,7 +1794,7 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
     <value>Volver a crearlo allí</value>
   </data>
   <data name="Restore_CreateFolderButton" xml:space="preserve">
-    <value>Crear la carpeta y el archivo</value>
+    <value>Crear la carpeta</value>
   </data>
   <data name="Restore_UnreadableTitle" xml:space="preserve">
     <value>No se puede leer el archivo de sincronización «{0}»</value>
@@ -1837,6 +1867,12 @@ Sobrescribir: el archivo recibe la copia de la copia de seguridad, para todos lo
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>no es un archivo zip legible</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>El archivo está protegido contra escritura.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>No tienes permiso para modificar este archivo (o su carpeta), o está marcado como de solo lectura. Mientras sea así, la carpeta sincronizada es de solo lectura.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>No se pudo guardar en el archivo de sincronización: {0} Los cambios se conservan aquí y se guardan en el archivo en cuanto se pueda escribir en él.</value>

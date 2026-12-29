@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <title>Template preview</title>
+    <!-- EditorPages puts in a new nonce for every page: only the scripts below run, and nothing is loaded. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-__NONCE__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="editor.css" />
     <style>
@@ -18,8 +20,8 @@
     <div id="editor-scroll">
         <div class="ProseMirror" id="preview"></div>
     </div>
-    <script src="preview.bundle.js"></script>
-    <script>
+    <script nonce="__NONCE__" src="preview.bundle.js"></script>
+    <script nonce="__NONCE__">
         var host = window.chrome && window.chrome.webview;
         var previewEl = document.getElementById('preview');
         window.previewApi = {

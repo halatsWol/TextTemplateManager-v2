@@ -282,6 +282,111 @@ public class RestoreServiceTests
         Assert.Equal(SyncLocationProblem.Unreachable, RestoreService.LocationProblem(@"relative\x.ttmdata"));
     }
 
+    // A crafted backup can name any path; written as one of these, its copy could run or replace another program's file.
+    [Theory]
+    [InlineData("run.cmd")]
+    [InlineData("settings.json")]
+    [InlineData("run.cmd:x.ttmdata")]
+    [InlineData("run.ttmdata.cmd")]
+    [InlineData("ttmdata")]
+    public async Task A_sync_file_is_only_written_under_a_ttmdata_name(string name)
+    {
+        string backup = await BackUpStateA();
+        await ChangeToStateB();
+        string dataB = Read(_storage.GetDataPath()), target = Path.Combine(_shared, "elsewhere", name);
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+
+        var result = await _restore.RestoreAsync(backup, RestoreParts.All, new[] { new SyncFilePlacement(_lost.Id, target, WriteCopy: true) });
+
+        Assert.False(result.Succeeded);
+        Assert.Equal(dataB, Read(_storage.GetDataPath()));
+        Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(target)!));
+    }
+
+    [Fact]
+    public async Task A_synced_folder_is_only_written_under_a_ttmdata_name()
+    {
+        var (backup, _) = await BackUpTeam();
+        string target = Path.Combine(_shared, "run.cmd");
+
+        var result = await _restore.RestoreAsync(backup, RestoreParts.SyncedFolders, new[] { new SyncFilePlacement(TeamId, target, WriteCopy: true) });
+
+        Assert.False(result.Succeeded);
+        Assert.False(File.Exists(target));
+    }
+
+    [Fact]
+    public void Recreating_a_file_is_not_offered_under_another_name()
+    {
+        Assert.Equal(SyncLocationProblem.NotADataFile, RestoreService.LocationProblem(Path.Combine(_shared, "run.cmd")));
+        Assert.Equal(SyncLocationProblem.NotADataFile, RestoreService.LocationProblem(Path.Combine(_shared, "gone", "run.cmd")));
+        Assert.Equal(SyncLocationProblem.FileMissing, RestoreService.LocationProblem(Path.Combine(_shared, "GONE.TTMDATA")));
+    }
+
+    [Fact]
+    public async Task An_existing_file_with_another_name_is_not_offered_for_overwriting()
+    {
+        string settings = Path.Combine(_shared, "settings.json");
+        await File.WriteAllTextAsync(settings, "{\"Title\":\"A\"}");
+        await _storage.SaveAsync(_storage.GetDataPath(), Tree("A"));
+        await _storage.SaveSyncSettingsAsync(new SyncSettings { Sources = { new SyncSource { Name = "Other", Path = settings, AllowSave = true } } });
+        string backup = (await _backups.CreateAsync(BackupTier.Recent, BackupSource.Live(_storage), quietMs: 0)).Path!;
+        await File.WriteAllTextAsync(settings, "{\"Title\":\"B\"}");
+
+        Assert.Empty(RestoreService.FindChangedSyncFiles(backup));
+    }
+
+    [Theory]
+    [InlineData(@"\\server\share\a.ttmdata", "server")]
+    [InlineData("//server/share/a.ttmdata", "server")]
+    [InlineData(@"\/server\share\a.ttmdata", "server")]
+    [InlineData(@"\\server@SSL\DavWWWRoot\a.ttmdata", "server@SSL")]
+    [InlineData(@"\\?\UNC\server\share\a.ttmdata", "server")]
+    [InlineData(@"\\.\unc\server\share\a.ttmdata", "server")]
+    [InlineData(@"\??\UNC\server\share\a.ttmdata", "server")]
+    [InlineData(@"\\?\GLOBALROOT\Device\Mup\server\share\a.ttmdata", @"?\GLOBALROOT\Device\Mup\server\share\a.ttmdata")]
+    [InlineData(@"C:\Team\a.ttmdata", null)]
+    [InlineData(@"\\?\C:\Team\a.ttmdata", null)]
+    [InlineData(@"\Team\a.ttmdata", null)]
+    [InlineData("a.ttmdata", null)]
+    [InlineData("", null)]
+    public void A_network_path_names_its_server(string path, string? server)
+    {
+        Assert.Equal(server, RestoreService.NetworkServer(path));
+    }
+
+    // Written by hand: making a real backup would look at the linked paths.
+    private static void WriteBackup(string path, Folder data, SyncSettings sync)
+    {
+        var files = new[]
+        {
+            ("data.ttmdata", BackupFileKind.Data, StorageService.SerializeTree(data)),
+            ("sync.ttmsettings", BackupFileKind.SyncSettings, StorageService.SerializeSyncSettings(sync)),
+        };
+        var manifest = new BackupManifest();
+        using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
+        void Add(string name, byte[] content) { using var s = zip.CreateEntry(name).Open(); s.Write(content); }
+        foreach (var (name, kind, content) in files)
+        {
+            Add(name, content);
+            manifest.Files.Add(new BackupEntry { Name = name, Kind = kind, Size = content.Length,
+                Sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(content)) });
+        }
+        Add("manifest.json", StorageService.SerializeManifest(manifest));
+    }
+
+    [Fact]
+    public async Task Servers_only_the_backup_links_are_named_without_going_there()
+    {
+        SyncSource Link(string path) => new() { Name = "Team", Path = path };
+        string backup = Path.Combine(_shared, "crafted.zip");
+        WriteBackup(backup, Tree("A"), new SyncSettings { Sources = {
+            Link(@"\\ttm-known.invalid\s\a.ttmdata"), Link(@"\\ttm-new.invalid\s\a.ttmdata"), Link(@"\\TTM-NEW.invalid\s\b.ttmdata"), Link(Path.Combine(_shared, "a.ttmdata")) } });
+        await _storage.SaveSyncSettingsAsync(new SyncSettings { Sources = { Link(@"\\TTM-Known.invalid\other\c.ttmdata") } });
+
+        Assert.Equal(new[] { @"\\ttm-new.invalid" }, _restore.FindNewNetworkServers(backup));
+    }
+
     [Fact]
     public async Task Missing_sync_files_of_a_backup_are_listed_with_whether_it_has_a_copy()
     {

@@ -12,10 +12,10 @@ A hotkey-driven text-template paste tool for Windows: organize reusable snippets
 
 I started this project because I was never quite happy with the text-template tools I could find. Most had only minimalistic feature sets, felt outdated overall, or had dated, bare-bones designs, and the ones that came close usually only covered *some* of what I wanted. The biggest deal breaker was always the lack of **sync** and separation, so a team could share the same templates file but only use the templates they need.
 
-This is my **first C# / WinUI 3 / .NET project**. It has been in the works since 2025-07-15 and was thrown away and rebuilt from scratch several times along the way. I'm not a professional software developer and don't aim to be: I work in IT, but got frustrated enough by the available tools that I took it on myself to solve this.
+This is my **first C# / WinUI 3 / .NET project**. It has been in the works since 2025-07-15 and was thrown away and rebuilt from scratch several times along the way. I learned to code in my bachelor's degree in Internet Technology (*Internettechnik*, today *Software Design and Cloud Computing*) at [FH JOANNEUM](https://www.fh-joanneum.at/), but I don't develop software for a living and don't see myself as a software developer: I work in IT, and got frustrated enough by the available tools that I took it on myself to solve this.
 
 > [!NOTE]
-> **Use of AI:** As I said, I'm not a software developer and never claim to be. AI is part of how this gets built. At first it mostly helped with debugging complex issues and planning structures. By now I also use it for:
+> **Use of AI:** AI is part of how this gets built. At first it mostly helped with debugging complex issues and planning structures. By now I also use it for:
 >
 > - parts of the code, especially reformatting, testing, stress testing, avoiding security issues and the like
 > - the user and developer documentation, to keep it accurate, up to date (in case I forget something I changed) and easy to read, and to avoid embarrassing typos and errors
@@ -35,7 +35,7 @@ Version 1 shipped as a per-user installer from GitHub with its own updater. Vers
 - **Rich templates**: formatted text (bold, colors, lists, tables, headings, code blocks with syntax highlighting, callout panels), saved when you click **Save**, or as you type with **Autosave**.
 - **Quick Paste**: press a global hotkey anywhere; paste by **single key**, or hold **Alt** and type a **multi-key** shortcut; **Shift + -** switches plain text on and off.
 - **Folders, drag and drop, multi-select**: organize templates, move or export several items at once; collapse or expand the whole tree.
-- **Sync**: share a `.ttmdata` file through a cloud folder (e.g. OneDrive) or a network share; it shows as a pinned folder with per-source read-only, shortcut-prefix (or suffix) and paste-mode options. Opening a `.ttmdata` file adds it as a source. A synced folder whose file is gone keeps its last contents and can recreate the file.
+- **Sync**: share a `.ttmdata` file through a cloud folder (e.g. OneDrive) or a network share; it shows as a pinned folder with per-source read-only, shortcut-prefix (or suffix) and paste-mode options. Opening a `.ttmdata` file offers to link it as a source. A synced folder whose file is gone keeps its last contents and can recreate the file.
 - **Area-aware shortcuts**: the same shortcut can be reused in the local tree and in synced folders; local wins, then the synced folders in order, and Quick Paste lists every match.
 - **Paste profiles**: the paste modes Auto, HTML/Atlassian, HTML, RTF, Markdown and Plaintext are paste profiles, and there can be more: official ones for particular editors (such as HTML/Xurrent) come from the website with an opt-in daily update check, and your own are imported, exported, duplicated from an official one or built from a starter profile ([paste profiles](https://software.kmarflow.com/TextTemplateManager-v2/paste-profiles/)). Callout panels adapt to each profile: native panels in Jira, colored boxes in HTML/RTF, a labeled quote in Markdown. Pastes are kept out of the clipboard history.
 - **Search**: fuzzy by default, or **strict** (exactly as typed, with `*` and `.` as wildcards); optionally also in the template text.

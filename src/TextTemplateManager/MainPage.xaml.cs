@@ -67,6 +67,13 @@ namespace TextTemplateManager
             this.DataContext = this;
 
             _store.DataSaved += () => DispatcherQueue.TryEnqueue(ShowSaveNotification);
+            _store.SaveProblemChanged += () => DispatcherQueue.TryEnqueue(ShowSaveProblem);
+            ShowSaveProblem();
+            _store.WriteProtectionChanged += () => DispatcherQueue.TryEnqueue(() =>
+            {
+                ViewModel.RefreshEditable();
+                if (_paneEditable != ViewModel.IsSelectedEditable) ShowEditedItem();
+            });
             ViewModel.ConflictsChanged += ShowShortcutConflicts;
             ViewModel.SelectionLookChanged += () => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ApplySelectionLookToAllRows);
 
@@ -75,27 +82,12 @@ namespace TextTemplateManager
             {
                 if (e.PropertyName == nameof(ViewModel.EditedItem))
                 {
-                    DispatcherQueue.TryEnqueue(() =>
-                    {
-                        PushTemplateToEditor();
-                        // Read-only synced item: the fields are read-only via their XAML bindings (text
-                        // stays selectable/copyable, like the editor's); dimming is just the visual cue.
-                        bool editable = ViewModel.IsSelectedEditable;
-                        TemplateTitleBox.Opacity = editable ? 1.0 : 0.6;
-                        TemplateMetaPanel.Opacity = editable ? 1.0 : 0.6;
-                        FolderPanel.Opacity = editable ? 1.0 : 0.6;
-
-                        // A sync-root folder's name is owned by Settings ▸ Sync — never editable here.
-                        bool isSyncRoot = ViewModel.SelectedItem is Folder folder && folder.IsSyncRoot;
-                        FolderTitleBox.IsReadOnly = isSyncRoot || !editable;
-                        ToolTipService.SetToolTip(FolderTitleBox,
-                            isSyncRoot ? Loc.Get("Main_SyncRootNameTooltip") : null);
-                    });
+                    DispatcherQueue.TryEnqueue(ShowEditedItem);
                 }
             };
 
             // On exit, take the editor's content that it hasn't reported yet; the data save runs after.
-            if (!tour) (Application.Current as App)?.AddExitFlush(Editor.FlushAsync);
+            if (!tour) (Application.Current as App)?.AddExitFlush(Editor.FlushBeforeLeavingAsync);
 
             Settings.Store = store;
             Settings.Offline = tour;
@@ -113,6 +105,25 @@ namespace TextTemplateManager
             Editor.ShowDialog = ShowDialogAsync;
             Editor.Templates = () => store.AllItems;
             ViewModel.FirstLanguage.Detect = Editor.DetectLanguageAsync;
+        }
+
+        private bool _paneEditable = true;
+
+        private void ShowEditedItem()
+        {
+            PushTemplateToEditor();
+            // Read-only synced item: the fields are read-only via their XAML bindings (text
+            // stays selectable/copyable, like the editor's); dimming is just the visual cue.
+            bool editable = _paneEditable = ViewModel.IsSelectedEditable;
+            TemplateTitleBox.Opacity = editable ? 1.0 : 0.6;
+            TemplateMetaPanel.Opacity = editable ? 1.0 : 0.6;
+            FolderPanel.Opacity = editable ? 1.0 : 0.6;
+
+            // A sync-root folder's name is owned by Settings ▸ Sync — never editable here.
+            bool isSyncRoot = ViewModel.SelectedItem is Folder folder && folder.IsSyncRoot;
+            FolderTitleBox.IsReadOnly = isSyncRoot || !editable;
+            ToolTipService.SetToolTip(FolderTitleBox,
+                isSyncRoot ? Loc.Get("Main_SyncRootNameTooltip") : null);
         }
 
         private async Task SaveAsync()
@@ -161,7 +172,7 @@ namespace TextTemplateManager
         /// user cancels, so nothing closes.</summary>
         public async Task<bool> ResolveUnsavedEditsAsync()
         {
-            await Editor.FlushAsync();
+            await Editor.FlushBeforeLeavingAsync();
             if (!ViewModel.HasUnsavedChanges) return true;
             switch (await AskUnsavedChangesAsync())
             {
@@ -174,7 +185,7 @@ namespace TextTemplateManager
         /// <summary>Windows is signing out or shutting down: nothing can be asked, so unsaved edits are saved.</summary>
         public async Task KeepUnsavedEditsAsync()
         {
-            await Editor.FlushAsync();
+            await Editor.FlushBeforeLeavingAsync();
             await ViewModel.SaveEditsAsync();
         }
 
@@ -214,6 +225,17 @@ namespace TextTemplateManager
             _saveNotifTimer ??= CreateSaveNotifTimer();
             _saveNotifTimer.Stop();
             _saveNotifTimer.Start();         // restart the 3s window on each save
+        }
+
+        private void ShowSaveProblem()
+        {
+            string? problem = _store.SaveProblem;
+            if (problem != null)
+            {
+                SaveProblemBar.Title = Loc.Get("Main_SaveFailedTitle");
+                SaveProblemBar.Message = Loc.Format("Main_SaveFailedText", problem);
+            }
+            SaveProblemBar.IsOpen = problem != null;
         }
 
         private Microsoft.UI.Dispatching.DispatcherQueueTimer CreateSaveNotifTimer()
@@ -522,8 +544,8 @@ namespace TextTemplateManager
                 HandleOpenTtmDataFile(path);
         }
 
-        /// <summary>Handles a .ttmdata opened via the file association: links it as a sync source
-        /// (unless it's this app's own data file or already linked), then shows Sync settings.</summary>
+        /// <summary>Handles a .ttmdata opened via the file association: asks, then links it as a sync source
+        /// (unless it's this app's own data file or already linked) and shows Sync settings.</summary>
         public async void HandleOpenTtmDataFile(string path)
         {
             string full;
@@ -539,11 +561,16 @@ namespace TextTemplateManager
                 return;
             }
 
-            var sync = _store.CurrentSyncSettings;
-            bool already = sync.Sources.Any(s => string.Equals(s.Path, full, StringComparison.OrdinalIgnoreCase));
-            if (!already)
+            bool IsLinked() => _store.CurrentSyncSettings.Sources.Any(s => string.Equals(s.Path, full, StringComparison.OrdinalIgnoreCase));
+            if (!IsLinked())
             {
-                sync.Sources.Add(new SyncSource
+                // Opened twice, the file may have been linked by the question this one waited for.
+                await WaitUntilDialogCanOpenAsync();
+                if (!IsLinked() && !await ConfirmLinkAsync(full)) return;
+            }
+            if (!IsLinked())
+            {
+                _store.CurrentSyncSettings.Sources.Add(new SyncSource
                 {
                     Name = System.IO.Path.GetFileNameWithoutExtension(full),
                     Path = full,
@@ -555,6 +582,19 @@ namespace TextTemplateManager
             }
 
             OpenSyncSettings();
+        }
+
+        private async Task<bool> ConfirmLinkAsync(string path)
+        {
+            var dialog = new ContentDialog
+            {
+                Title = Loc.Get("Main_LinkFileTitle"),
+                Content = Loc.Format("Main_LinkFileText", path),
+                PrimaryButtonText = Loc.Get("Main_LinkFileButton"),
+                CloseButtonText = Loc.Get("Common_CancelButton"),
+                DefaultButton = ContentDialogButton.Close,
+            };
+            return await ShowWhenFreeAsync(dialog) == ContentDialogResult.Primary;
         }
 
         private void GoToWebsite_Click(object sender, RoutedEventArgs e) => ExternalLinks.Open(SupportLinks.WebsiteUrl);
@@ -848,8 +888,12 @@ namespace TextTemplateManager
                 Loaded += onLoaded;
                 await loaded.Task;
             }
-            while (_dialogOpen) await Task.Delay(200);
+            while (_dialogOpen || IsSettingsDialogOpen()) await Task.Delay(200);
         }
+
+        // Settings pages open their own dialogs, which _dialogOpen doesn't cover.
+        private bool IsSettingsDialogOpen() => XamlRoot != null
+            && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(XamlRoot).Any(p => p.Child is ContentDialog);
 
         private async Task ShowMessageAsync(string title, string message)
         {
@@ -947,7 +991,7 @@ namespace TextTemplateManager
                         PrimaryButtonText = Loc.Get("Main_StopAndExitButton"),
                         CloseButtonText = Loc.Get("Common_CancelButton"),
                     };
-                    // A language's second direction joins the total only when it starts, so the share can drop; the bar doesn't.
+                    // With several languages, the next one joins the total only when it starts, so the share can drop; the bar doesn't.
                     void ShowProgress()
                     {
                         bar.Value = Math.Max(bar.Value, Math.Round(Services.Translation.ModelStore.Progress * 100));
