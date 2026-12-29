@@ -366,7 +366,7 @@
     <value>Salva:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> attivato = modificabile, le modifiche vengono riscritte nel file; disattivato = sola lettura (al ricaricamento vale sempre il file).</value>
+    <value> attivato = modificabile, le modifiche vengono riscritte nel file; disattivato = sola lettura (al ricaricamento vale sempre il file). La casella è grigia finché non hai l'autorizzazione per modificare il file.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Nome e prefisso:</value>
@@ -1867,6 +1867,12 @@ Per cercare i file, Windows accede a questi server con il tuo account. Continua 
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>non è un file zip leggibile</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>Il file è protetto da scrittura.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Non hai l'autorizzazione per modificare questo file (o la sua cartella), oppure è contrassegnato come di sola lettura. Finché è così, la cartella sincronizzata è di sola lettura.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Impossibile salvare nel file di sincronizzazione: {0} Le modifiche restano qui e vengono salvate nel file appena è possibile scriverlo.</value>

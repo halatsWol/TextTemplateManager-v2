@@ -149,6 +149,7 @@ public class DataNode
         await LoadLastSyncedAsync();
         // Merge active sources; guard the churn from autosaving.
         using (SuppressSaves()) await ApplySyncAsync();
+        await RefreshWriteProtectionAsync();
         foreach (var item in RootFolder.Children) AttachChangeTracking(item);
 
         _isInitialized = true;
@@ -494,7 +495,7 @@ public class DataNode
         }
     }
 
-    // Derived properties (conflict flags) are not real data edits: changing them must not bump LastChange
+    // Derived properties (conflict flags, the write warning) are not real data edits: changing them must not bump LastChange
     // or save, which would churn the sync file.
     private static readonly HashSet<string> _nonPersistedProps = new()
     {
@@ -503,6 +504,8 @@ public class DataNode
         nameof(Template.HasSingleKeyCrossAreaWarning),
         nameof(Template.HasMultiKeyCrossAreaWarning),
         nameof(Template.HasLanguageConflict),
+        nameof(BaseItem.SyncWriteProblem),
+        nameof(BaseItem.HasSyncWriteProblem),
     };
 
     private CancellationTokenSource? _editSaveDebounce;
@@ -678,6 +681,7 @@ public class DataNode
         try
         {
             using (SuppressSaves()) await ApplySyncAsync();
+            await RefreshWriteProtectionAsync();
 
             foreach (var item in RootFolder.Children) AttachChangeTracking(item);
             TreeChanged?.Invoke();
@@ -706,6 +710,8 @@ public class DataNode
     {
         if (!_isInitialized) return;
 
+        if (Environment.TickCount64 >= _nextProtectionCheck) await RefreshWriteProtectionAsync();
+
         bool changed = false;
         foreach (var source in CurrentSyncSettings.Sources.Where(s => s.IsActive).ToList())
         {
@@ -718,6 +724,31 @@ public class DataNode
 
         if (changed) await ReapplySyncAsync();
         else if (CurrentSyncSettings.Sources.Any(s => s.HasWriteProblem)) await SaveDataAsync();   // retry the failed write
+    }
+
+    private const int ProtectionCheckEveryMs = 30_000;   // it opens the files, so not at every poll
+    private long _nextProtectionCheck;
+
+    /// <summary>Raised when a sync file became write-protected or writable again, from any thread.</summary>
+    public event Action? WriteProtectionChanged;
+
+    /// <summary>Looks up which sync files the user may change. While that can't be told, the last answer stays.</summary>
+    public async Task RefreshWriteProtectionAsync()
+    {
+        _nextProtectionCheck = Environment.TickCount64 + ProtectionCheckEveryMs;
+        foreach (var source in CurrentSyncSettings.Sources.Where(s => !string.IsNullOrWhiteSpace(s.Path)).ToList())
+        {
+            string path = source.Path;
+            bool? isProtected = await Task.Run(() => WriteProtection.Check(path));
+            if (source.Path == path) SetWriteProtected(source, isProtected);
+        }
+    }
+
+    private void SetWriteProtected(SyncSource source, bool? isProtected)
+    {
+        if (isProtected is not { } value || source.IsWriteProtected == value) return;
+        source.IsWriteProtected = value;
+        WriteProtectionChanged?.Invoke();
     }
 
     private static DateTime GetLastWriteSafe(string path) => StorageService.LastWriteUtc(path);
@@ -733,7 +764,7 @@ public class DataNode
     public bool IsItemReadOnly(BaseItem item)
     {
         var src = GetSyncSourceForItem(item);
-        return src != null && !src.AllowSave;
+        return src != null && !src.CanSave;
     }
 
     /// <summary>The paste mode a template newly created in <paramref name="parent"/> gets: its sync folder's own
@@ -870,6 +901,7 @@ public class DataNode
                 SetWriteProblem(source, folder, null);   // nothing written, nothing failing
                 continue;
             }
+            // Also a write-protected file: edits made before it became that are kept and reported until they're in it.
             var assigned = new List<BaseItem>();
             var tree = BuildFileTree(folder, assigned);
             StorageService.SharedWrite result;
@@ -878,6 +910,7 @@ public class DataNode
                 result = await Storage.SaveSharedIfUnchangedAsync(source.Path, tree, _lastSeenWrite.GetValueOrDefault(source.Id));
             }
             catch (Exception ex) { result = new(ex.Message, null); }
+            SetWriteProtected(source, result.WriteProtected);
 
             if (result.SeenWriteUtc is { } seen)
             {

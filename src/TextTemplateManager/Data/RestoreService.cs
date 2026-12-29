@@ -125,7 +125,7 @@ public sealed class RestoreService
                         if (syncSettings.Sources.FirstOrDefault(s => s.Id == placement.SourceId) is not { } source) continue;
                         if (placement.WriteCopy)
                         {
-                            CheckDataFileName(placement.Path);
+                            CheckCanPlace(placement.Path);
                             placedFiles.Add((SyncFileCopy(zip, manifest!, source.Id) ?? throw new InvalidDataException($"the backup holds no copy of {source.Name}"),
                                 placement.Path));
                         }
@@ -201,8 +201,9 @@ public sealed class RestoreService
         }
     }
 
-    private static void CheckDataFileName(string path)
+    private static void CheckCanPlace(string path)
     {
+        if (WriteProtection.Check(path) == true) throw new UnauthorizedAccessException($"{path}: {Loc.Get("Sync_WriteProtected")}");
         if (!StorageService.IsDataFileName(path)) throw new InvalidDataException($"{path}: {Loc.Get("Sync_NotADataFile")}");
     }
 
@@ -239,7 +240,7 @@ public sealed class RestoreService
             if (folders.FirstOrDefault(f => f.Id == placement.SourceId) is not { } folder) continue;
             if (placement.WriteCopy)
             {
-                CheckDataFileName(placement.Path);
+                CheckCanPlace(placement.Path);
                 var file = DataNode.BuildFileTree(folder);
                 if (placement.MergeAs is { } how)
                 {
@@ -428,7 +429,7 @@ public sealed class RestoreService
 
     /// <summary>The active, writable sources in the backup's sync settings whose file exists and holds something else
     /// than the backup's copy of it (compared as trees, so formatting alone doesn't count). A read-only source's file
-    /// always wins, so it is kept without asking.</summary>
+    /// always wins, so it is kept without asking, and so is a write-protected one.</summary>
     public static IReadOnlyList<ChangedSyncFile> FindChangedSyncFiles(string backupPath)
     {
         var changed = new List<ChangedSyncFile>();
@@ -438,6 +439,7 @@ public sealed class RestoreService
         foreach (var source in StorageService.ParseSyncSettings(ReadChecked(zip, entry))!.Sources.Where(s => s.IsActive && s.AllowSave))
         {
             if (string.IsNullOrWhiteSpace(source.Path) || !StorageService.IsDataFileName(source.Path) || !File.Exists(source.Path)) continue;
+            if (WriteProtection.Check(source.Path) == true) continue;
             if (SyncFileCopy(zip, manifest, source.Id) is not { } copy || ReadSyncFile(source.Path) is not { } current) continue;
             if (StorageService.SerializeTree(current).AsSpan().SequenceEqual(StorageService.SerializeTree(StorageService.ParseTree(copy)!))) continue;
             changed.Add(new(source.Id, source.Name, source.Path, File.GetLastWriteTime(source.Path)));

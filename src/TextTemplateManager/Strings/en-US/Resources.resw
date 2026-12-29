@@ -366,7 +366,7 @@
     <value>Save:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> on = editable and your changes write back to the file; off = read-only (the file always wins on reload).</value>
+    <value> on = editable and your changes write back to the file; off = read-only (the file always wins on reload). Greyed out while you aren't allowed to change the file.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Name &amp; Prefix:</value>
@@ -1867,6 +1867,12 @@ To look for the files, Windows signs in to these servers with your account. Only
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>not a readable zip</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>The file is write-protected.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>You don't have permission to change this file (or its folder), or it is marked read-only. The synced folder is read-only until that changes.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Couldn't save to the sync file: {0} Your changes are kept here and saved to the file as soon as it can be written.</value>

@@ -366,7 +366,7 @@
     <value>Enregistrer :</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> activé = modifiable, les modifications sont réécrites dans le fichier ; désactivé = lecture seule (au rechargement, le fichier l'emporte toujours).</value>
+    <value> activé = modifiable, les modifications sont réécrites dans le fichier ; désactivé = lecture seule (au rechargement, le fichier l'emporte toujours). Grisé tant que vous n'avez pas l'autorisation de modifier le fichier.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Nom et préfixe :</value>
@@ -1867,6 +1867,12 @@ Pour rechercher les fichiers, Windows se connecte à ces serveurs avec votre com
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>pas un fichier zip lisible</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>Le fichier est protégé en écriture.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Vous n'avez pas l'autorisation de modifier ce fichier (ou son dossier), ou il est marqué en lecture seule. Le dossier synchronisé reste en lecture seule tant que c'est le cas.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Impossible d'enregistrer dans le fichier de synchronisation : {0} Les modifications sont conservées ici et enregistrées dans le fichier dès qu'il est accessible en écriture.</value>

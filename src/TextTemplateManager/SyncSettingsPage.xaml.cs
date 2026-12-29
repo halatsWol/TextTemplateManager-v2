@@ -55,6 +55,7 @@ namespace TextTemplateManager
             foreach (var s in _sync.Sources) Subscribe(s);
             _sync.Sources.CollectionChanged += Sources_CollectionChanged;
             UpdateMoveAffordances();
+            _ = _store.RefreshWriteProtectionAsync();
 
             base.OnNavigatedTo(e);
         }
@@ -78,7 +79,8 @@ namespace TextTemplateManager
         private async void Source_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             // Computed/transient props: reflect in the UI but never persist or reconcile.
-            if (e.PropertyName is nameof(SyncSource.IsFileMissing)
+            if (e.PropertyName is nameof(SyncSource.IsFileMissing) or nameof(SyncSource.IsWriteProtected)
+                or nameof(SyncSource.SaveChecked) or nameof(SyncSource.CanChangeSave) or nameof(SyncSource.SaveHint)
                 or nameof(SyncSource.CanMoveUp) or nameof(SyncSource.CanMoveDown)) return;
             await SaveAsync();
 

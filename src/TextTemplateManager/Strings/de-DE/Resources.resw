@@ -366,7 +366,7 @@
     <value>Speichern:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> ein = bearbeitbar, Änderungen werden in die Datei zurückgeschrieben; aus = schreibgeschützt (beim Neuladen gilt immer die Datei).</value>
+    <value> ein = bearbeitbar, Änderungen werden in die Datei zurückgeschrieben; aus = schreibgeschützt (beim Neuladen gilt immer die Datei). Ausgegraut, solange du die Datei nicht ändern darfst.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Name &amp; Präfix:</value>
@@ -1867,6 +1867,12 @@ Um nach den Dateien zu suchen, meldet sich Windows mit deinem Konto bei diesen S
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>keine lesbare Zip-Datei</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>Die Datei ist schreibgeschützt.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>Du darfst diese Datei (oder ihren Ordner) nicht ändern, oder sie ist als schreibgeschützt markiert. Solange das so ist, ist der synchronisierte Ordner schreibgeschützt.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>Speichern in die Sync-Datei fehlgeschlagen: {0} Die Änderungen bleiben hier erhalten und werden in die Datei gespeichert, sobald sie sich schreiben lässt.</value>

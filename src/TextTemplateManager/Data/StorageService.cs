@@ -481,8 +481,9 @@ public sealed class StorageService
     public async Task<string?> SaveSharedAsync(string path, Folder root) => (await SaveSharedCoreAsync(path, root, null)).Problem;
 
     /// <summary>A sync file write's outcome: why it failed, or null; <paramref name="SeenWriteUtc"/> is the file's
-    /// write time when it now holds the tree (written, or already equal), null when nothing was written.</summary>
-    public sealed record SharedWrite(string? Problem, DateTime? SeenWriteUtc);
+    /// write time when it now holds the tree (written, or already equal), null when nothing was written;
+    /// <paramref name="WriteProtected"/> is null when that wasn't looked at.</summary>
+    public sealed record SharedWrite(string? Problem, DateTime? SeenWriteUtc, bool? WriteProtected = null);
 
     /// <summary>Like <see cref="SaveSharedAsync"/>, but writes only while the file still has the write time
     /// <paramref name="lastSeenWriteUtc"/> (when it was last read or written here). A file changed since then holds
@@ -505,6 +506,16 @@ public sealed class StorageService
         return !name.Contains(':') && Path.GetExtension(name).Equals(".ttmdata", StringComparison.OrdinalIgnoreCase);
     }
 
+    // Whether the file differs from the tree only in how it is written (by another version, by hand): it is taken
+    // through the same way in and out as the app's copy.
+    private static bool SameTree(string? fileText, string json)
+    {
+        if (fileText == null || ParseTree(Encoding.UTF8.GetBytes(fileText)) is not { } tree) return false;
+        var read = new Folder();
+        SyncEngine.Merge(read, tree, "", Guid.Empty, allowSave: false);
+        return string.Equals(JsonSerializer.Serialize(DataNode.BuildFileTree(read), Json.Folder), json, StringComparison.Ordinal);
+    }
+
     private async Task<SharedWrite> SaveSharedCoreAsync(string path, Folder root, DateTime? lastSeenWriteUtc)
     {
         if (!IsDataFileName(path)) return new(Loc.Get("Sync_NotADataFile"), null);
@@ -518,6 +529,12 @@ public sealed class StorageService
             if (lastSeenWriteUtc != null && before != after) return;   // written to while being read
             if (string.Equals(existing, json, StringComparison.Ordinal)) { result = new(null, after); return; }
             if (lastSeenWriteUtc != null && after != lastSeenWriteUtc) return;
+            // Checked here too: with full access to the folder, the move would replace a file the user may only read.
+            if (WriteProtection.Check(path) == true)
+            {
+                result = SameTree(existing, json) ? new(null, after, true) : new(Loc.Get("Sync_WriteProtected"), null, true);
+                return;
+            }
 
             string tmp = path + ".tmp";
             try
@@ -525,7 +542,7 @@ public sealed class StorageService
                 await WriteTempAsync(tmp, json);
                 // Whatever had it open may have written to it.
                 if (await MoveOverAsync(tmp, path, () => lastSeenWriteUtc == null || LastWriteUtc(path) == lastSeenWriteUtc))
-                    result = new(null, LastWriteUtc(path));
+                    result = new(null, LastWriteUtc(path), false);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

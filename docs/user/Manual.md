@@ -445,6 +445,9 @@ Each source offers the following options:
   without deleting the underlying file, or removing it from the list completely.
 - **Save** — when enabled, the folder is editable and your changes are written back to the shared
   file. When disabled, the folder is read-only and the shared file always takes precedence on reload.
+  While you aren't allowed to change the file (you only have read permission for it or its folder, or it
+  is marked read-only), **Save** is greyed out and the folder is read-only; your setting comes back once
+  you may change the file.
 - **Name** — the folder's title as shown on this computer. It is set here only; the pinned sync
   folder's name is read-only in the tree.
 - **Prefix** — the text that namespaces the folder's multi-key shortcuts (for example, a prefix of
@@ -468,7 +471,7 @@ If a source's file cannot be found (for example, it has been moved, deleted or i
 - **Recreate the file from the cached copy**: writes the folder back out as the sync file where it was, or, if that folder no longer exists, where you choose. The source then uses the new file.
 - **Link another file…**: points the source at an existing file, for example one that was moved.
 
-If your changes can't be saved to a source's file (for example because the file is read-only, or the shared folder refuses writes), a yellow warning icon appears on its folder in the tree and on its row here; point at it to see the reason. Your changes are kept, and the app keeps trying: as soon as the file can be written again, they are saved and the warning goes away. A file that is briefly locked, for example while OneDrive uploads it, is simply read again once it is free.
+If your changes can't be saved to a source's file (for example because you lost the permission to change it before they were written), a yellow warning icon appears on its folder in the tree and on its row here; point at it to see the reason. Your changes are kept, and the app keeps trying: as soon as the file can be written again, they are saved and the warning goes away. To drop such changes instead, clear **Active** and tick it again: the folder is then loaded from the file. A file that is briefly locked, for example while OneDrive uploads it, is simply read again once it is free.
 
 You can also add a source by **opening a `.ttmdata` file** — double-click it in File Explorer, or use
 **Open with ▸ TextTemplateManager**. The app comes to the front and asks whether to link the file; only link

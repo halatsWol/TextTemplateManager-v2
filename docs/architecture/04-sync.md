@@ -8,7 +8,7 @@ A **sync source** (`SyncSource`) links a shared `.ttmdata` file (for example in 
 | `Name` | The folder's title on this PC (the file's own root title is always "Root") |
 | `Path` | The file |
 | `IsActive` | Inactive sources aren't loaded; their cached folder is dropped |
-| `AllowSave` | Off: read-only, the file always wins and nothing is written back |
+| `AllowSave` | Off: read-only, the file always wins and nothing is written back. While the file is write-protected the folder is read-only whatever this says (see [below](#write-protected-files)) |
 | `ShortcutPrefix` | Namespaces the folder's multi keys (`TEAM` + separator + `REL`, or `REL` + separator + `TEAM` with `SyncSettings.PrefixAsSuffix`) |
 | `DefaultPasteMode` | Paste mode for templates newly created anywhere in the folder (`DataNode.NewTemplatePaste`), with `DefaultPasteProfile` and `DefaultPasteFallback` beside it as on a template; `null` (the default, left out of the file) takes `AppSettings.DefaultPaste` |
 
@@ -41,6 +41,14 @@ The write only goes ahead while the file still has the write time DataNode last 
 A file another program has open (OneDrive, a virus scan) is tried again for about a second; Windows reports it as access denied, like a read-only file, which is not retried. Before each new attempt the write time is checked again, so a change that program made is left for the merge.
 
 A write that fails (a read-only file, a share refusing writes, a file open longer than that) leaves no `<file>.tmp` behind: `SaveSharedAsync` removes it and returns the reason. The changes stay in the local data; `SetWriteProblem` puts the message on the source (`SyncSource.WriteProblem`, a warning on its Settings > Sync row) and on its folder (`SyncWriteProblem`, a warning icon in the tree), and while any source has one, the 4-second poll calls `SaveDataAsync` again until the write succeeds and the warnings clear.
+
+### Write-protected files
+
+`WriteProtection.Check` asks Windows whether the user may change a file: it opens the file for writing and deleting and its folder for adding files, without writing anything, so permissions, a share's rights and the read-only attribute all count (OneDrive syncs view-only libraries as read-only files). The folder counts because a save writes a new file and moves it over the old one. The answer is unknown while the file is missing, offline or open elsewhere; then the last one stays.
+
+`DataNode.RefreshWriteProtectionAsync` keeps it in `SyncSource.IsWriteProtected` (not saved): after every sync apply, when Settings > Sync opens, and at the poll every 30 seconds. `SyncSource.CanSave` (`AllowSave` and not protected) decides whether the folder is editable (`IsItemReadOnly`); the Save box is greyed out and shown off, while the stored `AllowSave` stays as the user set it and applies again once the file is writable. `WriteProtectionChanged` lets the main window switch the open item between editable and read-only.
+
+The merge still goes by `AllowSave`, so edits that weren't written before the file became protected aren't replaced by the file. They are reported like any failed write until they are in the file. `SaveSharedAsync` checks the protection itself, too: with full access to the folder, the move would replace a file the user may only read and drop its permissions. A restore doesn't overwrite a protected file either.
 
 A source whose file is missing is never written back automatically; the user chooses **Recreate the file from the cached copy** (`RecreateSyncFileAsync`, writes the cached folder to the old or a new path and relinks) or **Link another file** in Settings > Sync.
 

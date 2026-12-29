@@ -69,6 +69,11 @@ namespace TextTemplateManager
             _store.DataSaved += () => DispatcherQueue.TryEnqueue(ShowSaveNotification);
             _store.SaveProblemChanged += () => DispatcherQueue.TryEnqueue(ShowSaveProblem);
             ShowSaveProblem();
+            _store.WriteProtectionChanged += () => DispatcherQueue.TryEnqueue(() =>
+            {
+                ViewModel.RefreshEditable();
+                if (_paneEditable != ViewModel.IsSelectedEditable) ShowEditedItem();
+            });
             ViewModel.ConflictsChanged += ShowShortcutConflicts;
             ViewModel.SelectionLookChanged += () => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ApplySelectionLookToAllRows);
 
@@ -77,22 +82,7 @@ namespace TextTemplateManager
             {
                 if (e.PropertyName == nameof(ViewModel.EditedItem))
                 {
-                    DispatcherQueue.TryEnqueue(() =>
-                    {
-                        PushTemplateToEditor();
-                        // Read-only synced item: the fields are read-only via their XAML bindings (text
-                        // stays selectable/copyable, like the editor's); dimming is just the visual cue.
-                        bool editable = ViewModel.IsSelectedEditable;
-                        TemplateTitleBox.Opacity = editable ? 1.0 : 0.6;
-                        TemplateMetaPanel.Opacity = editable ? 1.0 : 0.6;
-                        FolderPanel.Opacity = editable ? 1.0 : 0.6;
-
-                        // A sync-root folder's name is owned by Settings ▸ Sync — never editable here.
-                        bool isSyncRoot = ViewModel.SelectedItem is Folder folder && folder.IsSyncRoot;
-                        FolderTitleBox.IsReadOnly = isSyncRoot || !editable;
-                        ToolTipService.SetToolTip(FolderTitleBox,
-                            isSyncRoot ? Loc.Get("Main_SyncRootNameTooltip") : null);
-                    });
+                    DispatcherQueue.TryEnqueue(ShowEditedItem);
                 }
             };
 
@@ -115,6 +105,25 @@ namespace TextTemplateManager
             Editor.ShowDialog = ShowDialogAsync;
             Editor.Templates = () => store.AllItems;
             ViewModel.FirstLanguage.Detect = Editor.DetectLanguageAsync;
+        }
+
+        private bool _paneEditable = true;
+
+        private void ShowEditedItem()
+        {
+            PushTemplateToEditor();
+            // Read-only synced item: the fields are read-only via their XAML bindings (text
+            // stays selectable/copyable, like the editor's); dimming is just the visual cue.
+            bool editable = _paneEditable = ViewModel.IsSelectedEditable;
+            TemplateTitleBox.Opacity = editable ? 1.0 : 0.6;
+            TemplateMetaPanel.Opacity = editable ? 1.0 : 0.6;
+            FolderPanel.Opacity = editable ? 1.0 : 0.6;
+
+            // A sync-root folder's name is owned by Settings ▸ Sync — never editable here.
+            bool isSyncRoot = ViewModel.SelectedItem is Folder folder && folder.IsSyncRoot;
+            FolderTitleBox.IsReadOnly = isSyncRoot || !editable;
+            ToolTipService.SetToolTip(FolderTitleBox,
+                isSyncRoot ? Loc.Get("Main_SyncRootNameTooltip") : null);
         }
 
         private async Task SaveAsync()

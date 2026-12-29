@@ -366,7 +366,7 @@
     <value>Guardar:</value>
   </data>
   <data name="SyncPage_GuideSaveText.Text" xml:space="preserve">
-    <value> activado = editable, los cambios se escriben en el archivo; desactivado = solo lectura (al recargar, siempre prevalece el archivo).</value>
+    <value> activado = editable, los cambios se escriben en el archivo; desactivado = solo lectura (al recargar, siempre prevalece el archivo). Atenuado mientras no tengas permiso para modificar el archivo.</value>
   </data>
   <data name="SyncPage_GuideNameLabel.Text" xml:space="preserve">
     <value>Nombre y prefijo:</value>
@@ -1867,6 +1867,12 @@ Para buscar los archivos, Windows inicia sesión en estos servidores con tu cuen
   </data>
   <data name="Backups_ProblemNotZip" xml:space="preserve">
     <value>no es un archivo zip legible</value>
+  </data>
+  <data name="Sync_WriteProtected" xml:space="preserve">
+    <value>El archivo está protegido contra escritura.</value>
+  </data>
+  <data name="Sync_WriteProtectedHint" xml:space="preserve">
+    <value>No tienes permiso para modificar este archivo (o su carpeta), o está marcado como de solo lectura. Mientras sea así, la carpeta sincronizada es de solo lectura.</value>
   </data>
   <data name="Sync_WriteProblem" xml:space="preserve">
     <value>No se pudo guardar en el archivo de sincronización: {0} Los cambios se conservan aquí y se guardan en el archivo en cuanto se pueda escribir en él.</value>
