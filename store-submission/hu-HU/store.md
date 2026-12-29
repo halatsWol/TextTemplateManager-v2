@@ -139,5 +139,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Új: házirendek a beillesztési profilokhoz a rendszergazdák számára. A CustomPasteProfiles kikapcsolja a felhasználók saját beillesztési profiljait, vagy nem enged újakat, a PasteProfileDownloads kikapcsolja a hivatalos profilok keresését és letöltését; a Beállítások, Beillesztési profilok jelzi, ha ezeket a szervezet állította be. Továbbfejlesztve: Windows App SDK 2.7.2.
+Javítva: ha nincs jogosultságod módosítani egy szinkronizált fájlt, a Mentés a Beállítások, Szinkronizálás oldalon szürke, a mappa pedig csak olvasható. Ha egy fájl nem menthető, az alkalmazás már nem áll le: megőrzi a módosításaidat, és menti őket, amint lehet. Akkor is kilép, ha a szerkesztő már nem válaszol. Rövidebb, érthetőbb gombok a párbeszédablakokban. Biztonság: a Quick Paste előnézete nem futtat szkripteket, és semmit sem tölt be az internetről, a megnyitott sablonfájlokat csak a beleegyezéseddel csatolja, és biztonsági mentés visszaállításakor megkérdez, mielőtt új kiszolgálókhoz csatlakozna.
 ```

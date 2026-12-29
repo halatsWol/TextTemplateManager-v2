@@ -139,5 +139,5 @@ Copyright © 2026 Marflow Software
 ## What's new in this version
 
 ```text
-Nuevo: directivas de perfiles de pegado para administradores. CustomPasteProfiles desactiva los perfiles de pegado propios de los usuarios o no permite otros nuevos, PasteProfileDownloads desactiva la búsqueda y la descarga de perfiles oficiales; Configuración, Perfiles de pegado indica cuándo las ha establecido la organización. Mejorado: Windows App SDK 2.7.2.
+Corregido: si no tienes permiso para modificar un archivo sincronizado, Guardar aparece atenuado en Configuración, Sincronización y la carpeta es de solo lectura. Si no se puede guardar un archivo, la aplicación ya no se cierra: conserva tus cambios y los guarda en cuanto puede. También se cierra correctamente cuando el editor ha dejado de responder. Botones más cortos y claros en los cuadros de diálogo. Seguridad: la vista previa de Quick Paste no ejecuta scripts ni carga nada de Internet, los archivos de plantillas abiertos solo se vinculan si lo aceptas, y al restaurar una copia de seguridad se pregunta antes de conectarse a servidores nuevos.
 ```

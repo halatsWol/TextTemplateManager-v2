@@ -12,14 +12,18 @@ Coming from TextTemplateManager 1: your templates and settings are backed up at 
 
 ### What's new in this release
 
-#### New
+#### Fixed
 
-- **Paste profile policies:** administrators can now limit paste profiles. `CustomPasteProfiles` turns off the users' own profiles, or keeps the installed ones but allows no new ones; `PasteProfileDownloads` turns off the check for and download of official profiles. **Settings ▸ Paste profiles** then says that your organization set it. The Administrator & Deployment Guide has the details.
+- **Write-protected sync files:** when you aren't allowed to change a synced file, **Save** in **Settings ▸ Sync** is now greyed out and the folder is read-only. Your setting comes back once you may change the file. A file you may only read is no longer replaced.
+- **Saving:** a file that another program has open no longer makes the app close. It tries again, and if saving still fails, it keeps your changes, says so and saves them as soon as the file is free.
+- **Quitting:** the app also quits when the editor has stopped responding, and no longer ends in the middle of installing a translation language.
+- **Dialogs:** shorter button labels that fit, and corrected wording in several languages.
 
-#### Improved
+#### Security
 
-- **Guided tour:** the tutorial is now called the guided tour: **Help ▸ Start guided tour**.
-- **Windows App SDK 2.7.2:** the latest fixes of the Windows App SDK.
+- **Quick Paste preview:** no longer runs scripts in a template or loads anything from the internet. Links open in your browser.
+- **Files from others:** opening a `.ttmdata` file asks before linking it. Restoring a backup writes synced folders only to `.ttmdata` files, and asks before connecting to a server that isn't in your sync settings yet.
+- **Translation languages:** imported and downloaded languages can only write to their own folder.
 
 {{CHANGELOG}}
 

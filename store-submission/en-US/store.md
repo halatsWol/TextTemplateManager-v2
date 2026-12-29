@@ -145,5 +145,5 @@ Copyright © 2026 Marflow Software
 This block is the Store's "What's new" (Microsoft asks for it on updates only). It lists only what changed since the previous release; keep it in step with `release.md` in this folder.
 
 ```text
-New: paste profile policies for administrators. CustomPasteProfiles turns off the users' own paste profiles or allows no new ones, PasteProfileDownloads turns off the check for and download of official profiles; Settings, Paste profiles shows when your organization set them. Improved: the tutorial is now called the guided tour (Help, Start guided tour); Windows App SDK 2.7.2.
+Fixed: if you aren't allowed to change a synced file, Save in Settings, Sync is greyed out and the folder is read-only. If a file can't be saved, the app no longer closes; it keeps your changes and saves them as soon as possible. The app also quits when the editor has stopped responding. Shorter, clearer dialog buttons. Security: the Quick Paste preview runs no scripts and loads nothing from the internet, opened template files are only linked after you agree, and restoring a backup asks before connecting to new servers.
 ```
