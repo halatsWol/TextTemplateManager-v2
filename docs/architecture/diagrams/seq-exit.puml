@@ -28,7 +28,7 @@ opt a translation language downloads (ModelStore.Busy)
 end
 App -> HotkeyListener : Register("None")
 App -> BrowserConnector : Stop()
-App -> App : PersistPendingAsync()
+App -> App : PersistUntilSavedAsync(): PersistPendingAsync(),\nagain every second while a file can't be written
 activate App
 App -> Flush : registered flushes (editor content, 2 s at most)
 App -> DataNode : FlushPendingSaveAsync()\n(debounced edit + settings save now)
@@ -50,7 +50,7 @@ App -> App : Shutdown(): update timers stopped, tray icon off,\ninstance key unr
 participant Windows as OS
 OS -> App : WM_QUERYENDSESSION
 App -> MainPage : KeepUnsavedEditsAsync()\n(nothing can be asked: edits are saved)
-App -> App : PersistPendingAsync() (started now)
+App -> App : PersistUntilSavedAsync() (started now)
 OS -> App : WM_ENDSESSION
 App -> App : stop hotkey and connector
 App -> App : PumpMessagesUntil(saved, 4 s)

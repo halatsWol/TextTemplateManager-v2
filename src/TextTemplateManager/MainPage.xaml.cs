@@ -67,6 +67,8 @@ namespace TextTemplateManager
             this.DataContext = this;
 
             _store.DataSaved += () => DispatcherQueue.TryEnqueue(ShowSaveNotification);
+            _store.SaveProblemChanged += () => DispatcherQueue.TryEnqueue(ShowSaveProblem);
+            ShowSaveProblem();
             ViewModel.ConflictsChanged += ShowShortcutConflicts;
             ViewModel.SelectionLookChanged += () => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ApplySelectionLookToAllRows);
 
@@ -214,6 +216,17 @@ namespace TextTemplateManager
             _saveNotifTimer ??= CreateSaveNotifTimer();
             _saveNotifTimer.Stop();
             _saveNotifTimer.Start();         // restart the 3s window on each save
+        }
+
+        private void ShowSaveProblem()
+        {
+            string? problem = _store.SaveProblem;
+            if (problem != null)
+            {
+                SaveProblemBar.Title = Loc.Get("Main_SaveFailedTitle");
+                SaveProblemBar.Message = Loc.Format("Main_SaveFailedText", problem);
+            }
+            SaveProblemBar.IsOpen = problem != null;
         }
 
         private Microsoft.UI.Dispatching.DispatcherQueueTimer CreateSaveNotifTimer()

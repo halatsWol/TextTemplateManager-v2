@@ -1244,11 +1244,17 @@ Détails : {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Enregistrement des modifications…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Impossible d'enregistrer les modifications</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Les modifications sont conservées ici et enregistrées dès que le fichier est accessible en écriture. Un autre programme l'utilise peut-être.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Enregistrement toujours en cours</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>L'enregistrement des dernières modifications n'est pas encore terminé (un fichier synchronisé est peut-être occupé). Si vous quittez maintenant, elles risquent d'être perdues.</value>
+    <value>L'enregistrement des dernières modifications n'est pas encore terminé (un fichier est peut-être occupé). Si vous quittez maintenant, elles risquent d'être perdues.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Continuer d'attendre</value>

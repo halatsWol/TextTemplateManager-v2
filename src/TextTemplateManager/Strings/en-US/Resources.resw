@@ -1244,11 +1244,17 @@ Details: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Saving changes…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Couldn't save your changes</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Your changes are kept here and saved as soon as the file can be written. Another program may be using it.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Still saving</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>Your latest changes haven't finished saving yet (a synced file may be busy). Quitting now can lose them.</value>
+    <value>Your latest changes haven't finished saving yet (a file may be busy). Quitting now can lose them.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Keep waiting</value>

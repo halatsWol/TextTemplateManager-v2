@@ -1244,11 +1244,17 @@ Dettagli: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Salvataggio delle modifiche…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Impossibile salvare le modifiche</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} Le modifiche restano qui e vengono salvate appena è possibile scrivere il file. Un altro programma potrebbe averlo in uso.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>Salvataggio ancora in corso</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>Il salvataggio delle ultime modifiche non è ancora terminato (un file sincronizzato potrebbe essere occupato). Se esci ora, potresti perderle.</value>
+    <value>Il salvataggio delle ultime modifiche non è ancora terminato (un file potrebbe essere occupato). Se esci ora, potresti perderle.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Continua ad attendere</value>

@@ -136,6 +136,60 @@ public class DataNodeTests
     }
 
     [Fact]
+    public async Task Templates_that_cannot_be_written_are_kept_reported_and_written_later()
+    {
+        var (node, path) = await NewNodeAsync();
+        var template = new Template { Title = "Before" };
+        await node.AddItemAsync(template);
+        int saves = 0, changes = 0;
+        node.DataSaved += () => Interlocked.Increment(ref saves);
+        node.SaveProblemChanged += () => Interlocked.Increment(ref changes);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            template.Title = "After";
+            await node.FlushPendingSaveAsync();
+
+            Assert.NotNull(node.SaveProblem);
+            Assert.Equal("After", node.LocalItems.Single().Title);
+            Assert.False(File.Exists(path + ".tmp"));
+            Assert.Equal((0, 1), (saves, changes));
+        }
+        Assert.Equal("Before", (await StorageService.LoadRootAsync(path))!.Children.Single().Title);
+
+        await node.RetryFailedSavesAsync();
+
+        Assert.Null(node.SaveProblem);
+        Assert.Equal((1, 2), (saves, changes));
+        Assert.Equal("After", (await StorageService.LoadRootAsync(path))!.Children.Single().Title);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Settings_that_cannot_be_written_are_written_by_a_retry_or_the_next_flush(bool flush)
+    {
+        var (node, _) = await NewNodeAsync();
+        await node.Storage.SaveSettingsAsync(node.CurrentSettings);
+        await node.SaveSyncSettingsAsync();
+
+        using (new FileStream(node.Storage.GetSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (new FileStream(node.Storage.GetSyncSettingsPath(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            node.CurrentSettings.BrowserConnectorPort = 48000;
+            node.CurrentSyncSettings.Separator = ".";
+            await Task.WhenAll(node.FlushPendingSaveAsync(), node.SaveSyncSettingsAsync());
+            Assert.NotNull(node.SaveProblem);
+        }
+
+        await (flush ? node.FlushPendingSaveAsync() : node.RetryFailedSavesAsync());
+
+        Assert.Null(node.SaveProblem);
+        Assert.Equal(48000, (await node.Storage.LoadSettingsAsync()).BrowserConnectorPort);
+        Assert.Equal(".", (await node.Storage.LoadSyncSettingsAsync()).Separator);
+    }
+
+    [Fact]
     public async Task A_content_edit_is_saved_by_the_store_alone()
     {
         // The editor only sets Content; the store's debounced save is the one save path.

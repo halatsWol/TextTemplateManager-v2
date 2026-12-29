@@ -1247,11 +1247,17 @@ Részletek: {0}</value>
   <data name="Main_SavingTitle" xml:space="preserve">
     <value>Módosítások mentése…</value>
   </data>
+  <data name="Main_SaveFailedTitle" xml:space="preserve">
+    <value>Nem sikerült menteni a módosításokat</value>
+  </data>
+  <data name="Main_SaveFailedText" xml:space="preserve">
+    <value>{0} A módosítások itt megmaradnak, és mentésre kerülnek, amint a fájl írható lesz. Lehet, hogy egy másik program használja.</value>
+  </data>
   <data name="Main_StillSavingTitle" xml:space="preserve">
     <value>A mentés még tart</value>
   </data>
   <data name="Main_StillSavingText" xml:space="preserve">
-    <value>A legutóbbi módosítások mentése még nem fejeződött be (lehet, hogy egy szinkronizált fájl foglalt). Ha most kilépsz, elveszhetnek.</value>
+    <value>A legutóbbi módosítások mentése még nem fejeződött be (lehet, hogy egy fájl foglalt). Ha most kilépsz, elveszhetnek.</value>
   </data>
   <data name="Main_KeepWaitingButton" xml:space="preserve">
     <value>Várakozás folytatása</value>

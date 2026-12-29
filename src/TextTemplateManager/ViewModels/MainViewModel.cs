@@ -335,6 +335,7 @@ public partial class MainViewModel : ObservableObject
         _syncPollTimer.Interval = TimeSpan.FromSeconds(4);
         _syncPollTimer.Tick += async (s, e) =>
         {
+            try { await _dataNode.RetryFailedSavesAsync(); } catch { }
             try { await _dataNode.CheckSyncFilesForChangesAsync(); } catch { }
         };
         _syncPollTimer.Start();

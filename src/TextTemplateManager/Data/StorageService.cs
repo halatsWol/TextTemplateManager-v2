@@ -356,8 +356,16 @@ public sealed class StorageService
     private async Task WriteAtomicAsync(string path, string content)
     {
         string tmp = path + ".tmp";
-        await WriteTempAsync(tmp, content);
-        await MoveOverAsync(tmp, path);
+        try
+        {
+            await WriteTempAsync(tmp, content);
+            await MoveOverAsync(tmp, path);
+        }
+        catch
+        {
+            try { File.Delete(tmp); } catch { }
+            throw;
+        }
     }
 
     /// <summary>Moves a written temp file over its target, trying again for about a second while another program has
