@@ -4,6 +4,9 @@ out/*
 !out/*.vtt
 !out/chapters.txt
 
+# The last full recording; every sentence is in audio/.
+voice/last_render/
+
 Adobe Premiere Pro Auto-Save/
 Adobe Premiere Pro Preview Files/
 *.prlock

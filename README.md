@@ -10,7 +10,7 @@
 - `shots/`: the screenshots as captured; `windows/`: the same, cropped to the window and with a shadow, which is what the project uses.
 - `graphics/slate`, `graphics/amber`: background, titles, boxes, key caps and so on, once per colour scheme.
 - `tools/`: everything that generates the files and the project.
-- `voice/`: the scripts that made and checked the narration; `say.json` has the spellings meant only for the voice. The full renders they work on are not in Git.
+- `voice/`: the scripts that made and checked the narration; `say.json` has the spellings meant only for the voice. `voice_sample.wav` is the voice every sentence is cloned from (made with Kokoro, a mix of two of its voices); new sentences need it to sound the same. `last_render/` (not in Git) has the last full recording and its script, which `rebuild.py` takes unchanged sentences from.
 
 ## Git setup
 
