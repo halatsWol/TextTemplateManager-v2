@@ -21,6 +21,7 @@ validation:
 nav:
   - Overview: index.md
   - User manual: manual.md
+  - Video tutorial: video.md
   - Administrator guide: admin.md
   - Paste profiles: paste-profiles.md
   - Paste profile guide: profile-guide.md
@@ -61,11 +62,13 @@ theme:
 
 extra_css:
   - https://software.kmarflow.com/assets/marflow.css
+  - stylesheets/video.css
 
 # Microsoft's Store badge (<ms-store-badge> on the home page); loaded on every page, so instant navigation finds it.
 extra_javascript:
   - path: https://get.microsoft.com/badge/ms-store-badge.bundled.js
     type: module
+  - javascripts/video.js
 
 extra:
   generator: false
