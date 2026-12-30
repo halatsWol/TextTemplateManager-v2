@@ -12,6 +12,27 @@
 - `tools/`: everything that generates the files and the project.
 - `voice/`: the scripts that made and checked the narration; `say.json` has the spellings meant only for the voice. `voice_sample.wav` is the voice every sentence is cloned from (made with Kokoro, a mix of two of its voices); new sentences need it to sound the same. `last_render/` (not in Git) has the last full recording and its script, which `rebuild.py` takes unchanged sentences from.
 
+## Tools used
+
+Only Premiere Pro is needed to open and change the project, and Media Encoder to export it. The rest is for the scripts.
+
+| Tool | Version | Used for |
+| --- | --- | --- |
+| Adobe Premiere Pro | 2023 (23.4) | the project |
+| Adobe Media Encoder | 2023 | the export |
+| PProPanel (Adobe's sample extension) | | lets the scripts control the open project |
+| Node.js | 24 | the `.mjs` scripts in `tools/` |
+| Python | 3.13 | the `.py` scripts in `tools/` and `voice/` |
+| Pillow, NumPy | 12.3, 2.5 | drawing the graphics, cropping the screenshots, checking the pictures |
+| FFmpeg | | reading exported videos for the checks (path in `tools/check.py`) |
+| [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (`kokoro-onnx`) | model 1.0 | the voice sample, a mix of the voices Heart and Sarah |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) | 0.1.7 | the narration, spoken with the voice of the sample |
+| PyTorch | 2.6 (CUDA 12.4) | runs Chatterbox and the speech checks; needs an NVIDIA graphics card |
+| Whisper `small.en`, wav2vec2 `lv-60-espeak-cv-ft` | | checking the words and the pronunciation of new sentences |
+| librosa, SoundFile, SciPy, pyloudnorm | 0.11, 0.14, 1.18, 0.2 | cutting, measuring and finishing the sound |
+
+The voice is computer-generated; no real person was recorded. Everything runs on the PC, without an online service. Packages for the voice: `voice/requirements.txt`. The screenshots come from TextTemplateManager 2 with sample templates on a Windows 11 test PC.
+
 ## Git setup
 
 Premiere saves the absolute path of every file in the project. `tools/relative_paths.py` turns them into relative ones when the project is committed; the project on the PC stays as it is, and Premiere opens the committed version from any folder. Needed once per clone (Python 3 on the PATH):
