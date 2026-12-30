@@ -22,6 +22,8 @@ Everything you need for daily work with TextTemplateManager in 11 minutes: creat
   </nav>
 </div>
 
+**AI notice:** the narrator's voice in this video is computer-generated (AI); no real person was recorded.
+
 Every feature in detail is in the [user manual](manual.md); common questions are answered under [Help & troubleshooting](help.md).
 
 <small>The video, its subtitles and the chapter list are loaded from Marflow Software's own web host, media.kmarflow.com. Like any website, it receives your IP address when you open this page. The player sets no cookies.</small>
