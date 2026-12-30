@@ -1,0 +1,5 @@
+{
+  "active": "slate",
+  "slate": { "bg": ["#242949", "#545d7e"], "title": "#ffffff", "sub": "#cbcfe6", "line": "#ff8c42", "highlight": "#ff8c42", "key_rim": "#6f77a5", "key_face": "#3b4266", "key_text": "#ffffff", "key_on": "#ff8c42" },
+  "amber": { "bg": ["#fce8ba", "#f0a93e"], "title": "#1b2140", "sub": "#3a4470", "line": "#3a4470", "highlight": "#e4570a", "key_rim": "#6f77a5", "key_face": "#3b4266", "key_text": "#ffffff", "key_on": "#ff8c42" }
+}

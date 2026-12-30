@@ -1,0 +1,8 @@
+chatterbox-tts==0.1.7
+resemble-perth==1.0.1
+torch==2.6.0  # cu124 build: pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+torchaudio==2.6.0
+snac
+pyloudnorm
+kokoro-onnx
+soundfile

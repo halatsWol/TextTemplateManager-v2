@@ -1,0 +1,568 @@
+1
+00:00:03,200 --> 00:00:07,175
+Do you type the same replies, signatures, or snippets again and again?
+
+2
+00:00:07,600 --> 00:00:11,045
+TextTemplateManager keeps them in one place.
+
+3
+00:00:11,067 --> 00:00:15,607
+With a single keystroke, it pastes them into any app, formatting included.
+
+4
+00:00:16,133 --> 00:00:19,557
+In this video, you'll learn everything you need for daily work.
+
+5
+00:00:24,467 --> 00:00:27,247
+Get TextTemplateManager from the Microsoft Store.
+
+6
+00:00:27,433 --> 00:00:30,463
+Search for it in the Store app, and click "Get".
+
+7
+00:00:30,667 --> 00:00:32,893
+No administrator rights are needed.
+
+8
+00:00:33,967 --> 00:00:38,211
+To start it, open the Start menu and type "ttm".
+
+9
+00:00:40,267 --> 00:00:45,507
+If you used version one on this PC, the first start offers to import your templates.
+
+10
+00:00:45,700 --> 00:00:49,490
+If the app finds an earlier backup, you can restore that instead.
+
+11
+00:00:49,700 --> 00:00:53,026
+Or choose "Start fresh", and begin with an empty list.
+
+12
+00:00:53,933 --> 00:00:56,548
+The app then offers a guided tour.
+
+13
+00:00:56,733 --> 00:01:00,832
+It's a good way to look around, and you can start it any time from the "Help" menu.
+
+14
+00:01:05,633 --> 00:01:09,208
+On the left, you see your templates, sorted into folders.
+
+15
+00:01:09,400 --> 00:01:15,485
+Above them is a search box, and a small toolbar to add templates and folders, or to delete them.
+
+16
+00:01:16,267 --> 00:01:19,505
+On the right, the editor shows the template you selected.
+
+17
+00:01:20,267 --> 00:01:24,453
+Drag and drop moves templates and folders around, just like in File Explorer.
+
+18
+00:01:29,467 --> 00:01:31,082
+Let's create a template.
+
+19
+00:01:31,267 --> 00:01:35,159
+Select the folder "Customer replies", and click "Add template".
+
+20
+00:01:36,433 --> 00:01:40,440
+Give it a short, clear name like "Thanks for your message".
+
+21
+00:01:41,200 --> 00:01:43,005
+Now type the text.
+
+22
+00:01:44,000 --> 00:01:52,911
+The editor works like a word processor, with all the common text formatting, like bold text, colors, lists, tables, and headings.
+
+23
+00:01:53,833 --> 00:02:00,769
+The toolbar can also insert links, symbols, code blocks, and colored panels for important notes.
+
+24
+00:02:02,000 --> 00:02:04,330
+Need today's date in the text?
+
+25
+00:02:04,533 --> 00:02:07,168
+Use the date and time button in the toolbar.
+
+26
+00:02:07,667 --> 00:02:11,806
+Every time you paste the template, it fills in the current date or time.
+
+27
+00:02:13,267 --> 00:02:15,332
+Misspelled words are underlined.
+
+28
+00:02:15,533 --> 00:02:17,672
+Right-click one to see suggestions.
+
+29
+00:02:19,033 --> 00:02:22,953
+When you change something, a "Save" button appears in the top right corner.
+
+30
+00:02:23,133 --> 00:02:26,199
+Click it, or press Ctrl+S.
+
+31
+00:02:27,867 --> 00:02:32,466
+If you'd rather save as you type, turn on "Autosave" in the settings.
+
+32
+00:02:37,367 --> 00:02:40,982
+Below the editor, you can give the template its shortcuts.
+
+33
+00:02:41,900 --> 00:02:44,455
+A single key is one letter or digit.
+
+34
+00:02:44,667 --> 00:02:46,538
+Let's use "T", for thanks.
+
+35
+00:02:47,667 --> 00:02:51,172
+A multi key is a short word made of letters and digits.
+
+36
+00:02:51,367 --> 00:02:53,426
+Let's use "THX".
+
+37
+00:02:54,733 --> 00:02:57,033
+Tags are extra words for the search.
+
+38
+00:02:57,233 --> 00:02:59,337
+Add "support", and "reply".
+
+39
+00:03:00,700 --> 00:03:03,234
+You'll see in a moment how these shortcuts work.
+
+40
+00:03:08,033 --> 00:03:11,213
+Here's where TextTemplateManager really helps.
+
+41
+00:03:11,400 --> 00:03:15,008
+Switch to any app, and put the cursor where the text should go.
+
+42
+00:03:15,767 --> 00:03:20,212
+Press Shift+Alt+Y. The Quick Paste window opens.
+
+43
+00:03:21,167 --> 00:03:23,477
+Now press the single key "T".
+
+44
+00:03:23,667 --> 00:03:26,252
+The template is pasted right where your cursor was.
+
+45
+00:03:27,233 --> 00:03:30,978
+For a multi key, hold the Alt key and start typing.
+
+46
+00:03:31,167 --> 00:03:33,787
+The list gets shorter with every letter.
+
+47
+00:03:33,967 --> 00:03:37,202
+Let go of Alt, and the highlighted template is pasted.
+
+48
+00:03:38,267 --> 00:03:39,717
+Don't remember the shortcut?
+
+49
+00:03:39,900 --> 00:03:44,330
+Press Tab, or Ctrl+F, to jump to the search box.
+
+50
+00:03:44,533 --> 00:03:47,018
+Then type part of the name or a tag.
+
+51
+00:03:47,200 --> 00:03:50,318
+Use the arrow keys to pick a template, and press Enter.
+
+52
+00:03:51,600 --> 00:03:57,071
+The filter button next to the search box lets you search inside the text of your templates, too.
+
+53
+00:03:57,833 --> 00:04:00,403
+The preview shows a template before you paste it.
+
+54
+00:04:00,433 --> 00:04:02,466
+A double-click pastes it as well.
+
+55
+00:04:03,733 --> 00:04:07,033
+Escape closes Quick Paste without pasting anything.
+
+56
+00:04:07,400 --> 00:04:09,565
+From the search box, press it twice.
+
+57
+00:04:10,933 --> 00:04:15,084
+You can change the Quick Paste hotkey in the settings, on the "General" page.
+
+58
+00:04:20,000 --> 00:04:22,530
+Every template has a default paste mode.
+
+59
+00:04:22,533 --> 00:04:25,179
+It decides the format the template is pasted in.
+
+60
+00:04:25,933 --> 00:04:28,608
+"Auto" is the right choice for most people.
+
+61
+00:04:28,800 --> 00:04:31,646
+It picks the best format for the app you paste into.
+
+62
+00:04:32,400 --> 00:04:39,800
+The other modes paste exactly one format: "HTML", "RTF", "Markdown", or "Plain text".
+
+63
+00:04:40,767 --> 00:04:43,402
+Some apps need a format of their own.
+
+64
+00:04:43,600 --> 00:04:46,410
+That's what additional paste profiles are for.
+
+65
+00:04:46,600 --> 00:04:51,918
+"HTML/Atlassian" is made for Jira, and "HTML/Xurrent" for the Xurrent editor.
+
+66
+00:04:52,700 --> 00:04:55,980
+You'll find them on the "Paste profiles" page in the settings.
+
+67
+00:04:56,000 --> 00:04:59,155
+Click "Check now", and download the one you need.
+
+68
+00:04:59,467 --> 00:05:02,394
+It then shows up in the same list as the paste modes.
+
+69
+00:05:03,367 --> 00:05:08,478
+You can also import a profile from a colleague, or duplicate one to make your own.
+
+70
+00:05:09,233 --> 00:05:15,278
+To paste without any formatting just this once, press Shift and the minus key in Quick Paste.
+
+71
+00:05:15,467 --> 00:05:17,807
+The bar at the top marks plain text.
+
+72
+00:05:18,000 --> 00:05:19,992
+Then press the shortcut as usual.
+
+73
+00:05:21,467 --> 00:05:25,110
+Right-click a template for "Paste As", to choose any other format.
+
+74
+00:05:26,167 --> 00:05:28,917
+You can copy a template without Quick Paste, too.
+
+75
+00:05:29,100 --> 00:05:35,892
+Select it in the main window, and press Ctrl+C. Or right-click it, and choose "Copy As", for another format.
+
+76
+00:05:40,800 --> 00:05:44,860
+If you write in more than one language, a template can hold each of them.
+
+77
+00:05:45,067 --> 00:05:48,257
+Every language gets its own tab above the editor.
+
+78
+00:05:48,467 --> 00:05:50,351
+Click the plus button to add one.
+
+79
+00:05:51,433 --> 00:05:56,058
+Then right-click the new tab, or click the wrench icon in the toolbar.
+
+80
+00:05:56,267 --> 00:05:59,068
+Choose "Change language", and pick its language.
+
+81
+00:05:59,833 --> 00:06:04,693
+A template with just one tab can always be pasted, even without a language specified.
+
+82
+00:06:04,900 --> 00:06:10,276
+With more tabs, Quick Paste and the browser extension offer only those with a language set.
+
+83
+00:06:11,233 --> 00:06:14,593
+The first tab, marked with a star, is the default.
+
+84
+00:06:14,800 --> 00:06:16,404
+It's what your shortcuts paste.
+
+85
+00:06:17,367 --> 00:06:22,659
+In Quick Paste, the left and right arrow keys choose another language for the highlighted template.
+
+86
+00:06:23,733 --> 00:06:27,253
+The "Translate" button can even write the translation for you.
+
+87
+00:06:27,433 --> 00:06:31,323
+Choose "Add as language", and it goes into a tab of its own.
+
+88
+00:06:32,300 --> 00:06:36,785
+The translation runs right on your PC, so your text never leaves it.
+
+89
+00:06:36,967 --> 00:06:41,143
+Download the languages you need once, on the "Translation" page in the settings.
+
+90
+00:06:41,900 --> 00:06:46,855
+This feature is still experimental, so always read a translation before you use it.
+
+91
+00:06:51,667 --> 00:06:55,352
+Templates can be shared with your team, or between your own computers.
+
+92
+00:06:56,133 --> 00:06:59,908
+Open "File", then "Settings", and go to the "Sync" page.
+
+93
+00:07:00,667 --> 00:07:07,332
+Click "Create" to make a new shared file, for example in a OneDrive folder or on a shared drive.
+
+94
+00:07:07,533 --> 00:07:11,412
+To join a file a colleague made, click "Add" instead.
+
+95
+00:07:12,167 --> 00:07:15,067
+A new shared folder is read-only at first.
+
+96
+00:07:15,267 --> 00:07:18,472
+Tick "Save" if you want to add or change templates in it.
+
+97
+00:07:18,667 --> 00:07:21,418
+Leave it off if you only want to use them.
+
+98
+00:07:22,300 --> 00:07:24,255
+There's an even quicker way to join.
+
+99
+00:07:24,467 --> 00:07:29,108
+Double-click the shared file in File Explorer, and confirm with "Link".
+
+100
+00:07:30,167 --> 00:07:35,547
+The shared file shows up as a folder at the top of your tree, marked with a small badge.
+
+101
+00:07:35,733 --> 00:07:39,078
+Changes from others appear on their own, without restarting.
+
+102
+00:07:40,033 --> 00:07:42,673
+Give the folder a prefix, like "TEAM".
+
+103
+00:07:42,867 --> 00:07:48,762
+It goes in front of the folder's multi keys, so "REL" becomes "TEAM-REL".
+
+104
+00:07:48,967 --> 00:07:53,437
+In Quick Paste, typing the prefix first shows only the team's templates.
+
+105
+00:07:54,200 --> 00:08:01,055
+At the top of the page, choose the separator between prefix and shortcut: a dash, a dot, or none at all.
+
+106
+00:08:01,267 --> 00:08:06,927
+If you'd rather type the shortcut first, turn on "Suffix instead of prefix".
+
+107
+00:08:07,133 --> 00:08:10,515
+It then goes at the end, as in "REL-TEAM".
+
+108
+00:08:15,400 --> 00:08:18,940
+TextTemplateManager backs up your templates on its own.
+
+109
+00:08:19,133 --> 00:08:23,764
+Backups are made after your changes, every two hours, and once a day.
+
+110
+00:08:24,533 --> 00:08:29,185
+They're stored in your Documents folder, so they stay even if you remove the app.
+
+111
+00:08:30,067 --> 00:08:38,451
+To go back to an earlier state, open the "Backups" page in the settings, select a backup, choose what to restore, and click "Restore".
+
+112
+00:08:39,433 --> 00:08:40,943
+Moving to a new PC?
+
+113
+00:08:41,133 --> 00:08:45,333
+Click "Export backup" on the old one, and "Restore from file" on the new one.
+
+114
+00:08:46,300 --> 00:08:51,590
+To pass on just a few templates, select them, and use "File", then "Export".
+
+115
+00:08:51,800 --> 00:08:56,217
+With "File", then "Import", such a file is added to your own templates.
+
+116
+00:09:01,033 --> 00:09:02,348
+Work a lot in the browser?
+
+117
+00:09:02,533 --> 00:09:07,409
+The TTM Connect extension is available for Chrome, Edge, and Firefox.
+
+118
+00:09:08,167 --> 00:09:12,737
+In the settings, on the "Integrations" page, turn on "Enable browser connector".
+
+119
+00:09:12,933 --> 00:09:16,973
+Copy the token it shows, and paste it into the extension's settings.
+
+120
+00:09:17,167 --> 00:09:20,314
+Click "Test connection" to check it, and then "Save".
+
+121
+00:09:21,867 --> 00:09:24,037
+Quick Paste works in the browser too.
+
+122
+00:09:24,233 --> 00:09:30,378
+The extension adds your templates to the browser's right-click menu, so you can paste them straight into a text field.
+
+123
+00:09:30,567 --> 00:09:34,822
+That helps on pages where the text field loses its cursor when Quick Paste opens.
+
+124
+00:09:35,600 --> 00:09:40,141
+If a template has several languages, you pick the one you want right in that menu.
+
+125
+00:09:40,900 --> 00:09:48,117
+You can also select text on a page, and save it as a new template, or as another language of a template you already have.
+
+126
+00:09:53,033 --> 00:09:55,163
+Closing the window doesn't quit the app.
+
+127
+00:09:55,367 --> 00:09:59,342
+It keeps running in the system tray, so Quick Paste is always ready.
+
+128
+00:09:59,533 --> 00:10:02,862
+To quit, use "File", then "Exit", or the tray icon.
+
+129
+00:10:03,733 --> 00:10:06,405
+Double-click the tray icon to open the window again.
+
+130
+00:10:06,833 --> 00:10:11,969
+TextTemplateManager starts with Windows, so your templates are there right after you sign in.
+
+131
+00:10:12,733 --> 00:10:15,943
+Updates come from the Microsoft Store, and download on their own.
+
+132
+00:10:16,133 --> 00:10:19,074
+When one is ready, click "Restart to update".
+
+133
+00:10:20,033 --> 00:10:22,283
+You can use the app in six languages.
+
+134
+00:10:22,467 --> 00:10:25,669
+Choose yours in the settings, on the "General" page.
+
+135
+00:10:26,433 --> 00:10:29,193
+For a quick reminder, click the question mark button.
+
+136
+00:10:29,400 --> 00:10:33,013
+You'll find one in the main window, and one in Quick Paste.
+
+137
+00:10:33,967 --> 00:10:35,417
+Need more?
+
+138
+00:10:35,600 --> 00:10:42,501
+The "Help" menu opens the manual, starts the guided tour again, and takes you to the website with answers to common questions.
+
+139
+00:10:43,267 --> 00:10:47,152
+If something doesn't work, open the "Support" page in the settings.
+
+140
+00:10:47,333 --> 00:10:51,420
+There, you can report a problem, and export the logs that go with it.
+
+141
+00:10:52,633 --> 00:10:53,223
+That's it.
+
+142
+00:10:53,233 --> 00:10:54,072
+Happy pasting!
+

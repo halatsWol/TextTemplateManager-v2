@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reply to Sam</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Segoe UI",sans-serif;background:#fff;color:#1b1f2a}
+body{display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 20px;background:#f3f4f8;border-bottom:1px solid #dfe2ea}
+.send{background:#3b4a7a;color:#fff;border:0;border-radius:6px;padding:9px 24px;font:600 15px "Segoe UI"}
+.ghost{color:#4c5470;font-size:15px;padding:8px 12px}
+.row{display:flex;padding:11px 24px;border-bottom:1px solid #eceef3;font-size:16px}.row b{width:92px;font-weight:400;color:#737b91}
+.pill{background:#e9ecf5;border-radius:14px;padding:2px 14px}
+#body{flex:1;padding:22px 24px;font-size:17px;line-height:1.5;outline:none;overflow:auto}
+#text{outline:none;min-height:200px}#text p{margin:0 0 12px}
+.quote{margin-top:26px;border-left:3px solid #c5cad9;padding:2px 16px;color:#5d657b;font-size:16px}
+</style></head><body>
+<div class="bar"><button class="send" tabindex="-1">Send</button><span class="ghost">Attach</span><span class="ghost">Format</span><span class="ghost">Discard</span></div>
+<div class="row"><b>To</b><span class="pill">Sam Taylor</span></div>
+<div class="row"><b>Subject</b><span>Re: Question about my order</span></div>
+<div id="body"><div id="text" contenteditable="true" spellcheck="false"></div>
+<div class="quote"><p>Sam Taylor wrote:</p><p>Hello, I have a question about my order. Can you tell me when it will arrive?</p></div></div>
+<script>const t=document.getElementById('text');t.focus();addEventListener('focus',()=>t.focus());document.getElementById('body').onclick=()=>t.focus();if(location.hash=='#subject'){}</script></body></html>

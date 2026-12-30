@@ -1,0 +1,12 @@
+# The finished video is uploaded to the web host; subtitles and chapter marks in out/ are tracked.
+out/*
+!out/*.srt
+!out/*.vtt
+!out/chapters.txt
+
+Adobe Premiere Pro Auto-Save/
+Adobe Premiere Pro Preview Files/
+*.prlock
+*.pek
+*.cfa
+__pycache__/

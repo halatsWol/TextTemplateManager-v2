@@ -1,0 +1,4 @@
+# Keep every file as saved: Premiere and its presets don't expect converted line endings.
+* -text
+# Premiere writes absolute paths; the filter commits them as relative ones (setup in README.md).
+*.prproj binary filter=relativepaths

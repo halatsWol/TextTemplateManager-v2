@@ -1,0 +1,7614 @@
+[
+{
+"id": "01_01_1",
+"chapter": 1,
+"para": 1,
+"dur": 3.975,
+"text": "Do you type the same replies, signatures, or snippets again and again?",
+"words": [
+[
+"Do",
+0.0
+],
+[
+"you",
+0.16
+],
+[
+"type",
+0.28
+],
+[
+"the",
+0.46
+],
+[
+"same",
+0.68
+],
+[
+"replies,",
+0.9
+],
+[
+"signatures,",
+1.76
+],
+[
+"or",
+2.24
+],
+[
+"snippets",
+2.42
+],
+[
+"again",
+2.74
+],
+[
+"and",
+3.24
+],
+[
+"again?",
+3.38
+]
+]
+},
+{
+"id": "01_01_2",
+"chapter": 1,
+"para": 1,
+"dur": 3.445,
+"text": "Text Template Manager keeps them in one place.",
+"words": [
+[
+"Text",
+0.7
+],
+[
+"Template",
+0.87
+],
+[
+"Manager",
+1.27
+],
+[
+"keeps",
+1.65
+],
+[
+"them",
+1.95
+],
+[
+"in",
+2.19
+],
+[
+"one",
+2.33
+],
+[
+"place.",
+2.53
+]
+]
+},
+{
+"id": "01_01_3",
+"chapter": 1,
+"para": 1,
+"dur": 4.54,
+"text": "With a single keystroke, it pastes them into any app, formatting included.",
+"words": [
+[
+"With",
+0.12
+],
+[
+"a",
+0.24
+],
+[
+"single",
+0.4
+],
+[
+"keystroke,",
+0.66
+],
+[
+"it",
+1.48
+],
+[
+"pastes",
+1.64
+],
+[
+"them",
+2.08
+],
+[
+"into",
+2.22
+],
+[
+"any",
+2.45
+],
+[
+"app,",
+2.7
+],
+[
+"formatting",
+3.53
+],
+[
+"included.",
+3.53
+]
+],
+"file": "01_01_3b",
+"faint": true
+},
+{
+"id": "01_01_4",
+"chapter": 1,
+"para": 1,
+"dur": 3.424,
+"text": "In this video, you'll learn everything you need for daily work.",
+"words": [
+[
+"In",
+0.28
+],
+[
+"this",
+0.48
+],
+[
+"video,",
+0.66
+],
+[
+"you'll",
+1.34
+],
+[
+"learn",
+1.5
+],
+[
+"everything",
+1.62
+],
+[
+"you",
+2.0
+],
+[
+"need",
+2.24
+],
+[
+"for",
+2.42
+],
+[
+"daily",
+2.62
+],
+[
+"work.",
+2.86
+]
+]
+},
+{
+"id": "02_01_1",
+"chapter": 2,
+"para": 1,
+"dur": 2.78,
+"text": "Get Text Template Manager from the Microsoft Store.",
+"words": [
+[
+"Get",
+0.0
+],
+[
+"Text",
+0.2
+],
+[
+"Template",
+0.46
+],
+[
+"Manager",
+0.86
+],
+[
+"from",
+1.2
+],
+[
+"the",
+1.52
+],
+[
+"Microsoft",
+1.64
+],
+[
+"Store.",
+2.06
+]
+]
+},
+{
+"id": "02_01_2",
+"chapter": 2,
+"para": 1,
+"dur": 3.03,
+"text": "Search for it in the Store app, and click \"Get\".",
+"words": [
+[
+"Search",
+0.31
+],
+[
+"for",
+0.46
+],
+[
+"it",
+0.73
+],
+[
+"in",
+0.88
+],
+[
+"the",
+0.99
+],
+[
+"Store",
+1.14
+],
+[
+"app,",
+1.32
+],
+[
+"and",
+1.6
+],
+[
+"click",
+1.9
+],
+[
+"\"Get\".",
+2.11
+]
+],
+"file": "02_01_2b"
+},
+{
+"id": "02_01_3",
+"chapter": 2,
+"para": 1,
+"dur": 2.226,
+"text": "No administrator rights are needed.",
+"words": [
+[
+"No",
+0.34
+],
+[
+"administrator",
+0.66
+],
+[
+"rights",
+1.16
+],
+[
+"are",
+1.52
+],
+[
+"needed.",
+1.74
+]
+]
+},
+{
+"id": "02_02_1",
+"chapter": 2,
+"para": 2,
+"dur": 4.244,
+"text": "To start it, open the Start menu and type \"T T M\".",
+"words": [
+[
+"To",
+0.0
+],
+[
+"start",
+0.2
+],
+[
+"it,",
+0.48
+],
+[
+"open",
+1.04
+],
+[
+"the",
+1.24
+],
+[
+"Start",
+1.46
+],
+[
+"menu",
+1.68
+],
+[
+"and",
+1.98
+],
+[
+"type",
+2.42
+],
+[
+"\"T",
+2.68
+],
+[
+"T",
+3.1
+],
+[
+"M\".",
+3.56
+]
+]
+},
+{
+"id": "02_03_1",
+"chapter": 2,
+"para": 3,
+"dur": 5.24,
+"text": "If you used version one on this PC, the first start offers to import your templates.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"you",
+0.32
+],
+[
+"used",
+0.46
+],
+[
+"version",
+0.82
+],
+[
+"one",
+1.02
+],
+[
+"on",
+1.4
+],
+[
+"this",
+1.64
+],
+[
+"PC,",
+1.86
+],
+[
+"the",
+2.68
+],
+[
+"first",
+2.8
+],
+[
+"start",
+3.06
+],
+[
+"offers",
+3.32
+],
+[
+"to",
+3.66
+],
+[
+"import",
+3.9
+],
+[
+"your",
+4.16
+],
+[
+"templates.",
+4.34
+]
+]
+},
+{
+"id": "02_03_2",
+"chapter": 2,
+"para": 3,
+"dur": 3.79,
+"text": "If the app finds an earlier backup, you can restore that instead.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"the",
+0.2
+],
+[
+"app",
+0.32
+],
+[
+"finds",
+0.52
+],
+[
+"an",
+0.84
+],
+[
+"earlier",
+1.02
+],
+[
+"backup,",
+1.28
+],
+[
+"you",
+2.04
+],
+[
+"can",
+2.2
+],
+[
+"restore",
+2.36
+],
+[
+"that",
+2.68
+],
+[
+"instead.",
+2.96
+]
+]
+},
+{
+"id": "02_03_3",
+"chapter": 2,
+"para": 3,
+"dur": 3.326,
+"text": "Or choose \"Start fresh\", and begin with an empty list.",
+"words": [
+[
+"Or",
+0.01
+],
+[
+"choose",
+0.23
+],
+[
+"\"Start",
+0.55
+],
+[
+"fresh\",",
+1.03
+],
+[
+"and",
+1.29
+],
+[
+"begin",
+1.81
+],
+[
+"with",
+2.09
+],
+[
+"an",
+2.31
+],
+[
+"empty",
+2.45
+],
+[
+"list.",
+2.73
+]
+]
+},
+{
+"id": "02_04_1",
+"chapter": 2,
+"para": 4,
+"dur": 2.615,
+"text": "The app then offers a guided tour.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"app",
+0.16
+],
+[
+"then",
+0.42
+],
+[
+"offers",
+0.7
+],
+[
+"a",
+1.1
+],
+[
+"guided",
+1.42
+],
+[
+"tour.",
+1.68
+]
+]
+},
+{
+"id": "02_04_2",
+"chapter": 2,
+"para": 4,
+"dur": 4.099,
+"text": "It's a good way to look around, and you can start it any time from the \"Help\" menu.",
+"words": [
+[
+"It's",
+0.28
+],
+[
+"a",
+0.44
+],
+[
+"good",
+0.54
+],
+[
+"way",
+0.64
+],
+[
+"to",
+0.82
+],
+[
+"look",
+0.94
+],
+[
+"around,",
+1.06
+],
+[
+"and",
+1.84
+],
+[
+"you",
+1.96
+],
+[
+"can",
+2.06
+],
+[
+"start",
+2.18
+],
+[
+"it",
+2.44
+],
+[
+"any",
+2.6
+],
+[
+"time",
+2.84
+],
+[
+"from",
+3.1
+],
+[
+"the",
+3.32
+],
+[
+"\"Help\"",
+3.48
+],
+[
+"menu.",
+3.58
+]
+]
+},
+{
+"id": "03_01_1",
+"chapter": 3,
+"para": 1,
+"dur": 3.575,
+"text": "On the left, you see your templates, sorted into folders.",
+"words": [
+[
+"On",
+0.0
+],
+[
+"the",
+0.2
+],
+[
+"left,",
+0.34
+],
+[
+"you",
+0.94
+],
+[
+"see",
+1.02
+],
+[
+"your",
+1.16
+],
+[
+"templates,",
+1.3
+],
+[
+"sorted",
+2.16
+],
+[
+"into",
+2.24
+],
+[
+"folders.",
+2.56
+]
+]
+},
+{
+"id": "03_01_2",
+"chapter": 3,
+"para": 1,
+"dur": 6.085,
+"text": "Above them is a search box, and a small toolbar to add templates and folders, or to delete them.",
+"words": [
+[
+"Above",
+0.2
+],
+[
+"them",
+0.44
+],
+[
+"is",
+0.72
+],
+[
+"a",
+0.96
+],
+[
+"search",
+1.12
+],
+[
+"box,",
+1.28
+],
+[
+"and",
+1.62
+],
+[
+"a",
+2.06
+],
+[
+"small",
+2.18
+],
+[
+"toolbar",
+2.44
+],
+[
+"to",
+2.86
+],
+[
+"add",
+3.16
+],
+[
+"templates",
+3.34
+],
+[
+"and",
+3.7
+],
+[
+"folders,",
+3.96
+],
+[
+"or",
+4.65
+],
+[
+"to",
+4.82
+],
+[
+"delete",
+5.02
+],
+[
+"them.",
+5.24
+]
+]
+},
+{
+"id": "03_02_1",
+"chapter": 3,
+"para": 2,
+"dur": 3.238,
+"text": "On the right, the editor shows the template you selected.",
+"words": [
+[
+"On",
+0.0
+],
+[
+"the",
+0.26
+],
+[
+"right,",
+0.36
+],
+[
+"the",
+1.06
+],
+[
+"editor",
+1.14
+],
+[
+"shows",
+1.4
+],
+[
+"the",
+1.74
+],
+[
+"template",
+2.0
+],
+[
+"you",
+2.3
+],
+[
+"selected.",
+2.54
+]
+]
+},
+{
+"id": "03_03_1",
+"chapter": 3,
+"para": 3,
+"dur": 4.186,
+"text": "Drag and drop moves templates and folders around, just like in File Explorer.",
+"words": [
+[
+"Drag",
+0.0
+],
+[
+"and",
+0.3
+],
+[
+"drop",
+0.46
+],
+[
+"moves",
+0.68
+],
+[
+"templates",
+1.02
+],
+[
+"and",
+1.34
+],
+[
+"folders",
+1.68
+],
+[
+"around,",
+1.96
+],
+[
+"just",
+2.8
+],
+[
+"like",
+2.92
+],
+[
+"in",
+3.14
+],
+[
+"File",
+3.3
+],
+[
+"Explorer.",
+3.48
+]
+]
+},
+{
+"id": "04_01_1",
+"chapter": 4,
+"para": 1,
+"dur": 1.615,
+"text": "Let's create a template.",
+"words": [
+[
+"Let's",
+0.0
+],
+[
+"create",
+0.28
+],
+[
+"a",
+0.56
+],
+[
+"template.",
+0.78
+]
+]
+},
+{
+"id": "04_01_2",
+"chapter": 4,
+"para": 1,
+"dur": 3.892,
+"text": "Select the folder \"Customer replies\", and click \"Add template\".",
+"words": [
+[
+"Select",
+0.32
+],
+[
+"the",
+0.53
+],
+[
+"folder",
+0.78
+],
+[
+"\"Customer",
+1.03
+],
+[
+"replies\",",
+1.5
+],
+[
+"and",
+2.04
+],
+[
+"click",
+2.46
+],
+[
+"\"Add",
+2.72
+],
+[
+"template\".",
+3.1
+]
+]
+},
+{
+"id": "04_02_1",
+"chapter": 4,
+"para": 2,
+"dur": 4.007,
+"text": "Give it a short, clear name like \"Thanks for your message\".",
+"words": [
+[
+"Give",
+0.0
+],
+[
+"it",
+0.44
+],
+[
+"a",
+0.52
+],
+[
+"short,",
+0.68
+],
+[
+"clear",
+1.0
+],
+[
+"name",
+1.28
+],
+[
+"like",
+1.88
+],
+[
+"\"Thanks",
+2.16
+],
+[
+"for",
+2.63
+],
+[
+"your",
+2.87
+],
+[
+"message\".",
+2.99
+]
+],
+"file": "04_02_1b"
+},
+{
+"id": "04_03_1",
+"chapter": 4,
+"para": 3,
+"dur": 1.805,
+"text": "Now type the text.",
+"words": [
+[
+"Now",
+0.0
+],
+[
+"type",
+0.38
+],
+[
+"the",
+0.74
+],
+[
+"text.",
+0.96
+]
+]
+},
+{
+"id": "04_03_2",
+"chapter": 4,
+"para": 3,
+"dur": 8.911,
+"text": "The editor works like a word processor, with all the common text formatting, like bold text, colors, lists, tables, and headings.",
+"words": [
+[
+"The",
+0.22
+],
+[
+"editor",
+0.42
+],
+[
+"works",
+0.64
+],
+[
+"like",
+0.97
+],
+[
+"a",
+1.2
+],
+[
+"word",
+1.32
+],
+[
+"processor,",
+1.54
+],
+[
+"with",
+1.98
+],
+[
+"all",
+2.62
+],
+[
+"the",
+2.9
+],
+[
+"common",
+3.06
+],
+[
+"text",
+3.3
+],
+[
+"formatting,",
+3.64
+],
+[
+"like",
+4.54
+],
+[
+"bold",
+4.66
+],
+[
+"text,",
+4.98
+],
+[
+"colors,",
+5.74
+],
+[
+"lists,",
+6.62
+],
+[
+"tables,",
+7.38
+],
+[
+"and",
+8.16
+],
+[
+"headings.",
+8.28
+]
+],
+"faint": true
+},
+{
+"id": "04_04_1",
+"chapter": 4,
+"para": 4,
+"dur": 6.936,
+"text": "The toolbar can also insert links, symbols, code blocks, and colored panels for important notes.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"toolbar",
+0.22
+],
+[
+"can",
+0.58
+],
+[
+"also",
+0.98
+],
+[
+"insert",
+1.4
+],
+[
+"links,",
+1.88
+],
+[
+"symbols,",
+2.76
+],
+[
+"code",
+3.66
+],
+[
+"blocks,",
+3.76
+],
+[
+"and",
+4.62
+],
+[
+"colored",
+4.8
+],
+[
+"panels",
+5.1
+],
+[
+"for",
+5.46
+],
+[
+"important",
+5.76
+],
+[
+"notes.",
+6.26
+]
+]
+},
+{
+"id": "04_05_1",
+"chapter": 4,
+"para": 5,
+"dur": 2.33,
+"text": "Need today's date in the text?",
+"words": [
+[
+"Need",
+0.0
+],
+[
+"today's",
+0.3
+],
+[
+"date",
+0.78
+],
+[
+"in",
+0.98
+],
+[
+"the",
+1.16
+],
+[
+"text?",
+1.28
+]
+]
+},
+{
+"id": "04_05_2",
+"chapter": 4,
+"para": 5,
+"dur": 2.635,
+"text": "Use the date and time button in the toolbar.",
+"words": [
+[
+"Use",
+0.03
+],
+[
+"the",
+0.31
+],
+[
+"date",
+0.55
+],
+[
+"and",
+0.71
+],
+[
+"time",
+0.93
+],
+[
+"button",
+1.21
+],
+[
+"in",
+1.43
+],
+[
+"the",
+1.69
+],
+[
+"toolbar.",
+1.81
+]
+]
+},
+{
+"id": "04_05_3",
+"chapter": 4,
+"para": 5,
+"dur": 4.139,
+"text": "Every time you paste the template, it fills in the current date or time.",
+"words": [
+[
+"Every",
+0.25
+],
+[
+"time",
+0.46
+],
+[
+"you",
+0.63
+],
+[
+"paste",
+0.8
+],
+[
+"the",
+1.02
+],
+[
+"template,",
+1.21
+],
+[
+"it",
+1.88
+],
+[
+"fills",
+2.02
+],
+[
+"in",
+2.32
+],
+[
+"the",
+2.52
+],
+[
+"current",
+2.66
+],
+[
+"date",
+2.84
+],
+[
+"or",
+3.07
+],
+[
+"time.",
+3.28
+]
+]
+},
+{
+"id": "04_06_1",
+"chapter": 4,
+"para": 6,
+"dur": 2.065,
+"text": "Misspelled words are underlined.",
+"words": [
+[
+"Misspelled",
+0.0
+],
+[
+"words",
+0.5
+],
+[
+"are",
+0.8
+],
+[
+"underlined.",
+1.02
+]
+]
+},
+{
+"id": "04_06_2",
+"chapter": 4,
+"para": 6,
+"dur": 2.139,
+"text": "Right-click one to see suggestions.",
+"words": [
+[
+"Right-click",
+0.29
+],
+[
+"one",
+0.52
+],
+[
+"to",
+0.8
+],
+[
+"see",
+1.04
+],
+[
+"suggestions.",
+1.21
+]
+]
+},
+{
+"id": "04_07_1",
+"chapter": 4,
+"para": 7,
+"dur": 3.92,
+"text": "When you change something, a \"Save\" button appears in the top right corner.",
+"words": [
+[
+"When",
+0.0
+],
+[
+"you",
+0.16
+],
+[
+"change",
+0.3
+],
+[
+"something,",
+0.58
+],
+[
+"a",
+1.32
+],
+[
+"\"Save\"",
+1.38
+],
+[
+"button",
+1.66
+],
+[
+"appears",
+1.9
+],
+[
+"in",
+2.3
+],
+[
+"the",
+2.52
+],
+[
+"top",
+2.62
+],
+[
+"right",
+2.84
+],
+[
+"corner.",
+3.02
+]
+]
+},
+{
+"id": "04_07_2",
+"chapter": 4,
+"para": 7,
+"dur": 3.066,
+"text": "Click it, or press Control, plus S.",
+"words": [
+[
+"Click",
+0.18
+],
+[
+"it,",
+0.28
+],
+[
+"or",
+0.72
+],
+[
+"press",
+0.82
+],
+[
+"Control,",
+1.2
+],
+[
+"plus",
+1.74
+],
+[
+"S.",
+2.38
+]
+]
+},
+{
+"id": "04_08_1",
+"chapter": 4,
+"para": 8,
+"dur": 4.599,
+"text": "If you'd rather save as you type, turn on \"Autosave\" in the settings.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"you'd",
+0.24
+],
+[
+"rather",
+0.42
+],
+[
+"save",
+0.64
+],
+[
+"as",
+1.06
+],
+[
+"you",
+1.44
+],
+[
+"type,",
+1.58
+],
+[
+"turn",
+2.36
+],
+[
+"on",
+2.6
+],
+[
+"\"Autosave\"",
+2.86
+],
+[
+"in",
+3.52
+],
+[
+"the",
+3.86
+],
+[
+"settings.",
+3.98
+]
+]
+},
+{
+"id": "05_01_1",
+"chapter": 5,
+"para": 1,
+"dur": 3.615,
+"text": "Below the editor, you can give the template its shortcuts.",
+"words": [
+[
+"Below",
+0.0
+],
+[
+"the",
+0.44
+],
+[
+"editor,",
+0.66
+],
+[
+"you",
+1.46
+],
+[
+"can",
+1.5
+],
+[
+"give",
+1.64
+],
+[
+"the",
+1.78
+],
+[
+"template",
+1.94
+],
+[
+"its",
+2.26
+],
+[
+"shortcuts.",
+2.5
+]
+]
+},
+{
+"id": "05_02_1",
+"chapter": 5,
+"para": 2,
+"dur": 2.555,
+"text": "A single key is one letter or digit.",
+"words": [
+[
+"A",
+0.0
+],
+[
+"single",
+0.16
+],
+[
+"key",
+0.44
+],
+[
+"is",
+0.74
+],
+[
+"one",
+1.0
+],
+[
+"letter",
+1.28
+],
+[
+"or",
+1.48
+],
+[
+"digit.",
+1.82
+]
+]
+},
+{
+"id": "05_02_2",
+"chapter": 5,
+"para": 2,
+"dur": 1.871,
+"text": "Let's use \"T\", for thanks.",
+"words": [
+[
+"Let's",
+0.23
+],
+[
+"use",
+0.47
+],
+[
+"\"T\",",
+0.61
+],
+[
+"for",
+0.87
+],
+[
+"thanks.",
+1.28
+]
+]
+},
+{
+"id": "05_03_1",
+"chapter": 5,
+"para": 3,
+"dur": 3.505,
+"text": "A multi key is a short word made of letters and digits.",
+"words": [
+[
+"A",
+0.0
+],
+[
+"multi",
+0.18
+],
+[
+"key",
+0.4
+],
+[
+"is",
+0.68
+],
+[
+"a",
+0.98
+],
+[
+"short",
+1.16
+],
+[
+"word",
+1.38
+],
+[
+"made",
+1.62
+],
+[
+"of",
+1.84
+],
+[
+"letters",
+2.02
+],
+[
+"and",
+2.26
+],
+[
+"digits.",
+2.6
+]
+]
+},
+{
+"id": "05_03_2",
+"chapter": 5,
+"para": 3,
+"dur": 2.059,
+"text": "Let's use \"T H X\".",
+"words": [
+[
+"Let's",
+0.25
+],
+[
+"use",
+0.54
+],
+[
+"\"T",
+0.8
+],
+[
+"H",
+0.8
+],
+[
+"X\".",
+0.8
+]
+]
+},
+{
+"id": "05_04_1",
+"chapter": 5,
+"para": 4,
+"dur": 2.3,
+"text": "Tags are extra words for the search.",
+"words": [
+[
+"Tags",
+0.0
+],
+[
+"are",
+0.34
+],
+[
+"extra",
+0.68
+],
+[
+"words",
+1.1
+],
+[
+"for",
+1.44
+],
+[
+"the",
+1.68
+],
+[
+"search.",
+1.82
+]
+]
+},
+{
+"id": "05_04_2",
+"chapter": 5,
+"para": 4,
+"dur": 2.104,
+"text": "Add \"support\", and \"reply\".",
+"words": [
+[
+"Add",
+0.22
+],
+[
+"\"support\",",
+0.36
+],
+[
+"and",
+0.72
+],
+[
+"\"reply\".",
+1.24
+]
+]
+},
+{
+"id": "05_05_1",
+"chapter": 5,
+"para": 5,
+"dur": 2.534,
+"text": "You'll see in a moment how these shortcuts work.",
+"words": [
+[
+"You'll",
+0.0
+],
+[
+"see",
+0.34
+],
+[
+"in",
+0.56
+],
+[
+"a",
+0.74
+],
+[
+"moment",
+0.84
+],
+[
+"how",
+1.06
+],
+[
+"these",
+1.34
+],
+[
+"shortcuts",
+1.54
+],
+[
+"work.",
+1.94
+]
+]
+},
+{
+"id": "06_01_1",
+"chapter": 6,
+"para": 1,
+"dur": 3.18,
+"text": "Here's where Text Template Manager really helps.",
+"words": [
+[
+"Here's",
+0.0
+],
+[
+"where",
+0.68
+],
+[
+"Text",
+0.88
+],
+[
+"Template",
+1.2
+],
+[
+"Manager",
+1.68
+],
+[
+"really",
+2.08
+],
+[
+"helps.",
+2.44
+]
+]
+},
+{
+"id": "06_01_2",
+"chapter": 6,
+"para": 1,
+"dur": 3.608,
+"text": "Switch to any app, and put the cursor where the text should go.",
+"words": [
+[
+"Switch",
+0.26
+],
+[
+"to",
+0.5
+],
+[
+"any",
+0.8
+],
+[
+"app,",
+1.0
+],
+[
+"and",
+1.3
+],
+[
+"put",
+1.58
+],
+[
+"the",
+1.74
+],
+[
+"cursor",
+1.88
+],
+[
+"where",
+2.12
+],
+[
+"the",
+2.36
+],
+[
+"text",
+2.5
+],
+[
+"should",
+2.68
+],
+[
+"go.",
+2.88
+]
+]
+},
+{
+"id": "06_02_1",
+"chapter": 6,
+"para": 2,
+"dur": 4.445,
+"text": "Press Shift, plus Alt, plus Y. The Quick Paste window opens.",
+"words": [
+[
+"Press",
+0.0
+],
+[
+"Shift,",
+0.28
+],
+[
+"plus",
+0.62
+],
+[
+"Alt,",
+1.14
+],
+[
+"plus",
+1.44
+],
+[
+"Y.",
+1.86
+],
+[
+"The",
+2.88
+],
+[
+"Quick",
+3.02
+],
+[
+"Paste",
+3.2
+],
+[
+"window",
+3.38
+],
+[
+"opens.",
+3.72
+]
+]
+},
+{
+"id": "06_03_1",
+"chapter": 6,
+"para": 3,
+"dur": 2.31,
+"text": "Now press the single key \"T\".",
+"words": [
+[
+"Now",
+0.0
+],
+[
+"press",
+0.28
+],
+[
+"the",
+0.6
+],
+[
+"single",
+0.88
+],
+[
+"key",
+1.16
+],
+[
+"\"T\".",
+1.42
+]
+]
+},
+{
+"id": "06_03_2",
+"chapter": 6,
+"para": 3,
+"dur": 2.585,
+"text": "The template is pasted right where your cursor was.",
+"words": [
+[
+"The",
+0.01
+],
+[
+"template",
+0.21
+],
+[
+"is",
+0.49
+],
+[
+"pasted",
+0.77
+],
+[
+"right",
+1.19
+],
+[
+"where",
+1.45
+],
+[
+"your",
+1.61
+],
+[
+"cursor",
+1.75
+],
+[
+"was.",
+1.97
+]
+]
+},
+{
+"id": "06_04_1",
+"chapter": 6,
+"para": 4,
+"dur": 2.45,
+"text": "Your clipboard stays as it was.",
+"words": [
+[
+"Your",
+0.0
+],
+[
+"clipboard",
+0.36
+],
+[
+"stays",
+0.76
+],
+[
+"as",
+1.18
+],
+[
+"it",
+1.5
+],
+[
+"was.",
+1.62
+]
+]
+},
+{
+"id": "06_04_2",
+"chapter": 6,
+"para": 4,
+"dur": 5.18,
+"text": "What you copied before is still there, and the template doesn't show up in your clipboard history.",
+"words": [
+[
+"What",
+0.13
+],
+[
+"you",
+0.29
+],
+[
+"copied",
+0.43
+],
+[
+"before",
+0.75
+],
+[
+"is",
+1.15
+],
+[
+"still",
+1.49
+],
+[
+"there,",
+1.73
+],
+[
+"and",
+2.37
+],
+[
+"the",
+2.59
+],
+[
+"template",
+2.71
+],
+[
+"doesn't",
+2.99
+],
+[
+"show",
+3.37
+],
+[
+"up",
+3.55
+],
+[
+"in",
+3.77
+],
+[
+"your",
+3.95
+],
+[
+"clipboard",
+4.09
+],
+[
+"history.",
+4.47
+]
+]
+},
+{
+"id": "06_05_1",
+"chapter": 6,
+"para": 5,
+"dur": 3.745,
+"text": "For a multi key, hold the Alt key and start typing.",
+"words": [
+[
+"For",
+0.0
+],
+[
+"a",
+0.2
+],
+[
+"multi",
+0.38
+],
+[
+"key,",
+0.6
+],
+[
+"hold",
+1.42
+],
+[
+"the",
+1.5
+],
+[
+"Alt",
+1.72
+],
+[
+"key",
+1.96
+],
+[
+"and",
+2.18
+],
+[
+"start",
+2.56
+],
+[
+"typing.",
+2.92
+]
+]
+},
+{
+"id": "06_05_2",
+"chapter": 6,
+"para": 5,
+"dur": 2.62,
+"text": "The list gets shorter with every letter.",
+"words": [
+[
+"The",
+0.38
+],
+[
+"list",
+0.58
+],
+[
+"gets",
+0.74
+],
+[
+"shorter",
+1.0
+],
+[
+"with",
+1.35
+],
+[
+"every",
+1.62
+],
+[
+"letter.",
+1.93
+]
+]
+},
+{
+"id": "06_05_3",
+"chapter": 6,
+"para": 5,
+"dur": 3.235,
+"text": "Let go of Alt, and the highlighted template is pasted.",
+"words": [
+[
+"Let",
+0.21
+],
+[
+"go",
+0.31
+],
+[
+"of",
+0.5
+],
+[
+"Alt,",
+0.71
+],
+[
+"and",
+0.97
+],
+[
+"the",
+1.35
+],
+[
+"highlighted",
+1.47
+],
+[
+"template",
+1.83
+],
+[
+"is",
+2.33
+],
+[
+"pasted.",
+2.6
+]
+]
+},
+{
+"id": "06_06_1",
+"chapter": 6,
+"para": 6,
+"dur": 1.45,
+"text": "Don't remember the shortcut?",
+"words": [
+[
+"Don't",
+0.0
+],
+[
+"remember",
+0.28
+],
+[
+"the",
+0.54
+],
+[
+"shortcut?",
+0.72
+]
+]
+},
+{
+"id": "06_06_2",
+"chapter": 6,
+"para": 6,
+"dur": 4.43,
+"text": "Press Tab, or Control, plus F, to jump to the search box.",
+"words": [
+[
+"Press",
+0.27
+],
+[
+"Tab,",
+0.37
+],
+[
+"or",
+0.79
+],
+[
+"Control,",
+1.19
+],
+[
+"plus",
+1.65
+],
+[
+"F,",
+2.29
+],
+[
+"to",
+2.65
+],
+[
+"jump",
+3.09
+],
+[
+"to",
+3.25
+],
+[
+"the",
+3.43
+],
+[
+"search",
+3.53
+],
+[
+"box.",
+3.69
+]
+]
+},
+{
+"id": "06_06_3",
+"chapter": 6,
+"para": 6,
+"dur": 2.485,
+"text": "Then type part of the name or a tag.",
+"words": [
+[
+"Then",
+0.2
+],
+[
+"type",
+0.44
+],
+[
+"part",
+0.68
+],
+[
+"of",
+0.98
+],
+[
+"the",
+1.12
+],
+[
+"name",
+1.22
+],
+[
+"or",
+1.44
+],
+[
+"a",
+1.76
+],
+[
+"tag.",
+1.96
+]
+]
+},
+{
+"id": "06_06_4",
+"chapter": 6,
+"para": 6,
+"dur": 3.118,
+"text": "Use the arrow keys to pick a template, and press Enter.",
+"words": [
+[
+"Use",
+0.47
+],
+[
+"the",
+0.67
+],
+[
+"arrow",
+0.83
+],
+[
+"keys",
+1.02
+],
+[
+"to",
+1.28
+],
+[
+"pick",
+1.46
+],
+[
+"a",
+1.57
+],
+[
+"template,",
+1.72
+],
+[
+"and",
+2.02
+],
+[
+"press",
+2.36
+],
+[
+"Enter.",
+2.6
+]
+]
+},
+{
+"id": "06_07_1",
+"chapter": 6,
+"para": 7,
+"dur": 5.471,
+"text": "The filter button next to the search box lets you search inside the text of your templates, too.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"filter",
+0.42
+],
+[
+"button",
+0.66
+],
+[
+"next",
+1.04
+],
+[
+"to",
+1.34
+],
+[
+"the",
+1.56
+],
+[
+"search",
+1.64
+],
+[
+"box",
+1.84
+],
+[
+"lets",
+2.32
+],
+[
+"you",
+2.64
+],
+[
+"search",
+2.84
+],
+[
+"inside",
+3.14
+],
+[
+"the",
+3.58
+],
+[
+"text",
+3.88
+],
+[
+"of",
+4.12
+],
+[
+"your",
+4.34
+],
+[
+"templates,",
+4.46
+],
+[
+"too.",
+5.2
+]
+]
+},
+{
+"id": "06_08_1",
+"chapter": 6,
+"para": 8,
+"dur": 2.57,
+"text": "The preview shows a template before you paste it.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"preview",
+0.16
+],
+[
+"shows",
+0.38
+],
+[
+"a",
+0.7
+],
+[
+"template",
+0.88
+],
+[
+"before",
+1.16
+],
+[
+"you",
+1.58
+],
+[
+"paste",
+1.76
+],
+[
+"it.",
+1.96
+]
+]
+},
+{
+"id": "06_08_2",
+"chapter": 6,
+"para": 8,
+"dur": 2.033,
+"text": "A double-click pastes it as well.",
+"words": [
+[
+"A",
+0.17
+],
+[
+"double-click",
+0.31
+],
+[
+"pastes",
+0.79
+],
+[
+"it",
+1.27
+],
+[
+"as",
+1.39
+],
+[
+"well.",
+1.59
+]
+],
+"file": "06_08_2b",
+"faint": true
+},
+{
+"id": "06_09_1",
+"chapter": 6,
+"para": 9,
+"dur": 3.3,
+"text": "Escape closes Quick Paste without pasting anything.",
+"words": [
+[
+"Escape",
+0.0
+],
+[
+"closes",
+0.44
+],
+[
+"Quick",
+1.0
+],
+[
+"Paste",
+1.0
+],
+[
+"without",
+1.6
+],
+[
+"pasting",
+1.92
+],
+[
+"anything.",
+2.36
+]
+]
+},
+{
+"id": "06_09_2",
+"chapter": 6,
+"para": 9,
+"dur": 2.165,
+"text": "From the search box, press it twice.",
+"words": [
+[
+"From",
+0.12
+],
+[
+"the",
+0.28
+],
+[
+"search",
+0.44
+],
+[
+"box,",
+0.62
+],
+[
+"press",
+1.28
+],
+[
+"it",
+1.46
+],
+[
+"twice.",
+1.62
+]
+]
+},
+{
+"id": "06_10_1",
+"chapter": 6,
+"para": 10,
+"dur": 4.151,
+"text": "You can change the Quick Paste hotkey in the settings, on the \"General\" page.",
+"words": [
+[
+"You",
+0.0
+],
+[
+"can",
+0.2
+],
+[
+"change",
+0.4
+],
+[
+"the",
+0.72
+],
+[
+"Quick",
+0.92
+],
+[
+"Paste",
+1.16
+],
+[
+"hotkey",
+1.42
+],
+[
+"in",
+1.88
+],
+[
+"the",
+2.06
+],
+[
+"settings,",
+2.18
+],
+[
+"on",
+2.5
+],
+[
+"the",
+3.12
+],
+[
+"\"General\"",
+3.26
+],
+[
+"page.",
+3.54
+]
+]
+},
+{
+"id": "07_01_1",
+"chapter": 7,
+"para": 1,
+"dur": 2.53,
+"text": "Every template has a default paste mode.",
+"words": [
+[
+"Every",
+0.0
+],
+[
+"template",
+0.3
+],
+[
+"has",
+0.58
+],
+[
+"a",
+0.88
+],
+[
+"default",
+1.06
+],
+[
+"paste",
+1.42
+],
+[
+"mode.",
+1.68
+]
+]
+},
+{
+"id": "07_01_2",
+"chapter": 7,
+"para": 1,
+"dur": 2.646,
+"text": "It decides the format the template is pasted in.",
+"words": [
+[
+"It",
+0.0
+],
+[
+"decides",
+0.15
+],
+[
+"the",
+0.53
+],
+[
+"format",
+0.85
+],
+[
+"the",
+1.17
+],
+[
+"template",
+1.41
+],
+[
+"is",
+1.69
+],
+[
+"pasted",
+1.85
+],
+[
+"in.",
+2.25
+]
+],
+"faint": true
+},
+{
+"id": "07_02_1",
+"chapter": 7,
+"para": 2,
+"dur": 2.675,
+"text": "\"Auto\" is the right choice for most people.",
+"words": [
+[
+"\"Auto\"",
+0.0
+],
+[
+"is",
+0.38
+],
+[
+"the",
+0.7
+],
+[
+"right",
+0.86
+],
+[
+"choice",
+1.06
+],
+[
+"for",
+1.32
+],
+[
+"most",
+1.6
+],
+[
+"people.",
+1.78
+]
+]
+},
+{
+"id": "07_02_2",
+"chapter": 7,
+"para": 2,
+"dur": 2.846,
+"text": "It picks the best format for the app you paste into.",
+"words": [
+[
+"It",
+0.0
+],
+[
+"picks",
+0.17
+],
+[
+"the",
+0.33
+],
+[
+"best",
+0.55
+],
+[
+"format",
+0.81
+],
+[
+"for",
+1.25
+],
+[
+"the",
+1.46
+],
+[
+"app",
+1.62
+],
+[
+"you",
+1.81
+],
+[
+"paste",
+1.99
+],
+[
+"into.",
+2.2
+]
+]
+},
+{
+"id": "07_03_1",
+"chapter": 7,
+"para": 3,
+"dur": 7.4,
+"text": "The other modes paste exactly one format: \"HTML\", \"R T F\", \"Markdown\", or \"Plain text\".",
+"words": [
+[
+"The",
+0.0
+],
+[
+"other",
+0.16
+],
+[
+"modes",
+0.42
+],
+[
+"paste",
+0.78
+],
+[
+"exactly",
+1.04
+],
+[
+"one",
+1.56
+],
+[
+"format:",
+1.94
+],
+[
+"\"HTML\",",
+3.3
+],
+[
+"\"R",
+4.3
+],
+[
+"T",
+4.3
+],
+[
+"F\",",
+4.3
+],
+[
+"\"Markdown\",",
+5.64
+],
+[
+"or",
+6.46
+],
+[
+"\"Plain",
+6.56
+],
+[
+"text\".",
+6.82
+]
+]
+},
+{
+"id": "07_04_1",
+"chapter": 7,
+"para": 4,
+"dur": 2.635,
+"text": "Some apps need a format of their own.",
+"words": [
+[
+"Some",
+0.0
+],
+[
+"apps",
+0.36
+],
+[
+"need",
+0.66
+],
+[
+"a",
+0.92
+],
+[
+"format",
+1.06
+],
+[
+"of",
+1.4
+],
+[
+"their",
+1.64
+],
+[
+"own.",
+1.8
+]
+]
+},
+{
+"id": "07_04_2",
+"chapter": 7,
+"para": 4,
+"dur": 2.81,
+"text": "That's what additional paste profiles are for.",
+"words": [
+[
+"That's",
+0.01
+],
+[
+"what",
+0.29
+],
+[
+"additional",
+0.39
+],
+[
+"paste",
+0.83
+],
+[
+"profiles",
+1.14
+],
+[
+"are",
+1.65
+],
+[
+"for.",
+1.88
+]
+]
+},
+{
+"id": "07_04_3",
+"chapter": 7,
+"para": 4,
+"dur": 5.318,
+"text": "\"HTML Atlassian\" is made for Jira, and \"HTML Xurrent\" for the Xurrent editor.",
+"words": [
+[
+"\"HTML",
+0.29
+],
+[
+"Atlassian\"",
+0.51
+],
+[
+"is",
+1.09
+],
+[
+"made",
+1.42
+],
+[
+"for",
+1.63
+],
+[
+"Jira,",
+1.88
+],
+[
+"and",
+2.65
+],
+[
+"\"HTML",
+2.83
+],
+[
+"Xurrent\"",
+3.41
+],
+[
+"for",
+3.83
+],
+[
+"the",
+4.23
+],
+[
+"Xurrent",
+4.41
+],
+[
+"editor.",
+4.72
+]
+]
+},
+{
+"id": "07_05_1",
+"chapter": 7,
+"para": 5,
+"dur": 3.28,
+"text": "You'll find them on the \"Paste profiles\" page in the settings.",
+"words": [
+[
+"You'll",
+0.0
+],
+[
+"find",
+0.28
+],
+[
+"them",
+0.48
+],
+[
+"on",
+0.62
+],
+[
+"the",
+0.76
+],
+[
+"\"Paste",
+0.96
+],
+[
+"profiles\"",
+1.14
+],
+[
+"page",
+1.76
+],
+[
+"in",
+2.0
+],
+[
+"the",
+2.24
+],
+[
+"settings.",
+2.36
+]
+]
+},
+{
+"id": "07_05_2",
+"chapter": 7,
+"para": 5,
+"dur": 3.155,
+"text": "Click \"Check now\", and download the one you need.",
+"words": [
+[
+"Click",
+0.12
+],
+[
+"\"Check",
+0.34
+],
+[
+"now\",",
+0.74
+],
+[
+"and",
+1.06
+],
+[
+"download",
+1.6
+],
+[
+"the",
+2.0
+],
+[
+"one",
+2.18
+],
+[
+"you",
+2.34
+],
+[
+"need.",
+2.5
+]
+],
+"faint": true
+},
+{
+"id": "07_05_3",
+"chapter": 7,
+"para": 5,
+"dur": 2.927,
+"text": "It then shows up in the same list as the paste modes.",
+"words": [
+[
+"It",
+0.12
+],
+[
+"then",
+0.29
+],
+[
+"shows",
+0.53
+],
+[
+"up",
+0.7
+],
+[
+"in",
+0.97
+],
+[
+"the",
+1.12
+],
+[
+"same",
+1.27
+],
+[
+"list",
+1.53
+],
+[
+"as",
+1.76
+],
+[
+"the",
+2.07
+],
+[
+"paste",
+2.21
+],
+[
+"modes.",
+2.39
+]
+]
+},
+{
+"id": "07_06_1",
+"chapter": 7,
+"para": 6,
+"dur": 5.111,
+"text": "You can also import a profile from a colleague, or duplicate one to make your own.",
+"words": [
+[
+"You",
+0.0
+],
+[
+"can",
+0.16
+],
+[
+"also",
+0.3
+],
+[
+"import",
+0.6
+],
+[
+"a",
+1.12
+],
+[
+"profile",
+1.28
+],
+[
+"from",
+1.76
+],
+[
+"a",
+2.04
+],
+[
+"colleague,",
+2.22
+],
+[
+"or",
+2.58
+],
+[
+"duplicate",
+3.14
+],
+[
+"one",
+3.56
+],
+[
+"to",
+4.0
+],
+[
+"make",
+4.36
+],
+[
+"your",
+4.52
+],
+[
+"own.",
+4.68
+]
+]
+},
+{
+"id": "07_07_1",
+"chapter": 7,
+"para": 7,
+"dur": 6.045,
+"text": "To paste without any formatting just this once, press Shift and the minus key in Quick Paste.",
+"words": [
+[
+"To",
+0.0
+],
+[
+"paste",
+0.18
+],
+[
+"without",
+0.4
+],
+[
+"any",
+0.74
+],
+[
+"formatting",
+1.08
+],
+[
+"just",
+1.56
+],
+[
+"this",
+1.92
+],
+[
+"once,",
+2.14
+],
+[
+"press",
+2.92
+],
+[
+"Shift",
+3.1
+],
+[
+"and",
+3.4
+],
+[
+"the",
+3.7
+],
+[
+"minus",
+3.82
+],
+[
+"key",
+4.0
+],
+[
+"in",
+4.34
+],
+[
+"Quick",
+4.58
+],
+[
+"Paste.",
+4.76
+]
+]
+},
+{
+"id": "07_07_2",
+"chapter": 7,
+"para": 7,
+"dur": 2.34,
+"text": "The bar at the top marks plain text.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"bar",
+0.21
+],
+[
+"at",
+0.44
+],
+[
+"the",
+0.59
+],
+[
+"top",
+0.7
+],
+[
+"marks",
+0.9
+],
+[
+"plain",
+1.24
+],
+[
+"text.",
+1.47
+]
+]
+},
+{
+"id": "07_07_3",
+"chapter": 7,
+"para": 7,
+"dur": 1.992,
+"text": "Then press the shortcut as usual.",
+"words": [
+[
+"Then",
+0.02
+],
+[
+"press",
+0.2
+],
+[
+"the",
+0.44
+],
+[
+"shortcut",
+0.62
+],
+[
+"as",
+0.94
+],
+[
+"usual.",
+1.39
+]
+]
+},
+{
+"id": "07_08_1",
+"chapter": 7,
+"para": 8,
+"dur": 3.643,
+"text": "Right-click a template for \"Paste As\", to choose any other format.",
+"words": [
+[
+"Right-click",
+0.0
+],
+[
+"a",
+0.46
+],
+[
+"template",
+0.62
+],
+[
+"for",
+0.86
+],
+[
+"\"Paste",
+1.14
+],
+[
+"As\",",
+1.38
+],
+[
+"to",
+1.72
+],
+[
+"choose",
+2.16
+],
+[
+"any",
+2.42
+],
+[
+"other",
+2.72
+],
+[
+"format.",
+2.96
+]
+]
+},
+{
+"id": "07_09_1",
+"chapter": 7,
+"para": 9,
+"dur": 2.75,
+"text": "You can copy a template without Quick Paste, too.",
+"words": [
+[
+"You",
+0.0
+],
+[
+"can",
+0.14
+],
+[
+"copy",
+0.3
+],
+[
+"a",
+0.56
+],
+[
+"template",
+0.74
+],
+[
+"without",
+1.02
+],
+[
+"Quick",
+1.38
+],
+[
+"Paste,",
+1.6
+],
+[
+"too.",
+1.82
+]
+]
+},
+{
+"id": "07_09_2",
+"chapter": 7,
+"para": 9,
+"dur": 6.792,
+"text": "Select it in the main window, and press Control, plus C. Or right-click it, and choose \"Copy As\", for another format.",
+"words": [
+[
+"Select",
+0.11
+],
+[
+"it",
+0.33
+],
+[
+"in",
+0.51
+],
+[
+"the",
+0.61
+],
+[
+"main",
+0.69
+],
+[
+"window,",
+0.87
+],
+[
+"and",
+1.27
+],
+[
+"press",
+1.61
+],
+[
+"Control,",
+1.89
+],
+[
+"plus",
+2.25
+],
+[
+"C.",
+2.75
+],
+[
+"Or",
+3.11
+],
+[
+"right-click",
+3.65
+],
+[
+"it,",
+4.09
+],
+[
+"and",
+4.37
+],
+[
+"choose",
+4.75
+],
+[
+"\"Copy",
+4.99
+],
+[
+"As\",",
+5.29
+],
+[
+"for",
+5.83
+],
+[
+"another",
+5.95
+],
+[
+"format.",
+6.17
+]
+]
+},
+{
+"id": "08_01_1",
+"chapter": 8,
+"para": 1,
+"dur": 4.06,
+"text": "If you write in more than one language, a template can hold each of them.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"you",
+0.16
+],
+[
+"write",
+0.34
+],
+[
+"in",
+0.56
+],
+[
+"more",
+0.76
+],
+[
+"than",
+0.94
+],
+[
+"one",
+1.12
+],
+[
+"language,",
+1.28
+],
+[
+"a",
+1.98
+],
+[
+"template",
+2.04
+],
+[
+"can",
+2.38
+],
+[
+"hold",
+2.62
+],
+[
+"each",
+2.9
+],
+[
+"of",
+3.1
+],
+[
+"them.",
+3.28
+]
+]
+},
+{
+"id": "08_01_2",
+"chapter": 8,
+"para": 1,
+"dur": 3.19,
+"text": "Every language gets its own tab above the editor.",
+"words": [
+[
+"Every",
+0.0
+],
+[
+"language",
+0.34
+],
+[
+"gets",
+0.7
+],
+[
+"its",
+0.96
+],
+[
+"own",
+1.14
+],
+[
+"tab",
+1.44
+],
+[
+"above",
+1.74
+],
+[
+"the",
+2.06
+],
+[
+"editor.",
+2.24
+]
+]
+},
+{
+"id": "08_01_3",
+"chapter": 8,
+"para": 1,
+"dur": 1.884,
+"text": "Click the plus button to add one.",
+"words": [
+[
+"Click",
+0.19
+],
+[
+"the",
+0.45
+],
+[
+"plus",
+0.63
+],
+[
+"button",
+0.79
+],
+[
+"to",
+1.09
+],
+[
+"add",
+1.29
+],
+[
+"one.",
+1.41
+]
+]
+},
+{
+"id": "08_02_1",
+"chapter": 8,
+"para": 2,
+"dur": 4.625,
+"text": "Then right-click the new tab, or click the wrench icon in the toolbar.",
+"words": [
+[
+"Then",
+0.0
+],
+[
+"right-click",
+0.34
+],
+[
+"the",
+0.84
+],
+[
+"new",
+1.04
+],
+[
+"tab,",
+1.2
+],
+[
+"or",
+1.54
+],
+[
+"click",
+2.18
+],
+[
+"the",
+2.48
+],
+[
+"wrench",
+2.66
+],
+[
+"icon",
+2.88
+],
+[
+"in",
+3.3
+],
+[
+"the",
+3.58
+],
+[
+"toolbar.",
+3.7
+]
+],
+"file": "08_02_1b"
+},
+{
+"id": "08_02_2",
+"chapter": 8,
+"para": 2,
+"dur": 2.801,
+"text": "Choose \"Change language\", and pick its language.",
+"words": [
+[
+"Choose",
+0.05
+],
+[
+"\"Change",
+0.43
+],
+[
+"language\",",
+0.86
+],
+[
+"and",
+1.24
+],
+[
+"pick",
+1.84
+],
+[
+"its",
+2.0
+],
+[
+"language.",
+2.2
+]
+],
+"file": "08_02_2b"
+},
+{
+"id": "08_02_3",
+"chapter": 8,
+"para": "2b",
+"dur": 4.86,
+"text": "A template with just one tab can always be pasted, even without a language specified.",
+"words": [
+[
+"A",
+0.0
+],
+[
+"template",
+0.18
+],
+[
+"with",
+0.38
+],
+[
+"just",
+0.66
+],
+[
+"one",
+0.88
+],
+[
+"tab",
+1.2
+],
+[
+"can",
+1.46
+],
+[
+"always",
+1.7
+],
+[
+"be",
+2.06
+],
+[
+"pasted,",
+2.26
+],
+[
+"even",
+3.08
+],
+[
+"without",
+3.28
+],
+[
+"a",
+3.62
+],
+[
+"language",
+3.84
+],
+[
+"specified.",
+4.08
+]
+]
+},
+{
+"id": "08_02_4",
+"chapter": 8,
+"para": "2b",
+"dur": 5.376,
+"text": "With more tabs, Quick Paste and the browser extension offer only those with a language set.",
+"words": [
+[
+"With",
+0.32
+],
+[
+"more",
+0.5
+],
+[
+"tabs,",
+0.76
+],
+[
+"Quick",
+1.54
+],
+[
+"Paste",
+1.66
+],
+[
+"and",
+1.86
+],
+[
+"the",
+2.14
+],
+[
+"browser",
+2.28
+],
+[
+"extension",
+2.48
+],
+[
+"offer",
+2.92
+],
+[
+"only",
+3.36
+],
+[
+"those",
+3.82
+],
+[
+"with",
+4.12
+],
+[
+"a",
+4.42
+],
+[
+"language",
+4.56
+],
+[
+"set.",
+4.98
+]
+]
+},
+{
+"id": "08_03_1",
+"chapter": 8,
+"para": 3,
+"dur": 3.36,
+"text": "The first tab, marked with a star, is the default.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"first",
+0.26
+],
+[
+"tab,",
+0.52
+],
+[
+"marked",
+1.16
+],
+[
+"with",
+1.3
+],
+[
+"a",
+1.5
+],
+[
+"star,",
+1.68
+],
+[
+"is",
+2.14
+],
+[
+"the",
+2.34
+],
+[
+"default.",
+2.48
+]
+]
+},
+{
+"id": "08_03_2",
+"chapter": 8,
+"para": 3,
+"dur": 1.604,
+"text": "It's what your shortcuts paste.",
+"words": [
+[
+"It's",
+0.0
+],
+[
+"what",
+0.22
+],
+[
+"your",
+0.36
+],
+[
+"shortcuts",
+0.52
+],
+[
+"paste.",
+0.92
+]
+]
+},
+{
+"id": "08_04_1",
+"chapter": 8,
+"para": 4,
+"dur": 5.292,
+"text": "In Quick Paste, the left and right arrow keys choose another language for the highlighted template.",
+"words": [
+[
+"In",
+0.0
+],
+[
+"Quick",
+0.22
+],
+[
+"Paste,",
+0.4
+],
+[
+"the",
+1.06
+],
+[
+"left",
+1.26
+],
+[
+"and",
+1.48
+],
+[
+"right",
+1.7
+],
+[
+"arrow",
+1.9
+],
+[
+"keys",
+2.18
+],
+[
+"choose",
+2.58
+],
+[
+"another",
+3.08
+],
+[
+"language",
+3.4
+],
+[
+"for",
+3.82
+],
+[
+"the",
+4.08
+],
+[
+"highlighted",
+4.18
+],
+[
+"template.",
+4.58
+]
+]
+},
+{
+"id": "08_05_1",
+"chapter": 8,
+"para": 5,
+"dur": 3.52,
+"text": "The \"Translate\" button can even write the translation for you.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"\"Translate\"",
+0.22
+],
+[
+"button",
+0.72
+],
+[
+"can",
+0.96
+],
+[
+"even",
+1.18
+],
+[
+"write",
+1.5
+],
+[
+"the",
+1.78
+],
+[
+"translation",
+1.96
+],
+[
+"for",
+2.36
+],
+[
+"you.",
+2.8
+]
+]
+},
+{
+"id": "08_05_2",
+"chapter": 8,
+"para": 5,
+"dur": 3.89,
+"text": "Choose \"Add as language\", and it goes into a tab of its own.",
+"words": [
+[
+"Choose",
+0.28
+],
+[
+"\"Add",
+0.7
+],
+[
+"as",
+1.18
+],
+[
+"language\",",
+1.34
+],
+[
+"and",
+2.0
+],
+[
+"it",
+2.12
+],
+[
+"goes",
+2.24
+],
+[
+"into",
+2.48
+],
+[
+"a",
+2.78
+],
+[
+"tab",
+2.98
+],
+[
+"of",
+3.14
+],
+[
+"its",
+3.32
+],
+[
+"own.",
+3.44
+]
+]
+},
+{
+"id": "08_06_1",
+"chapter": 8,
+"para": 6,
+"dur": 4.485,
+"text": "The translation runs right on your PC, so your text never leaves it.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"translation",
+0.22
+],
+[
+"runs",
+0.52
+],
+[
+"right",
+0.98
+],
+[
+"on",
+1.28
+],
+[
+"your",
+1.44
+],
+[
+"PC,",
+1.56
+],
+[
+"so",
+2.38
+],
+[
+"your",
+2.46
+],
+[
+"text",
+2.58
+],
+[
+"never",
+2.9
+],
+[
+"leaves",
+3.36
+],
+[
+"it.",
+3.64
+]
+]
+},
+{
+"id": "08_06_2",
+"chapter": 8,
+"para": 6,
+"dur": 4.176,
+"text": "Download the languages you need once, on the \"Translation\" page in the settings.",
+"words": [
+[
+"Download",
+0.14
+],
+[
+"the",
+0.42
+],
+[
+"languages",
+0.68
+],
+[
+"you",
+0.96
+],
+[
+"need",
+1.24
+],
+[
+"once,",
+1.44
+],
+[
+"on",
+1.84
+],
+[
+"the",
+2.28
+],
+[
+"\"Translation\"",
+2.4
+],
+[
+"page",
+2.76
+],
+[
+"in",
+3.16
+],
+[
+"the",
+3.5
+],
+[
+"settings.",
+3.6
+]
+]
+},
+{
+"id": "08_07_1",
+"chapter": 8,
+"para": 7,
+"dur": 4.955,
+"text": "This feature is still experimental, so always read a translation before you use it.",
+"words": [
+[
+"This",
+0.0
+],
+[
+"feature",
+0.28
+],
+[
+"is",
+0.5
+],
+[
+"still",
+0.72
+],
+[
+"experimental,",
+0.98
+],
+[
+"so",
+2.12
+],
+[
+"always",
+2.24
+],
+[
+"read",
+2.68
+],
+[
+"a",
+3.02
+],
+[
+"translation",
+3.18
+],
+[
+"before",
+3.62
+],
+[
+"you",
+4.12
+],
+[
+"use",
+4.32
+],
+[
+"it.",
+4.52
+]
+],
+"file": "08_07_1b"
+},
+{
+"id": "09_01_1",
+"chapter": 9,
+"para": 1,
+"dur": 3.685,
+"text": "Templates can be shared with your team, or between your own computers.",
+"words": [
+[
+"Templates",
+0.0
+],
+[
+"can",
+0.38
+],
+[
+"be",
+0.6
+],
+[
+"shared",
+0.76
+],
+[
+"with",
+0.98
+],
+[
+"your",
+1.18
+],
+[
+"team,",
+1.32
+],
+[
+"or",
+1.64
+],
+[
+"between",
+2.22
+],
+[
+"your",
+2.58
+],
+[
+"own",
+2.76
+],
+[
+"computers.",
+2.9
+]
+]
+},
+{
+"id": "09_02_1",
+"chapter": 9,
+"para": 2,
+"dur": 3.775,
+"text": "Open \"File\", then \"Settings\", and go to the \"Sync\" page.",
+"words": [
+[
+"Open",
+0.0
+],
+[
+"\"File\",",
+0.34
+],
+[
+"then",
+1.04
+],
+[
+"\"Settings\",",
+1.34
+],
+[
+"and",
+2.16
+],
+[
+"go",
+2.34
+],
+[
+"to",
+2.52
+],
+[
+"the",
+2.7
+],
+[
+"\"Sync\"",
+2.84
+],
+[
+"page.",
+3.02
+]
+]
+},
+{
+"id": "09_03_1",
+"chapter": 9,
+"para": 3,
+"dur": 6.665,
+"text": "Click \"Create\" to make a new shared file, for example in a OneDrive folder or on a shared drive.",
+"words": [
+[
+"Click",
+0.0
+],
+[
+"\"Create\"",
+0.32
+],
+[
+"to",
+0.88
+],
+[
+"make",
+1.41
+],
+[
+"a",
+1.55
+],
+[
+"new",
+1.73
+],
+[
+"shared",
+1.99
+],
+[
+"file,",
+2.25
+],
+[
+"for",
+3.09
+],
+[
+"example",
+3.27
+],
+[
+"in",
+3.69
+],
+[
+"a",
+3.85
+],
+[
+"OneDrive",
+4.01
+],
+[
+"folder",
+4.33
+],
+[
+"or",
+4.83
+],
+[
+"on",
+5.27
+],
+[
+"a",
+5.47
+],
+[
+"shared",
+5.59
+],
+[
+"drive.",
+5.75
+]
+],
+"file": "09_03_1b"
+},
+{
+"id": "09_03_2",
+"chapter": 9,
+"para": 3,
+"dur": 3.879,
+"text": "To join a file a colleague made, click \"Add\" instead.",
+"words": [
+[
+"To",
+0.26
+],
+[
+"join",
+0.46
+],
+[
+"a",
+0.7
+],
+[
+"file",
+0.86
+],
+[
+"a",
+1.12
+],
+[
+"colleague",
+1.32
+],
+[
+"made,",
+1.6
+],
+[
+"click",
+2.45
+],
+[
+"\"Add\"",
+2.54
+],
+[
+"instead.",
+3.08
+]
+]
+},
+{
+"id": "09_04_1",
+"chapter": 9,
+"para": 4,
+"dur": 2.9,
+"text": "A new shared folder is read-only at first.",
+"words": [
+[
+"A",
+0.0
+],
+[
+"new",
+0.26
+],
+[
+"shared",
+0.44
+],
+[
+"folder",
+0.68
+],
+[
+"is",
+1.12
+],
+[
+"read-only",
+1.38
+],
+[
+"at",
+1.98
+],
+[
+"first.",
+2.24
+]
+],
+"file": "09_04_1c"
+},
+{
+"id": "09_04_2",
+"chapter": 9,
+"para": 4,
+"dur": 3.205,
+"text": "Tick \"Save\" if you want to add or change templates in it.",
+"words": [
+[
+"Tick",
+0.36
+],
+[
+"\"Save\"",
+0.4
+],
+[
+"if",
+0.7
+],
+[
+"you",
+1.06
+],
+[
+"want",
+1.18
+],
+[
+"to",
+1.32
+],
+[
+"add",
+1.48
+],
+[
+"or",
+1.74
+],
+[
+"change",
+1.9
+],
+[
+"templates",
+2.22
+],
+[
+"in",
+2.64
+],
+[
+"it.",
+2.86
+]
+]
+},
+{
+"id": "09_04_3",
+"chapter": 9,
+"para": 4,
+"dur": 2.751,
+"text": "Leave it off if you only want to use them.",
+"words": [
+[
+"Leave",
+0.42
+],
+[
+"it",
+0.56
+],
+[
+"off",
+0.68
+],
+[
+"if",
+0.9
+],
+[
+"you",
+1.22
+],
+[
+"only",
+1.38
+],
+[
+"want",
+1.66
+],
+[
+"to",
+1.94
+],
+[
+"use",
+2.12
+],
+[
+"them.",
+2.3
+]
+]
+},
+{
+"id": "09_05_1",
+"chapter": 9,
+"para": 5,
+"dur": 1.955,
+"text": "There's an even quicker way to join.",
+"words": [
+[
+"There's",
+0.0
+],
+[
+"an",
+0.24
+],
+[
+"even",
+0.32
+],
+[
+"quicker",
+0.5
+],
+[
+"way",
+0.78
+],
+[
+"to",
+1.04
+],
+[
+"join.",
+1.18
+]
+]
+},
+{
+"id": "09_05_2",
+"chapter": 9,
+"para": 5,
+"dur": 4.641,
+"text": "Double-click the shared file in File Explorer, and confirm with \"Link\".",
+"words": [
+[
+"Double-click",
+0.3
+],
+[
+"the",
+0.5
+],
+[
+"shared",
+0.73
+],
+[
+"file",
+0.9
+],
+[
+"in",
+1.27
+],
+[
+"File",
+1.52
+],
+[
+"Explorer,",
+1.76
+],
+[
+"and",
+2.7
+],
+[
+"confirm",
+3.08
+],
+[
+"with",
+3.66
+],
+[
+"\"Link\".",
+3.88
+]
+]
+},
+{
+"id": "09_06_1",
+"chapter": 9,
+"para": 6,
+"dur": 5.38,
+"text": "The shared file shows up as a folder at the top of your tree, marked with a small badge.",
+"words": [
+[
+"The",
+0.0
+],
+[
+"shared",
+0.18
+],
+[
+"file",
+0.4
+],
+[
+"shows",
+0.72
+],
+[
+"up",
+1.06
+],
+[
+"as",
+1.34
+],
+[
+"a",
+1.56
+],
+[
+"folder",
+1.72
+],
+[
+"at",
+2.0
+],
+[
+"the",
+2.34
+],
+[
+"top",
+2.48
+],
+[
+"of",
+2.68
+],
+[
+"your",
+2.84
+],
+[
+"tree,",
+2.96
+],
+[
+"marked",
+3.76
+],
+[
+"with",
+3.92
+],
+[
+"a",
+4.16
+],
+[
+"small",
+4.28
+],
+[
+"badge.",
+4.5
+]
+]
+},
+{
+"id": "09_06_2",
+"chapter": 9,
+"para": 6,
+"dur": 3.345,
+"text": "Changes from others appear on their own, without restarting.",
+"words": [
+[
+"Changes",
+0.22
+],
+[
+"from",
+0.38
+],
+[
+"others",
+0.68
+],
+[
+"appear",
+0.92
+],
+[
+"on",
+1.3
+],
+[
+"their",
+1.56
+],
+[
+"own,",
+1.68
+],
+[
+"without",
+2.0
+],
+[
+"restarting.",
+2.5
+]
+]
+},
+{
+"id": "09_07_1",
+"chapter": 9,
+"para": 7,
+"dur": 2.64,
+"text": "Give the folder a prefix, like \"TEAM\".",
+"words": [
+[
+"Give",
+0.0
+],
+[
+"the",
+0.22
+],
+[
+"folder",
+0.42
+],
+[
+"a",
+0.62
+],
+[
+"prefix,",
+1.0
+],
+[
+"like",
+1.76
+],
+[
+"\"TEAM\".",
+1.96
+]
+]
+},
+{
+"id": "09_07_2",
+"chapter": 9,
+"para": 7,
+"dur": 5.895,
+"text": "It goes in front of the folder's multi keys, so \"R E L\" becomes \"TEAM dash R E L\".",
+"words": [
+[
+"It",
+0.3
+],
+[
+"goes",
+0.5
+],
+[
+"in",
+0.68
+],
+[
+"front",
+0.88
+],
+[
+"of",
+1.02
+],
+[
+"the",
+1.16
+],
+[
+"folder's",
+1.28
+],
+[
+"multi",
+1.72
+],
+[
+"keys,",
+1.92
+],
+[
+"so",
+2.74
+],
+[
+"\"R",
+2.94
+],
+[
+"E",
+2.94
+],
+[
+"L\"",
+2.94
+],
+[
+"becomes",
+3.38
+],
+[
+"\"TEAM",
+3.9
+],
+[
+"dash",
+4.34
+],
+[
+"R",
+4.34
+],
+[
+"E",
+4.34
+],
+[
+"L\".",
+4.34
+]
+]
+},
+{
+"id": "09_07_3",
+"chapter": 9,
+"para": 7,
+"dur": 4.47,
+"text": "In Quick Paste, typing the prefix first shows only the team's templates.",
+"words": [
+[
+"In",
+0.22
+],
+[
+"Quick",
+0.46
+],
+[
+"Paste,",
+0.64
+],
+[
+"typing",
+1.22
+],
+[
+"the",
+1.5
+],
+[
+"prefix",
+1.7
+],
+[
+"first",
+2.35
+],
+[
+"shows",
+2.58
+],
+[
+"only",
+2.96
+],
+[
+"the",
+3.3
+],
+[
+"team's",
+3.53
+],
+[
+"templates.",
+3.85
+]
+]
+},
+{
+"id": "09_08_1",
+"chapter": 9,
+"para": 8,
+"dur": 6.855,
+"text": "At the top of the page, choose the separator between prefix and shortcut: a dash, a dot, or none at all.",
+"words": [
+[
+"At",
+0.0
+],
+[
+"the",
+0.2
+],
+[
+"top",
+0.32
+],
+[
+"of",
+0.5
+],
+[
+"the",
+0.64
+],
+[
+"page,",
+0.7
+],
+[
+"choose",
+1.46
+],
+[
+"the",
+1.52
+],
+[
+"separator",
+1.76
+],
+[
+"between",
+2.24
+],
+[
+"prefix",
+2.58
+],
+[
+"and",
+3.04
+],
+[
+"shortcut:",
+3.6
+],
+[
+"a",
+4.44
+],
+[
+"dash,",
+4.6
+],
+[
+"a",
+5.26
+],
+[
+"dot,",
+5.38
+],
+[
+"or",
+5.96
+],
+[
+"none",
+6.1
+],
+[
+"at",
+6.3
+],
+[
+"all.",
+6.42
+]
+]
+},
+{
+"id": "09_08_2",
+"chapter": 9,
+"para": 8,
+"dur": 5.66,
+"text": "If you'd rather type the shortcut first, turn on \"Suffix instead of prefix\".",
+"words": [
+[
+"If",
+0.56
+],
+[
+"you'd",
+0.72
+],
+[
+"rather",
+0.88
+],
+[
+"type",
+1.1
+],
+[
+"the",
+1.34
+],
+[
+"shortcut",
+1.5
+],
+[
+"first,",
+1.84
+],
+[
+"turn",
+2.72
+],
+[
+"on",
+2.9
+],
+[
+"\"Suffix",
+3.16
+],
+[
+"instead",
+3.44
+],
+[
+"of",
+4.0
+],
+[
+"prefix\".",
+4.18
+]
+]
+},
+{
+"id": "09_08_3",
+"chapter": 9,
+"para": 8,
+"dur": 3.382,
+"text": "It then goes at the end, as in \"R E L dash TEAM\".",
+"words": [
+[
+"It",
+0.0
+],
+[
+"then",
+0.22
+],
+[
+"goes",
+0.42
+],
+[
+"at",
+0.62
+],
+[
+"the",
+0.8
+],
+[
+"end,",
+0.95
+],
+[
+"as",
+1.5
+],
+[
+"in",
+1.62
+],
+[
+"\"R",
+1.87
+],
+[
+"E",
+2.14
+],
+[
+"L",
+2.3
+],
+[
+"dash",
+2.6
+],
+[
+"TEAM\".",
+2.8
+]
+]
+},
+{
+"id": "10_01_1",
+"chapter": 10,
+"para": 1,
+"dur": 3.54,
+"text": "Text Template Manager backs up your templates on its own.",
+"words": [
+[
+"Text",
+0.0
+],
+[
+"Template",
+0.4
+],
+[
+"Manager",
+0.82
+],
+[
+"backs",
+1.26
+],
+[
+"up",
+1.64
+],
+[
+"your",
+1.84
+],
+[
+"templates",
+1.98
+],
+[
+"on",
+2.28
+],
+[
+"its",
+2.54
+],
+[
+"own.",
+2.66
+]
+]
+},
+{
+"id": "10_01_2",
+"chapter": 10,
+"para": 1,
+"dur": 4.631,
+"text": "Backups are made after your changes, every two hours, and once a day.",
+"words": [
+[
+"Backups",
+0.38
+],
+[
+"are",
+0.56
+],
+[
+"made",
+0.76
+],
+[
+"after",
+0.96
+],
+[
+"your",
+1.28
+],
+[
+"changes,",
+1.5
+],
+[
+"every",
+2.4
+],
+[
+"two",
+2.66
+],
+[
+"hours,",
+2.92
+],
+[
+"and",
+3.62
+],
+[
+"once",
+3.82
+],
+[
+"a",
+4.06
+],
+[
+"day.",
+4.22
+]
+]
+},
+{
+"id": "10_02_1",
+"chapter": 10,
+"para": 2,
+"dur": 4.652,
+"text": "They're stored in your Documents folder, so they stay even if you remove the app.",
+"words": [
+[
+"They're",
+0.0
+],
+[
+"stored",
+0.32
+],
+[
+"in",
+0.6
+],
+[
+"your",
+0.8
+],
+[
+"Documents",
+0.94
+],
+[
+"folder,",
+1.34
+],
+[
+"so",
+2.14
+],
+[
+"they",
+2.34
+],
+[
+"stay",
+2.52
+],
+[
+"even",
+2.9
+],
+[
+"if",
+3.36
+],
+[
+"you",
+3.5
+],
+[
+"remove",
+3.62
+],
+[
+"the",
+3.9
+],
+[
+"app.",
+4.12
+]
+]
+},
+{
+"id": "10_03_1",
+"chapter": 10,
+"para": 3,
+"dur": 8.384,
+"text": "To go back to an earlier state, open the \"Backups\" page in the settings, select a backup, choose what to restore, and click \"Restore\".",
+"words": [
+[
+"To",
+0.0
+],
+[
+"go",
+0.14
+],
+[
+"back",
+0.3
+],
+[
+"to",
+0.48
+],
+[
+"an",
+0.66
+],
+[
+"earlier",
+0.76
+],
+[
+"state,",
+1.04
+],
+[
+"open",
+1.92
+],
+[
+"the",
+2.18
+],
+[
+"\"Backups\"",
+2.38
+],
+[
+"page",
+2.74
+],
+[
+"in",
+3.0
+],
+[
+"the",
+3.18
+],
+[
+"settings,",
+3.3
+],
+[
+"select",
+4.26
+],
+[
+"a",
+4.48
+],
+[
+"backup,",
+4.66
+],
+[
+"choose",
+5.54
+],
+[
+"what",
+5.8
+],
+[
+"to",
+5.98
+],
+[
+"restore,",
+6.16
+],
+[
+"and",
+6.86
+],
+[
+"click",
+7.06
+],
+[
+"\"Restore\".",
+7.48
+]
+]
+},
+{
+"id": "10_04_1",
+"chapter": 10,
+"para": 4,
+"dur": 1.51,
+"text": "Moving to a new PC?",
+"words": [
+[
+"Moving",
+0.0
+],
+[
+"to",
+0.2
+],
+[
+"a",
+0.42
+],
+[
+"new",
+0.52
+],
+[
+"PC?",
+0.64
+]
+]
+},
+{
+"id": "10_04_2",
+"chapter": 10,
+"para": 4,
+"dur": 4.2,
+"text": "Click \"Export backup\" on the old one, and \"Restore from file\" on the new one.",
+"words": [
+[
+"Click",
+0.13
+],
+[
+"\"Export",
+0.27
+],
+[
+"backup\"",
+0.91
+],
+[
+"on",
+1.27
+],
+[
+"the",
+1.61
+],
+[
+"old",
+1.71
+],
+[
+"one,",
+1.91
+],
+[
+"and",
+2.15
+],
+[
+"\"Restore",
+2.47
+],
+[
+"from",
+2.83
+],
+[
+"file\"",
+3.09
+],
+[
+"on",
+3.35
+],
+[
+"the",
+3.59
+],
+[
+"new",
+3.67
+],
+[
+"one.",
+3.81
+]
+]
+},
+{
+"id": "10_05_1",
+"chapter": 10,
+"para": 5,
+"dur": 5.29,
+"text": "To pass on just a few templates, select them, and use \"File\", then \"Export\".",
+"words": [
+[
+"To",
+0.0
+],
+[
+"pass",
+0.16
+],
+[
+"on",
+0.38
+],
+[
+"just",
+0.62
+],
+[
+"a",
+0.78
+],
+[
+"few",
+0.98
+],
+[
+"templates,",
+1.2
+],
+[
+"select",
+2.2
+],
+[
+"them,",
+2.32
+],
+[
+"and",
+2.6
+],
+[
+"use",
+2.94
+],
+[
+"\"File\",",
+3.16
+],
+[
+"then",
+3.84
+],
+[
+"\"Export\".",
+4.2
+]
+]
+},
+{
+"id": "10_05_2",
+"chapter": 10,
+"para": 5,
+"dur": 4.417,
+"text": "With \"File\", then \"Import\", such a file is added to your own templates.",
+"words": [
+[
+"With",
+0.01
+],
+[
+"\"File\",",
+0.25
+],
+[
+"then",
+0.87
+],
+[
+"\"Import\",",
+1.13
+],
+[
+"such",
+2.09
+],
+[
+"a",
+2.23
+],
+[
+"file",
+2.39
+],
+[
+"is",
+2.59
+],
+[
+"added",
+2.79
+],
+[
+"to",
+3.05
+],
+[
+"your",
+3.31
+],
+[
+"own",
+3.45
+],
+[
+"templates.",
+3.71
+]
+]
+},
+{
+"id": "11_01_1",
+"chapter": 11,
+"para": 1,
+"dur": 1.315,
+"text": "Work a lot in the browser?",
+"words": [
+[
+"Work",
+0.0
+],
+[
+"a",
+0.22
+],
+[
+"lot",
+0.34
+],
+[
+"in",
+0.48
+],
+[
+"the",
+0.58
+],
+[
+"browser?",
+0.68
+]
+]
+},
+{
+"id": "11_01_2",
+"chapter": 11,
+"para": 1,
+"dur": 4.876,
+"text": "The TTM Connect extension is available for Chrome, Edge, and Firefox.",
+"words": [
+[
+"The",
+0.12
+],
+[
+"TTM",
+0.27
+],
+[
+"Connect",
+0.79
+],
+[
+"extension",
+1.16
+],
+[
+"is",
+1.62
+],
+[
+"available",
+2.02
+],
+[
+"for",
+2.33
+],
+[
+"Chrome,",
+2.76
+],
+[
+"Edge,",
+3.59
+],
+[
+"and",
+3.97
+],
+[
+"Firefox.",
+4.04
+]
+]
+},
+{
+"id": "11_02_1",
+"chapter": 11,
+"para": 2,
+"dur": 4.57,
+"text": "In the settings, on the \"Integrations\" page, turn on \"Enable browser connector\".",
+"words": [
+[
+"In",
+0.0
+],
+[
+"the",
+0.28
+],
+[
+"settings,",
+0.4
+],
+[
+"on",
+0.68
+],
+[
+"the",
+1.02
+],
+[
+"\"Integrations\"",
+1.16
+],
+[
+"page,",
+1.66
+],
+[
+"turn",
+2.38
+],
+[
+"on",
+2.42
+],
+[
+"\"Enable",
+3.04
+],
+[
+"browser",
+3.4
+],
+[
+"connector\".",
+3.84
+]
+],
+"file": "11_02_1b"
+},
+{
+"id": "11_02_2",
+"chapter": 11,
+"para": 2,
+"dur": 4.04,
+"text": "Copy the token it shows, and paste it into the extension's settings.",
+"words": [
+[
+"Copy",
+0.35
+],
+[
+"the",
+0.41
+],
+[
+"token",
+0.65
+],
+[
+"it",
+0.87
+],
+[
+"shows,",
+1.05
+],
+[
+"and",
+1.37
+],
+[
+"paste",
+1.93
+],
+[
+"it",
+2.19
+],
+[
+"into",
+2.39
+],
+[
+"the",
+2.65
+],
+[
+"extension's",
+2.79
+],
+[
+"settings.",
+3.11
+]
+]
+},
+{
+"id": "11_02_3",
+"chapter": 11,
+"para": 2,
+"dur": 3.147,
+"text": "Click \"Test connection\" to check it, and then \"Save\".",
+"words": [
+[
+"Click",
+0.33
+],
+[
+"\"Test",
+0.55
+],
+[
+"connection\"",
+0.87
+],
+[
+"to",
+1.17
+],
+[
+"check",
+1.55
+],
+[
+"it,",
+1.75
+],
+[
+"and",
+2.01
+],
+[
+"then",
+2.39
+],
+[
+"\"Save\".",
+2.57
+]
+]
+},
+{
+"id": "11_03_1",
+"chapter": 11,
+"para": 3,
+"dur": 2.17,
+"text": "Quick Paste works in the browser too.",
+"words": [
+[
+"Quick",
+0.0
+],
+[
+"Paste",
+0.0
+],
+[
+"works",
+0.7
+],
+[
+"in",
+1.0
+],
+[
+"the",
+1.18
+],
+[
+"browser",
+1.28
+],
+[
+"too.",
+1.48
+]
+]
+},
+{
+"id": "11_03_2",
+"chapter": 11,
+"para": 3,
+"dur": 6.145,
+"text": "The extension adds your templates to the browser's right-click menu, so you can paste them straight into a text field.",
+"words": [
+[
+"The",
+0.31
+],
+[
+"extension",
+0.49
+],
+[
+"adds",
+0.77
+],
+[
+"your",
+1.21
+],
+[
+"templates",
+1.37
+],
+[
+"to",
+1.71
+],
+[
+"the",
+1.97
+],
+[
+"browser's",
+2.09
+],
+[
+"right-click",
+2.51
+],
+[
+"menu,",
+2.95
+],
+[
+"so",
+3.51
+],
+[
+"you",
+3.75
+],
+[
+"can",
+3.85
+],
+[
+"paste",
+3.97
+],
+[
+"them",
+4.15
+],
+[
+"straight",
+4.33
+],
+[
+"into",
+4.71
+],
+[
+"a",
+5.03
+],
+[
+"text",
+5.17
+],
+[
+"field.",
+5.33
+]
+]
+},
+{
+"id": "11_03_3",
+"chapter": 11,
+"para": 3,
+"dur": 4.255,
+"text": "That helps on pages where the text field loses its cursor when Quick Paste opens.",
+"words": [
+[
+"That",
+0.0
+],
+[
+"helps",
+0.32
+],
+[
+"on",
+0.52
+],
+[
+"pages",
+0.72
+],
+[
+"where",
+0.94
+],
+[
+"the",
+1.22
+],
+[
+"text",
+1.36
+],
+[
+"field",
+1.6
+],
+[
+"loses",
+1.84
+],
+[
+"its",
+2.16
+],
+[
+"cursor",
+2.44
+],
+[
+"when",
+2.76
+],
+[
+"Quick",
+3.08
+],
+[
+"Paste",
+3.08
+],
+[
+"opens.",
+3.58
+]
+]
+},
+{
+"id": "11_04_1",
+"chapter": 11,
+"para": 4,
+"dur": 4.541,
+"text": "If a template has several languages, you pick the one you want right in that menu.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"a",
+0.14
+],
+[
+"template",
+0.3
+],
+[
+"has",
+0.5
+],
+[
+"several",
+0.78
+],
+[
+"languages,",
+1.14
+],
+[
+"you",
+2.22
+],
+[
+"pick",
+2.26
+],
+[
+"the",
+2.44
+],
+[
+"one",
+2.62
+],
+[
+"you",
+2.78
+],
+[
+"want",
+2.92
+],
+[
+"right",
+3.18
+],
+[
+"in",
+3.58
+],
+[
+"that",
+3.86
+],
+[
+"menu.",
+4.02
+]
+]
+},
+{
+"id": "11_05_1",
+"chapter": 11,
+"para": 5,
+"dur": 7.217,
+"text": "You can also select text on a page, and save it as a new template, or as another language of a template you already have.",
+"words": [
+[
+"You",
+0.0
+],
+[
+"can",
+0.14
+],
+[
+"also",
+0.3
+],
+[
+"select",
+0.58
+],
+[
+"text",
+1.12
+],
+[
+"on",
+1.5
+],
+[
+"a",
+1.76
+],
+[
+"page,",
+1.86
+],
+[
+"and",
+2.2
+],
+[
+"save",
+2.8
+],
+[
+"it",
+3.08
+],
+[
+"as",
+3.26
+],
+[
+"a",
+3.44
+],
+[
+"new",
+3.52
+],
+[
+"template,",
+3.66
+],
+[
+"or",
+4.0
+],
+[
+"as",
+4.6
+],
+[
+"another",
+4.82
+],
+[
+"language",
+5.1
+],
+[
+"of",
+5.44
+],
+[
+"a",
+5.64
+],
+[
+"template",
+5.76
+],
+[
+"you",
+6.0
+],
+[
+"already",
+6.28
+],
+[
+"have.",
+6.6
+]
+]
+},
+{
+"id": "12_01_1",
+"chapter": 12,
+"para": 1,
+"dur": 2.13,
+"text": "Closing the window doesn't quit the app.",
+"words": [
+[
+"Closing",
+0.0
+],
+[
+"the",
+0.3
+],
+[
+"window",
+0.52
+],
+[
+"doesn't",
+0.78
+],
+[
+"quit",
+1.18
+],
+[
+"the",
+1.36
+],
+[
+"app.",
+1.54
+]
+]
+},
+{
+"id": "12_01_2",
+"chapter": 12,
+"para": 1,
+"dur": 3.975,
+"text": "It keeps running in the system tray, so Quick Paste is always ready.",
+"words": [
+[
+"It",
+0.0
+],
+[
+"keeps",
+0.17
+],
+[
+"running",
+0.37
+],
+[
+"in",
+0.71
+],
+[
+"the",
+0.97
+],
+[
+"system",
+1.09
+],
+[
+"tray,",
+1.35
+],
+[
+"so",
+1.87
+],
+[
+"Quick",
+2.07
+],
+[
+"Paste",
+2.31
+],
+[
+"is",
+2.51
+],
+[
+"always",
+2.83
+],
+[
+"ready.",
+3.21
+]
+]
+},
+{
+"id": "12_01_3",
+"chapter": 12,
+"para": 1,
+"dur": 3.329,
+"text": "To quit, use \"File\", then \"Exit\", or the tray icon.",
+"words": [
+[
+"To",
+0.03
+],
+[
+"quit,",
+0.19
+],
+[
+"use",
+0.59
+],
+[
+"\"File\",",
+0.84
+],
+[
+"then",
+1.41
+],
+[
+"\"Exit\",",
+1.59
+],
+[
+"or",
+2.22
+],
+[
+"the",
+2.39
+],
+[
+"tray",
+2.54
+],
+[
+"icon.",
+2.72
+]
+]
+},
+{
+"id": "12_02_1",
+"chapter": 12,
+"para": 2,
+"dur": 2.672,
+"text": "Double-click the tray icon to open the window again.",
+"words": [
+[
+"Double-click",
+0.0
+],
+[
+"the",
+0.46
+],
+[
+"tray",
+0.7
+],
+[
+"icon",
+0.9
+],
+[
+"to",
+1.28
+],
+[
+"open",
+1.54
+],
+[
+"the",
+1.74
+],
+[
+"window",
+1.92
+],
+[
+"again.",
+2.14
+]
+]
+},
+{
+"id": "12_03_1",
+"chapter": 12,
+"para": 3,
+"dur": 5.136,
+"text": "Text Template Manager starts with Windows, so your templates are there right after you sign in.",
+"words": [
+[
+"Text",
+0.0
+],
+[
+"Template",
+0.34
+],
+[
+"Manager",
+0.78
+],
+[
+"starts",
+1.22
+],
+[
+"with",
+1.6
+],
+[
+"Windows,",
+1.86
+],
+[
+"so",
+2.82
+],
+[
+"your",
+2.84
+],
+[
+"templates",
+3.0
+],
+[
+"are",
+3.28
+],
+[
+"there",
+3.56
+],
+[
+"right",
+3.76
+],
+[
+"after",
+4.04
+],
+[
+"you",
+4.32
+],
+[
+"sign",
+4.5
+],
+[
+"in.",
+4.72
+]
+]
+},
+{
+"id": "12_04_1",
+"chapter": 12,
+"para": 4,
+"dur": 3.21,
+"text": "Updates come from the Microsoft Store, and download on their own.",
+"words": [
+[
+"Updates",
+0.0
+],
+[
+"come",
+0.32
+],
+[
+"from",
+0.66
+],
+[
+"the",
+0.88
+],
+[
+"Microsoft",
+1.0
+],
+[
+"Store,",
+1.4
+],
+[
+"and",
+1.76
+],
+[
+"download",
+2.18
+],
+[
+"on",
+2.48
+],
+[
+"their",
+2.68
+],
+[
+"own.",
+2.8
+]
+]
+},
+{
+"id": "12_04_2",
+"chapter": 12,
+"para": 4,
+"dur": 2.941,
+"text": "When one is ready, click \"Restart to update\".",
+"words": [
+[
+"When",
+0.35
+],
+[
+"one",
+0.47
+],
+[
+"is",
+0.65
+],
+[
+"ready,",
+0.79
+],
+[
+"click",
+1.29
+],
+[
+"\"Restart",
+1.51
+],
+[
+"to",
+2.11
+],
+[
+"update\".",
+2.37
+]
+]
+},
+{
+"id": "12_05_1",
+"chapter": 12,
+"para": 5,
+"dur": 2.25,
+"text": "You can use the app in six languages.",
+"words": [
+[
+"You",
+0.0
+],
+[
+"can",
+0.18
+],
+[
+"use",
+0.34
+],
+[
+"the",
+0.58
+],
+[
+"app",
+0.76
+],
+[
+"in",
+0.98
+],
+[
+"six",
+1.22
+],
+[
+"languages.",
+1.48
+]
+]
+},
+{
+"id": "12_05_2",
+"chapter": 12,
+"para": 5,
+"dur": 3.202,
+"text": "Choose yours in the settings, on the \"General\" page.",
+"words": [
+[
+"Choose",
+0.59
+],
+[
+"yours",
+0.67
+],
+[
+"in",
+0.95
+],
+[
+"the",
+1.21
+],
+[
+"settings,",
+1.33
+],
+[
+"on",
+1.61
+],
+[
+"the",
+2.13
+],
+[
+"\"General\"",
+2.27
+],
+[
+"page.",
+2.57
+]
+]
+},
+{
+"id": "12_06_1",
+"chapter": 12,
+"para": 6,
+"dur": 2.76,
+"text": "For a quick reminder, click the question mark button.",
+"words": [
+[
+"For",
+0.0
+],
+[
+"a",
+0.22
+],
+[
+"quick",
+0.32
+],
+[
+"reminder,",
+0.44
+],
+[
+"click",
+1.3
+],
+[
+"the",
+1.4
+],
+[
+"question",
+1.64
+],
+[
+"mark",
+1.86
+],
+[
+"button.",
+2.16
+]
+]
+},
+{
+"id": "12_06_2",
+"chapter": 12,
+"para": 6,
+"dur": 3.613,
+"text": "You'll find one in the main window, and one in Quick Paste.",
+"words": [
+[
+"You'll",
+0.14
+],
+[
+"find",
+0.36
+],
+[
+"one",
+0.52
+],
+[
+"in",
+0.82
+],
+[
+"the",
+1.06
+],
+[
+"main",
+1.16
+],
+[
+"window,",
+1.36
+],
+[
+"and",
+1.7
+],
+[
+"one",
+2.3
+],
+[
+"in",
+2.6
+],
+[
+"Quick",
+2.86
+],
+[
+"Paste.",
+3.04
+]
+]
+},
+{
+"id": "12_07_1",
+"chapter": 12,
+"para": 7,
+"dur": 1.45,
+"text": "Need more?",
+"words": [
+[
+"Need",
+0.0
+],
+[
+"more?",
+0.26
+]
+]
+},
+{
+"id": "12_07_2",
+"chapter": 12,
+"para": 7,
+"dur": 6.901,
+"text": "The \"Help\" menu opens the manual, starts the guided tour again, and takes you to the website with answers to common questions.",
+"words": [
+[
+"The",
+0.07
+],
+[
+"\"Help\"",
+0.23
+],
+[
+"menu",
+0.41
+],
+[
+"opens",
+0.67
+],
+[
+"the",
+1.13
+],
+[
+"manual,",
+1.35
+],
+[
+"starts",
+2.05
+],
+[
+"the",
+2.25
+],
+[
+"guided",
+2.47
+],
+[
+"tour",
+2.71
+],
+[
+"again,",
+2.99
+],
+[
+"and",
+3.75
+],
+[
+"takes",
+3.85
+],
+[
+"you",
+4.05
+],
+[
+"to",
+4.25
+],
+[
+"the",
+4.39
+],
+[
+"website",
+4.51
+],
+[
+"with",
+4.79
+],
+[
+"answers",
+5.11
+],
+[
+"to",
+5.37
+],
+[
+"common",
+5.71
+],
+[
+"questions.",
+6.01
+]
+]
+},
+{
+"id": "12_08_1",
+"chapter": 12,
+"para": 8,
+"dur": 3.885,
+"text": "If something doesn't work, open the \"Support\" page in the settings.",
+"words": [
+[
+"If",
+0.0
+],
+[
+"something",
+0.26
+],
+[
+"doesn't",
+0.5
+],
+[
+"work,",
+0.9
+],
+[
+"open",
+1.7
+],
+[
+"the",
+1.8
+],
+[
+"\"Support\"",
+2.02
+],
+[
+"page",
+2.34
+],
+[
+"in",
+2.66
+],
+[
+"the",
+2.94
+],
+[
+"settings.",
+3.06
+]
+]
+},
+{
+"id": "12_08_2",
+"chapter": 12,
+"para": 8,
+"dur": 4.087,
+"text": "There, you can report a problem, and export the logs that go with it.",
+"words": [
+[
+"There,",
+0.1
+],
+[
+"you",
+0.66
+],
+[
+"can",
+0.82
+],
+[
+"report",
+0.96
+],
+[
+"a",
+1.25
+],
+[
+"problem,",
+1.42
+],
+[
+"and",
+1.74
+],
+[
+"export",
+2.22
+],
+[
+"the",
+2.66
+],
+[
+"logs",
+2.9
+],
+[
+"that",
+3.16
+],
+[
+"go",
+3.38
+],
+[
+"with",
+3.56
+],
+[
+"it.",
+3.76
+]
+]
+},
+{
+"id": "12_09_1",
+"chapter": 12,
+"para": 9,
+"dur": 0.59,
+"text": "That's it.",
+"words": [
+[
+"That's",
+0.0
+],
+[
+"it.",
+0.3
+]
+]
+},
+{
+"id": "12_09_2",
+"chapter": 12,
+"para": 9,
+"dur": 0.839,
+"text": "Happy pasting!",
+"words": [
+[
+"Happy",
+0.11
+],
+[
+"pasting!",
+0.29
+]
+],
+"faint": true
+}
+]
