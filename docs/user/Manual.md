@@ -10,6 +10,8 @@ the form **Menu ▸ Item** (for example, **Settings ▸ General**), and keyboard
 bold (for example, **Alt**). The installed version is shown under **Help ▸ About**, with a link to
 its release notes on GitHub.
 
+Prefer to watch first? The [video tutorial](https://software.kmarflow.com/TextTemplateManager-v2/video/) shows the most important features in 11 minutes (in English, with subtitles).
+
 ### Installing
 
 Install TextTemplateManager from the Microsoft Store: search for *TextTemplateManager* in the Store app, or open [its Store page](https://apps.microsoft.com/detail/9NMBSZLLLN6V). The Store also keeps it up to date (see *Updates*). The .NET runtime is part of the app and the Store adds the Windows App SDK it needs, so nothing else has to be installed, and no administrator rights are needed. In a company, IT may install it for you instead (see the **Administrator & Deployment Guide**).

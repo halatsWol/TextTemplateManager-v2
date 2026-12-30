@@ -69,6 +69,8 @@ The TTM-Connect extension lists, pastes and creates templates from Chrome, Edge 
 
 </div>
 
+[:material-play-circle-outline: Watch the video tutorial](video.md){ .md-button }
+
 ## Documentation
 
 <div class="mf-docs mf-docs--2" markdown>

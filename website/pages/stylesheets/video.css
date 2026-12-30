@@ -1,0 +1,39 @@
+/* The video tutorial's player and chapter list; colors come from the shared marflow.css. */
+.mf-video { max-width: 52rem; margin: 1.5rem auto 2rem; }
+.mf-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: var(--mf-ink);
+  box-shadow: 0 8px 28px rgba(28, 33, 64, 0.28);
+  scroll-margin-top: 5.5rem;
+}
+.md-typeset .mf-video__chapters ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .mf-video .mf-video__chapters ol li { margin: 0; }
+.mf-video__chapters button {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--mf-surface-line);
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  background: var(--mf-surface);
+  color: var(--md-typeset-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mf-video__chapters button span { flex: none; min-width: 2.2rem; color: var(--md-default-fg-color--light); font-variant-numeric: tabular-nums; }
+.mf-video__chapters button:hover { border-color: var(--mf-orange); }
+.mf-video__chapters button:focus-visible { outline: 2px solid var(--mf-orange); outline-offset: 2px; }
+.mf-video__chapters button[aria-current] { border-left-color: var(--mf-orange); font-weight: 600; }
